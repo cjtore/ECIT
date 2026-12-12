@@ -3,11 +3,13 @@ import ECIT.RelationalTime
 import ECIT.Models
 import ECIT.Persistence
 import ECIT.TEEA
+import ECIT.PCP
+import ECIT.MRU
 
 /-!
-# ECIT — Auditoría de Axiomas
+# ECIT — Auditoría de Axiomas (T1–T15)
 
-Este módulo imprime los axiomas utilizados por los teoremas T1–T11 durante `lake build`
+Imprime los axiomas utilizados por los teoremas T1–T15 durante `lake build`
 para confirmar que solo dependen de los axiomas estándar de Lean 4
 (`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
 -/
@@ -23,3 +25,7 @@ para confirmar que solo dependen de los axiomas estándar de Lean 4
 #print axioms ECIT.truth_singularity_disjoint
 #print axioms ECIT.trans_substrate_truth_invariance
 #print axioms ECIT.holographic_bound_strengthening
+#print axioms ECIT.pcp_dissipation_rate
+#print axioms ECIT.pcp_lyapunov_antitone
+#print axioms ECIT.embedLevel_injective
+#print axioms ECIT.mru_universal_property
