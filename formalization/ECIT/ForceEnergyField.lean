@@ -76,7 +76,7 @@ theorem relational_accel_formula (g dg v a : ℝ) :
   have hsq : Real.sqrt (1 + g ^ 2) * Real.sqrt (1 + g ^ 2) = 1 + g ^ 2 :=
     Real.mul_self_sqrt hnn
   field_simp [hpos]
- have hmul : Real.sqrt (1 + g ^ 2) * a * Real.sqrt (1 + g ^ 2) = (1 + g ^ 2) * a := by
+  have hmul : Real.sqrt (1 + g ^ 2) * a * Real.sqrt (1 + g ^ 2) = (1 + g ^ 2) * a := by
     calc Real.sqrt (1 + g ^ 2) * a * Real.sqrt (1 + g ^ 2)
         = (Real.sqrt (1 + g ^ 2) * Real.sqrt (1 + g ^ 2)) * a := by ring
       _ = (1 + g ^ 2) * a := by rw [hsq]
