@@ -33,11 +33,11 @@ theorem relational_energy_rate {R dR x : ℝ → ℝ} (hflow : PCPFlow R dR x) (
   convert h using 1
   ring
 
+
 theorem relational_energy_monotone {R dR x : ℝ → ℝ} (hflow : PCPFlow R dR x) :
     Monotone (fun t => -R (x t)) := by
   intro t₁ t₂ hle
-  have hanti := pcp_lyapunov_antitone hflow hle
-  linarith
+  exact neg_le_neg (pcp_lyapunov_antitone hflow hle)
 
 /-! ### Teorema T17 — Aceleración relacional `a_τ` y límite newtoniano -/
 
@@ -76,7 +76,11 @@ theorem relational_accel_formula (g dg v a : ℝ) :
   have hsq : Real.sqrt (1 + g ^ 2) * Real.sqrt (1 + g ^ 2) = 1 + g ^ 2 :=
     Real.mul_self_sqrt hnn
   field_simp [hpos]
-  nlinarith [hsq]
+ have hmul : Real.sqrt (1 + g ^ 2) * a * Real.sqrt (1 + g ^ 2) = (1 + g ^ 2) * a := by
+    calc Real.sqrt (1 + g ^ 2) * a * Real.sqrt (1 + g ^ 2)
+        = (Real.sqrt (1 + g ^ 2) * Real.sqrt (1 + g ^ 2)) * a := by ring
+      _ = (1 + g ^ 2) * a := by rw [hsq]
+  linarith
 
 /-- Recuperación exacta de la aceleración clásica cuando `g = ‖∇_I E‖ = 0`. -/
 theorem relational_accel_classical_limit (dg v a : ℝ) :
