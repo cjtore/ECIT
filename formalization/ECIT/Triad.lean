@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Finset.Max
 import Mathlib.GroupTheory.Perm.Basic
 
 /-!
