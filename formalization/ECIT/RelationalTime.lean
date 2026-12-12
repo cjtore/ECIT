@@ -105,8 +105,8 @@ theorem relationalTime_bounds {gradNorm : ℝ → ℝ} (hcont : Continuous gradN
     exact intervalIntegral.integral_nonneg ht (fun s _ => le_of_lt (timeRate_pos gradNorm s))
   · unfold relationalTime
     have hle := intervalIntegral.integral_mono_on ht
-      (hc.intervalIntegrable 0 t)
-      (continuous_const.intervalIntegrable 0 t)
+      (hc.intervalIntegrable (μ := volume) 0 t)
+      (continuous_const.intervalIntegrable (μ := volume) 0 t)
       (fun s _ => timeRate_le_one gradNorm s)
     simpa using hle
 
