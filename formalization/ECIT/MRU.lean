@@ -57,6 +57,7 @@ theorem embedLevel_injective (n : O) :
 
 /-! ### Teorema T14b — Determinación única por componentes de nivel -/
 
+omit [DecidableEq O] in
 theorem universe_ext {u v : RelationalUniverse R I C E} :
     u = v ↔ ∀ n : O, u n = v n := by
   exact DFinsupp.ext_iff
@@ -75,7 +76,8 @@ theorem mru_universal_property {M : Type*} [AddCommMonoid M]
     exact DirectSum.toAddMonoid_of f n x
   · intro G hG
     refine DirectSum.addHom_ext (fun n x => ?_)
-    rw [hG n x, DirectSum.toAddMonoid_of]
+    rw [DirectSum.toAddMonoid_of]
+    exact hG n x
 
 end MRU
 
