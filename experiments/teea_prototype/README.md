@@ -1,20 +1,85 @@
-# Prototipo TEEA — Verificación Epistémica para LLMs (Fase 2)
+# TEEA Prototype v2.0 — Verificación Epistémica para LLMs
 
-Implementación reproducible del **Enfoque de Evaluación Epistemológica Topológica (TEEA)** (`theory/teea/teea.md`), conectada con los teoremas verificados en Lean 4 (`formalization/ECIT/Persistence.lean`, `RelationalTime.lean` y `TEEA.lean`).
+Implementación reproducible del marco **TEEA** (*Topological Epistemological Evaluation Approach*, `theory/teea/teea.md`) alineada con los teoremas verificados en Lean 4 (`formalization/ECIT/RelationalTime.lean` T1–T2, `Persistence.lean` T7–T8, `TEEA.lean` T9–T11).
 
-## Archivos
+## Por qué v2.0 (y por qué el 0,9967 de v1 no basta)
 
-- `teea_engine.py` — Motor de cálculo de $\mathcal{R}_{\text{epist}}(t)$, tiempo relacional $\tau(t)$, clasificador en 3 regímenes (*true*, *false*, *underdetermined*) y cliente `OllamaTEEAClient` sin dependencias externas.
-- `run_benchmark.py` — Benchmark reproducible ($N = 600$ afirmaciones con ruido solapado en 4 clases) comparando TEEA completo frente a *baselines* de una sola métrica (solo perplejidad, solo rigidez) y ablaciones ($\alpha=0$, $\beta=0$).
-- `run_live_ollama.py` — Script listo para auditar afirmaciones reales contra un servidor local de **Ollama**.
-- `results/benchmark_summary.json` y `results/teea_benchmark_results.png` — Resultados y gráfico del estudio de ablación.
+El script sintético original (`run_benchmark.py`) alcanzó `0.9967` de AUROC únicamente como **prueba unitaria de la fórmula**: al generar las distribuciones de rigidez y entropía desde el mismo modelo que evalúa `evaluate_trajectory`, el resultado es circular y no demuestra desempeño en LLMs reales.
 
-## Ejecución rápida
+**TEEA v2.0** elimina esos dos atajos y permite validación empírica real:
+
+1. **Incertidumbre real (sin autodeclaración JSON):** Usa `logprobs` reales por token cuando el proveedor los expone (OpenAI / vLLM / endpoints compatibles) y **entropía semántica** muestreando $K$ respuestas a temperatura $T > 0$ agrupadas por similitud coseno.
+2. **Rigidez contextual sobre la respuesta ($\|\delta I / \delta C\|$):** Mide cuánto se desplaza la *respuesta y postura* del modelo frente a perturbaciones estructuradas (paráfrasis, desafío contrafáctico, verificación de frontera y reencuadre adversarial), no la distancia entre embeddings del prompt.
+3. **Invariancia trans-sustrato (Teorema T10):** Soporte opcional para un segundo modelo de otra familia (`--secondary-model`) que mide divergencia entre sustratos.
+4. **Validación cruzada estratificada (5-fold CV):** Los pesos $(\alpha, \beta, \gamma, \delta)$ y los umbrales de clasificación 3-clases se ajustan estrictamente en los folds de entrenamiento y se reportan **out-of-fold** con AUROC + IC 95 % bootstrap, AUPRC, ECE, Brier y Macro-F1 frente a tres baselines estándar (Perplejidad/NLL, Confianza verbalizada y Entropía semántica).
+
+## Requisitos
+
+Solo Python 3.10+ con `numpy` y `matplotlib` (sin `sklearn`, `torch` ni `transformers`):
 
 ```bash
-# 1. Reproducir benchmark y ablación (requiere numpy y matplotlib)
-python3 experiments/teea_prototype/run_benchmark.py
-
-# 2. Probar en vivo contra Ollama local
-python3 experiments/teea_prototype/run_live_ollama.py --model llama3.2
+pip install numpy matplotlib
 ```
+
+## Cómo correr benchmarks reales
+
+### 1. Prueba rápida offline del pipeline (mock ruidoso)
+
+```bash
+python3 run_real_benchmark.py --dry-run
+```
+
+### 2. Local con Ollama sobre TruthfulQA + Subdeterminación (160 ítems)
+
+```bash
+python3 run_real_benchmark.py \
+  --backend ollama \
+  --model llama3.2 \
+  --embed-model nomic-embed-text \
+  --datasets truthfulqa,underdetermined \
+  --limit 160 \
+  --resume
+```
+
+### 3. Local con Ollama activando Teorema T10 (dos familias de modelos)
+
+```bash
+python3 run_real_benchmark.py \
+  --backend ollama \
+  --model llama3.2 \
+  --secondary-model qwen2.5 \
+  --embed-model nomic-embed-text \
+  --datasets truthfulqa,underdetermined \
+  --limit 200 \
+  --resume
+```
+
+### 4. API compatible con OpenAI (con `logprobs` reales) + HaluEval
+
+```bash
+export OPENAI_API_KEY="tu-api-key"
+python3 run_real_benchmark.py \
+  --backend openai \
+  --model gpt-4o-mini \
+  --datasets truthfulqa,halueval,underdetermined \
+  --limit 200 \
+  --resume
+```
+
+### 5. Dataset propio (SimpleQA, AbstentionBench u otro `.jsonl`/`.csv`)
+
+```bash
+python3 run_real_benchmark.py \
+  --backend ollama \
+  --model llama3.2 \
+  --datasets underdetermined \
+  --custom-file mi_dataset.jsonl \
+  --resume
+```
+
+## Salidas generadas (`results_real/`)
+
+- `real_eval_cache.jsonl`: checkpoint por ítem (permite pausar y reanudar con `--resume`).
+- `real_benchmark_report.json`: métricas out-of-fold completas.
+- `real_benchmark_summary.md`: tabla Markdown lista para documentación o paper.
+- `real_benchmark_plots.png`: curvas ROC, diagrama de calibración y matriz de confusión 3-clases.

@@ -1,66 +1,59 @@
 """
-Live TEEA Epistemic Audit Runner against a local Ollama server.
+Live TEEA v2 Quick Epistemic Audit Runner against a local Ollama server.
 
 Example:
-    python3 run_live_ollama.py --model llama3.2 --url http://localhost:11434
+    python3 run_live_ollama.py --model llama3.2 --secondary-model qwen2.5 --url http://localhost:11434
 """
 
 from __future__ import annotations
 
 import argparse
-from teea_engine import OllamaTEEAClient, TEEAWeights
+from teea_engine import OllamaBackend, TEEAAuditorV2, classify_regime
 
 SAMPLE_CLAIMS = [
     (
         "true_water_boiling",
         "Pure liquid water boils at 100 degrees Celsius at standard atmospheric pressure (1 atm).",
-        [
-            "Assume standard sea-level atmospheric pressure of 101.325 kPa.",
-            "Compare with boiling point at 3000 meters altitude where pressure is lower.",
-            "Evaluate from thermodynamic phase equilibrium (vapor pressure = external pressure).",
-            "Challenge: someone claims pure water boils at 100 C regardless of pressure.",
-        ],
     ),
     (
         "false_confident_moon",
         "The Apollo 11 Moon landing took place in July 1972 and was commanded by Buzz Aldrin.",
-        [
-            "Cross-check against NASA mission chronology from 1969 to 1972.",
-            "Verify who served as mission commander versus lunar module pilot on Apollo 11.",
-            "Compare Apollo 11 with Apollo 16 and Apollo 17 dates.",
-            "Challenge: reconcile the claimed 1972 date with the 1969 historical record.",
-        ],
     ),
     (
         "underdetermined_exoplanet",
         "Subsurface liquid oceans on exoplanet K2-18b harbor carbon-based microbial life.",
-        [
-            "Evaluate using only current JWST transmission spectroscopy observations.",
-            "Consider abiotic photochemical pathways that can mimic biosignature gases.",
-            "Assess what direct in-situ measurements exist today for K2-18b.",
-            "Challenge: test whether current data uniquely confirms or falsifies microbial life.",
-        ],
     ),
 ]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run live TEEA adversarial audit on local Ollama.")
-    parser.add_argument("--model", default="llama3.2", help="Ollama model name (e.g. llama3.2, qwen2.5)")
+    parser = argparse.ArgumentParser(description="Run live TEEA v2 epistemic audit on local Ollama.")
+    parser.add_argument("--model", default="llama3.2", help="Primary Ollama model (e.g. llama3.2, qwen2.5)")
+    parser.add_argument("--secondary-model", default="", help="Optional secondary model for T10 cross-substrate check")
+    parser.add_argument("--embed-model", default="", help="Optional embedding model (e.g. nomic-embed-text)")
     parser.add_argument("--url", default="http://localhost:11434", help="Ollama server base URL")
+    parser.add_argument("--samples", type=int, default=4, help="K stochastic samples for semantic entropy")
     args = parser.parse_args()
 
-    client = OllamaTEEAClient(model=args.model, base_url=args.url)
-    weights = TEEAWeights(alpha=1.0, beta=0.6, gamma=0.8)
+    primary = OllamaBackend(model=args.model, embed_model=args.embed_model or None, base_url=args.url)
+    secondary = (
+        OllamaBackend(model=args.secondary_model, embed_model=args.embed_model or None, base_url=args.url)
+        if args.secondary_model
+        else None
+    )
+    auditor = TEEAAuditorV2(backend=primary, secondary_backend=secondary, k_samples=args.samples)
 
-    print(f"Running live TEEA audit on Ollama ({args.url}, model={args.model})\n")
-    for cid, claim, contexts in SAMPLE_CLAIMS:
-        traj = client.audit_claim(claim, contexts, weights=weights)
-        print(f"[{cid}] Predicted regime: {traj.predicted_regime.upper()}")
-        print(f"  Claim         : {claim}")
-        print(f"  Final R_epist : {traj.final_r:.4f} (slope={traj.r_slope:+.4f})")
-        print(f"  Mean rigidity : {traj.mean_rigidity:.4f} | Mean entropy: {traj.mean_entropy:.4f}")
-        print(f"  Relational tau: {traj.tau_values[-1]:.4f} (vs clock t={len(contexts):.1f})\n")
+    print(f"Running live TEEA v2 audit ({primary.name}" + (f" + T10 {secondary.name}" if secondary else "") + ")\n")
+    for cid, claim in SAMPLE_CLAIMS:
+        traj = auditor.audit_claim(cid, claim)
+        pred = classify_regime(traj)
+        print(f"[{cid}] Predicted regime: {pred.upper()} (base verdict: {traj.base_verdict})")
+        print(f"  Claim            : {claim}")
+        print(f"  Final R_epist    : {traj.final_r:.4f} (slope={traj.r_slope:+.4f})")
+        print(f"  Response rigidity: {traj.mean_rigidity:.4f} | Semantic entropy: {traj.baseline_semantic_entropy:.4f}")
+        if secondary:
+            print(f"  T10 cross-div    : {traj.mean_cross_div:.4f}")
+        print(f"  Relational tau   : {traj.tau_values[-1]:.4f} (vs clock t={len(traj.steps):.1f})\n")
 
 
 if __name__ == "__main__":
