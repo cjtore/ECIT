@@ -16,6 +16,7 @@ Esto garantiza que el núcleo mínimo de ECIT admite modelos no triviales y es l
 -/
 
 namespace ECIT
+noncomputable section
 
 /-- Funcional cuadrático de persistencia contextual `R(x, c) = (α / 2) * (x - c)^2 + β`. -/
 def R_quad (α β c x : ℝ) : ℝ :=
