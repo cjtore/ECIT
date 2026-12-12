@@ -79,6 +79,7 @@ theorem persistence_mono_time (w : PersistenceWeights)
   have htail : 0 ≤ ∫ s in t₁..t₂, (eObs s - eIce s) ^ 2 :=
     intervalIntegral.integral_nonneg h12 (fun s _ => sq_nonneg (eObs s - eIce s))
   have hmul : 0 ≤ w.γ * ∫ s in t₁..t₂, (eObs s - eIce s) ^ 2 := mul_nonneg w.hγ htail
+  rw [← hadd, mul_add]
   linarith
 
 end
