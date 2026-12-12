@@ -74,4 +74,5 @@ theorem E_rel_max_at_context {α β c x : ℝ} (hα : 0 ≤ α) :
   unfold E_rel
   linarith [R_quad_min_at_context (α := α) (β := β) (c := c) (x := x) hα]
 
+end
 end ECIT
