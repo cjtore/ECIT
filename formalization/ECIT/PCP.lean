@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.MeanValue
 import ECIT.Models
 
 /-!
