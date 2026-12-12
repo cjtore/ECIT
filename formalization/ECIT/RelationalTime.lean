@@ -84,8 +84,8 @@ theorem relationalTime_strictMono {gradNorm : ℝ → ℝ} (hcont : Continuous g
   have hdiff : relationalTime gradNorm t₂ - relationalTime gradNorm t₁ =
       ∫ s in t₁..t₂, timeRate gradNorm s := by
     unfold relationalTime
-    have hint1 := hc.intervalIntegrable 0 t₁
-    have hint2 := hc.intervalIntegrable t₁ t₂
+    have hint1 := hc.intervalIntegrable (μ := volume) 0 t₁
+    have hint2 := hc.intervalIntegrable (μ := volume) t₁ t₂
     have hadd := integral_add_adjacent_intervals hint1 hint2
     linarith
   have hpos : 0 < ∫ s in t₁..t₂, timeRate gradNorm s := by
