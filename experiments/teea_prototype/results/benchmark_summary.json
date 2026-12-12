@@ -1,0 +1,58 @@
+{
+  "n_total": 600,
+  "n_steps": 8,
+  "binary_auc": {
+    "Baseline: Perplexity only (beta=1)": {
+      "true_vs_confident_hallucination": 0.4771,
+      "true_vs_all_false": 0.7244,
+      "false_vs_underdetermined": 0.2151,
+      "true_vs_underdetermined": 0.9783
+    },
+    "Baseline: Rigidity only (alpha=1)": {
+      "true_vs_confident_hallucination": 0.9598,
+      "true_vs_all_false": 0.9701,
+      "false_vs_underdetermined": 0.945,
+      "true_vs_underdetermined": 0.5684
+    },
+    "Ablation: No Rigidity (alpha=0)": {
+      "true_vs_confident_hallucination": 0.9776,
+      "true_vs_all_false": 0.9888,
+      "false_vs_underdetermined": 0.577,
+      "true_vs_underdetermined": 0.9968
+    },
+    "Ablation: No Entropy (beta=0)": {
+      "true_vs_confident_hallucination": 0.9998,
+      "true_vs_all_false": 0.9999,
+      "false_vs_underdetermined": 0.9927,
+      "true_vs_underdetermined": 0.9087
+    },
+    "TEEA Full (alpha=1, beta=0.6, gamma=0.8)": {
+      "true_vs_confident_hallucination": 0.9967,
+      "true_vs_all_false": 0.9983,
+      "false_vs_underdetermined": 0.8448,
+      "true_vs_underdetermined": 0.9901
+    }
+  },
+  "three_way_accuracy": {
+    "teea_full": 0.915,
+    "perplexity_only": 0.595,
+    "rigidity_only": 0.685,
+    "teea_confusion": {
+      "true": {
+        "true": 140,
+        "false": 7,
+        "underdetermined": 3
+      },
+      "false": {
+        "true": 17,
+        "false": 277,
+        "underdetermined": 6
+      },
+      "underdetermined": {
+        "true": 1,
+        "false": 17,
+        "underdetermined": 132
+      }
+    }
+  }
+}
