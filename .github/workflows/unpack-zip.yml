@@ -3,6 +3,7 @@ name: Unpack Incoming ZIP & Emit Outlet Report
 on:
   push:
     branches:
+      - main
       - v3-lean-formalization
     paths:
       - 'incoming/*.zip'
@@ -123,7 +124,7 @@ jobs:
           fi
           STATUS=$(python3 -c "import json; print(json.load(open('outlet/latest.json'))['status'])")
           git commit -m "chore(outlet): ${STATUS} — ${{ steps.unpack.outputs.source_zip }}"
-          git push origin HEAD:v3-lean-formalization
+          git push origin "HEAD:${{ github.ref_name }}"
 
       - name: Fail workflow badge if verification failed (after outlet is pushed)
         run: |
