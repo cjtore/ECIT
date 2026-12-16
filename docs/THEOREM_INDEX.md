@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T18)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T21)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T18)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T21)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L18). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -17,22 +17,25 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T3** | Tríada ICE / ASMB | [`invariant_subgroup_preserves_context`](../formalization/ECIT/Triad.lean#L62) | `propext`, `Quot.sound` | [`Audit.lean#L20`](../formalization/ECIT/Audit.lean#L20) | `SPEC_FORMAL.md` |
 | **T4** | Tríada ICE | [`exists_noncommutative_ice`](../formalization/ECIT/Triad.lean#L82) | **Ninguno (0 axiomas)** | [`Audit.lean#L21`](../formalization/ECIT/Audit.lean#L21) | `SPEC_FORMAL.md` |
 | **T5** | Tríada ICE | [`exists_min_context`](../formalization/ECIT/Triad.lean#L94) | Estándar | [`Audit.lean#L22`](../formalization/ECIT/Audit.lean#L22) | `SPEC_FORMAL.md` |
-| **T6a** | Modelos / Fuerza | [`force_eq_neg_deriv_R`](../formalization/ECIT/Models.lean#L34) | Estándar | [`Audit.lean#L23`](../formalization/ECIT/Audit.lean#L23) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
-| **T6b** | Modelos / Fuerza | [`equilibrium_iff_force_zero`](../formalization/ECIT/Models.lean#L51) | Estándar | — | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T6a** | Modelos / Fuerza | [`force_eq_neg_deriv_R`](../formalization/ECIT/Models.lean#L35) | Estándar | [`Audit.lean#L23`](../formalization/ECIT/Audit.lean#L23) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T6b** | Modelos / Fuerza | [`equilibrium_iff_force_zero`](../formalization/ECIT/Models.lean#L52) | Estándar | — | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
 | **T7a** | Persistencia | [`persistence_nonneg`](../formalization/ECIT/Persistence.lean#L42) | Estándar | [`Audit.lean#L24`](../formalization/ECIT/Audit.lean#L24) | [`teea.md`](../theory/teea/teea.md) |
 | **T7b** | Persistencia | [`persistence_zero_ideal`](../formalization/ECIT/Persistence.lean#L56) | Estándar | — | [`teea.md`](../theory/teea/teea.md) |
 | **T8** | Persistencia | [`persistence_mono_time`](../formalization/ECIT/Persistence.lean#L68) | Estándar | [`Audit.lean#L25`](../formalization/ECIT/Audit.lean#L25) | [`teea.md`](../theory/teea/teea.md) |
-| **T9** | TEEA / Verdad | [`truth_singularity_disjoint`](../formalization/ECIT/TEEA.lean#L33) | Estándar | [`Audit.lean#L26`](../formalization/ECIT/Audit.lean#L26) | [`teea.md`](../theory/teea/teea.md) |
-| **T10** | TEEA / ARS | [`trans_substrate_truth_invariance`](../formalization/ECIT/TEEA.lean#L50) | Estándar | [`Audit.lean#L27`](../formalization/ECIT/Audit.lean#L27) | [`teea.md`](../theory/teea/teea.md) |
-| **T11** | TEEA / AUH | [`holographic_bound_strengthening`](../formalization/ECIT/TEEA.lean#L74) | Estándar | [`Audit.lean#L28`](../formalization/ECIT/Audit.lean#L28) | [`teea.md`](../theory/teea/teea.md) |
+| **T9** | TEEA / Verdad | [`truth_singularity_disjoint`](../formalization/ECIT/TEEA.lean#L41) | Estándar | [`Audit.lean#L26`](../formalization/ECIT/Audit.lean#L26) | [`teea.md`](../theory/teea/teea.md) |
+| **T10** | TEEA / ARS | [`trans_substrate_truth_invariance`](../formalization/ECIT/TEEA.lean#L58) | Estándar | [`Audit.lean#L27`](../formalization/ECIT/Audit.lean#L27) | [`teea.md`](../theory/teea/teea.md) |
+| **T11** | TEEA / AUH | [`holographic_bound_strengthening`](../formalization/ECIT/TEEA.lean#L82) | Estándar | [`Audit.lean#L28`](../formalization/ECIT/Audit.lean#L28) | [`teea.md`](../theory/teea/teea.md) |
 | **T12** | Dinámica PCP | [`pcp_dissipation_rate`](../formalization/ECIT/PCP.lean#L35) | Estándar | [`Audit.lean#L29`](../formalization/ECIT/Audit.lean#L29) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
 | **T13** | Dinámica PCP | [`pcp_lyapunov_antitone`](../formalization/ECIT/PCP.lean#L53) | Estándar | [`Audit.lean#L30`](../formalization/ECIT/Audit.lean#L30) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
 | **T14a** | MRU | [`embedLevel_injective`](../formalization/ECIT/MRU.lean#L54) | Estándar | [`Audit.lean#L31`](../formalization/ECIT/Audit.lean#L31) | `SPEC_FORMAL.md` |
-| **T14b** | MRU | [`universe_ext`](../formalization/ECIT/MRU.lean#L60) | Estándar | — | `SPEC_FORMAL.md` |
-| **T15** | MRU | [`mru_universal_property`](../formalization/ECIT/MRU.lean#L69) | Estándar | [`Audit.lean#L32`](../formalization/ECIT/Audit.lean#L32) | `SPEC_FORMAL.md` |
+| **T14b** | MRU | [`universe_ext`](../formalization/ECIT/MRU.lean#L61) | Estándar | — | `SPEC_FORMAL.md` |
+| **T15** | MRU | [`mru_universal_property`](../formalization/ECIT/MRU.lean#L70) | Estándar | [`Audit.lean#L32`](../formalization/ECIT/Audit.lean#L32) | `SPEC_FORMAL.md` |
 | **T16a** | Fuerza-Energía-Campo | [`relational_energy_rate`](../formalization/ECIT/ForceEnergyField.lean#L30) | Estándar | [`Audit.lean#L33`](../formalization/ECIT/Audit.lean#L33) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
-| **T16b** | Fuerza-Energía-Campo | [`relational_energy_monotone`](../formalization/ECIT/ForceEnergyField.lean#L36) | Estándar | [`Audit.lean#L34`](../formalization/ECIT/Audit.lean#L34) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T16b** | Fuerza-Energía-Campo | [`relational_energy_monotone`](../formalization/ECIT/ForceEnergyField.lean#L37) | Estándar | [`Audit.lean#L34`](../formalization/ECIT/Audit.lean#L34) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
 | **T17a** | Fuerza-Energía-Campo | [`relational_velocity_hasDerivAt`](../formalization/ECIT/ForceEnergyField.lean#L49) | Estándar | [`Audit.lean#L35`](../formalization/ECIT/Audit.lean#L35) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
 | **T17b** | Fuerza-Energía-Campo | [`relational_accel_formula`](../formalization/ECIT/ForceEnergyField.lean#L70) | Estándar | [`Audit.lean#L36`](../formalization/ECIT/Audit.lean#L36) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
-| **T17c** | Fuerza-Energía-Campo | [`relational_accel_classical_limit`](../formalization/ECIT/ForceEnergyField.lean#L82) | Estándar | — | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
-| **T18** | Fuerza-Energía-Campo | [`hessian_metric_pos_def_2d`](../formalization/ECIT/ForceEnergyField.lean#L92) | Estándar | [`Audit.lean#L37`](../formalization/ECIT/Audit.lean#L37) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T17c** | Fuerza-Energía-Campo | [`relational_accel_classical_limit`](../formalization/ECIT/ForceEnergyField.lean#L86) | Estándar | — | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T18** | Fuerza-Energía-Campo | [`hessian_metric_pos_def_2d`](../formalization/ECIT/ForceEnergyField.lean#L96) | Estándar | [`Audit.lean#L37`](../formalization/ECIT/Audit.lean#L37) | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) |
+| **T19** | TEEA / Destilación Ontológica | [`cultural_gauge_invariance_preserves_truth`](../formalization/ECIT/TEEA.lean#L99) | Estándar | [`Audit.lean#L38`](../formalization/ECIT/Audit.lean#L38) | [`teea.md`](../theory/teea/teea.md) |
+| **T20** | TEEA / Destilación Ontológica | [`holographic_ood_collapse_rules_out_ontological`](../formalization/ECIT/TEEA.lean#L125) | Estándar | [`Audit.lean#L39`](../formalization/ECIT/Audit.lean#L39) | [`teea.md`](../theory/teea/teea.md) |
+| **T21** | TEEA / Resonancia Vertical | [`vertical_propagation_singularity`](../formalization/ECIT/TEEA.lean#L139) | Estándar | [`Audit.lean#L40`](../formalization/ECIT/Audit.lean#L40) | [`teea.md`](../theory/teea/teea.md) |

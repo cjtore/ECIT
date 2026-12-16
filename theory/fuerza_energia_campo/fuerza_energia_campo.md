@@ -117,7 +117,7 @@ $$
 \mathcal{R}(x, c) = \frac{k}{2}(x - c)^2 + \mathcal{R}_0, \qquad k > 0
 $$
 
-1. **Fuerza emergente:** $F(x) = -\frac{\partial \mathcal{R}}{\partial x} = -k(x - c)$, exactamente la ley de Hooke centrada en el contexto $c$ ([`force_eq_neg_deriv_R`](../../formalization/ECIT/Models.lean#L34)).
+1. **Fuerza emergente:** $F(x) = -\frac{\partial \mathcal{R}}{\partial x} = -k(x - c)$, exactamente la ley de Hooke centrada en el contexto $c$ ([`force_eq_neg_deriv_R`](../../formalization/ECIT/Models.lean#L35)).
 2. **Caso clásico ($g(t) = 0$):** $\tau(t) = t$, $a_\tau = \ddot{x}$ y la solución es $x(t) = c + A\cos(\omega t)$ con $\omega = \sqrt{k/m}$.
 3. **Caso con sensibilidad emergente constante ($g(t) = g_0 > 0$):** entonces $g'(t) = 0$, $\tau(t) = t / \sqrt{1 + g_0^2}$ y la ecuación de movimiento resulta:
    $$
@@ -146,7 +146,7 @@ $$
 $$
 
 En particular:
-1. $E_\tau(t)$ es **monótonamente no decreciente** ([`relational_energy_monotone`](../../formalization/ECIT/ForceEnergyField.lean#L36)): el sistema evoluciona espontáneamente hacia configuraciones de mayor estabilidad relacional.
+1. $E_\tau(t)$ es **monótonamente no decreciente** ([`relational_energy_monotone`](../../formalization/ECIT/ForceEnergyField.lean#L37)): el sistema evoluciona espontáneamente hacia configuraciones de mayor estabilidad relacional.
 2. **Conservación como caso límite:** $\frac{\mathrm{d}E_\tau}{\mathrm{d}t} = 0$ si y solo si $\mathcal{R}'(x(t)) = 0$ (equilibrio contextual o contexto cerrado estacionario).
 
 > **Demostración.**
@@ -199,7 +199,7 @@ $$
 g_{ab}(C) = \frac{\partial^2 \mathcal{R}}{\partial C^a \partial C^b}
 $$
 
-En todo entorno de un mínimo estricto no degenerado $C^*$ donde el Hessiano satisface el criterio de Sylvester (menores principales estrictamente positivos), $g_{ab}(C)$ define una **métrica riemanniana local** (simétrica por el teorema de Schwarz y estrictamente definida positiva). En 2D ([`hessian_metric_pos_def_2d`](../../formalization/ECIT/ForceEnergyField.lean#L92)), $g_{11} > 0$ y $g_{11}g_{22} - g_{12}^2 > 0$ implican $g_{11}u^2 + 2g_{12}uv + g_{22}v^2 > 0$ para todo $(u,v) \neq (0,0)$.
+En todo entorno de un mínimo estricto no degenerado $C^*$ donde el Hessiano satisface el criterio de Sylvester (menores principales estrictamente positivos), $g_{ab}(C)$ define una **métrica riemanniana local** (simétrica por el teorema de Schwarz y estrictamente definida positiva). En 2D ([`hessian_metric_pos_def_2d`](../../formalization/ECIT/ForceEnergyField.lean#L96)), $g_{11} > 0$ y $g_{11}g_{22} - g_{12}^2 > 0$ implican $g_{11}u^2 + 2g_{12}uv + g_{22}v^2 > 0$ para todo $(u,v) \neq (0,0)$.
 
 #### Ejemplo trabajado 3: Métrica de Fisher–Rao desde el término entrópico de $\mathcal{R}$
 

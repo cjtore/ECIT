@@ -8,9 +8,9 @@ import ECIT.MRU
 import ECIT.ForceEnergyField
 
 /-!
-# ECIT — Auditoría de Axiomas (T1–T18)
+# ECIT — Auditoría de Axiomas (T1–T21)
 
-Imprime los axiomas utilizados por los teoremas T1–T18 durante `lake build`
+Imprime los axiomas utilizados por los teoremas T1–T21 durante `lake build`
 para confirmar que solo dependen de los axiomas estándar de Lean 4
 (`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
 -/
@@ -35,3 +35,6 @@ para confirmar que solo dependen de los axiomas estándar de Lean 4
 #print axioms ECIT.relational_velocity_hasDerivAt
 #print axioms ECIT.relational_accel_formula
 #print axioms ECIT.hessian_metric_pos_def_2d
+#print axioms ECIT.cultural_gauge_invariance_preserves_truth
+#print axioms ECIT.holographic_ood_collapse_rules_out_ontological
+#print axioms ECIT.vertical_propagation_singularity

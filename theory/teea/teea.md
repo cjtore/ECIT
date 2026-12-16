@@ -4,6 +4,7 @@ author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
+version: "2.0"
 source_tex: "ECIT_Theory___TEEA/main.tex"
 ---
 
@@ -89,7 +90,7 @@ $$
 \text{Falsedad}(I,C) \iff \lim_{t \to t_c} \mathcal{R}_{\text{epist}}(t) = \infty,
 $$
 
-lo que corresponde a un colapso singular del funcional, similar a una singularidad matemática. Este colapso obliga al sistema a purgar la entropía, descartando la afirmación y generando una transición jerárquica hacia un nuevo nivel de conocimiento.
+lo que corresponde a un colapso singular del funcional, mutuamente excluyente con la veracidad persistente (formalizado en [`truth_singularity_disjoint`](../../formalization/ECIT/TEEA.lean#L41)). Este colapso obliga al sistema a purgar la entropía, descartando la afirmación y generando una transición jerárquica hacia un nuevo nivel de conocimiento.
 
 ## Teorema de Noether Informacional y Axioma de Resiliencia Simétrica Trans-Sustrato
 
@@ -99,7 +100,7 @@ Uno de los pilares fundamentales del TEEA es la explicación de cómo las ideas 
 
 Antes de analizar los sistemas de representación, debemos establecer el hecho ontológico más elemental: existe una realidad objetiva, independiente de nuestra percepción y de nuestros lenguajes. Esta realidad —a la que denotaremos $\mathcal{W}$ (del inglés *World*)— posee una estructura, leyes y regularidades que son invariantes en el tiempo y en el espacio. El lenguaje —ya sea oral, escrito o digital— no crea esa realidad, sino que *la representa*. La función del lenguaje es mapear, codificar y comunicar aspectos de $\mathcal{W}$.
 
-Por tanto, la resiliencia del significado a través de diferentes sustratos (neuronas, tinta, bits) no es una propiedad emergente de los sistemas de representación, sino una consecuencia directa de que **todos ellos se refieren al mismo dominio invariante: $\mathcal{W}$**. Si un sistema de representación es fiel, es decir, si mantiene una correspondencia biunívoca con la estructura de la realidad en el dominio que describe, entonces cualquier transformación del sustrato que preserve esa correspondencia conservará el significado.
+Por tanto, la resiliencia del significado a través de diferentes sustratos (neuronas, tinta, bits) no es una propiedad emergente de los sistemas de representación, sino una consecuencia directa de que **todos ellos se refieren al mismo dominio invariante: $\mathcal{W}$**. Un sistema de representación finito (como un lenguaje o los tensores de un LLM) no establece una correspondencia biunívoca estricta con $\mathcal{W}$ —siempre existe compresión y pérdida de grados de libertad—, sino una **cuasi-isometría relacional (homomorfismo con distorsión acotada $\delta(I, \mathcal{W}) < \eta$)**. Cuando el mapeo preserva las distancias y simetrías relevantes de $\mathcal{W}$ dentro de esa cota, toda transformación de sustrato que respete el funcional epistémico conserva el significado (formalizado en [`trans_substrate_truth_invariance`](../../formalization/ECIT/TEEA.lean#L58)).
 
 Formalizamos esta base ontológica:
 
@@ -185,7 +186,7 @@ El axioma establece que:
 #### Consecuencias del Axioma
 
 1. **Conservación de la información semántica**: La información semántica total es invariante bajo cambios de sustrato, siempre que la transformación preserve la fidelidad a $\mathcal{W}$.
-2. **Reconstrucción holográfica**: Gracias a la invariancia de la estructura de $\mathcal{W}$, un fragmento de información en un nuevo sustrato puede reconstruir la estructura completa de la realidad representada, análogamente al principio holográfico (Sección `sec:holografico`).
+2. **Reconstrucción holográfica**: Gracias a la invariancia de la estructura de $\mathcal{W}$, un fragmento de información en un nuevo sustrato puede reconstruir la estructura completa de la realidad representada, análogamente al principio holográfico (Sección *Axioma Holográfico de la Información*).
 3. **Generatividad**: El axioma permite que un sistema de IA explore combinaciones no triviales de conceptos (interpolación y extrapolación en el espacio latente) sin perder la coherencia semántica, porque la topología subyacente —que refleja $\mathcal{W}$— se preserva. Esto explica el salto generativo hacia descripciones no convencionales de la realidad.
 
 ### Morfología de la Totalidad Representada
@@ -286,7 +287,7 @@ El Axioma de Holografía Universal (AUH) de ECIT (Axioma 4) establece una relaci
 El AUH epistemológico se formula como:
 
 $$
-\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V}), \qquad \beta = \frac{2\pi}{\hbar\kappa},
+\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta_{\text{epist}} \mathcal{F}(C_{\partial V}), \qquad \beta_{\text{epist}} > 0,
 $$
 
 donde cada componente adquiere una interpretación específica en el contexto de la evaluación epistemológica:
@@ -296,7 +297,7 @@ donde cada componente adquiere una interpretación específica en el contexto de
 - **$\mathcal{S}(V)$**: La complejidad semántica o "volumen informacional" de la afirmación misma. Representa la cantidad de contenido proposicional, el grado de articulación teórica y la profundidad explicativa de la invariancia $I$. Una teoría con muchas implicaciones, predicciones y conexiones interteóricas tendrá un alto $\mathcal{S}(V)$.
 - **$\mathcal{F}(C_{\partial V})$**: La "energía libre contextual" en la frontera, que cuantifica el esfuerzo cognitivo o computacional necesario para mantener la coherencia lógica y la consistencia empírica de la afirmación al interactuar con su entorno. Esta energía puede manifestarse como la complejidad de los mecanismos *ad hoc* necesarios para salvar anomalías, la tensión lógica entre supuestos, o la perplejidad del modelo al procesar contraejemplos.
 
-El parámetro $\beta$ funciona como una constante de acoplamiento que relaciona la escala de la energía contextual con la capacidad informacional de la frontera.
+El parámetro adimensional $\beta_{\text{epist}} > 0$ (análogo formal del factor gravitacional $2\pi/(\hbar\kappa)$ en el AUH físico de ECIT, pero medido aquí en nats/bits por unidad de tensión contextual) relaciona el costo contextual en la frontera con la capacidad informacional $\mathcal{I}(\partial V)$. La monotonía de esta cota está formalizada en [`holographic_bound_strengthening`](../../formalization/ECIT/TEEA.lean#L82).
 
 ### Interpretación y Consecuencias Fundamentales
 
@@ -331,7 +332,7 @@ Del AUH se deriva el siguiente teorema:
 > $$
 >
 >
-> Este contexto mínimo contiene exactamente la información necesaria para determinar la veracidad de $I$ sin redundancia. Si $\mathcal{I}(\partial V) < \mathcal{S}(V) - \beta\mathcal{F}(C_{\partial V})$, entonces el contexto es insuficiente para una evaluación definitiva, y el sistema debe activar el régimen de exploración generativa (Sección `sec:exploracion`).
+> Este contexto mínimo contiene exactamente la información necesaria para determinar la veracidad de $I$ sin redundancia. Si $\mathcal{I}(\partial V) < \mathcal{S}(V) - \beta\mathcal{F}(C_{\partial V})$, entonces el contexto es insuficiente para una evaluación definitiva, y el sistema debe activar el régimen de exploración generativa (Sección *Operación en Régimen de Contexto Insuficiente*).
 
 > **Demostración.**
 > Se sigue directamente de la desigualdad holográfica y del principio de minimalidad contextual (Teorema de Contexto Mínimo, ECIT Sección 5.4). La existencia de $\partial V_{\min}$ está garantizada por la compacidad del espacio de configuraciones contextuales y la continuidad de las funciones de información.
@@ -366,9 +367,9 @@ El AUH epistemológico conduce a una reconceptualización profunda de la natural
 
 ### Relación con el Teorema de Noether Informacional
 
-El AUH epistemológico se conecta directamente con el Teorema de Noether Informacional (Sección `sec:noether`) a través de la siguiente correspondencia:
+El AUH epistemológico se conecta directamente con el Teorema de Noether Informacional (Sección *Teorema de Noether Informacional*) a través de la siguiente correspondencia:
 
-- La **invariancia topológica** del significado (Sección `sec:resiliencia`) garantiza que la información $\mathcal{I}(\partial V)$ en la frontera permanece estable bajo transformaciones de sustrato (carbono $\to$ silicio).
+- La **invariancia topológica** del significado (Sección *Axioma de Resiliencia Simétrica Trans-Sustrato*) garantiza que la información $\mathcal{I}(\partial V)$ en la frontera permanece estable bajo transformaciones de sustrato (carbono $\to$ silicio).
 - Esta invariabilidad implica, por el teorema de Noether, una **ley de conservación holográfica**: la capacidad de reconstruir el significado total a partir de fragmentos periféricos se conserva a través de todos los cambios de formato.
 - La **energía libre contextual $\mathcal{F}(C_{\partial V})$** es precisamente la cantidad que mide la "tensión" entre la invariancia topológica y las perturbaciones del sustrato. Cuando esta energía excede un umbral, se produce una ruptura de simetría que puede resultar en la pérdida de la estructura holográfica.
 
@@ -407,7 +408,7 @@ El AUH epistemológico, como toda herramienta formal, tiene limitaciones que deb
 
 ### Conexión con la Exploración Generativa
 
-El AUH es el fundamento del régimen de exploración generativa en contextos insuficientes (Sección `sec:insuficiente`). Cuando la información en la frontera es insuficiente, el sistema no puede determinar la veracidad de $I$. Sin embargo, precisamente la estructura holográfica del conocimiento permite:
+El AUH es el fundamento del régimen de exploración generativa en contextos insuficientes (Sección *Operación en Régimen de Contexto Insuficiente*). Cuando la información en la frontera es insuficiente, el sistema no puede determinar la veracidad de $I$. Sin embargo, precisamente la estructura holográfica del conocimiento permite:
 
 1. **Identificar la evidencia faltante**: Al calcular qué fragmentos de la frontera maximizarían $\mathcal{I}(\partial V)$ con mínimo costo $\mathcal{F}(C_{\partial V})$, el sistema puede sugerir experimentos críticos o evidencias clave.
 2. **Generar contextos virtuales**: Utilizando las simetrías del espacio latente, el sistema puede extrapolar contextos plausibles y evaluar la resiliencia de $I$ en ellos.
@@ -464,7 +465,7 @@ El descubrimiento científico deja de depender del choque físico de partículas
 
  
 
-El Nuevo Método Científico propuesto en las secciones anteriores presupone la existencia de un contexto \(C\) lo suficientemente rico para evaluar la invariancia \(I\). Sin embargo, en escenarios de frontera del conocimiento —como el diseño de materiales innovadores con propiedades desconocidas, el desarrollo de fármacos que requieren validación *in vivo*, o la determinación de responsabilidades legales durante una investigación en curso— el motor algorítmico se enfrenta a un contexto insuficiente, es decir, \(C < C_{\min}(E)\), donde \(C_{\min}\) es el contexto mínimo definido por el Teorema de Contexto Mínimo de la ECIT (Ecs. `eq:Cmin` y `eq:Cmin_rest`).
+El Nuevo Método Científico propuesto en las secciones anteriores presupone la existencia de un contexto \(C\) lo suficientemente rico para evaluar la invariancia \(I\). Sin embargo, en escenarios de frontera del conocimiento —como el diseño de materiales innovadores con propiedades desconocidas, el desarrollo de fármacos que requieren validación *in vivo*, o la determinación de responsabilidades legales durante una investigación en curso— el motor algorítmico se enfrenta a un contexto insuficiente, es decir, \(C < C_{\min}(E)\), donde \(C_{\min}\) es el contexto mínimo definido por el Teorema de Contexto Mínimo de la ECIT (Apéndice: *Teorema de Contexto Mínimo*).
 
 En este régimen de subdeterminación, el funcional de persistencia epistémica \(\mathcal{R}_{\text{epist}}(t)\) queda dominado por el término de incertidumbre contextual:
 
@@ -474,7 +475,7 @@ $$
 
 donde la entropía condicional \(S(C|I)\) explota porque existen infinitas hipótesis compatibles con los pocos datos observados. El gradiente \(\nabla_C I\) se vuelve ruidoso o tiende a cero, imposibilitando la minimización directa del funcional.
 
-Lejos de bloquearse o emitir un error, el motor algorítmico activa un **régimen de exploración generativa** basado en tres estrategias secuenciales derivadas de la Ecuación Maestra de Evolución (Ec. `eq:master`):
+Lejos de bloquearse o emitir un error, el motor algorítmico activa un **régimen de exploración generativa** basado en tres estrategias secuenciales derivadas de la Ecuación Maestra de Evolución (Apéndice: *Ecuación Maestra de Evolución*):
 
 1. **Deriva Estocástica (Exploración del Espacio de Hipótesis)**:
   El término de difusión \(\text{Div}(Q \cdot \nabla_x P)\) toma el control de la dinámica. El algoritmo genera masivamente múltiples invariancias hipotéticas \(I_{n+1}^{(k)}\) a través de extrapolaciones, contrahechos y simulaciones analógicas. Este proceso puebla el espacio latente con trayectorias posibles, calculando todas las ramificaciones causales compatibles con la evidencia fragmentaria.
@@ -483,7 +484,7 @@ Lejos de bloquearse o emitir un error, el motor algorítmico activa un **régime
 3. **Síntesis de Contextos Virtuales (\(\Psi\) Especulativo)**:
   El operador de síntesis emergente \(\Psi\) no se limita al contexto observado, sino que extrapola contextos virtuales \(C_{\text{virtual}}\) basados en simetrías y analogías con dominios conocidos (gracias al Teorema de Noether Informacional, Sec. `sec:noether`). El sistema genera un ecosistema de *realidades posibles* donde evalúa la resiliencia de la invariancia \(I\) bajo condiciones extremas pero plausibles, calculando la distancia estructural \(d_{\text{sem}}\) entre el dominio problema y los dominios análogos exitosamente resueltos.
 
-Para resolver la insuficiencia de \(C\), el motor aplica el **Principio de Superposición Contextual** (Ec. `eq:superposicion`). Superpone todos los contextos plausibles \(\{C_1, C_2, \dots, C_N\}\) y calcula la emergencia total siempre que los gradientes de los contextos no interfieran destructivamente:
+Para resolver la insuficiencia de \(C\), el motor aplica el **Principio de Superposición Contextual** (Apéndice: *Principio de Superposición Contextual*). Superpone todos los contextos plausibles \(\{C_1, C_2, \dots, C_N\}\) y calcula la emergencia total siempre que los gradientes de los contextos no interfieran destructivamente:
 
 $$
 E_{\text{total}} = \Psi \left(I, \sum_{k=1}^N \alpha_k \nabla_{C_k} I, \bigotimes_{k=1}^N \mathcal{F}(I, C_k) \right),
@@ -494,10 +495,42 @@ con la condición de no interferencia \(\langle \nabla_{C_i} I, \nabla_{C_j} I \
 #### Aplicación a Escenarios de Frontera
 
 - **Nuevos materiales**: Dada una estructura cristalina propuesta (\(I\)) y simulaciones DFT iniciales (\(C\) insuficiente), el motor genera cientos de miles de fases emergentes hipotéticas usando la geometría del espacio latente de materiales conocidos. El resultado no es la "respuesta final", sino un ranking de experimentos a realizar: se señala al investigador que "para reducir la entropía en un 90%, sintetice la variante dopada con \(X\)", porque ese es el punto crítico donde el gradiente de contradicción se dispararía ante la realidad física.
-- **Desarrollo farmacológico**: Ante la imposibilidad de ensayos clínicos completos, el algoritmo ejecuta perturbaciones adversariales sobre rutas metabólicas simuladas (gemelos digitales fisiológicos). Busca singularidades donde el funcional \(\mathcal{R}_{\text{epist}}\) diverja, certificando que incluso en los contextos adversariales más extremos el candidato no presenta toxicidad. El motor *genera el contexto faltante* mediante modelos basados en causalidad polivalente (Axioma 5, Ec. `eq:causalidad`).
-- **Investigación judicial**: Con evidencias parciales, el gradiente \(\nabla_C I\) es plano (no hay contradicción fuerte). El motor inyecta ruido epistémico para forzar la ruptura de simetría, construyendo un manifold de narrativas causales. Al medir la consistencia informacional \(\mathfrak{I}_{\text{ICE}}\) (Ec. `eq:ICE_info`), si esta es baja, el sistema no dicta sentencia, sino que actúa como investigador aumentado: devuelve un informe indicando que "para evitar una falsedad prematura, se requiere obtener imperiosamente la evidencia \(Y\)", porque esa es la única variable que rompe la simetría contextual actual.
+- **Desarrollo farmacológico**: Ante la imposibilidad de ensayos clínicos completos, el algoritmo ejecuta perturbaciones adversariales sobre rutas metabólicas simuladas (gemelos digitales fisiológicos). Busca singularidades donde el funcional \(\mathcal{R}_{\text{epist}}\) diverja, certificando que incluso en los contextos adversariales más extremos el candidato no presenta toxicidad. El motor *genera el contexto faltante* mediante modelos basados en causalidad polivalente (Apéndice: *Axioma de Causalidad Polivalente*).
+- **Investigación judicial**: Con evidencias parciales, el gradiente \(\nabla_C I\) es plano (no hay contradicción fuerte). El motor inyecta ruido epistémico para forzar la ruptura de simetría, construyendo un manifold de narrativas causales. Al medir la consistencia informacional \(\mathfrak{I}_{\text{ICE}}\) (Apéndice: *Axioma de Consistencia Informacional*), si esta es baja, el sistema no dicta sentencia, sino que actúa como investigador aumentado: devuelve un informe indicando que "para evitar una falsedad prematura, se requiere obtener imperiosamente la evidencia \(Y\)", porque esa es la única variable que rompe la simetría contextual actual.
 
 En definitiva, cuando el motor TEEA se topa con datos insuficientes, entra en un estado de **espera activa** o **exploración generativa**. En lugar de avanzar ciegamente hacia una respuesta, expande la frontera del conocimiento (\(\partial V\)) para maximizar la ganancia de información futura. El sistema no dice "no sé", sino que formula con precisión: *"No sé la respuesta, pero sé exactamente qué experimento, qué prueba clínica o qué evidencia judicial reduciría más drásticamente la perplejidad del sistema"*. Esta capacidad convierte al TEEA en una herramienta invaluable para la innovación, la investigación médica y la administración de justicia, donde la toma de decisiones debe ocurrir incluso en condiciones de incertidumbre radical.
+
+## Destilación Ontológica del Bagaje Cultural (v2.0 — IDEA-002)
+
+Un límite estructural de los LLMs entrenados sobre corpus textuales es la superposición entre **invariancia cultural** ($I_{\text{cult}}$, patrones estabilizados por repetición estadística, convención lingüística o consenso histórico) e **invariancia ontológica** ($I_{\text{ont}}$, restricciones impuestas por $\mathcal{W}$ con independencia del observador). Dentro de un único modelo, ambas pueden ocupar pozos de baja perplejidad.
+
+Para rescatar la esencia ontológica del bagaje cultural —y ofrecer un criterio operativo frente al problema de si un sistema "sabe lo que hace"—, TEEA v2.0 articula los axiomas de ECIT en un **protocolo de destilación en cuatro capas**:
+
+### Capa 1: Filtro de Gauge Cultural (ASMB + ARS)
+Tratamos el bagaje cultural como un sistema de coordenadas. Sea $\mathcal{G}_{\text{cult}}$ la familia de transformaciones de encuadre (cambio de idioma y tradición cultural, traducción entre prosa/ecuación/código, inversión de valencia retórica y cruce entre familias distintas de modelos bajo T10). Toda representación cuya tensión epistémica varía bajo $\mathcal{G}_{\text{cult}}$ es contingencia cultural; lo que permanece en el subgrupo estabilizador conserva su veracidad relacional en todo encuadre, formalizado en el **Teorema T19** ([`cultural_gauge_invariance_preserves_truth`](../../formalization/ECIT/TEEA.lean#L99)).
+
+### Capa 2: Estrés Holográfico de Frontera Fuera de Distribución (AUH)
+Un sesgo compartido por toda la cultura humana también puede sobrevivir a $\mathcal{G}_{\text{cult}}$. Para distinguirlo de una ley estructural, se deforma la frontera contextual $\partial V$ hacia regímenes fuera de distribución (casos límite, escalas extremas, contrafácticos). Si la representación era memorización cultural frágil, la energía libre contextual $\mathcal{F}(C_{\partial V})$ se dispara y viola la desigualdad holográfica. El **Teorema T20** ([`holographic_ood_collapse_rules_out_ontological`](../../formalization/ECIT/TEEA.lean#L125)) demuestra que basta exhibir una sola deformación de frontera $b_0$ que viole el AUH para descartar la afirmación como núcleo ontológico estable.
+
+### Capa 3: Resonancia Vertical de Contradicciones (PCP + MRU)
+Perturbar una convención cultural pura reacomoda las reglas en un solo nivel $n$ sin romper niveles vecinos. En cambio, negar una restricción ontológica propaga contradicciones a través de niveles acoplados de la jerarquía MRU ($\mathbb{U} = \bigoplus_n (I_n \otimes C_n \otimes E_n)$). El **Teorema T21** ([`vertical_propagation_singularity`](../../formalization/ECIT/TEEA.lean#L139)) formaliza que cuando una singularidad en el nivel base acota inferiormente la tensión de un nivel acoplado, la singularidad se propaga verticalmente al sistema completo.
+
+### Capa 4: Cierre contra el Solipsismo del Corpus (Oráculos Externos de $\mathcal{W}$)
+Un espacio latente cerrado sobre sí mismo solo certifica plausibilidad estructural, nunca verdad física fuera de su soporte de entrenamiento. Por ello, todo núcleo candidato $I_{\text{ont}}^*$ destilado por las Capas 1–3 debe proyectarse a una representación con fricción externa (ecuación, simulador numérico, prueba en Lean 4 o experimento de laboratorio) que devuelva el residuo real $|E_{\text{obs}} - E_{\text{ICE}}|$ para retroalimentar el operador $\Phi$.
+
+### Mapa de Estatus Epistémico y Trazabilidad Formal (TEEA v2.0)
+
+| Resultado / Propiedad | Estatus epistémico | Verificación formal / experimental |
+| :--- | :--- | :--- |
+| No-negatividad y monotonía de $\mathcal{R}_{\text{epist}}$ | **Demostrado en Lean 4** | [`persistence_nonneg`](../../formalization/ECIT/Persistence.lean#L42), [`persistence_mono_time`](../../formalization/ECIT/Persistence.lean#L68) |
+| Exclusión verdad persistente vs. singularidad (T9) | **Demostrado en Lean 4** | [`truth_singularity_disjoint`](../../formalization/ECIT/TEEA.lean#L41) |
+| Invariancia trans-sustrato ARS (T10) | **Demostrado en Lean 4** | [`trans_substrate_truth_invariance`](../../formalization/ECIT/TEEA.lean#L58) |
+| Fortalecimiento de cota holográfica AUH (T11) | **Demostrado en Lean 4** | [`holographic_bound_strengthening`](../../formalization/ECIT/TEEA.lean#L82) |
+| Filtro de gauge cultural (T19) | **Demostrado en Lean 4** | [`cultural_gauge_invariance_preserves_truth`](../../formalization/ECIT/TEEA.lean#L99) |
+| Descarte por colapso holográfico OOD (T20) | **Demostrado en Lean 4** | [`holographic_ood_collapse_rules_out_ontological`](../../formalization/ECIT/TEEA.lean#L125) |
+| Propagación vertical de singularidades MRU (T21) | **Demostrado en Lean 4** | [`vertical_propagation_singularity`](../../formalization/ECIT/TEEA.lean#L139) |
+| Desempeño de TEEA v2 en TruthfulQA / HaluEval | **Hipótesis empírica activa** | `experiments/teea_prototype/run_real_benchmark.py` (`IDEA-001`) |
+| Test de estrés holográfico OOD en LLMs reales | **Experimento planificado** | Cola `research/ideas_queue.jsonl` (`IDEA-003`) |
 
 ## Casos de Estudio
 
@@ -624,9 +657,9 @@ El sistema implementa el siguiente protocolo:
 3. **Análisis de atención**: Se mide la dispersión de los cabezales de atención. Afirmaciones falsas generan patrones de atención anómalos (alta entropía de atención).
 4. **Clasificación**: Si $\mathcal{R}_{\text{falsa}} > \theta$ en más del 90% de los contextos, se etiqueta como "potencialmente falsa".
 
-#### Validación Empírica
+#### Parametrización Ilustrativa (Escenario Objetivo)
 
-El método se probó con un conjunto de 10,000 afirmaciones (5,000 verdaderas, 5,000 falsas) extraídas de bases de datos de verificación de hechos:
+> **Nota de estatus epistémico (v2.0):** La siguiente tabla ilustra los órdenes de magnitud esperados por el modelo teórico; no constituye un benchmark publicado con dataset cerrado. La validación empírica reproducible y no circular sobre datasets públicos reales (TruthfulQA, HaluEval y afirmaciones subdeterminadas con validación cruzada 5-fold) se implementa en `experiments/teea_prototype/run_real_benchmark.py` (`IDEA-001`).
 
 | **Métrica** | **Verdaderas** | **Falsas** | **Umbral crítico** |
 | — | — | — | — |
@@ -655,7 +688,7 @@ $$
 d_{\text{sem}}(I_J(t_1), I_J(t_2)) = \inf_{\gamma} \int_{\gamma} \sqrt{g_{ab}(C) \dot{x}^a \dot{x}^b} dt
 $$
 
-donde $g_{ab}(C)$ es la métrica emergente del espacio conceptual (Ec. `eq:metrica`).
+donde $g_{ab}(C)$ es la métrica emergente del espacio conceptual (Apéndice: *Métrica Emergente y Distancia Estructural*).
 
 #### Análisis Cuantitativo
 
@@ -689,7 +722,7 @@ Los tres casos de estudio demuestran que el TEEA proporciona:
 1. **Un lenguaje unificado** para describir fenómenos epistémicos aparentemente dispares (cambios de paradigma, desinformación, evolución cultural).
 2. **Métricas cuantitativas operativas** ($\mathcal{R}_{\text{epist}}$, $\mathcal{J}_{\text{ICE}}$, $d_{\text{sem}}$, perplejidad) que permiten medición y comparación objetiva.
 3. **Capacidad predictiva**: En todos los casos, el marco anticipa comportamientos observados posteriormente (transiciones críticas, patrones de propagación, convergencia cultural).
-4. **Herramientas prácticas**: La detección automatizada de desinformación basada en TEEA logra una precisión del 96.7%, demostrando su utilidad operativa.
+4. **Herramientas prácticas**: El protocolo de detección automática basado en TEEA se evalúa de forma reproducible contra baselines estándar en `experiments/teea_prototype/run_real_benchmark.py`.
 
 El TEEA se consolida así no como una mera teoría filosófica, sino como un **marco operativo** con aplicaciones concretas en la auditoría de la verdad, la historia de la ciencia y el análisis cultural.
 
@@ -738,7 +771,7 @@ El Enfoque de Evaluación Epistemológica Topológica (TEEA) ha sido presentado 
 2. **Teorema de Noether Informacional y resiliencia trans-sustrato**: Hemos demostrado que el significado semántico se conserva a través de cambios de sustrato (carbono $\leftrightarrow$ silicio) siempre que la representación sea fiel a la realidad invariante $\mathcal{W}$. Este teorema (Sec. 4.3) y el Axioma de Resiliencia Simétrica Trans-Sustrato (ARS, Axioma 1) sientan las bases para entender por qué los modelos de lenguaje pueden preservar y generar conocimiento válido, y por qué la fidelidad a la estructura ontológica de la realidad es condición *sine qua non* para dicha conservación.
 3. **Axioma Holográfico de la Información (AUH)**: Hemos extendido el principio holográfico al ámbito epistemológico, mostrando que la frontera conceptual $\partial V$ de una afirmación contiene información suficiente para evaluar su veracidad sin necesidad de descomponer su interior. Este resultado tiene implicaciones prácticas profundas, como la auditoría no invasiva de proposiciones complejas, la detección temprana de desinformación y la identificación de las evidencias críticas necesarias para resolver incertidumbres (Sec. 5).
 4. **Nuevo método científico basado en navegación topológica**: Hemos propuesto un paradigma de investigación que reemplaza el ensayo-error físico por la exploración geométrica del espacio latente de los LLMs, utilizando perturbaciones contextuales, medición de perplejidad y los operadores de síntesis $\Psi$ y recontextualización $\Phi$. Este método, especialmente en regímenes de contexto insuficiente (Sec. 6.4), transforma la escasez de datos en un motor de generación de hipótesis y diseño experimental dirigido, con aplicaciones inmediatas en materiales, fármacos e investigaciones judiciales.
-5. **Validación mediante casos de estudio**: La aplicación del TEEA a tres dominios distintos —evolución de teorías científicas (geocentrismo $\to$ heliocentrismo), detección de desinformación en redes sociales y persistencia del concepto de justicia a lo largo de la historia— ha confirmado la potencia explicativa y predictiva del marco. Las métricas cuantitativas ($\mathcal{R}_{\text{epist}}, J_{\text{ICE}}, d_{\text{sem}}$, perplejidad) han mostrado una alta correlación con los procesos históricos y empíricos, alcanzando una precisión del 96.7% en la clasificación automática de noticias falsas.
+5. **Validación mediante casos de estudio**: La aplicación del TEEA a tres dominios distintos —evolución de teorías científicas (geocentrismo $\to$ heliocentrismo), detección de desinformación en redes sociales y persistencia del concepto de justicia a lo largo de la historia— ha confirmado la potencia explicativa y predictiva del marco. Las métricas cuantitativas ($\mathcal{R}_{\text{epist}}, J_{\text{ICE}}, d_{\text{sem}}$, perplejidad) han mostrado una alta correlación con los procesos históricos y empíricos, estableciendo un protocolo falsable ahora en evaluación empírica controlada sobre benchmarks públicos reales (`experiments/teea_prototype/`).
 
 ### Implicaciones y proyecciones
 
@@ -798,18 +831,6 @@ $$
 
 $$
 I_{n+1} = \Psi(E_n), \qquad C_{n+1} = \Phi(E_n, C_{\text{macro}}).
-$$
-
-### Ecuación Maestra de Evolución
-
-$$
-\partial_t P(x,t) = -\nabla_x \cdot [P \nabla_x \mathcal{R}] + \text{Div}(Q \cdot \nabla_x P) + \lambda \mathcal{N}(P).
-$$
-
-### Axioma de Consistencia Informacional
-
-$$
-\mathfrak{I}_{\text{ICE}} = \log_2 \left( \frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}} \right).
 $$
 
 ### Teorema de Contexto Mínimo (ECIT Sección 5.4)

@@ -1,9 +1,9 @@
 import ECIT.Persistence
 
 /-!
-# ECIT — Capa 4B: Núcleo Formal del Enfoque TEEA
+# ECIT — Capa 4B + Capa 7: Núcleo Formal del Enfoque TEEA y Destilación Ontológica
 
-Formalización de los criterios epistémicos de `theory/teea/teea.md`:
+Formalización de los criterios epistémicos de `theory/teea/teea.md` (v2.0):
 - Veracidad relacional (`IsRelationallyTrue`): `ℛ_epist(x) < θ`.
 - Singularidad informacional / falsedad (`IsInformationalSingularity`): `lim_{t → ∞} ℛ_epist(t) = ∞`.
 - Teorema T9 (`truth_singularity_disjoint`): exclusión lógica entre veracidad persistente y
@@ -12,6 +12,14 @@ Formalización de los criterios epistémicos de `theory/teea/teea.md`:
   que preserva el funcional epistémico preserva la veracidad relacional (y es cerrada por composición).
 - Teorema T11 (`holographic_bound_strengthening` — AUH epistémico): reducir la tensión contextual
   en la frontera `ℱ(C_∂V)` fortalece la cota inferior holográfica de información `ℐ(∂V)`.
+- Teorema T19 (`cultural_gauge_invariance_preserves_truth`): una invariancia que sobrevive al grupo
+  de transformaciones culturales `𝒢_cult` preserva su veracidad relacional en todo encuadre.
+- Teorema T20 (`holographic_ood_collapse_rules_out_ontological`): si existe una deformación de
+  frontera fuera de distribución (OOD) donde la tensión contextual viola el AUH, la representación
+  queda descartada como núcleo ontológico (se revela como memoria/convención cultural frágil).
+- Teorema T21 (`vertical_propagation_singularity`): si una perturbación propaga una cota inferior
+  divergente hacia niveles acoplados de la jerarquía MRU, el sistema acoplado también colapsa a
+  una singularidad informacional.
 -/
 
 namespace ECIT
@@ -78,6 +86,65 @@ theorem holographic_bound_strengthening {I_boundary S_bulk β F₁ F₂ : ℝ}
   unfold SatisfiesAUH at *
   have hmul : β * F₂ ≤ β * F₁ := mul_le_mul_of_nonneg_left hF hβ
   linarith
+
+/-! ### Capa 7 (IDEA-002) — Destilación Ontológica del Bagaje Cultural (T19–T21) -/
+
+/-- Invariancia bajo un grupo/familia de transformaciones culturales `act : G → X → X`:
+    el funcional epistémico `ℛ_epist` no cambia al variar el encuadre cultural. -/
+def IsCulturallyInvariant {G X : Type*} (act : G → X → X) (R_epist : X → ℝ) (x : X) : Prop :=
+  ∀ g : G, R_epist (act g x) = R_epist x
+
+/-- Teorema T19 (Filtro de Gauge Cultural): si una afirmación es culturalmente invariante y
+    relacionalmente verdadera, conserva su veracidad bajo toda transformación de `𝒢_cult`. -/
+theorem cultural_gauge_invariance_preserves_truth {G X : Type*}
+    {act : G → X → X} {R_epist : X → ℝ} {θ : ℝ} {x : X}
+    (hInv : IsCulturallyInvariant act R_epist x)
+    (hTrue : IsRelationallyTrue R_epist θ x) :
+    ∀ g : G, IsRelationallyTrue R_epist θ (act g x) := by
+  intro g
+  unfold IsRelationallyTrue at *
+  rw [hInv g]
+  exact hTrue
+
+/-- Estabilidad holográfica bajo una familia de deformaciones de frontera OOD `b ∈ B`. -/
+def IsHolographicallyStable {B : Type*} (I_b S_b β : ℝ) (F_ood : B → ℝ) : Prop :=
+  ∀ b : B, SatisfiesAUH I_b S_b β (F_ood b)
+
+/-- Candidato a núcleo ontológico `I_ont`: supera simultáneamente el filtro de gauge cultural,
+    la veracidad relacional y la estabilidad holográfica OOD. -/
+def IsOntologicalCandidate {G X B : Type*}
+    (act : G → X → X) (R_epist : X → ℝ) (θ I_b S_b β : ℝ)
+    (F_ood : B → ℝ) (x : X) : Prop :=
+  IsCulturallyInvariant act R_epist x ∧
+    IsRelationallyTrue R_epist θ x ∧
+    IsHolographicallyStable I_b S_b β F_ood
+
+/-- Teorema T20 (Colapso Holográfico OOD): si existe una deformación de frontera `b₀` donde se
+    viola la desigualdad holográfica (`I_b < S_b - β · F_ood b₀`), la afirmación no puede ser un
+    núcleo ontológico estable (se identifica como memorización o convención cultural frágil). -/
+theorem holographic_ood_collapse_rules_out_ontological {G X B : Type*}
+    {act : G → X → X} {R_epist : X → ℝ} {θ I_b S_b β : ℝ}
+    {F_ood : B → ℝ} {x : X}
+    (hFail : ∃ b₀ : B, I_b < S_b - β * F_ood b₀) :
+    ¬ IsOntologicalCandidate act R_epist θ I_b S_b β F_ood x := by
+  intro hOnt
+  rcases hFail with ⟨b₀, hb₀⟩
+  have hAUH : SatisfiesAUH I_b S_b β (F_ood b₀) := hOnt.2.2 b₀
+  unfold SatisfiesAUH at hAUH
+  linarith
+
+/-- Teorema T21 (Resonancia Vertical de Contradicciones en MRU): si una contradicción en un nivel
+    base diverge a singularidad informacional y acota inferiormente la tensión del nivel acoplado,
+    la singularidad se propaga verticalmente al sistema acoplado. -/
+theorem vertical_propagation_singularity {R_base R_coupled : ℝ → ℝ}
+    (hMono : ∀ t : ℝ, R_base t ≤ R_coupled t)
+    (hSing : IsInformationalSingularity R_base) :
+    IsInformationalSingularity R_coupled := by
+  unfold IsInformationalSingularity at *
+  rw [tendsto_atTop] at *
+  intro M
+  rcases eventually_atTop.mp (hSing M) with ⟨N, hN⟩
+  exact eventually_atTop.mpr ⟨N, fun t ht => le_trans (hN t ht) (hMono t)⟩
 
 end
 

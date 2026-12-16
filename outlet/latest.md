@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T13:21:06Z`
-- **Origen:** `ecit_v3_research_pipeline.zip`
-- **Commit:** `0aef7f1a2eb59e5a2d9f2444a473ba4c21c1d916`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49806100279
-- **Lean 4 Build:** `PASS` (exit=0, auditados=20, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=54, rotos=0, avisos=10)
+- **Timestamp (UTC):** `2026-12-16T14:35:30Z`
+- **Origen:** `ecit_v3_idea002_teea_v2.zip`
+- **Commit:** `7b3a305fdcabbcc8b82fc17707b7e94d7e05b667`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49811682460
+- **Lean 4 Build:** `PASS` (exit=0, auditados=23, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=74, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -31,3 +31,6 @@
 - `ECIT.relational_velocity_hasDerivAt` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.relational_accel_formula` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.hessian_metric_pos_def_2d` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.cultural_gauge_invariance_preserves_truth` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.holographic_ood_collapse_rules_out_ontological` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.vertical_propagation_singularity` — depends on axioms: [propext, Classical.choice, Quot.sound]

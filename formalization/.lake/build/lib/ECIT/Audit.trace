@@ -61,5 +61,14 @@
    "level": "info"},
   {"message":
    "././././ECIT/Audit.lean:37:0: 'ECIT.hessian_metric_pos_def_2d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:38:0: 'ECIT.cultural_gauge_invariance_preserves_truth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:39:0: 'ECIT.holographic_ood_collapse_rules_out_ontological' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:40:0: 'ECIT.vertical_propagation_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"}],
- "depHash": "15838547432092001996"}
+ "depHash": "11141656517185281298"}
