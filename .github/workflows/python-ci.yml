@@ -3,6 +3,7 @@ name: Python Experiments CI
 on:
   push:
     branches:
+      - main
       - v3-lean-formalization
     paths:
       - 'experiments/**'
@@ -11,8 +12,8 @@ on:
       - 'requirements.txt'
   pull_request:
     branches:
-      - v3-lean-formalization
       - main
+      - v3-lean-formalization
   workflow_dispatch:
 
 jobs:
