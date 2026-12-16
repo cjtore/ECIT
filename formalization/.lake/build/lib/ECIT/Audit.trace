@@ -85,5 +85,20 @@
    "level": "info"},
   {"message":
    "././././ECIT/Audit.lean:46:0: 'ECIT.discrete_cascade_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:47:0: 'ECIT.einstein_fluctuation_dissipation_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:48:0: 'ECIT.dimensionless_persistence_scale_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:49:0: 'ECIT.ablation_alpha_strict_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:50:0: 'ECIT.ablation_beta_strict_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:51:0: 'ECIT.ablation_gamma_strict_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"}],
- "depHash": "15258767879880990502"}
+ "depHash": "5472092320774080969"}

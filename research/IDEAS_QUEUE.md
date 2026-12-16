@@ -2,7 +2,7 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 5 | `in_progress`: 2 | `verified`: 3
+**Total de ideas:** 6 | `in_progress`: 2 | `formalized`: 1 | `verified`: 3
 
 ## Resumen de Cola
 
@@ -10,6 +10,7 @@
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
+| **IDEA-006** | P1 | `formalized` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-004** | P2 | `verified` | PDEs / Fluidos | Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`ForceEnergyField.lean`](../formalization/ECIT/ForceEnergyField.lean) |
 | **IDEA-005** | P3 | `verified` | Sistemas Complejos | Prototipo numerico Ising 2D: deteccion de transiciones de fase con PC(I) y disipacion PCP | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) | [`PCP.lean`](../formalization/ECIT/PCP.lean) |
@@ -25,6 +26,11 @@
 - **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`
 - **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
 - **Última nota:** Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API.
+
+### IDEA-006 — Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) (`formalized`)
+- **Dominio:** Calibracion / Sistemas Complejos | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T18:28:00Z`
+- **Hipótesis / Meta:** En sistemas conocidos (Langevin/Onsager-Machlup y Kalman-Bucy), (alpha, beta, gamma) quedan fijados sin ajuste libre (ligadura de Einstein beta*gamma = mu/4 y cociente R_obs/Q); en dominios indeterminados (Kuramoto OOD), la adimensionalizacion log1p estabiliza la transferencia zero-shot con pesos congelados.
+- **Última nota:** Capa 9 Lean 4 (T26-T28) en ECIT/RCalibration.lean + experimento completo en experiments/r_calibration/ (Langevin err 2.11%, Kalman rho_emp=4.00 exacto, Kuramoto OOD AUROC=0.9922); pendiente CI PASS en outlet/.
 
 ### IDEA-002 — Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) (`verified`)
 - **Dominio:** TEEA / Epistemologia Formal | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:38:00Z`

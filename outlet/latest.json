@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-16T18:07:14Z",
+  "timestamp_utc": "2026-12-16T18:34:23Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_idea005_ising_pcp.zip",
-  "commit_sha": "61c4ba82a2ed621176d1b5e1bcc067ea62d8eaf0",
-  "github_run_id": "49867355206",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49867355206",
+  "source_zip": "ecit_v3_idea006_r_calibration.zip",
+  "commit_sha": "f6474aa2c999674f0e33bd018e7749a36df51fe4",
+  "github_run_id": "49873218273",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49873218273",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 28,
+    "audited_count": 33,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -126,6 +126,26 @@
       {
         "theorem": "ECIT.discrete_cascade_telescoping",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.einstein_fluctuation_dissipation_constraint",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.dimensionless_persistence_scale_invariance",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.ablation_alpha_strict_lt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.ablation_beta_strict_lt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.ablation_gamma_strict_lt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -134,8 +154,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 20,
-    "total_lean_links_valid": 108,
+    "total_md_scanned": 21,
+    "total_lean_links_valid": 125,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],

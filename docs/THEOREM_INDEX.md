@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T25)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T28)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T25)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T28)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -44,3 +44,8 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T24a** | Navier–Stokes | [`cascade_discharge_nonpos`](../formalization/ECIT/NavierStokes.lean#L68) | Estándar | [`Audit.lean#L44`](../formalization/ECIT/Audit.lean#L44) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
 | **T24b** | Navier–Stokes | [`cascade_discharge_strict_neg`](../formalization/ECIT/NavierStokes.lean#L76) | Estándar | [`Audit.lean#L45`](../formalization/ECIT/Audit.lean#L45) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
 | **T25** | Navier–Stokes | [`discrete_cascade_telescoping`](../formalization/ECIT/NavierStokes.lean#L87) | Estándar | [`Audit.lean#L46`](../formalization/ECIT/Audit.lean#L46) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
+| **T26** | Calibración $\mathcal{R}(t)$ | [`einstein_fluctuation_dissipation_constraint`](../formalization/ECIT/RCalibration.lean#L48) | Estándar | [`Audit.lean#L47`](../formalization/ECIT/Audit.lean#L47) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
+| **T27** | Calibración $\mathcal{R}(t)$ | [`dimensionless_persistence_scale_invariance`](../formalization/ECIT/RCalibration.lean#L65) | Estándar | [`Audit.lean#L48`](../formalization/ECIT/Audit.lean#L48) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
+| **T28a** | Ablación $\mathcal{R}(t)$ | [`ablation_alpha_strict_lt`](../formalization/ECIT/RCalibration.lean#L75) | Estándar | [`Audit.lean#L49`](../formalization/ECIT/Audit.lean#L49) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
+| **T28b** | Ablación $\mathcal{R}(t)$ | [`ablation_beta_strict_lt`](../formalization/ECIT/RCalibration.lean#L82) | Estándar | [`Audit.lean#L50`](../formalization/ECIT/Audit.lean#L50) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
+| **T28c** | Ablación $\mathcal{R}(t)$ | [`ablation_gamma_strict_lt`](../formalization/ECIT/RCalibration.lean#L89) | Estándar | [`Audit.lean#L51`](../formalization/ECIT/Audit.lean#L51) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |

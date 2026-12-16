@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: ECIT
-// Imports: Init ECIT.Triad ECIT.RelationalTime ECIT.Models ECIT.Persistence ECIT.TEEA ECIT.PCP ECIT.MRU ECIT.ForceEnergyField ECIT.NavierStokes ECIT.Audit
+// Imports: Init ECIT.Triad ECIT.RelationalTime ECIT.Models ECIT.Persistence ECIT.TEEA ECIT.PCP ECIT.MRU ECIT.ForceEnergyField ECIT.NavierStokes ECIT.RCalibration ECIT.Audit
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -23,6 +23,7 @@ lean_object* initialize_ECIT_PCP(uint8_t builtin, lean_object*);
 lean_object* initialize_ECIT_MRU(uint8_t builtin, lean_object*);
 lean_object* initialize_ECIT_ForceEnergyField(uint8_t builtin, lean_object*);
 lean_object* initialize_ECIT_NavierStokes(uint8_t builtin, lean_object*);
+lean_object* initialize_ECIT_RCalibration(uint8_t builtin, lean_object*);
 lean_object* initialize_ECIT_Audit(uint8_t builtin, lean_object*);
 static bool _G_initialized = false;
 LEAN_EXPORT lean_object* initialize_ECIT(uint8_t builtin, lean_object* w) {
@@ -57,6 +58,9 @@ res = initialize_ECIT_ForceEnergyField(builtin, lean_io_mk_world());
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_ECIT_NavierStokes(builtin, lean_io_mk_world());
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_ECIT_RCalibration(builtin, lean_io_mk_world());
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_ECIT_Audit(builtin, lean_io_mk_world());

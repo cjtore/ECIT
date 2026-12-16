@@ -155,6 +155,31 @@ class TestECITPythonPipeline(unittest.TestCase):
             self.assertGreaterEqual(tc_hat, 2.0)
             self.assertLessEqual(tc_hat, 2.65)
 
+
+    def test_r_calibration_idea006_fast_run(self) -> None:
+        rc_dir = REPO_ROOT / "experiments" / "r_calibration"
+        if not (rc_dir / "run_r_calibration.py").exists():
+            self.skipTest("experiments/r_calibration/run_r_calibration.py not present yet")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                [sys.executable, "run_r_calibration.py", "--fast", "--out-dir", tmp],
+                cwd=rc_dir,
+                check=True,
+            )
+            rep_path = Path(tmp) / "r_calibration_report.json"
+            png_path = Path(tmp) / "r_calibration_results.png"
+            self.assertTrue(rep_path.exists())
+            self.assertTrue(png_path.exists())
+
+            rep = json.loads(rep_path.read_text(encoding="utf-8"))
+            self.assertLess(rep["module_A1_langevin"]["mean_einstein_rel_error"], 0.10)
+            kal = rep["module_A2_kalman"]
+            self.assertLess(kal["mse_at_exact_rho"], kal["mse_ablate_alpha_zero"])
+            self.assertLess(kal["mse_at_exact_rho"], kal["mse_ablate_gamma_zero"])
+            ab = rep["module_B_kuramoto"]["ablation_table"]
+            self.assertGreater(ab["full_ECIT_3terms"]["auroc_ood_N48_frozen"], 0.85)
+
     def test_queue_and_link_scripts(self) -> None:
         render_script = REPO_ROOT / "scripts" / "render_queue.py"
         queue_jsonl = REPO_ROOT / "research" / "ideas_queue.jsonl"
