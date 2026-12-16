@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-16T14:35:30Z",
+  "timestamp_utc": "2026-12-16T15:08:40Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_idea002_teea_v2.zip",
-  "commit_sha": "7b3a305fdcabbcc8b82fc17707b7e94d7e05b667",
-  "github_run_id": "49811682460",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49811682460",
+  "source_zip": "ecit_v3_idea003_holographic_ood.zip",
+  "commit_sha": "85f4f6bc92becee9304805895706e24787c379fa",
+  "github_run_id": "49828398128",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49828398128",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -114,8 +114,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 18,
-    "total_lean_links_valid": 74,
+    "total_md_scanned": 19,
+    "total_lean_links_valid": 77,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
