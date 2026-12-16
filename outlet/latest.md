@@ -1,9 +1,9 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T15:08:40Z`
-- **Origen:** `ecit_v3_idea003_holographic_ood.zip`
-- **Commit:** `85f4f6bc92becee9304805895706e24787c379fa`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49828398128
+- **Timestamp (UTC):** `2026-12-16T15:20:38Z`
+- **Origen:** `ecit_v3_python_pipeline.zip`
+- **Commit:** `2eb273bcd9cdfdc20dd7530d0e54108527010776`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49831064303
 - **Lean 4 Build:** `PASS` (exit=0, auditados=23, sorryAx=False)
 - **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=77, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`

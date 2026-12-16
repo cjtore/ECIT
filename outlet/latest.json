@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-16T15:08:40Z",
+  "timestamp_utc": "2026-12-16T15:20:38Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_idea003_holographic_ood.zip",
-  "commit_sha": "85f4f6bc92becee9304805895706e24787c379fa",
-  "github_run_id": "49828398128",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49828398128",
+  "source_zip": "ecit_v3_python_pipeline.zip",
+  "commit_sha": "2eb273bcd9cdfdc20dd7530d0e54108527010776",
+  "github_run_id": "49831064303",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49831064303",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
