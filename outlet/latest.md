@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T15:20:38Z`
-- **Origen:** `ecit_v3_python_pipeline.zip`
-- **Commit:** `2eb273bcd9cdfdc20dd7530d0e54108527010776`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49831064303
+- **Timestamp (UTC):** `2026-12-16T15:48:37Z`
+- **Origen:** `ecit_v3_main_release_prep.zip`
+- **Commit:** `ffb6bbd46ee7a15fa310ab7831b78030779f8284`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49837371599
 - **Lean 4 Build:** `PASS` (exit=0, auditados=23, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=77, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=78, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
