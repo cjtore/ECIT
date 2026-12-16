@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-16T17:36:27Z",
+  "status": "FAIL",
+  "source_zip": "ecit_v3_idea004_navier_stokes_v2.zip",
+  "commit_sha": "2aea051332211be858e85399dd4bb5c9e883403d",
+  "github_run_id": "49861016733",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49861016733",
+  "checks": {
+    "lean_build_ok": false,
+    "lean_exit_code": 1,
+    "theorem_links_ok": true,
+    "ideas_queue_ok": true
+  },
+  "lean": {
+    "audited_count": 0,
+    "audited_theorems": [],
+    "has_sorry_ax": false,
+    "error_count": 4,
+    "errors": [
+      "error: ././././ECIT/NavierStokes.lean:52:31: application type mismatch\n  timeRate (g t)\nargument\n  g t\nhas type\n  ℝ : Type\nbut is expected to have type",
+      "error: ././././ECIT/NavierStokes.lean:53:77: application type mismatch\n  timeRate_pos (g t)\nargument\n  g t\nhas type\n  ℝ : Type\nbut is expected to have type",
+      "error: Lean exited with code 1\nSome required builds logged failures:\n- ECIT.NavierStokes\nerror: build failed",
+      "error: build failed"
+    ]
+  },
+  "theorem_links": {
+    "ok": true,
+    "total_md_scanned": 19,
+    "total_lean_links_valid": 102,
+    "broken_links_count": 0,
+    "warnings_count": 0,
+    "broken_links": [],
+    "warnings": []
+  },
+  "next_action_hint": "Fix the Lean 4 compilation/sorryAx errors listed in lean.errors and re-submit zip to incoming/."
+}

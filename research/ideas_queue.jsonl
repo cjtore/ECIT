@@ -6,3 +6,4 @@
 {"event": "status", "id": "IDEA-002", "timestamp": "2026-12-16T13:45:00Z", "author": "gemini-agent", "status": "formalized", "note": "teea.md v2.0 + Lean 4 Layer 7 (T19-T21) + 10 link warnings fixed; awaiting CI PASS in outlet/."}
 {"event": "status", "id": "IDEA-002", "timestamp": "2026-12-16T14:38:00Z", "author": "cjtore", "status": "verified", "note": "CI PASS en v3-lean-formalization con T1-T21 en verde y 0 warnings."}
 {"event": "status", "id": "IDEA-003", "timestamp": "2026-12-16T14:44:00Z", "author": "gemini-agent", "status": "in_progress", "note": "Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API."}
+{"event": "status", "id": "IDEA-004", "timestamp": "2026-12-16T16:40:00Z", "author": "gemini-agent", "status": "formalized", "note": "navier_stokes.md v2.0 (signo PDE corregido + ejemplo cuantitativo + estatus epistemico) + Lean 4 Capa 8 (T22-T25) en ECIT/NavierStokes.lean."}
