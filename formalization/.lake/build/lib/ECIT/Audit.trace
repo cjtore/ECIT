@@ -3,72 +3,87 @@
    ".> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean ././././ECIT/Audit.lean -R ./././. -o ././.lake/build/lib/ECIT/Audit.olean -i ././.lake/build/lib/ECIT/Audit.ilean -c ././.lake/build/ir/ECIT/Audit.c --json",
    "level": "trace"},
   {"message":
-   "././././ECIT/Audit.lean:18:0: 'ECIT.relationalTime_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:19:0: 'ECIT.relationalTime_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:19:0: 'ECIT.relationalTime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:20:0: 'ECIT.relationalTime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:20:0: 'ECIT.invariant_subgroup_preserves_context' depends on axioms: [propext, Quot.sound]",
+   "././././ECIT/Audit.lean:21:0: 'ECIT.invariant_subgroup_preserves_context' depends on axioms: [propext, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:21:0: 'ECIT.exists_noncommutative_ice' does not depend on any axioms",
+   "././././ECIT/Audit.lean:22:0: 'ECIT.exists_noncommutative_ice' does not depend on any axioms",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:22:0: 'ECIT.exists_min_context' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:23:0: 'ECIT.exists_min_context' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:23:0: 'ECIT.force_eq_neg_deriv_R' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:24:0: 'ECIT.force_eq_neg_deriv_R' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:24:0: 'ECIT.persistence_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:25:0: 'ECIT.persistence_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:25:0: 'ECIT.persistence_mono_time' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:26:0: 'ECIT.persistence_mono_time' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:26:0: 'ECIT.truth_singularity_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:27:0: 'ECIT.truth_singularity_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:27:0: 'ECIT.trans_substrate_truth_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:28:0: 'ECIT.trans_substrate_truth_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:28:0: 'ECIT.holographic_bound_strengthening' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:29:0: 'ECIT.holographic_bound_strengthening' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:29:0: 'ECIT.pcp_dissipation_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:30:0: 'ECIT.pcp_dissipation_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:30:0: 'ECIT.pcp_lyapunov_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:31:0: 'ECIT.pcp_lyapunov_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:31:0: 'ECIT.embedLevel_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:32:0: 'ECIT.embedLevel_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:32:0: 'ECIT.mru_universal_property' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:33:0: 'ECIT.mru_universal_property' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:33:0: 'ECIT.relational_energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:34:0: 'ECIT.relational_energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:34:0: 'ECIT.relational_energy_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:35:0: 'ECIT.relational_energy_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:35:0: 'ECIT.relational_velocity_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:36:0: 'ECIT.relational_velocity_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:36:0: 'ECIT.relational_accel_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:37:0: 'ECIT.relational_accel_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:37:0: 'ECIT.hessian_metric_pos_def_2d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:38:0: 'ECIT.hessian_metric_pos_def_2d' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:38:0: 'ECIT.cultural_gauge_invariance_preserves_truth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:39:0: 'ECIT.cultural_gauge_invariance_preserves_truth' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:39:0: 'ECIT.holographic_ood_collapse_rules_out_ontological' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:40:0: 'ECIT.holographic_ood_collapse_rules_out_ontological' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"},
   {"message":
-   "././././ECIT/Audit.lean:40:0: 'ECIT.vertical_propagation_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "././././ECIT/Audit.lean:41:0: 'ECIT.vertical_propagation_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:42:0: 'ECIT.blowup_vanishes_validity_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:43:0: 'ECIT.relational_time_slowdown_at_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:44:0: 'ECIT.cascade_discharge_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:45:0: 'ECIT.cascade_discharge_strict_neg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "././././ECIT/Audit.lean:46:0: 'ECIT.discrete_cascade_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]",
    "level": "info"}],
- "depHash": "11141656517185281298"}
+ "depHash": "15258767879880990502"}

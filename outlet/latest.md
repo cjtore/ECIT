@@ -1,43 +1,41 @@
-# Outlet Report — `FAIL`
+# Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T17:36:27Z`
-- **Origen:** `ecit_v3_idea004_navier_stokes_v2.zip`
-- **Commit:** `2aea051332211be858e85399dd4bb5c9e883403d`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49861016733
-- **Lean 4 Build:** `FAIL` (exit=1, auditados=0, sorryAx=False)
+- **Timestamp (UTC):** `2026-12-16T17:44:26Z`
+- **Origen:** `ecit_v3_idea004_navier_stokes_fix.zip`
+- **Commit:** `623295ea9d2b02bdba6da62919d7928b0ad82152`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49862690300
+- **Lean 4 Build:** `PASS` (exit=0, auditados=28, sorryAx=False)
 - **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=102, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
-- **Siguiente acción sugerida:** Fix the Lean 4 compilation/sorryAx errors listed in lean.errors and re-submit zip to incoming/.
+- **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
-## Errores de Lean 4
+## Teoremas Auditados (`ECIT/Audit.lean`)
 
-```text
-error: ././././ECIT/NavierStokes.lean:52:31: application type mismatch
-  timeRate (g t)
-argument
-  g t
-has type
-  ℝ : Type
-but is expected to have type
-```
-
-```text
-error: ././././ECIT/NavierStokes.lean:53:77: application type mismatch
-  timeRate_pos (g t)
-argument
-  g t
-has type
-  ℝ : Type
-but is expected to have type
-```
-
-```text
-error: Lean exited with code 1
-Some required builds logged failures:
-- ECIT.NavierStokes
-error: build failed
-```
-
-```text
-error: build failed
-```
+- `ECIT.relationalTime_strictMono` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relationalTime_bounds` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.invariant_subgroup_preserves_context` — depends on axioms: [propext, Quot.sound]
+- `ECIT.exists_noncommutative_ice` — does not depend on any axioms
+- `ECIT.exists_min_context` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.force_eq_neg_deriv_R` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.persistence_nonneg` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.persistence_mono_time` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.truth_singularity_disjoint` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.trans_substrate_truth_invariance` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.holographic_bound_strengthening` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.pcp_dissipation_rate` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.pcp_lyapunov_antitone` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.embedLevel_injective` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.mru_universal_property` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relational_energy_rate` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relational_energy_monotone` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relational_velocity_hasDerivAt` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relational_accel_formula` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.hessian_metric_pos_def_2d` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.cultural_gauge_invariance_preserves_truth` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.holographic_ood_collapse_rules_out_ontological` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.vertical_propagation_singularity` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.blowup_vanishes_validity_window` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.relational_time_slowdown_at_blowup` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.cascade_discharge_nonpos` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.cascade_discharge_strict_neg` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.discrete_cascade_telescoping` — depends on axioms: [propext, Classical.choice, Quot.sound]

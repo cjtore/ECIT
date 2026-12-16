@@ -10,7 +10,7 @@ Formalización del núcleo matemático de `theory/navier_stokes/navier_stokes.md
   diverge (`|g t| → +∞`), el intervalo de validez laminar colapsa a cero (`Δt_C → 0`).
 - Teorema T23 (`relational_time_slowdown_at_blowup`): en régimen de blow-up (`|g t| → +∞`),
   la tasa de tiempo relacional `dτ/dt = 1 / √(1 + g(t)²)` tiende a `0` manteniendo positividad
-  estricta (`0 < timeRate (g t) ≤ 1`), evitando divergencias de signo.
+  estricta (`0 < timeRate g t ≤ 1`), evitando divergencias de signo.
 - Teorema T24 (`cascade_discharge_nonpos` y `cascade_discharge_strict_neg`): el término de
   descarga del operador `Ψ` en la PDE de transporte de escala es siempre no positivo y
   estrictamente disipativo cuando `ℛ > R_c`.
@@ -46,11 +46,11 @@ lemma abs_le_sqrt_one_add_sq (x : ℝ) : |x| ≤ Real.sqrt (1 + x ^ 2) := by
   have h2 : Real.sqrt (|x| ^ 2) ≤ Real.sqrt (1 + x ^ 2) := Real.sqrt_le_sqrt h1
   rwa [Real.sqrt_sq (abs_nonneg x)] at h2
 
-/-- Si `|g t| → +∞`, la tasa relacional `timeRate (g t) = 1 / √(1 + (g t)²)` tiende a `0`. -/
+/-- Si `|g t| → +∞`, la tasa relacional `timeRate g t = 1 / √(1 + (g t)²)` tiende a `0`. -/
 theorem relational_time_slowdown_at_blowup {g : ℝ → ℝ}
     (hBlowup : Tendsto (fun t => |g t|) atTop atTop) :
-    Tendsto (fun t => timeRate (g t)) atTop (nhds 0) := by
-  refine squeeze_zero' (eventually_of_forall fun t => le_of_lt (timeRate_pos (g t))) ?_
+    Tendsto (fun t => timeRate g t) atTop (nhds 0) := by
+  refine squeeze_zero' (eventually_of_forall fun t => le_of_lt (timeRate_pos g t)) ?_
     (tendsto_inv_atTop_zero.comp hBlowup)
   have hpos : ∀ᶠ t in atTop, (0 : ℝ) < |g t| := (tendsto_atTop.mp hBlowup 1).mono
     fun t ht => lt_of_lt_of_le zero_lt_one ht

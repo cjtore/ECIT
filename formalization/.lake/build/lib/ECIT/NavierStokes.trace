@@ -1,0 +1,8 @@
+{"log":
+ [{"message":
+   ".> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean ././././ECIT/NavierStokes.lean -R ./././. -o ././.lake/build/lib/ECIT/NavierStokes.olean -i ././.lake/build/lib/ECIT/NavierStokes.ilean -c ././.lake/build/ir/ECIT/NavierStokes.c --json",
+   "level": "trace"},
+  {"message":
+   "././././ECIT/NavierStokes.lean:53:24: `Filter.eventually_of_forall` has been deprecated, use `Filter.Eventually.of_forall` instead",
+   "level": "warning"}],
+ "depHash": "4857818141398403087"}
