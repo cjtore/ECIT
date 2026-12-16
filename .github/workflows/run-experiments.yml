@@ -1,0 +1,139 @@
+name: Run Real Python Experiments (Outlet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: 'Experiment to run'
+        required: true
+        default: 'holographic_ood'
+        type: choice
+        options:
+          - holographic_ood
+          - teea_v2_real
+          - all
+      provider:
+        description: 'LLM backend (ollama_cpu needs no API key; gemini/openai use repo Secrets)'
+        required: true
+        default: 'ollama_cpu'
+        type: choice
+        options:
+          - ollama_cpu
+          - gemini
+          - openai
+      model:
+        description: 'Model name (e.g. qwen2.5:1.5b for ollama_cpu, gemini-2.5-flash for gemini, gpt-4o-mini for openai)'
+        required: true
+        default: 'qwen2.5:1.5b'
+        type: string
+      datasets:
+        description: 'Datasets for teea_v2_real (comma-separated: truthfulqa,halueval,underdetermined)'
+        required: false
+        default: 'truthfulqa,underdetermined'
+        type: string
+      limit:
+        description: 'Max items per dataset for teea_v2_real (keep 40-80 on ollama_cpu; 160-300 on API)'
+        required: false
+        default: '60'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: run-experiments-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-real-experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Start local Ollama on runner (if provider == ollama_cpu)
+        if: ${{ inputs.provider == 'ollama_cpu' }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          ollama pull "${{ inputs.model }}"
+
+      - name: Resolve backend arguments
+        id: cfg
+        run: |
+          if [ "${{ inputs.provider }}" = "ollama_cpu" ]; then
+            echo "backend=ollama" >> "$GITHUB_OUTPUT"
+            echo "url=http://localhost:11434" >> "$GITHUB_OUTPUT"
+            echo "key_env=OPENAI_API_KEY" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.provider }}" = "gemini" ]; then
+            echo "backend=openai" >> "$GITHUB_OUTPUT"
+            echo "url=https://generativelanguage.googleapis.com/v1beta/openai" >> "$GITHUB_OUTPUT"
+            echo "key_env=GEMINI_API_KEY" >> "$GITHUB_OUTPUT"
+          else
+            echo "backend=openai" >> "$GITHUB_OUTPUT"
+            echo "url=https://api.openai.com/v1" >> "$GITHUB_OUTPUT"
+            echo "key_env=OPENAI_API_KEY" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run IDEA-003 (OOD Holographic Boundary Stress)
+        if: ${{ inputs.experiment == 'holographic_ood' || inputs.experiment == 'all' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 experiments/holographic_ood/run_holographic_ood.py \
+            --backend "${{ steps.cfg.outputs.backend }}" \
+            --model "${{ inputs.model }}" \
+            --url "${{ steps.cfg.outputs.url }}" \
+            --api-key-env "${{ steps.cfg.outputs.key_env }}" \
+            --out-dir outlet/experiments/holographic_ood \
+            --resume
+
+      - name: Run IDEA-001 (TEEA v2 Real-Dataset Benchmark)
+        if: ${{ inputs.experiment == 'teea_v2_real' || inputs.experiment == 'all' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 experiments/teea_prototype/run_real_benchmark.py \
+            --backend "${{ steps.cfg.outputs.backend }}" \
+            --model "${{ inputs.model }}" \
+            --url "${{ steps.cfg.outputs.url }}" \
+            --api-key-env "${{ steps.cfg.outputs.key_env }}" \
+            --datasets "${{ inputs.datasets }}" \
+            --limit "${{ inputs.limit }}" \
+            --out-dir outlet/experiments/teea_v2_real \
+            --resume
+
+      - name: Commit real experiment outputs to outlet/experiments/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outlet/experiments/
+          if git diff --cached --quiet; then
+            echo "No new experiment outputs to commit."
+            exit 0
+          fi
+          git commit -m "chore(outlet): real experiment ${{ inputs.experiment }} (${{ inputs.provider }}:${{ inputs.model }})"
+          git push origin HEAD:v3-lean-formalization
