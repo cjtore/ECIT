@@ -1,0 +1,11 @@
+name = "ecit"
+version = "0.1.0"
+defaultTargets = ["ECIT"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.14.0"
+
+[[lean_lib]]
+name = "ECIT"

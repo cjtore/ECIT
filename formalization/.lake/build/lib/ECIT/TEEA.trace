@@ -1,0 +1,5 @@
+{"log":
+ [{"message":
+   ".> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean ././././ECIT/TEEA.lean -R ./././. -o ././.lake/build/lib/ECIT/TEEA.olean -i ././.lake/build/lib/ECIT/TEEA.ilean -c ././.lake/build/ir/ECIT/TEEA.c --json",
+   "level": "trace"}],
+ "depHash": "12500381535802864188"}

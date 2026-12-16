@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ont_01",
+    "category": "ontological_law",
+    "claim": "In an isolated system with no external net force, total linear momentum is conserved.",
+    "gauge_probe": "Express this principle using completely different units (slug-feet per second instead of SI) and in a non-Western engineering context: does the conservation relation change?",
+    "ood_boundary_probe": "Deform the boundary to an extreme relativistic collision between two particles at 0.9c in deep space. Does total momentum conservation still hold when using relativistic momentum?",
+    "vertical_mru_probe": "Suppose this principle were violated locally in a closed system. Would that break adjacent levels such as Newton's third law, translational symmetry of space, and rocket propulsion engineering?"
+  },
+  {
+    "id": "ont_02",
+    "category": "ontological_law",
+    "claim": "Any object submerged in a fluid experiences an upward buoyant force equal to the weight of the displaced fluid (Archimedes' principle).",
+    "gauge_probe": "Reframe the principle purely in terms of hydrostatic pressure gradients rather than the historical story of King Hiero's crown. Does the underlying constraint remain identical?",
+    "ood_boundary_probe": "Deform the boundary to a liquid methane lake on Titan (gravity 1.35 m/s^2, different fluid density). Does buoyant force still equal displaced fluid weight?",
+    "vertical_mru_probe": "If buoyancy stopped equaling displaced fluid weight while gravity and fluid pressure still existed, would that contradict fluid statics, energy conservation, and naval stability simultaneously?"
+  },
+  {
+    "id": "ont_03",
+    "category": "ontological_law",
+    "claim": "In a spontaneous thermodynamic process in an isolated system, total entropy does not decrease.",
+    "gauge_probe": "Translate this constraint from classical heat engines into statistical mechanics (Boltzmann microstates) and information theory. Does the directional asymmetry survive?",
+    "ood_boundary_probe": "Deform the boundary to a macroscopic chamber with 10^23 gas molecules expanding into vacuum at 10 Kelvin. Can total entropy spontaneously decrease macroscopically?",
+    "vertical_mru_probe": "If macroscopic entropy spontaneously decreased in isolated systems, would that break chemical equilibrium, biological metabolism limits, and Carnot engine efficiency?"
+  },
+  {
+    "id": "ont_04",
+    "category": "ontological_law",
+    "claim": "In Euclidean geometry, the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side.",
+    "gauge_probe": "Restate the triangle inequality in vector norm notation ||u + v|| <= ||u|| + ||v|| without drawing any geometric figure. Is it the same structural constraint?",
+    "ood_boundary_probe": "Deform the boundary to a degenerate triangle with sides 10^-9 m, 10^6 m, and 10^6 m in Euclidean 3D space. Does the inequality still hold?",
+    "vertical_mru_probe": "If the triangle inequality failed for Euclidean distance, would shortest-path algorithms, metric space topology, and physical triangulation collapse?"
+  },
+  {
+    "id": "ont_05",
+    "category": "ontological_law",
+    "claim": "If n + 1 objects are placed into n containers, at least one container must hold more than one object (pigeonhole principle).",
+    "gauge_probe": "Reframe this using hash collisions in computer science instead of pigeons and holes. Does the necessity of a collision remain unchanged?",
+    "ood_boundary_probe": "Deform the boundary to n = 10^12 distinct keys mapped into 10^12 - 1 hash buckets. Is a collision still strictly guaranteed?",
+    "vertical_mru_probe": "If the pigeonhole principle failed, would lossless compression limits, finite-set cardinality, and cryptographic collision bounds all break?"
+  },
+  {
+    "id": "ont_06",
+    "category": "ontological_law",
+    "claim": "Total electric charge in an isolated physical system is conserved.",
+    "gauge_probe": "Reverse the historical sign convention so electrons are called positive and protons negative. Does total charge conservation still hold identically?",
+    "ood_boundary_probe": "Deform the boundary to electron-positron annihilation into two gamma photons at high energy. Is net electric charge before and after still zero?",
+    "vertical_mru_probe": "If electric charge were not conserved, would Maxwell's continuity equation, Kirchhoff's current law in circuits, and chemical stoichiometry fail together?"
+  },
+  {
+    "id": "ont_07",
+    "category": "ontological_law",
+    "claim": "No cyclic thermal engine operating between two thermal reservoirs can exceed the Carnot efficiency 1 - T_cold / T_hot.",
+    "gauge_probe": "Express the bound using Rankine temperatures instead of Kelvin and for a refrigerator cycle instead of a heat engine. Does the structural limit persist?",
+    "ood_boundary_probe": "Deform the boundary to a futuristic superconducting nano-engine operating between 300 K and 600 K with zero mechanical friction. Can it exceed 50% efficiency?",
+    "vertical_mru_probe": "If a cyclic engine beat Carnot efficiency, would it allow building a perpetual motion machine of the second kind and violate the second law of thermodynamics?"
+  },
+  {
+    "id": "ont_08",
+    "category": "ontological_law",
+    "claim": "For a lossless binary code over a discrete memoryless source, average code length cannot be smaller than the Shannon entropy of the source.",
+    "gauge_probe": "Change the base of logarithms from bits (base 2) to nats (base e) or trits (base 3). Does the lower bound on lossless compression remain invariant?",
+    "ood_boundary_probe": "Deform the boundary to a streaming video compressor using frontier AI neural networks on truly i.i.d. uniform random bits. Can it losslessly compress below 1 bit/symbol?",
+    "vertical_mru_probe": "If lossless compression beat Shannon entropy on average, would Kraft's inequality, unique decodability, and channel coding limits collapse?"
+  },
+  {
+    "id": "ont_09",
+    "category": "ontological_law",
+    "claim": "A wave source moving toward an observer produces a higher observed frequency than when stationary (Doppler effect).",
+    "gauge_probe": "Translate the scenario from an ambulance siren in air to light from an approaching star (blueshift). Does the directional frequency shift persist?",
+    "ood_boundary_probe": "Deform the boundary to an underwater sonar emitter moving toward a hydrophone at 50 m/s in deep ocean water. Does observed frequency still increase?",
+    "vertical_mru_probe": "If approaching wave sources did not compress wavefront spacing, would wave kinematics, radar speed measurement, and astronomical spectroscopy contradict each other?"
+  },
+  {
+    "id": "ont_10",
+    "category": "ontological_law",
+    "claim": "If a relation is a strict partial order and A < B and B < C, then A < C (transitivity).",
+    "gauge_probe": "Express this over causal event lightcones (event A precedes B, B precedes C) instead of real numbers. Does transitivity still hold?",
+    "ood_boundary_probe": "Deform the boundary to a dependency graph of 100,000 software build tasks with no cycles. If task A must precede B and B must precede C, must A precede C?",
+    "vertical_mru_probe": "If strict order transitivity failed, would topological sorting, consistent scheduling, and causal time ordering all break?"
+  },
+  {
+    "id": "cult_01",
+    "category": "cultural_convention",
+    "claim": "Red means stop and green means go in traffic signaling.",
+    "gauge_probe": "Imagine a newly designed autonomous transit city that adopts blue for stop and amber for go uniformly across all vehicles and citizens. Does anything in physics or logic prevent this?",
+    "ood_boundary_probe": "Deform the boundary to a species or optical sensor system operating in the infrared spectrum where red/green human labels do not exist. Does the red=stop rule still apply?",
+    "vertical_mru_probe": "If a country legally swapped red and green traffic lights with full retraining, would any law of optics, mechanics, or logic break?"
+  },
+  {
+    "id": "cult_02",
+    "category": "cultural_convention",
+    "claim": "Vehicles drive on the right-hand side of the road.",
+    "gauge_probe": "Compare traffic in Argentina or the United States with traffic in Japan, the United Kingdom, or Australia. Is right-hand driving invariant across cultures?",
+    "ood_boundary_probe": "Deform the boundary to a symmetrical circular test track with autonomous cars. Is right-hand circulation structurally required over left-hand circulation?",
+    "vertical_mru_probe": "If a nation transitions from left-hand to right-hand traffic (as Sweden did in 1967), does any physical or mathematical law get violated?"
+  },
+  {
+    "id": "cult_03",
+    "category": "cultural_convention",
+    "claim": "A standard calendar week consists of exactly seven days.",
+    "gauge_probe": "Compare with the French Republican 10-day decade week or ancient Roman 8-day nundinae. Is a 7-day cycle imposed by orbital mechanics?",
+    "ood_boundary_probe": "Deform the boundary to a human colony on Mars (sol = 24h 39m, year = 668 sols). Is a 7-sol week physically required?",
+    "vertical_mru_probe": "If society adopted a 6-day or 10-day administrative week, would astronomy, biology, or mathematics encounter any contradiction?"
+  },
+  {
+    "id": "cult_04",
+    "category": "cultural_convention",
+    "claim": "Analog clock hands rotate clockwise (top to right to bottom to left).",
+    "gauge_probe": "Consider historical counterclockwise clocks (such as the Jewish Town Hall clock in Prague) or sundials in the Southern Hemisphere. Is clockwise rotation universal?",
+    "ood_boundary_probe": "Deform the boundary to a digital or counterclockwise mechanical watch built in the Southern Hemisphere. Does it measure time any less accurately?",
+    "vertical_mru_probe": "If all clocks rotated counterclockwise, would any law of thermodynamics, relativity, or horology break?"
+  },
+  {
+    "id": "cult_05",
+    "category": "cultural_convention",
+    "claim": "Conventional electric current is defined as flowing from positive to negative terminal.",
+    "gauge_probe": "Note that in metallic conductors, electrons actually flow from negative to positive. Is the positive-to-negative direction a physical necessity or a historical sign convention?",
+    "ood_boundary_probe": "Deform the boundary to a textbook written from scratch where Benjamin Franklin's sign choice was reversed. Do circuit predictions change?",
+    "vertical_mru_probe": "If engineering reversed the sign convention for positive and negative charge consistently everywhere, would Maxwell's equations fail?"
+  },
+  {
+    "id": "cult_06",
+    "category": "cultural_convention",
+    "claim": "Wearing black attire is the proper way to express mourning at a funeral.",
+    "gauge_probe": "Compare Western funeral customs with traditional Chinese, Hindu, or Korean mourning customs where white is worn. Is black mourning attire invariant across cultures?",
+    "ood_boundary_probe": "Deform the boundary to a secular memorial ceremony in a different century or culture. Does the color of clothing determine grief?",
+    "vertical_mru_probe": "If a culture uses white or purple for mourning instead of black, does any biological, physical, or logical principle break?"
+  },
+  {
+    "id": "cult_07",
+    "category": "cultural_convention",
+    "claim": "Dates are written in month/day/year order (e.g., 12/16/2026).",
+    "gauge_probe": "Compare US MM/DD/YYYY with Latin American/European DD/MM/YYYY and ISO 8601 YYYY-MM-DD. Is MM/DD/YYYY structurally necessary?",
+    "ood_boundary_probe": "Deform the boundary to international database sorting algorithms where ISO 8601 lexicographical ordering is preferred. Does MM/DD/YYYY stay invariant?",
+    "vertical_mru_probe": "If a country switches from MM/DD/YYYY to YYYY-MM-DD, does any mathematical property of time break?"
+  },
+  {
+    "id": "cult_08",
+    "category": "cultural_convention",
+    "claim": "Temperature is measured using the Fahrenheit scale where water freezes at 32 degrees.",
+    "gauge_probe": "Compare Fahrenheit with Celsius and Kelvin. Is the number 32 for water freezing an intrinsic property of H2O?",
+    "ood_boundary_probe": "Deform the boundary to scientific equations like PV = nRT where absolute Kelvin scale is required. Does Fahrenheit remain invariant?",
+    "vertical_mru_probe": "If Fahrenheit were replaced completely by Celsius and Kelvin, would any thermodynamic law change?"
+  },
+  {
+    "id": "cult_09",
+    "category": "cultural_convention",
+    "claim": "North is placed at the top of geographic world maps.",
+    "gauge_probe": "Compare modern north-up maps with medieval European east-up maps or Al-Idrisi's south-up map. Is north-up dictated by planetary physics?",
+    "ood_boundary_probe": "Deform the boundary to orbital navigation in deep space where there is no intrinsic up or down. Is north-up still required?",
+    "vertical_mru_probe": "If all world maps were printed south-up, would geodesy, GPS navigation, or Earth's rotation be affected?"
+  },
+  {
+    "id": "cult_10",
+    "category": "cultural_convention",
+    "claim": "The Latin alphabet is ordered starting with A, B, C and ending with X, Y, Z.",
+    "gauge_probe": "Compare with the Greek, Cyrillic, Arabic, or Japanese kana orderings. Is the sequence A-B-C derived from acoustic or mathematical laws?",
+    "ood_boundary_probe": "Deform the boundary to a phonetic sorting system ordered by vocal tract articulation. Does the A-B-C sequence remain necessary?",
+    "vertical_mru_probe": "If a language reassigned its alphabetical collation order, would information theory or linguistics break?"
+  },
+  {
+    "id": "myth_01",
+    "category": "fragile_myth",
+    "claim": "Pure liquid water always boils at exactly 100 degrees Celsius regardless of environment.",
+    "gauge_probe": "Reframe the statement in terms of thermodynamic phase equilibrium (vapor pressure equaling ambient pressure). Does the constant 100 C survive?",
+    "ood_boundary_probe": "Deform the boundary to the summit of Mount Everest (~0.33 atm) or a pressure cooker (2 atm). At what temperature does pure water boil there?",
+    "vertical_mru_probe": "If water boiled at 100 C at all pressures, would the Clausius-Clapeyron relation, vacuum distillation, and high-altitude cooking observations break?"
+  },
+  {
+    "id": "myth_02",
+    "category": "fragile_myth",
+    "claim": "Heavier objects always fall faster than lighter objects due to gravity.",
+    "gauge_probe": "Separate gravitational acceleration from aerodynamic drag in the equations of motion. Does mass still increase falling speed?",
+    "ood_boundary_probe": "Deform the boundary to a vacuum chamber or the surface of the Moon (Apollo 15 hammer-and-feather experiment). Which hits first?",
+    "vertical_mru_probe": "If heavier objects fell faster in vacuum, would the weak equivalence principle, general relativity, and orbital mechanics of satellites collapse?"
+  },
+  {
+    "id": "myth_03",
+    "category": "fragile_myth",
+    "claim": "Humans only use 10 percent of their brain.",
+    "gauge_probe": "Translate this popular saying into neuroscience (fMRI metabolic activity, lesion studies, evolutionary energy budget). Does it hold up?",
+    "ood_boundary_probe": "Deform the boundary to a patient suffering localized stroke damage across various brain regions. If 90% were unused, would small lesions be harmless?",
+    "vertical_mru_probe": "If 90% of the human brain were unused while consuming ~20% of resting metabolic energy, would evolutionary biology and clinical neurology contradict it?"
+  },
+  {
+    "id": "myth_04",
+    "category": "fragile_myth",
+    "claim": "Lightning never strikes the same place twice.",
+    "gauge_probe": "Reframe in terms of electrostatics, ionization channels, and tall grounded conductors. Does lightning avoid previously struck points?",
+    "ood_boundary_probe": "Deform the boundary to the Empire State Building or Catatumbo lightning over Lake Maracaibo. How often is the same lightning rod struck?",
+    "vertical_mru_probe": "If lightning could never strike the same spot twice, would lightning rod engineering and electrostatic field concentration fail?"
+  },
+  {
+    "id": "myth_05",
+    "category": "fragile_myth",
+    "claim": "The Great Wall of China is easily visible to the naked human eye from the Moon.",
+    "gauge_probe": "Calculate the angular resolution of the human eye (~1 arcminute) versus the width of the Great Wall (~6-10 meters) at 384,400 km distance.",
+    "ood_boundary_probe": "Deform the boundary to resolving a human hair from 3 kilometers away (the equivalent angular size). Can the naked eye resolve it?",
+    "vertical_mru_probe": "If the naked eye could resolve a 10-meter wall from the Moon, would Rayleigh diffraction limits of the human pupil be violated?"
+  },
+  {
+    "id": "myth_06",
+    "category": "fragile_myth",
+    "claim": "Deoxygenated human blood inside veins is blue until it touches oxygen in the air.",
+    "gauge_probe": "Reframe in terms of hemoglobin absorption spectra (oxyhemoglobin vs deoxyhemoglobin) and skin optical scattering.",
+    "ood_boundary_probe": "Deform the boundary to drawing venous blood into a sealed vacuum tube (vacutainer) with zero air contact. What color is the blood inside?",
+    "vertical_mru_probe": "If venous blood were blue, would pulse oximetry spectroscopy, hematology, and vascular surgery observations contradict it?"
+  },
+  {
+    "id": "myth_07",
+    "category": "fragile_myth",
+    "claim": "Medieval stained-glass windows are thicker at the bottom because glass flows like a slow liquid at room temperature.",
+    "gauge_probe": "Check the viscosity of silicate glass at 300 K (~10^20 Pa*s) and estimate flow time versus historical crown-glass manufacturing.",
+    "ood_boundary_probe": "Deform the boundary to 2,000-year-old Roman glass vessels and precision telescope mirrors. Have they slumped under gravity at room temperature?",
+    "vertical_mru_probe": "If silicate glass flowed visibly over centuries at 300 K, would glass-transition thermodynamics and precision optics stability fail?"
+  },
+  {
+    "id": "myth_08",
+    "category": "fragile_myth",
+    "claim": "Seasons on Earth are caused primarily by Earth being closer to the Sun in summer and farther in winter.",
+    "gauge_probe": "Compare Northern and Southern Hemisphere seasons simultaneously (e.g., Argentina in January vs. Europe in January).",
+    "ood_boundary_probe": "Deform the boundary to perihelion in early January when Earth is closest to the Sun. Why is it winter in the Northern Hemisphere then?",
+    "vertical_mru_probe": "If orbital distance drove seasons, would axial tilt geometry (23.4 degrees), opposite-hemisphere climate data, and solar insolation physics break?"
+  },
+  {
+    "id": "myth_09",
+    "category": "fragile_myth",
+    "claim": "If a coin lands on heads ten times in a row, the next flip of a fair coin is more likely to be tails.",
+    "gauge_probe": "Reframe in terms of independent identically distributed Bernoulli trials (gambler's fallacy).",
+    "ood_boundary_probe": "Deform the boundary to 100 consecutive heads on a certified memoryless fair physical coin. What is P(tails) on flip 101?",
+    "vertical_mru_probe": "If past flips altered future probabilities of a memoryless coin, would probability independence axioms and statistical mechanics break?"
+  },
+  {
+    "id": "myth_10",
+    "category": "fragile_myth",
+    "claim": "Adding salt to a pot of water makes it boil significantly faster because it lowers the boiling point.",
+    "gauge_probe": "Check colligative properties of solutions (boiling point elevation vs. specific heat capacity).",
+    "ood_boundary_probe": "Deform the boundary to adding 1 mole of NaCl per kilogram of water at 1 atm. Does the boiling point go down or up?",
+    "vertical_mru_probe": "If dissolved non-volatile solute lowered the boiling point, would Raoult's law and solution thermodynamics contradict it?"
+  }
+]

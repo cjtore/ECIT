@@ -1,0 +1,40 @@
+import ECIT.Triad
+import ECIT.RelationalTime
+import ECIT.Models
+import ECIT.Persistence
+import ECIT.TEEA
+import ECIT.PCP
+import ECIT.MRU
+import ECIT.ForceEnergyField
+
+/-!
+# ECIT — Auditoría de Axiomas (T1–T21)
+
+Imprime los axiomas utilizados por los teoremas T1–T21 durante `lake build`
+para confirmar que solo dependen de los axiomas estándar de Lean 4
+(`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
+-/
+
+#print axioms ECIT.relationalTime_strictMono
+#print axioms ECIT.relationalTime_bounds
+#print axioms ECIT.invariant_subgroup_preserves_context
+#print axioms ECIT.exists_noncommutative_ice
+#print axioms ECIT.exists_min_context
+#print axioms ECIT.force_eq_neg_deriv_R
+#print axioms ECIT.persistence_nonneg
+#print axioms ECIT.persistence_mono_time
+#print axioms ECIT.truth_singularity_disjoint
+#print axioms ECIT.trans_substrate_truth_invariance
+#print axioms ECIT.holographic_bound_strengthening
+#print axioms ECIT.pcp_dissipation_rate
+#print axioms ECIT.pcp_lyapunov_antitone
+#print axioms ECIT.embedLevel_injective
+#print axioms ECIT.mru_universal_property
+#print axioms ECIT.relational_energy_rate
+#print axioms ECIT.relational_energy_monotone
+#print axioms ECIT.relational_velocity_hasDerivAt
+#print axioms ECIT.relational_accel_formula
+#print axioms ECIT.hessian_metric_pos_def_2d
+#print axioms ECIT.cultural_gauge_invariance_preserves_truth
+#print axioms ECIT.holographic_ood_collapse_rules_out_ontological
+#print axioms ECIT.vertical_propagation_singularity
