@@ -1,33 +1,118 @@
-name: Unpack ZIP into Repo
+name: Unpack Incoming ZIP & Emit Outlet Report
 
 on:
   push:
-    branches: [v3-lean-formalization]
+    branches:
+      - v3-lean-formalization
     paths:
       - 'incoming/*.zip'
+      - 'research/ideas_queue.jsonl'
+  workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
+
+concurrency:
+  group: unpack-outlet-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  unpack:
+  unpack-verify-outlet:
+    # Prevent infinite loops from bot commits writing to outlet/
+    if: "!startsWith(github.event.head_commit.message, 'chore(outlet):')"
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.ref_name }}
 
-      - name: Unzip packages into repository
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Unpack any ZIP packages in incoming/
+        id: unpack
         run: |
           shopt -s nullglob
-          for z in incoming/*.zip; do
-            echo "Unpacking $z..."
-            unzip -o "$z" -d .
-            rm -f "$z"
-          done
+          ZIPS=(incoming/*.zip)
+          if [ ${#ZIPS[@]} -eq 0 ]; then
+            echo "source_zip=direct_queue_or_dispatch" >> "$GITHUB_OUTPUT"
+            echo "No ZIP files found in incoming/."
+          else
+            NAMES=""
+            for z in "${ZIPS[@]}"; do
+              echo "Unpacking $z ..."
+              unzip -o "$z" -d .
+              rm -f "$z"
+              NAMES="${NAMES}$(basename "$z"),"
+            done
+            echo "source_zip=${NAMES%,}" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Commit unpacked files
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Mathlib & Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/.lake/packages
+            formalization/.lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('formalization/lake-manifest.json', 'formalization/lean-toolchain') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Run Lean 4 build and capture log
+        id: lean
+        working-directory: formalization
+        run: |
+          set +e
+          lake exe cache get || true
+          lake build 2>&1 | tee /tmp/lean_build.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Render append-only research ideas queue
+        id: queue
+        run: |
+          set +e
+          if [ -f scripts/render_queue.py ] && [ -f research/ideas_queue.jsonl ]; then
+            python3 scripts/render_queue.py --jsonl research/ideas_queue.jsonl --md-out research/IDEAS_QUEUE.md
+            Q_EXIT=$?
+          else
+            Q_EXIT=0
+          fi
+          echo "exit_code=$Q_EXIT" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Verify Markdown -> Lean 4 theorem hyperlinks
+        id: links
+        run: |
+          set +e
+          if [ -f scripts/verify_theorem_links.py ]; then
+            python3 scripts/verify_theorem_links.py --repo-root . --json-out /tmp/links_report.json
+          fi
+          exit 0
+
+      - name: Generate outlet/latest.json and outlet/latest.md
+        run: |
+          QUEUE_FLAG=""
+          if [ "${{ steps.queue.outputs.exit_code }}" = "0" ]; then
+            QUEUE_FLAG="--queue-ok"
+          fi
+          python3 scripts/generate_outlet_report.py \
+            --outlet-dir outlet \
+            --source-zip "${{ steps.unpack.outputs.source_zip }}" \
+            --commit-sha "${{ github.sha }}" \
+            --run-id "${{ github.run_id }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --lean-exit-code "${{ steps.lean.outputs.exit_code }}" \
+            --lean-log /tmp/lean_build.log \
+            --links-json /tmp/links_report.json \
+            $QUEUE_FLAG
+
+      - name: Commit unpacked files, queue view, and outlet report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,10 +121,14 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: unpack uploaded zip package into repo structure"
-          git push origin HEAD:${{ github.ref_name }}
+          STATUS=$(python3 -c "import json; print(json.load(open('outlet/latest.json'))['status'])")
+          git commit -m "chore(outlet): ${STATUS} — ${{ steps.unpack.outputs.source_zip }}"
+          git push origin HEAD:v3-lean-formalization
 
-      - name: Trigger Lean 4 Build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run lean.yml --ref ${{ github.ref_name }}
+      - name: Fail workflow badge if verification failed (after outlet is pushed)
+        run: |
+          STATUS=$(python3 -c "import json; print(json.load(open('outlet/latest.json'))['status'])")
+          if [ "$STATUS" != "PASS" ]; then
+            echo "Verification failed — see outlet/latest.md and outlet/latest.json for details."
+            exit 1
+          fi
