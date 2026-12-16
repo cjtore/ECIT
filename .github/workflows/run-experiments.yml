@@ -136,4 +136,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore(outlet): real experiment ${{ inputs.experiment }} (${{ inputs.provider }}:${{ inputs.model }})"
-          git push origin HEAD:v3-lean-formalization
+          git push origin "HEAD:${{ github.ref_name }}"
