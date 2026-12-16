@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-16T13:21:06Z",
+  "status": "PASS",
+  "source_zip": "ecit_v3_research_pipeline.zip",
+  "commit_sha": "0aef7f1a2eb59e5a2d9f2444a473ba4c21c1d916",
+  "github_run_id": "49806100279",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49806100279",
+  "checks": {
+    "lean_build_ok": true,
+    "lean_exit_code": 0,
+    "theorem_links_ok": true,
+    "ideas_queue_ok": true
+  },
+  "lean": {
+    "audited_count": 20,
+    "audited_theorems": [
+      {
+        "theorem": "ECIT.relationalTime_strictMono",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relationalTime_bounds",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.invariant_subgroup_preserves_context",
+        "axioms": "depends on axioms: [propext, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.exists_noncommutative_ice",
+        "axioms": "does not depend on any axioms"
+      },
+      {
+        "theorem": "ECIT.exists_min_context",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.force_eq_neg_deriv_R",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.persistence_nonneg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.persistence_mono_time",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.truth_singularity_disjoint",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.trans_substrate_truth_invariance",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.holographic_bound_strengthening",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.pcp_dissipation_rate",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.pcp_lyapunov_antitone",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.embedLevel_injective",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.mru_universal_property",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_energy_rate",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_energy_monotone",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_velocity_hasDerivAt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_accel_formula",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.hessian_metric_pos_def_2d",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ],
+    "has_sorry_ax": false,
+    "error_count": 0,
+    "errors": []
+  },
+  "theorem_links": {
+    "ok": true,
+    "total_md_scanned": 18,
+    "total_lean_links_valid": 54,
+    "broken_links_count": 0,
+    "warnings_count": 10,
+    "broken_links": [],
+    "warnings": [
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 20,
+        "link_text": "`force_eq_neg_deriv_R`",
+        "target": "../formalization/ECIT/Models.lean#L34",
+        "warning": "Symbol `force_eq_neg_deriv_R` is declared at L35, not L34",
+        "expected_line": 35
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 21,
+        "link_text": "`equilibrium_iff_force_zero`",
+        "target": "../formalization/ECIT/Models.lean#L51",
+        "warning": "Symbol `equilibrium_iff_force_zero` is declared at L52, not L51",
+        "expected_line": 52
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 31,
+        "link_text": "`universe_ext`",
+        "target": "../formalization/ECIT/MRU.lean#L60",
+        "warning": "Symbol `universe_ext` is declared at L61, not L60",
+        "expected_line": 61
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 32,
+        "link_text": "`mru_universal_property`",
+        "target": "../formalization/ECIT/MRU.lean#L69",
+        "warning": "Symbol `mru_universal_property` is declared at L70, not L69",
+        "expected_line": 70
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 34,
+        "link_text": "`relational_energy_monotone`",
+        "target": "../formalization/ECIT/ForceEnergyField.lean#L36",
+        "warning": "Symbol `relational_energy_monotone` is declared at L37, not L36",
+        "expected_line": 37
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 37,
+        "link_text": "`relational_accel_classical_limit`",
+        "target": "../formalization/ECIT/ForceEnergyField.lean#L82",
+        "warning": "Symbol `relational_accel_classical_limit` is declared at L86, not L82",
+        "expected_line": 86
+      },
+      {
+        "source_md": "docs/THEOREM_INDEX.md",
+        "source_line": 38,
+        "link_text": "`hessian_metric_pos_def_2d`",
+        "target": "../formalization/ECIT/ForceEnergyField.lean#L92",
+        "warning": "Symbol `hessian_metric_pos_def_2d` is declared at L96, not L92",
+        "expected_line": 96
+      },
+      {
+        "source_md": "theory/fuerza_energia_campo/fuerza_energia_campo.md",
+        "source_line": 120,
+        "link_text": "`force_eq_neg_deriv_R`",
+        "target": "../../formalization/ECIT/Models.lean#L34",
+        "warning": "Symbol `force_eq_neg_deriv_R` is declared at L35, not L34",
+        "expected_line": 35
+      },
+      {
+        "source_md": "theory/fuerza_energia_campo/fuerza_energia_campo.md",
+        "source_line": 149,
+        "link_text": "`relational_energy_monotone`",
+        "target": "../../formalization/ECIT/ForceEnergyField.lean#L36",
+        "warning": "Symbol `relational_energy_monotone` is declared at L37, not L36",
+        "expected_line": 37
+      },
+      {
+        "source_md": "theory/fuerza_energia_campo/fuerza_energia_campo.md",
+        "source_line": 202,
+        "link_text": "`hessian_metric_pos_def_2d`",
+        "target": "../../formalization/ECIT/ForceEnergyField.lean#L92",
+        "warning": "Symbol `hessian_metric_pos_def_2d` is declared at L96, not L92",
+        "expected_line": 96
+      }
+    ]
+  },
+  "next_action_hint": "All checks passed. Ready for next queued idea in research/ideas_queue.jsonl."
+}
