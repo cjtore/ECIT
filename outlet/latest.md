@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T17:44:26Z`
-- **Origen:** `ecit_v3_idea004_navier_stokes_fix.zip`
-- **Commit:** `623295ea9d2b02bdba6da62919d7928b0ad82152`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49862690300
+- **Timestamp (UTC):** `2026-12-16T18:07:14Z`
+- **Origen:** `ecit_v3_idea005_ising_pcp.zip`
+- **Commit:** `61c4ba82a2ed621176d1b5e1bcc067ea62d8eaf0`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49867355206
 - **Lean 4 Build:** `PASS` (exit=0, auditados=28, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=102, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=108, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 

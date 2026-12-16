@@ -13,7 +13,7 @@ La **Teoría de Invariancia Contextual Emergente (ECIT)** propone un marco unifi
 En su **versión 3**, el repositorio combina:
 1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 25 teoremas (**T1–T25**) compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L19).
 2. **Corpus teórico unificado en Markdown:** 9 documentos homogeneizados, incluyendo versiones enriquecidas v2.0 con derivaciones explícitas, ejemplos cuantitativos, tablas de estatus epistémico e hipervínculos verificados a Lean 4.
-3. **Experimentos empíricos reproducibles en Python:** Verificación epistémica de LLMs (**TEEA v2** sobre TruthfulQA, HaluEval y afirmaciones subdeterminadas) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`).
+3. **Experimentos empíricos y numéricos reproducibles en Python:** Verificación epistémica de LLMs (**TEEA v2** sobre TruthfulQA, HaluEval y afirmaciones subdeterminadas), **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`) y **Prototipo Numérico Ising 2D** con $PC(I)$, disipación PCP y métrica Hessiana-Fisher $g_{ab}$ (`IDEA-005`).
 4. **Pipeline de investigación automatizado (`incoming/` → CI → `outlet/`):** Procesamiento automático de paquetes `.zip`, compilación de Lean 4, validación estricta de enlaces `.md` → `.lean`, cola de investigación append-only y reportes estructurados en `outlet/latest.json` y `outlet/latest.md`.
 
 ## Navegación Rápida
@@ -35,9 +35,10 @@ ECIT/
 │   └── navier_stokes/          # Navier–Stokes v2.0 (enlazado a T22–T25)
 ├── paper/                      # Artículos fundacionales (ES / EN)
 ├── examples/                   # Casos aplicados (Arquímedes, simbiosis flor–colibrí)
-├── experiments/                # Prototipos empíricos en Python
-│   ├── teea_prototype/         # TEEA v2: benchmark no circular (TruthfulQA, HaluEval, CV 5-fold)
-│   └── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
+├── experiments/                # Prototipos empíricos y numéricos en Python
+│   ├── teea_prototype/         # IDEA-001: TEEA v2 (TruthfulQA, HaluEval, CV 5-fold)
+│   ├── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
+│   └── ising_pcp/              # IDEA-005: Ising 2D con PC(I), disipación PCP y métrica g_ab
 ├── tests/                      # Suite automática de tests Python (pytest / unittest)
 ├── docs/                       # Metodología, índice de teoremas y FAQ
 ├── research/                   # Cola append-only de hipótesis e ideas (ideas_queue.jsonl)

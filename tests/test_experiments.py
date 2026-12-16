@@ -7,7 +7,9 @@ Verifies:
      CV metric computations, and end-to-end --dry-run + --resume pipeline).
   2. IDEA-003 OOD Holographic Stress dataset integrity (30 balanced items) and
      end-to-end --dry-run + --resume + --ignorance-map execution.
-  3. Repository pipeline scripts (`render_queue.py` and `verify_theorem_links.py`).
+  3. IDEA-005 2D Ising PCP numerical prototype invariants (T1-T2, T12-T13,
+     Fisher-Hessian PSD metric, and real --fast Monte Carlo phase-transition run).
+  4. Repository pipeline scripts (`render_queue.py` and `verify_theorem_links.py`).
 """
 
 from __future__ import annotations
@@ -110,6 +112,48 @@ class TestECITPythonPipeline(unittest.TestCase):
             self.assertTrue((Path(tmp) / "holographic_ood_report.json").exists())
             self.assertTrue((Path(tmp) / "holographic_ood_plots.png").exists())
             self.assertTrue((Path(tmp) / "ignorance_cartography.json").exists())
+
+    def test_ising_2d_pcp_invariants_and_fast_run(self) -> None:
+        ising_dir = REPO_ROOT / "experiments" / "ising_pcp"
+        if not (ising_dir / "ising_pcp.py").exists():
+            self.skipTest("experiments/ising_pcp/ising_pcp.py not present yet")
+
+        sys.path.insert(0, str(ising_dir))
+        import ising_pcp as ip  # type: ignore
+
+        # Exact Onsager T_c check
+        self.assertAlmostEqual(ip.ONSAGER_TC, 2.2691853142, places=6)
+
+        # T1-T2 relational time rate bounds & T12 PCP dissipation non-positivity
+        grads = np.array([-10.0, -1.5, 0.0, 2.0, 25.0])
+        rates = ip.compute_relational_time_rate(grads)
+        diss = ip.compute_pcp_dissipation(grads)
+        self.assertTrue(np.all(rates > 0.0))
+        self.assertTrue(np.all(rates <= 1.0 + 1e-12))
+        self.assertTrue(np.all(diss <= 0.0))
+
+        # End-to-end --fast real Monte Carlo execution
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                [sys.executable, "ising_pcp.py", "--fast", "--out-dir", tmp],
+                cwd=ising_dir,
+                check=True,
+            )
+            rep_path = Path(tmp) / "ising_pcp_report.json"
+            png_path = Path(tmp) / "ising_pcp_phase_transition.png"
+            self.assertTrue(rep_path.exists())
+            self.assertTrue(png_path.exists())
+
+            rep = json.loads(rep_path.read_text(encoding="utf-8"))
+            inv = rep["invariants_verified"]
+            self.assertTrue(inv["T1_T2_time_rate_in_0_1"])
+            self.assertTrue(inv["T12_pcp_dissipation_nonpos"])
+            self.assertTrue(inv["fisher_metric_psd"])
+            self.assertTrue(inv["T13_quench_lyapunov_descent"])
+
+            tc_hat = rep["finite_size_summaries"]["16"]["Tc_hat_pcp"]
+            self.assertGreaterEqual(tc_hat, 2.0)
+            self.assertLessEqual(tc_hat, 2.65)
 
     def test_queue_and_link_scripts(self) -> None:
         render_script = REPO_ROOT / "scripts" / "render_queue.py"
