@@ -2,13 +2,14 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 6 | `in_progress`: 2 | `formalized`: 1 | `verified`: 3
+**Total de ideas:** 7 | `in_progress`: 3 | `formalized`: 1 | `verified`: 3
 
 ## Resumen de Cola
 
 | ID | Prioridad | Estado | Dominio | Título | Documento `.md` | Módulo Lean 4 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
+| **IDEA-007** | P1 | `in_progress` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
 | **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-006** | P1 | `formalized` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
@@ -21,6 +22,11 @@
 - **Dominio:** TEEA / Empirico | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-14T22:00:00Z`
 - **Hipótesis / Meta:** TEEA v2 (entropia semantica/logprobs + rigidez sobre desplazamiento de respuesta + T10 trans-sustrato) supera a perplejidad y confianza verbalizada en validacion cruzada 5-fold sobre datasets reales.
 - **Última nota:** Codigo v2 empaquetado; pendiente corrida real en Ollama/API.
+
+### IDEA-007 — Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) (`in_progress`)
+- **Dominio:** Fisica / Falsacion Multi-Agente | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T00:18:00Z`
+- **Hipótesis / Meta:** Una matriz paralela en GitHub Actions con contrato estandar (PASS/FALSIFIED/ERROR) permite estresar Phi (Kadanoff), tiempo relacional (Van der Pol rigido y Burgers 1D) y limites en caos (Lorenz 63), y recibir experimentos externos de Antigravity o DeepSeek Harness.
+- **Última nota:** Incluye primeros 3 experimentos de choque + workflow physics-stress-batch.yml.
 
 ### IDEA-003 — Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia (`in_progress`)
 - **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`

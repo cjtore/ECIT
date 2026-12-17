@@ -180,6 +180,33 @@ class TestECITPythonPipeline(unittest.TestCase):
             ab = rep["module_B_kuramoto"]["ablation_table"]
             self.assertGreater(ab["full_ECIT_3terms"]["auroc_ood_N48_frozen"], 0.85)
 
+
+    def test_physics_batch_harness_and_smoke(self) -> None:
+        pb_dir = REPO_ROOT / "experiments" / "physics_batch"
+        if not (pb_dir / "runner_base.py").exists():
+            self.skipTest("experiments/physics_batch not present yet")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for script in (
+                "exp01_kadanoff_phi.py",
+                "exp02_relational_time_stiff.py",
+                "exp03_lorenz_chaos_stress.py",
+            ):
+                subprocess.run(
+                    [sys.executable, script, "--fast", "--out-dir", tmp],
+                    cwd=pb_dir,
+                    check=True,
+                )
+            subprocess.run(
+                [sys.executable, "aggregate_batch.py", "--batch-dir", tmp],
+                cwd=pb_dir,
+                check=True,
+            )
+            summ = json.loads((Path(tmp) / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summ["total_experiments"], 3)
+            self.assertEqual(summ["counts"]["ERROR"], 0)
+            self.assertTrue((Path(tmp) / "SUMMARY.md").exists())
+
     def test_queue_and_link_scripts(self) -> None:
         render_script = REPO_ROOT / "scripts" / "render_queue.py"
         queue_jsonl = REPO_ROOT / "research" / "ideas_queue.jsonl"

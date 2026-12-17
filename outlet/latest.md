@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-16T18:34:23Z`
-- **Origen:** `ecit_v3_idea006_r_calibration.zip`
-- **Commit:** `f6474aa2c999674f0e33bd018e7749a36df51fe4`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49873218273
+- **Timestamp (UTC):** `2026-12-17T00:29:41Z`
+- **Origen:** `ecit_v3_physics_stress_batch.zip`
+- **Commit:** `d3b0b59a176f566885fff5c2519d680fd1ca75c6`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49941649208
 - **Lean 4 Build:** `PASS` (exit=0, auditados=33, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=125, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=126, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 

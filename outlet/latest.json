@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-16T18:34:23Z",
+  "timestamp_utc": "2026-12-17T00:29:41Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_idea006_r_calibration.zip",
-  "commit_sha": "f6474aa2c999674f0e33bd018e7749a36df51fe4",
-  "github_run_id": "49873218273",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49873218273",
+  "source_zip": "ecit_v3_physics_stress_batch.zip",
+  "commit_sha": "d3b0b59a176f566885fff5c2519d680fd1ca75c6",
+  "github_run_id": "49941649208",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49941649208",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -154,8 +154,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 21,
-    "total_lean_links_valid": 125,
+    "total_md_scanned": 22,
+    "total_lean_links_valid": 126,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
