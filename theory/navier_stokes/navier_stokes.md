@@ -327,8 +327,18 @@ $$
 | Dilatación relacional $d\tau/dt \to 0^+$ ante blow-up (T23) | **Demostrado en Lean 4** | [`relational_time_slowdown_at_blowup`](../../formalization/ECIT/NavierStokes.lean#L50) |
 | Disipatividad estricta del término de descarga $\Psi$ cuando $\mathcal{R} > R_c$ (T24) | **Demostrado en Lean 4** | [`cascade_discharge_nonpos`](../../formalization/ECIT/NavierStokes.lean#L68), [`cascade_discharge_strict_neg`](../../formalization/ECIT/NavierStokes.lean#L76) |
 | Balance telescópico discreto de la cascada de escalas (T25) | **Demostrado en Lean 4** | [`discrete_cascade_telescoping`](../../formalization/ECIT/NavierStokes.lean#L87) |
+| Separación cascada directa de enstrofía vs. coherencia de fase $\Phi_k$ (T33) | **Demostrado en Lean 4** | [`direct_cascade_amplitude_growth`](../../formalization/ECIT/StochasticSpectralBounds.lean#L98), [`spectral_phase_coherence_scale_invariant`](../../formalization/ECIT/StochasticSpectralBounds.lean#L105), [`coarse_phase_persistence_dominates_fine`](../../formalization/ECIT/StochasticSpectralBounds.lean#L112) |
 | Existencia/regularidad clásica de Leray–Hopf en $\mathbb{R}^3$ | **Fuera de alcance** | No constituye una prueba analítica del problema del Instituto Clay |
 | Calibración de la PDE de transporte de escala (Anexo D.2) en fluidos 3D | **Hipótesis física / numérica** | Pendiente contraste contra simulaciones DNS |
+
+### E.3. Frontera de Alto Reynolds: Coherencia Espectral de Fase vs. Cascada Directa de Enstrofía (T33)
+
+Las simulaciones seudoespectrales de turbulencia 2D en decaimiento (`exp06_ns2d_pseudospectral`, $N=128$, $\nu \in \{10^{-3}, 5\cdot 10^{-4}, 10^{-4}\}$, corte $\Phi_k$ en $k_c=8$) confirmaron el teorema **T23** con correlación de Spearman $\rho_s(d\tau/dt, 2\nu P) = -1.0000$ en las tres viscosidades y una vida media de autocorrelación de fase $4\times$ superior en modos gruesos frente a modos finos ($t_{1/2}^{\text{low}} \approx 0.70$ vs. $t_{1/2}^{\text{high}} = 0.175$). Sin embargo, a baja viscosidad ($\nu = 10^{-4}$), la cascada directa de enstrofía de Kraichnan–Batchelor bombea amplitud hacia modos altos ($\Pi > 2\nu P_{\text{high}}$, haciendo crecer $Z_{\text{high}}(t)/Z_{\text{high}}(0) = 1.1095 > 1$) aun cuando sus fases ya están decorrelacionadas.
+
+En consecuencia, la Capa 11 formaliza explícitamente esta distinción (**T33**):
+1. **Invalidez del proxy de amplitud bruta ([`direct_cascade_amplitude_growth`](../../formalization/ECIT/StochasticSpectralBounds.lean#L98)):** cuando el flujo de cascada directa excede la disipación viscosa de banda alta, la enstrofía de modos finos crece sin implicar persistencia estructural.
+2. **Invariancia de la coherencia de fase ([`spectral_phase_coherence_scale_invariant`](../../formalization/ECIT/StochasticSpectralBounds.lean#L105)):** la coherencia de fase normalizada es estrictamente invariante ante amplificaciones $\lambda > 0$ de amplitud por cascada.
+3. **Dominancia estructural bajo $\Phi_k$ ([`coarse_phase_persistence_dominates_fine`](../../formalization/ECIT/StochasticSpectralBounds.lean#L112)):** la persistencia macroscópica de $\Phi_k$ en turbulencia queda definida sobre la tasa de decorrelación de fase ($\gamma_{\text{low}} < \gamma_{\text{high}}$), no sobre el cociente bruto de enstrofía por banda.
 
 ## Referencias
 

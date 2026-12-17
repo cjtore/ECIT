@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T31)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T33)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T31)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T33)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -54,3 +54,9 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T30b** | Cadenas ICE / Subsunción | [`subsumption_chain_injective`](../formalization/ECIT/ICEChains.lean#L54) | Estándar | — | [`cadenas_ice.md`](../theory/cadenas_ice/cadenas_ice.md) |
 | **T31a** | Incremento Contextual | [`order_param_bounds`](../formalization/ECIT/ICEChains.lean#L65) | Estándar | [`Audit.lean#L54`](../formalization/ECIT/Audit.lean#L54) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) |
 | **T31b** | Incremento Contextual | [`order_param_pcp_evolution`](../formalization/ECIT/ICEChains.lean#L72) | Estándar | [`Audit.lean#L55`](../formalization/ECIT/Audit.lean#L55) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) |
+| **T32a** | Frontera Estocástica PCP | [`stochastic_trajectory_pcp_violation`](../formalization/ECIT/StochasticSpectralBounds.lean#L46) | Estándar | [`Audit.lean#L56`](../formalization/ECIT/Audit.lean#L56) | [`SPEC_EXTENSION_CAPA11.md`](SPEC_EXTENSION_CAPA11.md) |
+| **T32b** | PCP de Ensamble | [`ensemble_pcp_monotone_zero_mean_noise`](../formalization/ECIT/StochasticSpectralBounds.lean#L53) | Estándar | [`Audit.lean#L57`](../formalization/ECIT/Audit.lean#L57) | [`SPEC_EXTENSION_CAPA11.md`](SPEC_EXTENSION_CAPA11.md) |
+| **T32c** | Lyapunov KL / Gibbs | [`ensemble_kl_nonneg`](../formalization/ECIT/StochasticSpectralBounds.lean#L71) | Estándar | [`Audit.lean#L58`](../formalization/ECIT/Audit.lean#L58) | [`SPEC_EXTENSION_CAPA11.md`](SPEC_EXTENSION_CAPA11.md) |
+| **T33a** | Cascada Directa NS2D | [`direct_cascade_amplitude_growth`](../formalization/ECIT/StochasticSpectralBounds.lean#L98) | Estándar | [`Audit.lean#L59`](../formalization/ECIT/Audit.lean#L59) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
+| **T33b** | Coherencia de Fase $\Phi_k$ | [`spectral_phase_coherence_scale_invariant`](../formalization/ECIT/StochasticSpectralBounds.lean#L105) | Estándar | [`Audit.lean#L60`](../formalization/ECIT/Audit.lean#L60) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
+| **T33c** | Persistencia Espectral $\Phi_k$ | [`coarse_phase_persistence_dominates_fine`](../formalization/ECIT/StochasticSpectralBounds.lean#L112) | Estándar | [`Audit.lean#L61`](../formalization/ECIT/Audit.lean#L61) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
