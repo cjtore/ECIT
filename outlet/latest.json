@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-17T00:38:06Z",
+  "timestamp_utc": "2026-12-17T01:04:41Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_physics_stress_batch.zip",
-  "commit_sha": "59a31b13c160177d68195e3b8b4e5004489ec561",
-  "github_run_id": "49942943884",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49942943884",
+  "source_zip": "ecit_v3_main_release_sync.zip",
+  "commit_sha": "543e8224bfb779ce888933cee7fedac692d4a1be",
+  "github_run_id": "49947145787",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49947145787",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,

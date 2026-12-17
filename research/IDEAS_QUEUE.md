@@ -2,17 +2,17 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 7 | `in_progress`: 3 | `formalized`: 1 | `verified`: 3
+**Total de ideas:** 7 | `in_progress`: 2 | `verified`: 5
 
 ## Resumen de Cola
 
 | ID | Prioridad | Estado | Dominio | Título | Documento `.md` | Módulo Lean 4 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
-| **IDEA-007** | P1 | `in_progress` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
 | **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
-| **IDEA-006** | P1 | `formalized` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
+| **IDEA-006** | P1 | `verified` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
+| **IDEA-007** | P1 | `verified` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
 | **IDEA-004** | P2 | `verified` | PDEs / Fluidos | Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`ForceEnergyField.lean`](../formalization/ECIT/ForceEnergyField.lean) |
 | **IDEA-005** | P3 | `verified` | Sistemas Complejos | Prototipo numerico Ising 2D: deteccion de transiciones de fase con PC(I) y disipacion PCP | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) | [`PCP.lean`](../formalization/ECIT/PCP.lean) |
 
@@ -23,25 +23,25 @@
 - **Hipótesis / Meta:** TEEA v2 (entropia semantica/logprobs + rigidez sobre desplazamiento de respuesta + T10 trans-sustrato) supera a perplejidad y confianza verbalizada en validacion cruzada 5-fold sobre datasets reales.
 - **Última nota:** Codigo v2 empaquetado; pendiente corrida real en Ollama/API.
 
-### IDEA-007 — Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) (`in_progress`)
-- **Dominio:** Fisica / Falsacion Multi-Agente | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T00:18:00Z`
-- **Hipótesis / Meta:** Una matriz paralela en GitHub Actions con contrato estandar (PASS/FALSIFIED/ERROR) permite estresar Phi (Kadanoff), tiempo relacional (Van der Pol rigido y Burgers 1D) y limites en caos (Lorenz 63), y recibir experimentos externos de Antigravity o DeepSeek Harness.
-- **Última nota:** Incluye primeros 3 experimentos de choque + workflow physics-stress-batch.yml.
-
 ### IDEA-003 — Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia (`in_progress`)
 - **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`
 - **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
 - **Última nota:** Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API.
 
-### IDEA-006 — Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) (`formalized`)
-- **Dominio:** Calibracion / Sistemas Complejos | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T18:28:00Z`
-- **Hipótesis / Meta:** En sistemas conocidos (Langevin/Onsager-Machlup y Kalman-Bucy), (alpha, beta, gamma) quedan fijados sin ajuste libre (ligadura de Einstein beta*gamma = mu/4 y cociente R_obs/Q); en dominios indeterminados (Kuramoto OOD), la adimensionalizacion log1p estabiliza la transferencia zero-shot con pesos congelados.
-- **Última nota:** Capa 9 Lean 4 (T26-T28) en ECIT/RCalibration.lean + experimento completo en experiments/r_calibration/ (Langevin err 2.11%, Kalman rho_emp=4.00 exacto, Kuramoto OOD AUROC=0.9922); pendiente CI PASS en outlet/.
-
 ### IDEA-002 — Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) (`verified`)
 - **Dominio:** TEEA / Epistemologia Formal | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:38:00Z`
 - **Hipótesis / Meta:** Articulando el subgrupo estabilizador cultural (ASMB+ARS), la estabilidad holografica bajo deformaciones de frontera OOD (AUH) y la propagacion vertical de contradicciones (PCP+MRU), se separa formalmente I_ont de I_cult.
 - **Última nota:** CI PASS en v3-lean-formalization con T1-T21 en verde y 0 warnings.
+
+### IDEA-006 — Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) (`verified`)
+- **Dominio:** Calibracion / Sistemas Complejos | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T00:45:00Z`
+- **Hipótesis / Meta:** En sistemas conocidos (Langevin/Onsager-Machlup y Kalman-Bucy), (alpha, beta, gamma) quedan fijados sin ajuste libre (ligadura de Einstein beta*gamma = mu/4 y cociente R_obs/Q); en dominios indeterminados (Kuramoto OOD), la adimensionalizacion log1p estabiliza la transferencia zero-shot con pesos congelados.
+- **Última nota:** CI PASS en v3-lean-formalization con T1-T28 en verde, 0 sorryAx y calibracion Langevin/Kalman + Kuramoto OOD validada.
+
+### IDEA-007 — Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) (`verified`)
+- **Dominio:** Fisica / Falsacion Multi-Agente | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T00:46:00Z`
+- **Hipótesis / Meta:** Una matriz paralela en GitHub Actions con contrato estandar (PASS/FALSIFIED/ERROR) permite estresar Phi (Kadanoff), tiempo relacional (Van der Pol rigido y Burgers 1D) y limites en caos (Lorenz 63), y recibir experimentos externos de Antigravity o DeepSeek Harness.
+- **Última nota:** Physics Stress Batch PASS en GitHub Actions (3/3 experimentos de choque: Kadanoff Phi, Van der Pol/Burgers tau, Lorenz 63 caos).
 
 ### IDEA-004 — Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) (`verified`)
 - **Dominio:** PDEs / Fluidos | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T17:55:00Z`
