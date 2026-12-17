@@ -23,8 +23,8 @@ intensiva `ANTIGRAVITY_REPORT_01` (`exp06_ns2d_pseudospectral` y
   `D_KL(p ‖ q) = ∑ p_i log(p_i / q_i)` es siempre no negativo para distribuciones
   positivas de igual masa total.
 - **Teorema T33a (`direct_cascade_amplitude_growth`)**: En turbulencia 2D con
-  cascada directa de enstrofía `Π` y disipación viscosa `2 ν P_high`, cuando
-  `Π > 2 ν P_high` la enstrofía de banda alta crece (`Π - 2 ν P_high > 0`),
+  cascada directa de enstrofía `Pi_flux` y disipación viscosa `2 ν P_high`, cuando
+  `Pi_flux > 2 ν P_high` la enstrofía de banda alta crece (`Pi_flux - 2 ν P_high > 0`),
   descartando la razón bruta de amplitud como proxy universal de persistencia.
 - **Teorema T33b (`spectral_phase_coherence_scale_invariant`)**: La coherencia
   espectral de fase normalizada `ip / (n₀ * n_t)` es estrictamente invariante bajo
@@ -95,9 +95,9 @@ theorem ensemble_kl_nonneg {ι : Type*} (s : Finset ι) (p q : ι → ℝ)
 
 /-! ### Teorema T33a — Crecimiento de amplitud en banda alta por cascada directa -/
 
-theorem direct_cascade_amplitude_growth {Π ν P_high : ℝ}
-    (hcascade : 2 * ν * P_high < Π) :
-    0 < Π - 2 * ν * P_high := by
+theorem direct_cascade_amplitude_growth {Pi_flux ν P_high : ℝ}
+    (hcascade : 2 * ν * P_high < Pi_flux) :
+    0 < Pi_flux - 2 * ν * P_high := by
   linarith
 
 /-! ### Teorema T33b — Invariancia de la coherencia de fase espectral ante amplificación -/
@@ -105,7 +105,7 @@ theorem direct_cascade_amplitude_growth {Π ν P_high : ℝ}
 theorem spectral_phase_coherence_scale_invariant {ip n₀ n_t lam : ℝ}
     (hn0 : 0 < n₀) (hnt : 0 < n_t) (hlam : 0 < lam) :
     (lam * ip) / (n₀ * (lam * n_t)) = ip / (n₀ * n_t) := by
-  field_simp [ne_of_gt hn0, ne_of_gt hnt, ne_of_gt hlam]
+  field_simp [ne_of_gt hn0, ne_of_gt hnt, ne_of_gt hlam]; ring
 
 /-! ### Teorema T33c — Dominancia de coherencia de fase gruesa Φ_k sobre modos finos -/
 
