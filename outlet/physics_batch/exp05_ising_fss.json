@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp05_ising_fss",
+  "title": "Escalamiento de Tamaño Finito (FSS) en Ising 2D con PCP, Fisher y dτ/dT",
+  "ecit_mechanism": "PCP (-(ℛ')²) + Tiempo Relacional (dτ/dT) + Métrica Fisher g_ab",
+  "hypothesis": "Al escalar L ∈ {32, 64, 128} con ≥5 semillas independientes, T̂_c(PCP) converge hacia T_c^Onsager = 2.2691853 con el mismo signo/escala que χ (|T̂_c(L) - T_c| ∝ L^{-1/ν}, ν=1) y el mínimo de dτ/dT se profundiza con L.",
+  "falsification_criterion": "FALSIFIED si T̂_c(PCP) diverge de T_c^Onsager al crecer L, si |T̂_c(PCP,L_max) - T_c| > 0.06, si no converge con el mismo signo/escala que χ (brecha > 0.05), o si min(dτ/dT) no se profundiza.",
+  "status": "PASS",
+  "summary": "Ising 2D FSS L=[32, 64, 128] (5 seeds): T̂c(PCP, L=128)=2.2712 (err=0.0020 < 0.0032), T̂c(χ)=2.2852, ν̂(PCP)=3.0223 vs ν=1; min(dτ/dT): 0.292→0.145.",
+  "metrics": {
+    "mode": "full",
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "python": "3.13.15"
+    },
+    "onsager_Tc": 2.2691853,
+    "onsager_nu": 1.0,
+    "sizes": [
+      32,
+      64,
+      128
+    ],
+    "n_seeds": 5,
+    "n_therm_sw": 80,
+    "n_meas_sw": 160,
+    "thresholds": {
+      "max_abs_err_pcp_Lmax": 0.06,
+      "max_gap_pcp_vs_chi_Lmax": 0.05,
+      "sign_tolerance": 0.03,
+      "require_error_shrink": true,
+      "require_time_rate_deepening": true
+    },
+    "by_L": {
+      "32": {
+        "L": 32,
+        "n_seeds": 5,
+        "elapsed_seconds": 11.288,
+        "Tc_hat_pcp_disc": 2.26875,
+        "Tc_hat_pcp_interp": 2.27242,
+        "Tc_hat_pcp_seed_mean": 2.30945,
+        "Tc_hat_pcp_seed_std": 0.033,
+        "Tc_hat_fisher_disc": 2.365,
+        "Tc_hat_fisher_interp": 2.36493,
+        "Tc_hat_fisher_seed_std": 0.04747,
+        "Tc_hat_chi_disc": 2.32375,
+        "Tc_hat_chi_interp": 2.32527,
+        "Tc_hat_chi_seed_std": 0.02543,
+        "shift_pcp": 0.00324,
+        "shift_chi": 0.05608,
+        "abs_err_pcp": 0.00324,
+        "abs_err_fisher": 0.09574,
+        "abs_err_chi": 0.05608,
+        "min_time_rate": 0.29162,
+        "min_pcp_dissipation": -10.75921
+      },
+      "64": {
+        "L": 64,
+        "n_seeds": 5,
+        "elapsed_seconds": 20.336,
+        "Tc_hat_pcp_disc": 2.2825,
+        "Tc_hat_pcp_interp": 2.28427,
+        "Tc_hat_pcp_seed_mean": 2.27571,
+        "Tc_hat_pcp_seed_std": 0.01549,
+        "Tc_hat_fisher_disc": 2.31,
+        "Tc_hat_fisher_interp": 2.3107,
+        "Tc_hat_fisher_seed_std": 0.01527,
+        "Tc_hat_chi_disc": 2.29625,
+        "Tc_hat_chi_interp": 2.30174,
+        "Tc_hat_chi_seed_std": 0.01308,
+        "shift_pcp": 0.01509,
+        "shift_chi": 0.03255,
+        "abs_err_pcp": 0.01509,
+        "abs_err_fisher": 0.04151,
+        "abs_err_chi": 0.03255,
+        "min_time_rate": 0.24642,
+        "min_pcp_dissipation": -15.46886
+      },
+      "128": {
+        "L": 128,
+        "n_seeds": 5,
+        "elapsed_seconds": 81.327,
+        "Tc_hat_pcp_disc": 2.26875,
+        "Tc_hat_pcp_interp": 2.27123,
+        "Tc_hat_pcp_seed_mean": 2.27413,
+        "Tc_hat_pcp_seed_std": 0.00534,
+        "Tc_hat_fisher_disc": 2.2825,
+        "Tc_hat_fisher_interp": 2.28807,
+        "Tc_hat_fisher_seed_std": 0.0088,
+        "Tc_hat_chi_disc": 2.2825,
+        "Tc_hat_chi_interp": 2.28522,
+        "Tc_hat_chi_seed_std": 0.00287,
+        "shift_pcp": 0.00204,
+        "shift_chi": 0.01603,
+        "abs_err_pcp": 0.00204,
+        "abs_err_fisher": 0.01889,
+        "abs_err_chi": 0.01603,
+        "min_time_rate": 0.14521,
+        "min_pcp_dissipation": -46.42335
+      }
+    },
+    "fss_power_law": {
+      "pcp": {
+        "inv_nu_hat": 0.3309,
+        "nu_hat": 3.0223,
+        "amplitude_A": 0.0184,
+        "r2_loglog": 0.048,
+        "abs_errors": [
+          0.00323,
+          0.01508,
+          0.00204
+        ]
+      },
+      "fisher": {
+        "inv_nu_hat": 1.171,
+        "nu_hat": 0.854,
+        "amplitude_A": 5.4974,
+        "r2_loglog": 0.9997,
+        "abs_errors": [
+          0.09574,
+          0.04151,
+          0.01888
+        ]
+      },
+      "chi": {
+        "inv_nu_hat": 0.9032,
+        "nu_hat": 1.1072,
+        "amplitude_A": 1.3188,
+        "r2_loglog": 0.9943,
+        "abs_errors": [
+          0.05608,
+          0.03255,
+          0.01603
+        ]
+      }
+    },
+    "checks": {
+      "T1_T2_T12_invariants": true,
+      "pcp_converges_to_onsager": true,
+      "pcp_tracks_chi": true,
+      "time_rate_deepens": true
+    },
+    "figure": "outlet/physics_batch/figures/exp05_ising_fss.png"
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "antigravity",
+  "timestamp_utc": "2026-12-17T03:58:26Z",
+  "elapsed_seconds": 115.075,
+  "traceback": ""
+}

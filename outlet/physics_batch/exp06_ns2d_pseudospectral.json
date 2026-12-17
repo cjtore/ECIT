@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp06_ns2d_pseudospectral",
+  "title": "Turbulencia Navier–Stokes 2D Seudoespectral: Tiempo Relacional y Persistencia Φ_k (T22–T25)",
+  "ecit_mechanism": "Tiempo Relacional dτ/dt (T23) + Coarse-Graining Espectral Φ_k",
+  "hypothesis": "En turbulencia 2D en decaimiento (N=128, ν∈{1e-3,5e-4,1e-4}), la tasa relacional dτ/dt derivada de Z(t) escala monotónicamente (ρ_s ≤ -0.90) con la disipación viscosa 2νP(t), y los modos gruesos Φ_k (|k|≤8) conservan coherencia y enstrofía por más tiempo que los modos finos.",
+  "falsification_criterion": "FALSIFIED si ρ_s(dτ/dt, 2νP) > -0.90 en alguna viscosidad, si dτ/dt viola (0,1], o si los modos gruesos Φ_k pierden estabilidad antes que los modos finos.",
+  "status": "FALSIFIED",
+  "summary": "NS2D seudoespectral (N=128, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-1.0000; brecha persistencia Φ_k (C_low - C_high)=0.199..0.203; Z_low retención > Z_high en 2/3 viscosidades.",
+  "metrics": {
+    "mode": "full",
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "python": "3.13.15"
+    },
+    "N": 128,
+    "dt": 0.005,
+    "n_steps": 600,
+    "t_end": 3.0,
+    "k_split": 8.0,
+    "viscosities": [
+      0.001,
+      0.0005,
+      0.0001
+    ],
+    "thresholds": {
+      "max_spearman_dtau_vs_diss": -0.9,
+      "max_energy_drift_rel": 0.01,
+      "require_coarse_more_persistent": true,
+      "min_coarse_fine_corr_gap": 0.15
+    },
+    "by_viscosity": {
+      "1e-03": {
+        "nu": 0.001,
+        "E_initial": 0.5,
+        "E_final": 0.43069,
+        "E_max_rel_increase": 0.0,
+        "Z_initial": 17.4319,
+        "Z_final": 7.1252,
+        "Z_retention": 0.4087,
+        "diss_2nuP_max": 4.8285,
+        "min_dtau_dt": 0.96374,
+        "spearman_dtau_vs_2nuP": -0.99997,
+        "enstrophy_balance_rel_err": 0.00017,
+        "mean_C_low": 0.2951,
+        "mean_C_high": 0.0959,
+        "corr_gap_low_minus_high": 0.1991,
+        "t_half_low": 0.7,
+        "t_half_high": 0.175,
+        "Z_low_retention": 0.4902,
+        "Z_high_retention": 0.3005,
+        "elapsed_seconds": 2.21
+      },
+      "5e-04": {
+        "nu": 0.0005,
+        "E_initial": 0.5,
+        "E_final": 0.46061,
+        "E_max_rel_increase": 0.0,
+        "Z_initial": 17.4319,
+        "Z_final": 8.9722,
+        "Z_retention": 0.5147,
+        "diss_2nuP_max": 3.3214,
+        "min_dtau_dt": 0.98233,
+        "spearman_dtau_vs_2nuP": -1.0,
+        "enstrophy_balance_rel_err": 0.00014,
+        "mean_C_low": 0.2931,
+        "mean_C_high": 0.0936,
+        "corr_gap_low_minus_high": 0.1995,
+        "t_half_low": 0.7,
+        "t_half_high": 0.175,
+        "Z_low_retention": 0.5309,
+        "Z_high_retention": 0.4931,
+        "elapsed_seconds": 2.14
+      },
+      "1e-04": {
+        "nu": 0.0001,
+        "E_initial": 0.5,
+        "E_final": 0.4904,
+        "E_max_rel_increase": 0.0,
+        "Z_initial": 17.4319,
+        "Z_final": 13.9727,
+        "Z_retention": 0.8016,
+        "diss_2nuP_max": 1.5034,
+        "min_dtau_dt": 0.9963,
+        "spearman_dtau_vs_2nuP": -0.99997,
+        "enstrophy_balance_rel_err": 0.00021,
+        "mean_C_low": 0.2922,
+        "mean_C_high": 0.0893,
+        "corr_gap_low_minus_high": 0.203,
+        "t_half_low": 0.675,
+        "t_half_high": 0.175,
+        "Z_low_retention": 0.57,
+        "Z_high_retention": 1.1095,
+        "elapsed_seconds": 2.2
+      }
+    },
+    "checks": {
+      "T23_dtau_in_0_1": true,
+      "energy_non_increasing": true,
+      "monotonic_dtau_vs_2nuP": true,
+      "coarse_Phi_k_more_persistent_than_fine": false
+    },
+    "figure": "outlet/physics_batch/figures/exp06_ns2d_pseudospectral.png"
+  },
+  "failure_mode": "Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-0.99997, -1.0, -0.99997]), coarse_beats_fine=False (gaps=[0.1991, 0.1995, 0.203]).",
+  "seed": 42,
+  "agent_source": "antigravity",
+  "timestamp_utc": "2026-12-17T04:01:24Z",
+  "elapsed_seconds": 8.41,
+  "traceback": ""
+}

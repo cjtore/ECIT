@@ -1,7 +1,7 @@
-# ECIT Physics Stress Batch — `PASS`
+# ECIT Physics Stress Batch — `FALSIFIED_DETECTED`
 
-- **Timestamp (UTC):** `2026-12-17T03:09:33Z`
-- **Total experimentos:** 4 (`PASS=4`, `FALSIFIED=0`, `ERROR=0`)
+- **Timestamp (UTC):** `2026-12-17T04:07:00Z`
+- **Total experimentos:** 8 (`PASS=6`, `FALSIFIED=2`, `ERROR=0`)
 
 | ID | Mecanismo ECIT | Estado | Tiempo | Agente | Resumen |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -9,3 +9,16 @@
 | `exp02_relational_time_stiff` | RelationalTime (dτ/dt = 1/sqrt(1 + ||ẋ||²)) | **`PASS`** | 1.047s | `ecit-ci-batch` | Van der Pol (μ=20, 500 pasos): reloj_estable=False (RMSE=1e+09) vs. tiempo_relacional_estable=True (RMSE=0.3925); Burgers 1D choque en t=0.262s (min dτ/dt=0.03983). |
 | `exp03_lorenz_chaos_stress` | PCP puntual (límite de validez) + Phi (emergencia de medida SRB) | **`PASS`** | 0.232s | `ecit-ci-batch` | Lorenz 63 (λ₁≈0.758): PCP puntual NO aplica en caos (R(t) crece en 63.4% de los pasos, div_max=46.69); pero al elevar de nivel vía Φ (medida SRB), PC(I_macro)=0.9679 (TV=0.0321). |
 | `exp04_context_order_increment` | Incremento Contextual (C_min + parámetro de orden Ω = 1 - S/S_max, T31a) | **`PASS`** | 0.188s | `ecit-ci-batch` | Percolación 2D (L=32, p_c=0.5927): E(0.40)=0.00 → E(0.78)=1.00; Ω salta +0.701 (0.298 → 0.999) con pico dΩ/dp en p̂=0.59. |
+| `exp05_ising_fss` | PCP (-(ℛ')²) + Tiempo Relacional (dτ/dT) + Métrica Fisher g_ab | **`PASS`** | 115.075s | `antigravity` | Ising 2D FSS L=[32, 64, 128] (5 seeds): T̂c(PCP, L=128)=2.2712 (err=0.0020 < 0.0032), T̂c(χ)=2.2852, ν̂(PCP)=3.0223 vs ν=1; min(dτ/dT): 0.292→0.145. |
+| `exp06_ns2d_pseudospectral` | Tiempo Relacional dτ/dt (T23) + Coarse-Graining Espectral Φ_k | **`FALSIFIED`** | 8.41s | `antigravity` | NS2D seudoespectral (N=128, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-1.0000; brecha persistencia Φ_k (C_low - C_high)=0.199..0.203; Z_low retención > Z_high en 2/3 viscosidades. |
+| `exp07_spin_glass_adversarial` | PCP (dℛ/dt ≤ 0) + Proyección Macroscópica Φ (solapamiento q_EA) | **`FALSIFIED`** | 2.07s | `antigravity` | Vidrio EA 2D (L=[32, 48], quench+anneal): PCP puntual ROTO con 35.4% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 37.5% violaciones (rescate parcial/insuficiente); control ferromagnético=17.0%. |
+| `exp08_percolation_3d_ice` | Incremento Contextual (Ω, T31a) + Cadenas ICE / Subsunción 2×2×2 (T29–T30) | **`PASS`** | 0.979s | `antigravity` | Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892). |
+
+## Diagnóstico de Falsaciones y Errores
+
+### `exp06_ns2d_pseudospectral` (`FALSIFIED`)
+- **Modo de fallo:** Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-0.99997, -1.0, -0.99997]), coarse_beats_fine=False (gaps=[0.1991, 0.1995, 0.203]).
+
+### `exp07_spin_glass_adversarial` (`FALSIFIED`)
+- **Modo de fallo:** Ruptura esperada de PCP puntual en régimen vidrioso frustrado (±J): promedio 35.4% pasos con Δℛ_micro>0 por activación térmica sobre barreras metaestables. Proyección Φ(q_EA): violaciones=37.5% (phi_rescues_macro=False).
+

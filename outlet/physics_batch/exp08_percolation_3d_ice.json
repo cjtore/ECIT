@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp08_percolation_3d_ice",
+  "title": "Percolación de Sitios 3D: Parámetro de Orden Ω(p) y Cadenas ICE (k=2,3,4, T29–T31)",
+  "ecit_mechanism": "Incremento Contextual (Ω, T31a) + Cadenas ICE / Subsunción 2×2×2 (T29–T30)",
+  "hypothesis": "En percolación 3D (L=32, p_c≈0.3116), Ω(p)=1-S/S_max salta abruptamente con pico de dΩ/dp en p_c (±0.05) y el coarse-graining 2×2×2 preserva la subsunción de fase en cadenas ICE de longitud k=2,3,4.",
+  "falsification_criterion": "FALSIFIED si Ω sale de [0,1], si |p̂(dΩ/dp) - p_c| > 0.05, si el salto de Ω < 0.45, o si la brecha de subsunción ICE en k=2,3,4 cae por debajo de 0.70 o Ω^(k)(super) < 0.80.",
+  "status": "PASS",
+  "summary": "Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892).",
+  "metrics": {
+    "mode": "full",
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "python": "3.13.15"
+    },
+    "L": 32,
+    "n_trials": 24,
+    "p_c_exact_3d": 0.311608,
+    "p_hat_max_dOmega_dp": 0.34,
+    "pc_localization_abs_err": 0.02839,
+    "omega_jump_020_to_065": 0.8539,
+    "thresholds": {
+      "max_pc_localization_err": 0.05,
+      "min_omega_jump": 0.45,
+      "max_subcritical_E": 0.05,
+      "min_supercritical_E": 0.95,
+      "min_ice_phase_gap_k234": 0.7,
+      "min_ice_omega_super_k234": 0.8
+    },
+    "ice_chains": {
+      "L_base": 32,
+      "p_subcritical": 0.15,
+      "p_supercritical": 0.5,
+      "T29_structural_length_bound": 5.0,
+      "chains": {
+        "k=2": {
+          "k": 2,
+          "coarse_L": 8,
+          "compression_factor_8_pow_k": 64,
+          "subcritical_occ_mean": 0.0311,
+          "supercritical_occ_mean": 0.9236,
+          "phase_occ_gap": 0.8925,
+          "subcritical_perc_prob": 0.0,
+          "supercritical_perc_prob": 1.0,
+          "supercritical_Omega_mean": 1.0
+        },
+        "k=3": {
+          "k": 3,
+          "coarse_L": 4,
+          "compression_factor_8_pow_k": 512,
+          "subcritical_occ_mean": 0.0033,
+          "supercritical_occ_mean": 0.9987,
+          "phase_occ_gap": 0.9954,
+          "subcritical_perc_prob": 0.0,
+          "supercritical_perc_prob": 1.0,
+          "supercritical_Omega_mean": 1.0
+        },
+        "k=4": {
+          "k": 4,
+          "coarse_L": 2,
+          "compression_factor_8_pow_k": 4096,
+          "subcritical_occ_mean": 0.0,
+          "supercritical_occ_mean": 1.0,
+          "phase_occ_gap": 1.0,
+          "subcritical_perc_prob": 0.0,
+          "supercritical_perc_prob": 1.0,
+          "supercritical_Omega_mean": 1.0
+        }
+      }
+    },
+    "checks": {
+      "T31a_omega_in_0_1": true,
+      "C_min_sharp_emergence_3d": true,
+      "omega_tracks_pc_3d": true,
+      "T29_T30_ice_subsumption_k234": true
+    },
+    "curve": [
+      {
+        "p": 0.15,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.0966,
+        "Omega_std": 0.0032,
+        "giant_cluster_frac": 0.0044
+      },
+      {
+        "p": 0.2,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.143,
+        "Omega_std": 0.0043,
+        "giant_cluster_frac": 0.0065
+      },
+      {
+        "p": 0.25,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.2082,
+        "Omega_std": 0.0064,
+        "giant_cluster_frac": 0.0137
+      },
+      {
+        "p": 0.28,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.2675,
+        "Omega_std": 0.0092,
+        "giant_cluster_frac": 0.0279
+      },
+      {
+        "p": 0.3,
+        "E_percolation_prob": 0.0417,
+        "Omega_mean": 0.331,
+        "Omega_std": 0.0141,
+        "giant_cluster_frac": 0.0616
+      },
+      {
+        "p": 0.312,
+        "E_percolation_prob": 0.375,
+        "Omega_mean": 0.3797,
+        "Omega_std": 0.017,
+        "giant_cluster_frac": 0.1129
+      },
+      {
+        "p": 0.325,
+        "E_percolation_prob": 0.625,
+        "Omega_mean": 0.4631,
+        "Omega_std": 0.0343,
+        "giant_cluster_frac": 0.2209
+      },
+      {
+        "p": 0.34,
+        "E_percolation_prob": 0.9583,
+        "Omega_mean": 0.5883,
+        "Omega_std": 0.0379,
+        "giant_cluster_frac": 0.4743
+      },
+      {
+        "p": 0.37,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.7728,
+        "Omega_std": 0.017,
+        "giant_cluster_frac": 0.7515
+      },
+      {
+        "p": 0.41,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.883,
+        "Omega_std": 0.0072,
+        "giant_cluster_frac": 0.8815
+      },
+      {
+        "p": 0.45,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.9369,
+        "Omega_std": 0.0038,
+        "giant_cluster_frac": 0.9385
+      },
+      {
+        "p": 0.55,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.985,
+        "Omega_std": 0.0012,
+        "giant_cluster_frac": 0.986
+      },
+      {
+        "p": 0.65,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.9969,
+        "Omega_std": 0.0007,
+        "giant_cluster_frac": 0.9972
+      }
+    ],
+    "figure": "outlet/physics_batch/figures/exp08_percolation_3d_ice.png"
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "antigravity",
+  "timestamp_utc": "2026-12-17T04:02:50Z",
+  "elapsed_seconds": 0.979,
+  "traceback": ""
+}

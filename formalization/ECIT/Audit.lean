@@ -9,11 +9,11 @@ import ECIT.ForceEnergyField
 import ECIT.NavierStokes
 import ECIT.RCalibration
 import ECIT.ICEChains
+import ECIT.StochasticSpectralBounds
 
 /-!
-# ECIT — Auditoría de Axiomas (T1–T31)
-Confirma en `lake build` que T1–T31 dependen solo de axiomas estándar de Lean 4
-(`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
+# ECIT — Auditoría de Axiomas (T1–T33)
+Confirma en `lake build` que T1–T33 dependen solo de axiomas estándar sin `sorryAx`.
 -/
 
 #print axioms ECIT.relationalTime_strictMono
@@ -53,3 +53,9 @@ Confirma en `lake build` que T1–T31 dependen solo de axiomas estándar de Lean
 #print axioms ECIT.subsumption_chain_preserves_R
 #print axioms ECIT.order_param_bounds
 #print axioms ECIT.order_param_pcp_evolution
+#print axioms ECIT.stochastic_trajectory_pcp_violation
+#print axioms ECIT.ensemble_pcp_monotone_zero_mean_noise
+#print axioms ECIT.ensemble_kl_nonneg
+#print axioms ECIT.direct_cascade_amplitude_growth
+#print axioms ECIT.spectral_phase_coherence_scale_invariant
+#print axioms ECIT.coarse_phase_persistence_dominates_fine

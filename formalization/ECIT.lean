@@ -9,4 +9,5 @@ import ECIT.ForceEnergyField
 import ECIT.NavierStokes
 import ECIT.RCalibration
 import ECIT.ICEChains
+import ECIT.StochasticSpectralBounds
 import ECIT.Audit
