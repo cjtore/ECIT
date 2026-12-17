@@ -2,7 +2,7 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 8 | `in_progress`: 2 | `formalized`: 1 | `verified`: 5
+**Total de ideas:** 10 | `in_progress`: 2 | `queued`: 2 | `formalized`: 1 | `verified`: 5
 
 ## Resumen de Cola
 
@@ -10,6 +10,8 @@
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
+| **IDEA-009** | P1 | `queued` | Fisica Estadistica / Vidrios de Espin | Acotacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs. trayectoria puntual) | [`pcp.md`](../theory/pcp/pcp.md) | [`PCP.lean`](../formalization/ECIT/PCP.lean) |
+| **IDEA-010** | P2 | `queued` | PDEs / Fluidos | Coherencia de fase vs. flujo de enstrofia bajo coarse-graining espectral Phi_k en NS2D | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`NavierStokes.lean`](../formalization/ECIT/NavierStokes.lean) |
 | **IDEA-008** | P1 | `formalized` | Jerarquia ICE / Dinamica Intra-Nivel | Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-006** | P1 | `verified` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
@@ -28,6 +30,16 @@
 - **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`
 - **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
 - **Última nota:** Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API.
+
+### IDEA-009 — Acotacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs. trayectoria puntual) (`queued`)
+- **Dominio:** Fisica Estadistica / Vidrios de Espin | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-17T04:05:00Z`
+- **Hipótesis / Meta:** Tras la falsacion de PCP puntual y q_EA de trayectoria unica en vidrio EA 2D (exp07: 35.4% y 37.5% violaciones), el PCP debe formularse a nivel de ensamble (energia libre F[p_t] o divergencia KL de Fokker-Planck), acotando las excursiones puntuales por relaciones de fluctuacion.
+- **Última nota:** Propuesta generada por Antigravity Sweep 01 a partir de FALSIFIED en exp07_spin_glass_adversarial.
+
+### IDEA-010 — Coherencia de fase vs. flujo de enstrofia bajo coarse-graining espectral Phi_k en NS2D (`queued`)
+- **Dominio:** PDEs / Fluidos | **Prioridad:** P2 | **Autor:** `antigravity` | **Actualizado:** `2026-12-17T04:05:01Z`
+- **Hipótesis / Meta:** En NS2D a baja viscosidad (exp06, nu=1e-4), dtau/dt sigue exactamente 2*nu*P (rho_s=-1.0000) y C_low >> C_high (+0.20), pero la cascada directa eleva Z_high/Z_high(0)=1.11; la persistencia bajo Phi_k debe definirse via coherencia de fase espectral y no via amplitud de banda.
+- **Última nota:** Propuesta generada por Antigravity Sweep 01 a partir de FALSIFIED en exp06_ns2d_pseudospectral.
 
 ### IDEA-008 — Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) (`formalized`)
 - **Dominio:** Jerarquia ICE / Dinamica Intra-Nivel | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T01:38:00Z`

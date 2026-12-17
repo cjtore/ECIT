@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-17T03:09:33Z",
-  "overall_status": "PASS",
-  "total_experiments": 4,
+  "timestamp_utc": "2026-12-17T04:07:00Z",
+  "overall_status": "FALSIFIED_DETECTED",
+  "total_experiments": 8,
   "counts": {
-    "PASS": 4,
-    "FALSIFIED": 0,
+    "PASS": 6,
+    "FALSIFIED": 2,
     "ERROR": 0
   },
   "experiments": [
@@ -42,6 +42,42 @@
       "elapsed_seconds": 0.188,
       "agent_source": "ecit-ci-batch",
       "summary": "Percolación 2D (L=32, p_c=0.5927): E(0.40)=0.00 → E(0.78)=1.00; Ω salta +0.701 (0.298 → 0.999) con pico dΩ/dp en p̂=0.59.",
+      "failure_mode": ""
+    },
+    {
+      "experiment_id": "exp05_ising_fss",
+      "ecit_mechanism": "PCP (-(ℛ')²) + Tiempo Relacional (dτ/dT) + Métrica Fisher g_ab",
+      "status": "PASS",
+      "elapsed_seconds": 115.075,
+      "agent_source": "antigravity",
+      "summary": "Ising 2D FSS L=[32, 64, 128] (5 seeds): T̂c(PCP, L=128)=2.2712 (err=0.0020 < 0.0032), T̂c(χ)=2.2852, ν̂(PCP)=3.0223 vs ν=1; min(dτ/dT): 0.292→0.145.",
+      "failure_mode": ""
+    },
+    {
+      "experiment_id": "exp06_ns2d_pseudospectral",
+      "ecit_mechanism": "Tiempo Relacional dτ/dt (T23) + Coarse-Graining Espectral Φ_k",
+      "status": "FALSIFIED",
+      "elapsed_seconds": 8.41,
+      "agent_source": "antigravity",
+      "summary": "NS2D seudoespectral (N=128, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-1.0000; brecha persistencia Φ_k (C_low - C_high)=0.199..0.203; Z_low retención > Z_high en 2/3 viscosidades.",
+      "failure_mode": "Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-0.99997, -1.0, -0.99997]), coarse_beats_fine=False (gaps=[0.1991, 0.1995, 0.203])."
+    },
+    {
+      "experiment_id": "exp07_spin_glass_adversarial",
+      "ecit_mechanism": "PCP (dℛ/dt ≤ 0) + Proyección Macroscópica Φ (solapamiento q_EA)",
+      "status": "FALSIFIED",
+      "elapsed_seconds": 2.07,
+      "agent_source": "antigravity",
+      "summary": "Vidrio EA 2D (L=[32, 48], quench+anneal): PCP puntual ROTO con 35.4% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 37.5% violaciones (rescate parcial/insuficiente); control ferromagnético=17.0%.",
+      "failure_mode": "Ruptura esperada de PCP puntual en régimen vidrioso frustrado (±J): promedio 35.4% pasos con Δℛ_micro>0 por activación térmica sobre barreras metaestables. Proyección Φ(q_EA): violaciones=37.5% (phi_rescues_macro=False)."
+    },
+    {
+      "experiment_id": "exp08_percolation_3d_ice",
+      "ecit_mechanism": "Incremento Contextual (Ω, T31a) + Cadenas ICE / Subsunción 2×2×2 (T29–T30)",
+      "status": "PASS",
+      "elapsed_seconds": 0.979,
+      "agent_source": "antigravity",
+      "summary": "Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892).",
       "failure_mode": ""
     }
   ]
