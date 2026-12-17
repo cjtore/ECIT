@@ -1,0 +1,28 @@
+name: Resolve PR Conflicts (Sync main -> v3-lean-formalization)
+
+on:
+  push:
+    branches:
+      - v3-lean-formalization
+    paths:
+      - ".github/workflows/sync-main-ours.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-ours:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout v3-lean-formalization
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Merge origin/main with -s ours (preserving verified v3 tree)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge -s ours origin/main --allow-unrelated-histories -m "chore: sync main history into v3-lean-formalization to resolve squash-merge conflicts"
+          git push origin HEAD:v3-lean-formalization
