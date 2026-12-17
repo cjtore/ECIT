@@ -45,3 +45,6 @@ Usar `runner_base.run_standardized_experiment(...)` garantiza automáticamente e
    - Crear `experiments/physics_batch/expNN_<tema>.py` usando `runner_base.py`.
    - Agregar `expNN_<tema>` a la lista `matrix.experiment` en `.github/workflows/physics-stress-batch.yml`.
    - Ejecutar `python3 experiments/physics_batch/aggregate_batch.py` para regenerar `outlet/physics_batch/SUMMARY.md`.
+  
+
+  
