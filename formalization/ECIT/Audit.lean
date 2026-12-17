@@ -6,12 +6,13 @@ import ECIT.TEEA
 import ECIT.PCP
 import ECIT.MRU
 import ECIT.ForceEnergyField
+import ECIT.NavierStokes
+import ECIT.RCalibration
+import ECIT.ICEChains
 
 /-!
-# ECIT — Auditoría de Axiomas (T1–T21)
-
-Imprime los axiomas utilizados por los teoremas T1–T21 durante `lake build`
-para confirmar que solo dependen de los axiomas estándar de Lean 4
+# ECIT — Auditoría de Axiomas (T1–T31)
+Confirma en `lake build` que T1–T31 dependen solo de axiomas estándar de Lean 4
 (`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
 -/
 
@@ -38,3 +39,17 @@ para confirmar que solo dependen de los axiomas estándar de Lean 4
 #print axioms ECIT.cultural_gauge_invariance_preserves_truth
 #print axioms ECIT.holographic_ood_collapse_rules_out_ontological
 #print axioms ECIT.vertical_propagation_singularity
+#print axioms ECIT.blowup_vanishes_validity_window
+#print axioms ECIT.relational_time_slowdown_at_blowup
+#print axioms ECIT.cascade_discharge_nonpos
+#print axioms ECIT.cascade_discharge_strict_neg
+#print axioms ECIT.discrete_cascade_telescoping
+#print axioms ECIT.einstein_fluctuation_dissipation_constraint
+#print axioms ECIT.dimensionless_persistence_scale_invariance
+#print axioms ECIT.ablation_alpha_strict_lt
+#print axioms ECIT.ablation_beta_strict_lt
+#print axioms ECIT.ablation_gamma_strict_lt
+#print axioms ECIT.chain_length_bound
+#print axioms ECIT.subsumption_chain_preserves_R
+#print axioms ECIT.order_param_bounds
+#print axioms ECIT.order_param_pcp_evolution

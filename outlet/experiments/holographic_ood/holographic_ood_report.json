@@ -1,0 +1,28 @@
+{
+  "backend": "ollama:qwen2.5:1.5b",
+  "n_items": 30,
+  "auroc_ontological_vs_rest": 0.5525,
+  "auroc_fragile_myth_by_ood_tension": 0.37,
+  "accuracy_3way": 0.3333,
+  "macro_f1_3way": 0.3073,
+  "by_category_means": {
+    "ontological_law": {
+      "gauge_invariance_T19": 0.79,
+      "ood_tension_T20": 0.8,
+      "vertical_resonance_T21": 0.2,
+      "ontological_score": 0.3967
+    },
+    "cultural_convention": {
+      "gauge_invariance_T19": 0.0,
+      "ood_tension_T20": 0.4,
+      "vertical_resonance_T21": 0.0,
+      "ontological_score": 0.2
+    },
+    "fragile_myth": {
+      "gauge_invariance_T19": 0.525,
+      "ood_tension_T20": 0.35,
+      "vertical_resonance_T21": 0.1,
+      "ontological_score": 0.425
+    }
+  }
+}

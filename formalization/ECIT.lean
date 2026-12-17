@@ -6,4 +6,7 @@ import ECIT.TEEA
 import ECIT.PCP
 import ECIT.MRU
 import ECIT.ForceEnergyField
+import ECIT.NavierStokes
+import ECIT.RCalibration
+import ECIT.ICEChains
 import ECIT.Audit

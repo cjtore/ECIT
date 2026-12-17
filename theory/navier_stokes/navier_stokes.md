@@ -4,6 +4,7 @@ author: "César Jacinto Briatore"
 date: "2026-06"
 language: "es"
 license: "CC BY 4.0"
+version: "2.0"
 source_tex: "ECIT___Sobre_Navier_Stokes/main.tex"
 ---
 
@@ -17,7 +18,7 @@ El problema del milenio sobre las ecuaciones de Navier-Stokes exige demostrar si
 
 ## Introducción y Perspectiva Epistemológica
 
-La mecánica de fluidos tradicional aborda el problema de Navier-Stokes asumiendo que el espacio y el tiempo son escenarios pasivos y preexistentes sobre los cuales se desenvuelven las propiedades físicas. Bajo este enfoque reduccionista, una pérdida de suavidad matemática implica una catástrofe del modelo\footnote{El lector debe tener en cuenta que esta resolución no proporciona una función \(\mathbf{u}(\mathbf{x}, t)\) explícita que evite el blow-up en el sentido de Leray-Hopf. Nuestro argumento es meta-matemático: demostramos que la exigencia de suavidad global se deriva de un postulado tácito (el tiempo newtoniano independiente).}.
+La mecánica de fluidos tradicional aborda el problema de Navier-Stokes asumiendo que el espacio y el tiempo son escenarios pasivos y preexistentes sobre los cuales se desenvuelven las propiedades físicas. Bajo este enfoque reduccionista, una pérdida de suavidad matemática implica una catástrofe del modelo *(nota: esta reformulación no construye una solución $\mathbf{u}(\mathbf{x}, t)$ en el sentido clásico de Leray–Hopf; propone un argumento meta-matemático sobre el rol del tiempo absoluto independiente)*.
 
 La Teoría de Invariancia Contextual Emergente (ECIT) descarta la existencia de un tiempo absoluto continuo y descentraliza los parámetros independientes clásicos. En su lugar, unifica las leyes de la naturaleza a través de la codependencia dinámica de una tríada fundamental: Invariancia (\(I\)), Contexto (\(C\)) y Emergencia (\(E\)). La veracidad y persistencia de un estado físico (como el flujo laminar y suave) no son propiedades absolutas, sino medidas de su resiliencia relacional frente a las presiones de su entorno regulador.
 
@@ -73,7 +74,7 @@ $$
 
 Donde el primer término cuantifica la rigidez o sensibilidad de la invariancia ante fluctuaciones del contexto, el segundo mide la incertidumbre condicional del entorno, y el tercero evalúa la no-reducibilidad de la emergencia observada.
 
-El flujo continuo y suave permanece válido únicamente mientras el fluido logra minimizar eficientemente este funcional de costo \(\mathcal{R}(t)\) frente a las presiones del entorno. Sin embargo, debido a la acción acumulativa de la advección, cuando \(|\nabla_C I| \to \infty\), el intervalo de validez temporal del estado continuo tiende a cero (\(\Delta t_C \to 0\)). Esto detona la desaparición de la variable independiente. El tiempo continuo local del régimen laminar colapsa, provocando que el funcional de persistencia experimente una divergencia singular:
+El flujo continuo y suave permanece válido únicamente mientras el fluido logra minimizar eficientemente este funcional de costo \(\mathcal{R}(t)\) frente a las presiones del entorno. Sin embargo, debido a la acción acumulativa de la advección, cuando $|\nabla_C I| \to \infty$, el intervalo de validez temporal del estado continuo tiende a cero ($\Delta t_C \to 0$), formalizado en el **Teorema T22** ([`blowup_vanishes_validity_window`](../../formalization/ECIT/NavierStokes.lean#L33)). Esto detona la desaparición de la variable independiente. El tiempo continuo local del régimen laminar colapsa, provocando que el funcional de persistencia experimente una divergencia singular:
 
 $$
 \lim_{t \to t_c} \mathcal{R}(t) = \infty
@@ -134,7 +135,7 @@ $$
 \tau(t) = \int_{0}^{t} \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
 $$
 
-Cuando el sistema experimenta fuerzas extremas o aceleraciones advectivas severas, el término \(\|\nabla_I E\|\) se dispara, provocando una dilatación relacional en la cual el flujo del tiempo intrínseco \(\tau\) se ralentiza drásticamente en comparación con el tiempo cronológico del observador.
+Cuando el sistema experimenta fuerzas extremas o aceleraciones advectivas severas, el término \(\|\nabla_I E\|\) se dispara, provocando una dilatación relacional en la cual el flujo del tiempo intrínseco $\tau$ se ralentiza hacia cero manteniendo positividad estricta $0 < d\tau/dt \le 1$ (formalizado en el **Teorema T23**, [`relational_time_slowdown_at_blowup`](../../formalization/ECIT/NavierStokes.lean#L50)).
 
 A nivel macroscópico, la red de tiempos efectivos del universo se acopla jerárquicamente mediante el producto tensorial de los estados de persistencia:
 
@@ -177,7 +178,7 @@ Para validar la resolución ECIT del problema de Navier-Stokes, diseñamos el si
 
 ### C.3. Resultados Numéricos
 
-Los siguientes valores son el resultado de una simulación Monte Carlo con los parámetros descritos. Las unidades son adimensionales.
+> **Nota de estatus epistémico (v2.0):** Los valores siguientes corresponden a una **parametrización ilustrativa** (con aritmética verificada de la fórmula de $I_{\text{ICE}}$); no constituyen una simulación DNS de Navier–Stokes 3D. Las unidades son adimensionales.
 
 | **Nivel** | **det**\((\Sigma_I)\) | **det**\((\Sigma_C)\) | **det**\((\Sigma_E)\) | **det**\((\Sigma_I+\Sigma_C+\Sigma_E)\) |
 | — | — | — | — | — |
@@ -233,7 +234,7 @@ En este anexo se desarrolla el papel del Principio Dinámico (minimización del 
 
 ### D.1. El Principio Dinámico como Motor de la Cascada
 
-El Principio Dinámico de la ECIT postula que todo sistema ICE evoluciona para minimizar el funcional \(\mathcal{R}(t)\) (Ec. `eq:R`). Este principio no actúa como una fuerza externa que se aplica por etapas, sino como un *termostato de la complejidad* que opera en todas las escalas simultáneamente. Su acción en la cascada se desglosa así:
+El Principio Dinámico de la ECIT postula que todo sistema ICE evoluciona para minimizar el funcional \(\mathcal{R}(t)\) (Sección *El Colapso del Funcional de Persistencia*). Este principio no actúa como una fuerza externa que se aplica por etapas, sino como un *termostato de la complejidad* que opera en todas las escalas simultáneamente. Su acción en la cascada se desglosa así:
 
 1. **Nivel \(n\) (flujo laminar):** El sistema minimiza \(\mathcal{R}(t)\) manteniendo bajo el gradiente contextual \(\|\delta I / \delta C\|\). La advección (\(\mathbf{u} \cdot \nabla \mathbf{u}\)) inyecta energía en los modos de corte, aumentando progresivamente la *rigidez contextual*. El funcional \(\mathcal{R}(t)\) crece lentamente (tensión acumulada).
 2. **Umbral crítico (\(\mathcal{R}(t) > R_c\)):** Cuando la disipación viscosa (\(\mu \nabla^2 \mathbf{u}\)) ya no puede compensar la inyección advectiva, el gradiente \(\nabla_C I\) diverge. El término de deriva determinista de la Ecuación Maestra (Ec. 47) intenta guiar el sistema hacia un mínimo local, pero **no existe un mínimo suave** en esa vecindad. El paisaje de \(R\) se vuelve convexo y sin fondo.
@@ -258,8 +259,8 @@ $$
 \frac{\partial \mathcal{R}(s, t)}{\partial t}
 =
 \underbrace{\nu(s) \frac{\partial^2 \mathcal{R}}{\partial s^2}}_{\text{Difusión viscosa entre escalas}}
--
-\underbrace{\eta(s) \left\| \frac{\delta I}{\delta C} \right\|^2(s, t)}_{\text{Fuente de tensión (inyección advectiva)}}
++
+\underbrace{\eta(s) \left\| \frac{\delta I}{\delta C} \right\|^2(s, t)}_{\text{Fuente positiva de tensión (inyección advectiva)}}
 +
 \underbrace{\lambda(s) \left[ R_c - \mathcal{R}(s, t) \right] \Theta\left(\mathcal{R}(s, t) - R_c\right)}_{\text{Término de descarga violenta (activación de } \Psi \text{)}}
 $$
@@ -269,9 +270,9 @@ donde:
 - \(\nu(s)\) es una viscosidad efectiva a la escala \(s\) (representa la transferencia de energía por difusión entre escalas).
 - \(\eta(s)\) es la tasa de inyección de energía por advección en esa escala, que se obtiene del gradiente de velocidad a esa escala.
 - \(\Theta\) es la función escalón de Heaviside (\(\Theta(x)=1\) si \(x>0\), \(0\) en otro caso), que activa el término de descarga solo cuando la tensión supera el umbral crítico \(R_c\).
-- \(\lambda(s)\) es la velocidad con la que el operador \(\Psi\) extrae energía de la escala \(s\) para crear la escala \(s+1\). Este parámetro puede calibrarse empíricamente o derivarse de la geometría del flujo.
+- \(\lambda(s)\) es la velocidad con la que el operador \(\Psi\) extrae energía de la escala \(s\) para crear la escala \(s+1\). Este parámetro puede calibrarse empíricamente o derivarse de la geometría del flujo. *(Corrección v2.0: el término advectivo lleva signo $+$ como fuente de tensión, mientras que el término de descarga $\lambda(s)[R_c - \mathcal{R}]\Theta(\mathcal{R} - R_c)$ es siempre $\le 0$ y estrictamente negativo cuando $\mathcal{R} > R_c$, formalizado en **T24**: [`cascade_discharge_nonpos`](../../formalization/ECIT/NavierStokes.lean#L68) y [`cascade_discharge_strict_neg`](../../formalization/ECIT/NavierStokes.lean#L76).)*
 
-La ecuación (eq:cascade) captura la esencia de la cascada: la tensión \(\mathcal{R}\) se difunde lentamente hacia escalas menores (término viscoso), se inyecta por la advección (término fuente), y es *extraída violentamente* cuando supera el umbral (término de descarga), generando un nuevo nivel jerárquico. La solución de esta PDE proporciona la evolución temporal de la distribución de tensión en todas las escalas, sin necesidad de rastrear vórtices individuales.
+La PDE de transporte de escala anterior captura la esencia de la cascada: la tensión \(\mathcal{R}\) se difunde lentamente hacia escalas menores (término viscoso), se inyecta por la advección (término fuente), y es *extraída violentamente* cuando supera el umbral (término de descarga), generando un nuevo nivel jerárquico. La solución de esta PDE proporciona la evolución temporal de la distribución de tensión en todas las escalas, sin necesidad de rastrear vórtices individuales.
 
 ### D.3. Versión Discreta Simplificada
 
@@ -287,18 +288,47 @@ donde:
 - \(\Delta_k = \ln(L_{k+1}/L_k)\) es el salto logarítmico entre niveles consecutivos.
 - \(\epsilon_{\text{total}}\) es la tasa de disipación total (constante), que corresponde a la energía inyectada por el soplo inicial.
 
-Esta ecuación expresa que la suma de las caídas de \(R\) a través de todos los niveles \(n, n+1, \dots, N\) (hasta la escala de disipación) es igual a la energía total inyectada. No requiere conocer el número de vórtices en cada etapa; solo necesita que la cadena de transiciones exista y que la energía se conserve en el promedio.
+Cuando el salto logarítmico es uniforme ($\Delta_k = \Delta > 0$), la suma telescópica $\sum_{k=0}^{N-1} (\mathcal{R}_k - \mathcal{R}_{k+1})/\Delta = (\mathcal{R}_0 - \mathcal{R}_N)/\Delta$ depende únicamente de la escala de inyección y de la escala de disipación, con independencia del número de vórtices intermedios (formalizado en el **Teorema T25**, [`discrete_cascade_telescoping`](../../formalization/ECIT/NavierStokes.lean#L87)). No requiere conocer el número de vórtices en cada etapa; solo necesita que la cadena de transiciones exista y que la energía se conserve en el promedio.
 
 ### D.4. Interpretación Práctica
 
 Para el ejemplo del humo:
 
 - Inicializamos \(\mathcal{R}(s=0, t=0)\) con un valor pico (el soplo compacto).
-- La PDE (Ec. `eq:cascade`) se resuelve numéricamente con condiciones de frontera apropiadas (flujo nulo en la escala de disipación y en la escala máxima).
+- La PDE de transporte de escala (Anexo D.2) se resuelve numéricamente con condiciones de frontera apropiadas (flujo nulo en la escala de disipación y en la escala máxima).
 - Los picos de \(\mathcal{R}(s, t)\) que superan \(R_c\) indican los instantes y escalas donde se forman torbellinos. La solución nos dirá cuándo y en qué escala aparecerá el primer vórtice, el segundo, etc., sin necesidad de simular las ecuaciones de Navier-Stokes completas.
 - Cuando \(\mathcal{R}(s, t) < R_c\) en todas las escalas, el humo se considera completamente disperso.
 
 Esta formulación convierte la cascada turbulenta en un problema de transporte de tensión a través de escalas, reduciendo drásticamente la complejidad computacional y proporcionando una descripción física coherente con el Principio Dinámico de la ECIT.
+
+## Anexo E: Ejemplo Cuantitativo de Blow-Up Regularizado y Mapa de Estatus Epistémico (v2.0)
+
+### E.1. Régimen de Blow-Up Advectivo bajo Tiempo Relacional
+Considérese un perfil de estiramiento de vórtices (*vortex stretching*) con divergencia en tiempo finito $t \to t_c^-$ modelado por un gradiente efectivo:
+
+$$
+g(t) = \frac{g_0}{t_c - t}, \qquad g_0 > 0, \quad t < t_c.
+$$
+
+1. **Colapso de la ventana laminar (T22):** $\Delta t_C(t) = |g(t)|^-1 = \frac{t_c - t}{g_0} \to 0$ cuando $t \to t_c^-$.
+2. **Dilatación relacional sin singularidad de signo (T23):**
+   $$
+   \frac{d\tau}{dt} = \frac{1}{\sqrt{1 + g(t)^2}} = \frac{t_c - t}{\sqrt{(t_c - t)^2 + g_0^2}} \xrightarrow{t \to t_c^-} 0^+.
+   $$
+   Por ejemplo, con $g_0 = 1$ y $t_c - t = 10^{-3}$, la tasa del reloj relacional cae a $d\tau/dt \approx 10^{-3}$ mientras conserva positividad estricta ($0 < d\tau/dt \le 1$). Esto explica por qué una singularidad en tiempo finito de Navier–Stokes 3D (colapso de la aproximación de medio continuo) aparece en ECIT como congelamiento del reloj laminar $\tau$ y activación obligatoria de la descarga $\Psi$ (T24) hacia el nivel $\text{ICE}(n+1)$.
+
+### E.2. Mapa de Estatus Epistémico y Trazabilidad en Lean 4
+
+| Afirmación / Propiedad | Estatus epistémico | Verificación formal en Lean 4 |
+| :--- | :--- | :--- |
+| Monotonía y acotación del reloj relacional $0 < d\tau/dt \le 1$ (T1–T2) | **Demostrado en Lean 4** | [`relationalTime_strictMono`](../../formalization/ECIT/RelationalTime.lean#L80), [`relationalTime_bounds`](../../formalization/ECIT/RelationalTime.lean#L99) |
+| Disipación de Lyapunov PCP $\dot{\mathcal{R}} = -(\mathcal{R}')^2 \le 0$ (T12–T13) | **Demostrado en Lean 4** | [`pcp_dissipation_rate`](../../formalization/ECIT/PCP.lean#L35), [`pcp_lyapunov_antitone`](../../formalization/ECIT/PCP.lean#L53) |
+| Colapso de la ventana laminar $\Delta t_C \to 0$ ante blow-up (T22) | **Demostrado en Lean 4** | [`blowup_vanishes_validity_window`](../../formalization/ECIT/NavierStokes.lean#L33) |
+| Dilatación relacional $d\tau/dt \to 0^+$ ante blow-up (T23) | **Demostrado en Lean 4** | [`relational_time_slowdown_at_blowup`](../../formalization/ECIT/NavierStokes.lean#L50) |
+| Disipatividad estricta del término de descarga $\Psi$ cuando $\mathcal{R} > R_c$ (T24) | **Demostrado en Lean 4** | [`cascade_discharge_nonpos`](../../formalization/ECIT/NavierStokes.lean#L68), [`cascade_discharge_strict_neg`](../../formalization/ECIT/NavierStokes.lean#L76) |
+| Balance telescópico discreto de la cascada de escalas (T25) | **Demostrado en Lean 4** | [`discrete_cascade_telescoping`](../../formalization/ECIT/NavierStokes.lean#L87) |
+| Existencia/regularidad clásica de Leray–Hopf en $\mathbb{R}^3$ | **Fuera de alcance** | No constituye una prueba analítica del problema del Instituto Clay |
+| Calibración de la PDE de transporte de escala (Anexo D.2) en fluidos 3D | **Hipótesis física / numérica** | Pendiente contraste contra simulaciones DNS |
 
 ## Referencias
 

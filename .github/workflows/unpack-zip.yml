@@ -117,6 +117,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          grep -qxF 'formalization/.lake/' .gitignore 2>/dev/null || echo 'formalization/.lake/' >> .gitignore
+          git rm -r --cached --ignore-unmatch formalization/.lake >/dev/null 2>&1 || true
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to commit."
@@ -124,6 +126,7 @@ jobs:
           fi
           STATUS=$(python3 -c "import json; print(json.load(open('outlet/latest.json'))['status'])")
           git commit -m "chore(outlet): ${STATUS} — ${{ steps.unpack.outputs.source_zip }}"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"
 
       - name: Fail workflow badge if verification failed (after outlet is pushed)

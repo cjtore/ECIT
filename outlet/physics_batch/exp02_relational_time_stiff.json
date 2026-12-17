@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp02_relational_time_stiff",
+  "title": "Tiempo Relacional dτ/dt en Van der Pol Rígido (μ=20) y Choques Burgers 1D",
+  "ecit_mechanism": "RelationalTime (dτ/dt = 1/sqrt(1 + ||ẋ||²))",
+  "hypothesis": "Integrar con paso uniforme en tiempo relacional τ regulariza dinámicas rígidas (Van der Pol μ=20) superando ampliamente al paso uniforme en tiempo reloj t con igual presupuesto de pasos, y su mínimo localiza choques en Burgers 1D.",
+  "falsification_criterion": "FALSIFIED si el integrador en τ diverge o no mejora al menos 5× el RMSE respecto del tiempo reloj en 500 pasos, o si no localiza el choque en Burgers 1D.",
+  "status": "PASS",
+  "summary": "Van der Pol (μ=20, 500 pasos): reloj_estable=False (RMSE=1e+09) vs. tiempo_relacional_estable=True (RMSE=0.3925); Burgers 1D choque en t=0.262s (min dτ/dt=0.03983).",
+  "metrics": {
+    "vdp_mu": 20.0,
+    "vdp_step_budget": 500,
+    "vdp_clock_stable": false,
+    "vdp_clock_rmse_x": "DIVERGED",
+    "vdp_relational_stable": true,
+    "vdp_relational_rmse_x": 0.392548,
+    "burgers_1d": {
+      "t_shock_max_grad": 0.262,
+      "t_min_relational_rate": 0.262,
+      "time_alignment_error": 0.0,
+      "max_gradient_at_shock": 25.085,
+      "min_time_rate_at_shock": 0.03983,
+      "initial_time_rate": 0.15724
+    },
+    "checks": {
+      "vdp_relational_outperforms_clock": true,
+      "burgers_shock_aligned": true
+    }
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-17T03:09:12Z",
+  "elapsed_seconds": 1.047,
+  "traceback": ""
+}

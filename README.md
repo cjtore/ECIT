@@ -2,25 +2,29 @@
 
 [![Lean 4 CI](https://github.com/cjtore/ECIT/actions/workflows/lean.yml/badge.svg)](https://github.com/cjtore/ECIT/actions/workflows/lean.yml)
 [![Python Experiments CI](https://github.com/cjtore/ECIT/actions/workflows/python-ci.yml/badge.svg)](https://github.com/cjtore/ECIT/actions/workflows/python-ci.yml)
+[![Physics Stress Batch](https://github.com/cjtore/ECIT/actions/workflows/physics-stress-batch.yml/badge.svg)](https://github.com/cjtore/ECIT/actions/workflows/physics-stress-batch.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15015350.svg)](https://doi.org/10.5281/zenodo.15015350)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE.md)
 
 **Autor:** César Jacinto Briatore  
 **Licencia:** Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-La **Teoría de Invariancia Contextual Emergente (ECIT)** propone un marco unificado basado en la tríada recursiva **Invariancia–Contexto–Emergencia (ICE)** y el funcional de persistencia contextual $\mathcal{R}(t)$ para analizar sistemas físicos, dinámicos y epistémicos.
+La **Teoría de Invariancia Contextual Emergente (ECIT)** propone un marco unificado basado en la tríada recursiva **Invariancia–Contexto–Emergencia (ICE)** y el funcional de costo relacional / persistencia contextual $\mathcal{R}(t)$ para analizar sistemas físicos, dinámicos y epistémicos.
 
-En su **versión 3**, el repositorio combina:
-1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 21 teoremas (**T1–T21**) compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L18).
-2. **Corpus teórico unificado en Markdown:** 9 documentos homogeneizados, incluyendo versiones enriquecidas v2.0 con derivaciones explícitas, ejemplos cuantitativos, tablas de estatus epistémico e hipervínculos verificados a Lean 4.
-3. **Experimentos empíricos reproducibles en Python:** Verificación epistémica de LLMs (**TEEA v2** sobre TruthfulQA, HaluEval y afirmaciones subdeterminadas) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`).
-4. **Pipeline de investigación automatizado (`incoming/` → CI → `outlet/`):** Procesamiento automático de paquetes `.zip`, compilación de Lean 4, validación estricta de enlaces `.md` → `.lean`, cola de investigación append-only y reportes estructurados en `outlet/latest.json` y `outlet/latest.md`.
+En su **versión 3**, el repositorio funciona como un **entorno abierto de verificación y falsación científica** que integra:
+1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 31 teoremas (**T1–T31**) en 10 capas, compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L19).
+2. **Corpus teórico unificado en Markdown:** 9 documentos homogeneizados —incluyendo ediciones enriquecidas v2.0 de *Fuerza–Energía–Campo*, *TEEA* (Destilación Ontológica) y *Navier–Stokes*— con hipervínculos `.md` → `.lean` validados automáticamente.
+3. **Validación numérica y batería física de falsación por lotes:** Simulación Ising 2D (`IDEA-005`), calibración exacta sin parámetros libres de $(\alpha, \beta, \gamma)$ en Langevin/Onsager–Machlup y Kalman–Bucy más ablación OOD en Kuramoto (`IDEA-006`), y lote paralelo multi-agente (`IDEA-007`) estresando $\Phi$ (Kadanoff), tiempo relacional $\tau$ (Van der Pol rígido / Burgers 1D) y límites en caos determinista (Lorenz 63).
+4. **Experimentos epistémicos en LLMs:** **TEEA v2** (`IDEA-001`) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`), ejecutables directamente desde GitHub Actions.
+5. **Pipeline automatizado y contrato multi-agente (`incoming/` → CI → `outlet/`):** Procesamiento automático de paquetes `.zip`, cola de investigación *append-only* y reportes estructurados en `outlet/latest.md` y `outlet/physics_batch/SUMMARY.md`, listo para recibir experimentos de múltiples frameworks (GitHub Actions, Antigravity, DeepSeek Harness, etc.).
 
 ## Navegación Rápida
 
-- **Índice Maestro de Teoremas Lean 4 (T1–T21):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
-- **Especificación Formal del Núcleo ECIT:** [`SPEC_FORMAL.md`](SPEC_FORMAL.md)
-- **Metodología de Investigación y Contrato `incoming/` → `outlet/`:** [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
+- **Índice Maestro de Teoremas Lean 4 (T1–T31):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
+- **Especificación Formal del Núcleo ECIT:** [`SPEC_FORMAL.md`](SPEC_FORMAL.md) (anexo `IDEA-008`: [`docs/SPEC_EXTENSION_IDEA008.md`](docs/SPEC_EXTENSION_IDEA008.md))
+- **Tablero de la Batería Física de Falsación:** [`outlet/physics_batch/SUMMARY.md`](outlet/physics_batch/SUMMARY.md)
+- **Contrato Estándar Multi-Agente (`PASS` / `FALSIFIED` / `ERROR`):** [`experiments/physics_batch/CONTRACT.md`](experiments/physics_batch/CONTRACT.md)
+- **Metodología de Investigación (`incoming/` → `outlet/`):** [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 - **Cola de Investigación (Append-Only):** [`research/IDEAS_QUEUE.md`](research/IDEAS_QUEUE.md) (fuente: [`research/ideas_queue.jsonl`](research/ideas_queue.jsonl))
 - **Último Reporte Automático de Verificación:** [`outlet/latest.md`](outlet/latest.md)
 
@@ -28,40 +32,47 @@ En su **versión 3**, el repositorio combina:
 
 ```text
 ECIT/
-├── formalization/              # Formalización Lean 4 + Mathlib (T1–T21, Audit.lean)
+├── formalization/              # Formalización Lean 4 + Mathlib (T1–T31, 10 capas, Audit.lean)
 ├── theory/                     # Desarrollos teóricos en Markdown
-│   ├── fuerza_energia_campo/   # Fuerza–Energía–Campo v2.0 (enlazado a T6, T12–T13, T16–T18)
-│   ├── teea/                   # TEEA v2.0 y Destilación Ontológica (enlazado a T7–T11, T19–T21)
-│   └── navier_stokes/          # Reformulación ontológica de Navier–Stokes
+│   ├── fuerza_energia_campo/   # Fuerza–Energía–Campo v2.0 (T6, T12–T13, T16–T18)
+│   ├── teea/                   # TEEA v2.0 y Destilación Ontológica (T7–T11, T19–T21)
+│   ├── navier_stokes/          # Navier–Stokes v2.0 (T22–T25)
+│   ├── incremento_contextual/  # Incremento Contextual v1.0 (T31, sin Θ primitivo)
+│   └── cadenas_ice/            # Cadenas ICE v1.0 (T29–T30, finitud y subsunción)
 ├── paper/                      # Artículos fundacionales (ES / EN)
 ├── examples/                   # Casos aplicados (Arquímedes, simbiosis flor–colibrí)
-├── experiments/                # Prototipos empíricos en Python
-│   ├── teea_prototype/         # TEEA v2: benchmark no circular (TruthfulQA, HaluEval, CV 5-fold)
-│   └── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
+├── experiments/                # Prototipos empíricos y numéricos reproducibles
+│   ├── teea_prototype/         # IDEA-001: TEEA v2 (TruthfulQA, HaluEval, CV 5-fold)
+│   ├── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
+│   ├── ising_pcp/              # IDEA-005: Ising 2D con PC(I), disipación PCP y métrica g_ab
+│   ├── r_calibration/          # IDEA-006: Calibración exacta (Langevin/Kalman) y ablación OOD de ℛ(t)
+│   └── physics_batch/          # IDEA-007: Lote físico multi-agente (Kadanoff Φ, Van der Pol τ, Lorenz 63)
 ├── tests/                      # Suite automática de tests Python (pytest / unittest)
 ├── docs/                       # Metodología, índice de teoremas y FAQ
 ├── research/                   # Cola append-only de hipótesis e ideas (ideas_queue.jsonl)
 ├── scripts/                    # Verificador de hipervínculos, render de cola y reporte outlet
 ├── incoming/                   # Buzón de entrada para paquetes .zip automatizados
-└── outlet/                     # Reportes automáticos (latest.json, latest.md, experiments/)
+└── outlet/                     # Reportes automáticos (latest.md, experiments/, physics_batch/)
 ```
 
-## Verificación Local Rápida
+## Verificación Local y Ejecución en GitHub Actions
 
-### Lean 4 (T1–T21)
+### Lean 4 (T1–T31)
 ```bash
 cd formalization
 lake exe cache get
 lake build
 ```
 
-### Tests Python y Experimentos
+### Tests Python y Batería Física
 ```bash
 pip install -r requirements.txt
 pytest -v tests/test_experiments.py
 ```
 
-Para ejecutar experimentos reales con LLMs desde GitHub Actions sin configuración local, ir a **Actions → Run Real Python Experiments (Outlet) → Run workflow** (soporta `ollama_cpu`, `gemini` y `openai`, guardando los reportes y gráficos automáticamente en `outlet/experiments/`).
+Desde la pestaña **Actions** en GitHub podés disparar manualmente:
+- **Physics Stress Batch (Multi-Agent Outlet):** ejecuta la matriz paralela de experimentos físicos y publica `outlet/physics_batch/SUMMARY.md`.
+- **Run Real Python Experiments (Outlet):** ejecuta `IDEA-001` y `IDEA-003` con modelos reales (`ollama_cpu`, `gemini` u `openai`) y guarda resultados en `outlet/experiments/`.
 
 ## Cómo Citar
 

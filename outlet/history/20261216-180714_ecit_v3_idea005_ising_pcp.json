@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-16T18:07:14Z",
+  "status": "PASS",
+  "source_zip": "ecit_v3_idea005_ising_pcp.zip",
+  "commit_sha": "61c4ba82a2ed621176d1b5e1bcc067ea62d8eaf0",
+  "github_run_id": "49867355206",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49867355206",
+  "checks": {
+    "lean_build_ok": true,
+    "lean_exit_code": 0,
+    "theorem_links_ok": true,
+    "ideas_queue_ok": true
+  },
+  "lean": {
+    "audited_count": 28,
+    "audited_theorems": [
+      {
+        "theorem": "ECIT.relationalTime_strictMono",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relationalTime_bounds",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.invariant_subgroup_preserves_context",
+        "axioms": "depends on axioms: [propext, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.exists_noncommutative_ice",
+        "axioms": "does not depend on any axioms"
+      },
+      {
+        "theorem": "ECIT.exists_min_context",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.force_eq_neg_deriv_R",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.persistence_nonneg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.persistence_mono_time",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.truth_singularity_disjoint",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.trans_substrate_truth_invariance",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.holographic_bound_strengthening",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.pcp_dissipation_rate",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.pcp_lyapunov_antitone",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.embedLevel_injective",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.mru_universal_property",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_energy_rate",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_energy_monotone",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_velocity_hasDerivAt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_accel_formula",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.hessian_metric_pos_def_2d",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.cultural_gauge_invariance_preserves_truth",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.holographic_ood_collapse_rules_out_ontological",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.vertical_propagation_singularity",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.blowup_vanishes_validity_window",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.relational_time_slowdown_at_blowup",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.cascade_discharge_nonpos",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.cascade_discharge_strict_neg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.discrete_cascade_telescoping",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ],
+    "has_sorry_ax": false,
+    "error_count": 0,
+    "errors": []
+  },
+  "theorem_links": {
+    "ok": true,
+    "total_md_scanned": 20,
+    "total_lean_links_valid": 108,
+    "broken_links_count": 0,
+    "warnings_count": 0,
+    "broken_links": [],
+    "warnings": []
+  },
+  "next_action_hint": "All checks passed. Ready for next queued idea in research/ideas_queue.jsonl."
+}

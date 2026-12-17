@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp03_lorenz_chaos_stress",
+  "title": "Test de Ruptura en Caos Determinista (Lorenz 63): Límite de PCP Puntual vs. Φ Estadístico",
+  "ecit_mechanism": "PCP puntual (límite de validez) + Phi (emergencia de medida SRB)",
+  "hypothesis": "En caos determinista (λ₁ > 0), la monotonía puntual de PCP (T13) se rompe explícitamente, pero elevar el nivel de descripción vía Φ hacia la medida estadística del atractor recupera un invariante persistente PC(I_SRB) > 0.85.",
+  "falsification_criterion": "FALSIFIED si la medida estadística del atractor tampoco persiste (PC_SRB <= 0.85) o si el régimen no exhibe caos real (λ₁ <= 0.5).",
+  "status": "PASS",
+  "summary": "Lorenz 63 (λ₁≈0.758): PCP puntual NO aplica en caos (R(t) crece en 63.4% de los pasos, div_max=46.69); pero al elevar de nivel vía Φ (medida SRB), PC(I_macro)=0.9679 (TV=0.0321).",
+  "metrics": {
+    "lyapunov_estimate": 0.7583,
+    "max_trajectory_divergence": 46.695,
+    "pointwise_R_increasing_fraction": 0.634,
+    "pointwise_T13_applies": false,
+    "macro_srb_tv_distance": 0.0321,
+    "macro_srb_persistence_PC": 0.9679,
+    "checks": {
+      "micro_chaos_breaks_pointwise_pcp": true,
+      "macro_phi_recovers_statistical_invariance": true
+    }
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-17T03:09:15Z",
+  "elapsed_seconds": 0.232,
+  "traceback": ""
+}
