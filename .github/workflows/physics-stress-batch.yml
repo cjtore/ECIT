@@ -1,0 +1,126 @@
+name: Physics Stress Batch (Multi-Agent Outlet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fast_mode:
+        description: "Ejecutar en modo rápido (--fast)"
+        required: false
+        default: false
+        type: boolean
+      seed:
+        description: "Semilla reproducible"
+        required: false
+        default: "42"
+        type: string
+  push:
+    branches: [main, v3-lean-formalization]
+    paths:
+      - "experiments/physics_batch/**"
+      - ".github/workflows/physics-stress-batch.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  run-experiment:
+    name: "Batch ${{ matrix.experiment }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment:
+          - exp01_kadanoff_phi
+          - exp02_relational_time_stiff
+          - exp03_lorenz_chaos_stress
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ${{ matrix.experiment }}
+        run: |
+          mkdir -p outlet/physics_batch
+          FAST_FLAG=""
+          if [ "${{ inputs.fast_mode }}" = "true" ]; then
+            FAST_FLAG="--fast"
+          fi
+          SEED="${{ inputs.seed || '42' }}"
+          python3 "experiments/physics_batch/${{ matrix.experiment }}.py" \
+            --seed "${SEED}" \
+            --out-dir outlet/physics_batch \
+            ${FAST_FLAG}
+
+      - name: Upload per-experiment JSON artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "batch-${{ matrix.experiment }}"
+          path: "outlet/physics_batch/${{ matrix.experiment }}.json"
+          if-no-files-found: warn
+
+  aggregate-and-publish:
+    name: Aggregate Physics Batch Report
+    needs: [run-experiment]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download all experiment JSON results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch-*
+          merge-multiple: true
+          path: outlet/physics_batch
+
+      - name: Aggregate into SUMMARY.md and summary.json
+        run: |
+          python3 experiments/physics_batch/aggregate_batch.py --batch-dir outlet/physics_batch
+          cat outlet/physics_batch/SUMMARY.md
+
+      - name: Publish to outlet/physics_batch (non-protected branches)
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outlet/physics_batch/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(outlet): update physics stress batch summary"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+
+      - name: Enforce ERROR vs FALSIFIED semantics
+        run: |
+          python3 - << 'EOF'
+          import json, sys
+          s = json.load(open("outlet/physics_batch/summary.json"))
+          c = s["counts"]
+          if c.get("FALSIFIED", 0) > 0:
+              print(f"::warning::Se detectaron {c['FALSIFIED']} falsaciones científicas ECIT — revisar outlet/physics_batch/SUMMARY.md")
+          if c.get("ERROR", 0) > 0:
+              print(f"::error::Se detectaron {c['ERROR']} errores técnicos en el lote físico.")
+              sys.exit(1)
+          EOF
