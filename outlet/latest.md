@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-17T02:29:04Z`
-- **Origen:** `direct_queue_or_dispatch`
-- **Commit:** `fc5b704fd6d5d784be3ab0976cf91d07ef83e279`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49959290695
-- **Lean 4 Build:** `PASS` (exit=0, auditados=33, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=126, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-17T02:50:24Z`
+- **Origen:** `ecit_v3_idea008_ice_chains_and_context.zip`
+- **Commit:** `4dc4ce2c4e13a86fae69795acd96b69e6027984a`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49962436912
+- **Lean 4 Build:** `PASS` (exit=0, auditados=37, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=152, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -44,3 +44,7 @@
 - `ECIT.ablation_alpha_strict_lt` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.ablation_beta_strict_lt` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.ablation_gamma_strict_lt` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.chain_length_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.subsumption_chain_preserves_R` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.order_param_bounds` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.order_param_pcp_evolution` — depends on axioms: [propext, Classical.choice, Quot.sound]

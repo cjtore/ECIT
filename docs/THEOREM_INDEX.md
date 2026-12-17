@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T28)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T31)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T28)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T31)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -49,3 +49,8 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T28a** | Ablación $\mathcal{R}(t)$ | [`ablation_alpha_strict_lt`](../formalization/ECIT/RCalibration.lean#L75) | Estándar | [`Audit.lean#L49`](../formalization/ECIT/Audit.lean#L49) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
 | **T28b** | Ablación $\mathcal{R}(t)$ | [`ablation_beta_strict_lt`](../formalization/ECIT/RCalibration.lean#L82) | Estándar | [`Audit.lean#L50`](../formalization/ECIT/Audit.lean#L50) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
 | **T28c** | Ablación $\mathcal{R}(t)$ | [`ablation_gamma_strict_lt`](../formalization/ECIT/RCalibration.lean#L89) | Estándar | [`Audit.lean#L51`](../formalization/ECIT/Audit.lean#L51) | [`r_calibration/README.md`](../experiments/r_calibration/README.md) |
+| **T29** | Cadenas ICE / Finitud | [`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31) | Estándar | [`Audit.lean#L52`](../formalization/ECIT/Audit.lean#L52) | [`cadenas_ice.md`](../theory/cadenas_ice/cadenas_ice.md) |
+| **T30a** | Cadenas ICE / Subsunción | [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47) | Estándar | [`Audit.lean#L53`](../formalization/ECIT/Audit.lean#L53) | [`cadenas_ice.md`](../theory/cadenas_ice/cadenas_ice.md) |
+| **T30b** | Cadenas ICE / Subsunción | [`subsumption_chain_injective`](../formalization/ECIT/ICEChains.lean#L54) | Estándar | — | [`cadenas_ice.md`](../theory/cadenas_ice/cadenas_ice.md) |
+| **T31a** | Incremento Contextual | [`order_param_bounds`](../formalization/ECIT/ICEChains.lean#L65) | Estándar | [`Audit.lean#L54`](../formalization/ECIT/Audit.lean#L54) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) |
+| **T31b** | Incremento Contextual | [`order_param_pcp_evolution`](../formalization/ECIT/ICEChains.lean#L72) | Estándar | [`Audit.lean#L55`](../formalization/ECIT/Audit.lean#L55) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) |

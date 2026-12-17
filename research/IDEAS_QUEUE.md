@@ -2,7 +2,7 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 7 | `in_progress`: 2 | `verified`: 5
+**Total de ideas:** 8 | `in_progress`: 2 | `formalized`: 1 | `verified`: 5
 
 ## Resumen de Cola
 
@@ -10,6 +10,7 @@
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
+| **IDEA-008** | P1 | `formalized` | Jerarquia ICE / Dinamica Intra-Nivel | Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-006** | P1 | `verified` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-007** | P1 | `verified` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
@@ -27,6 +28,11 @@
 - **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`
 - **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
 - **Última nota:** Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API.
+
+### IDEA-008 — Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) (`formalized`)
+- **Dominio:** Jerarquia ICE / Dinamica Intra-Nivel | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T01:38:00Z`
+- **Hipótesis / Meta:** Descartando Theta como operador primitivo en favor de deformacion parametrica phi_i(lambda) + PCP, se formalizan la finitud estructural N_max (T29), la subsuncion jerarquica (T30) y el parametro de orden Omega(t) (T31), validando Omega en percolacion 2D (exp04).
+- **Última nota:** Capa 10 Lean 4 (T29-T31) + dos documentos auditados en theory/ + exp04 percolacion 2D (PASS, p_hat=0.59 vs pc=0.5927); pendiente CI PASS en outlet/.
 
 ### IDEA-002 — Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) (`verified`)
 - **Dominio:** TEEA / Epistemologia Formal | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:38:00Z`

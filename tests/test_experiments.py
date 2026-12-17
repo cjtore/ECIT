@@ -191,6 +191,7 @@ class TestECITPythonPipeline(unittest.TestCase):
                 "exp01_kadanoff_phi.py",
                 "exp02_relational_time_stiff.py",
                 "exp03_lorenz_chaos_stress.py",
+                "exp04_context_order_increment.py",
             ):
                 subprocess.run(
                     [sys.executable, script, "--fast", "--out-dir", tmp],
@@ -203,7 +204,7 @@ class TestECITPythonPipeline(unittest.TestCase):
                 check=True,
             )
             summ = json.loads((Path(tmp) / "summary.json").read_text(encoding="utf-8"))
-            self.assertEqual(summ["total_experiments"], 3)
+            self.assertEqual(summ["total_experiments"], 4)
             self.assertEqual(summ["counts"]["ERROR"], 0)
             self.assertTrue((Path(tmp) / "SUMMARY.md").exists())
 

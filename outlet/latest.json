@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-17T02:29:04Z",
+  "timestamp_utc": "2026-12-17T02:50:24Z",
   "status": "PASS",
-  "source_zip": "direct_queue_or_dispatch",
-  "commit_sha": "fc5b704fd6d5d784be3ab0976cf91d07ef83e279",
-  "github_run_id": "49959290695",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49959290695",
+  "source_zip": "ecit_v3_idea008_ice_chains_and_context.zip",
+  "commit_sha": "4dc4ce2c4e13a86fae69795acd96b69e6027984a",
+  "github_run_id": "49962436912",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49962436912",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 33,
+    "audited_count": 37,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -146,6 +146,22 @@
       {
         "theorem": "ECIT.ablation_gamma_strict_lt",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.chain_length_bound",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.subsumption_chain_preserves_R",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.order_param_bounds",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.order_param_pcp_evolution",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -154,8 +170,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 22,
-    "total_lean_links_valid": 126,
+    "total_md_scanned": 25,
+    "total_lean_links_valid": 152,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],

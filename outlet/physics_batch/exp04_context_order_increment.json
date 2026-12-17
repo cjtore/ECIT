@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp04_context_order_increment",
+  "title": "Incremento Contextual y Parámetro de Orden Ω(p) en Percolación 2D",
+  "ecit_mechanism": "Incremento Contextual (C_min + parámetro de orden Ω = 1 - S/S_max, T31a)",
+  "hypothesis": "Incrementar la densidad contextual p en percolación 2D dispara conectividad emergente E(p) al cruzar p_c≈0.5927 y produce un salto agudo en Ω(p)=1-S/S_max cuyo gradiente dΩ/dp localiza p_c.",
+  "falsification_criterion": "FALSIFIED si Ω sale de [0,1], si no hay transición nítida de E(p), o si |p̂(dΩ/dp) - p_c| > 0.12.",
+  "status": "PASS",
+  "summary": "Percolación 2D (L=32, p_c=0.5927): E(0.40)=0.00 → E(0.78)=1.00; Ω salta +0.701 (0.298 → 0.999) con pico dΩ/dp en p̂=0.59.",
+  "metrics": {
+    "L": 32,
+    "n_trials": 30,
+    "p_c_exact_2d": 0.592746,
+    "p_hat_max_dOmega_dp": 0.59,
+    "omega_jump_040_to_088": 0.7006,
+    "checks": {
+      "T31a_omega_in_0_1": true,
+      "C_min_sharp_emergence": true,
+      "omega_tracks_critical_threshold": true
+    },
+    "curve": [
+      {
+        "p": 0.25,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.1658,
+        "giant_cluster_frac": 0.046
+      },
+      {
+        "p": 0.4,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.2984,
+        "giant_cluster_frac": 0.0815
+      },
+      {
+        "p": 0.5,
+        "E_percolation_prob": 0.0,
+        "Omega_mean": 0.4589,
+        "giant_cluster_frac": 0.1613
+      },
+      {
+        "p": 0.56,
+        "E_percolation_prob": 0.2333,
+        "Omega_mean": 0.6222,
+        "giant_cluster_frac": 0.3745
+      },
+      {
+        "p": 0.59,
+        "E_percolation_prob": 0.5,
+        "Omega_mean": 0.7168,
+        "giant_cluster_frac": 0.5278
+      },
+      {
+        "p": 0.62,
+        "E_percolation_prob": 0.7333,
+        "Omega_mean": 0.8102,
+        "giant_cluster_frac": 0.7026
+      },
+      {
+        "p": 0.68,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.9431,
+        "giant_cluster_frac": 0.9272
+      },
+      {
+        "p": 0.78,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.9924,
+        "giant_cluster_frac": 0.9922
+      },
+      {
+        "p": 0.88,
+        "E_percolation_prob": 1.0,
+        "Omega_mean": 0.999,
+        "giant_cluster_frac": 0.9991
+      }
+    ]
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-17T01:36:38Z",
+  "elapsed_seconds": 0.19,
+  "traceback": ""
+}

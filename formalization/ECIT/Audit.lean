@@ -8,12 +8,12 @@ import ECIT.MRU
 import ECIT.ForceEnergyField
 import ECIT.NavierStokes
 import ECIT.RCalibration
+import ECIT.ICEChains
 
 /-!
-# ECIT — Auditoría de Axiomas (T1–T28)
-
-Confirma durante `lake build` que T1–T28 solo dependen de los axiomas estándar
-de Lean 4 (`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
+# ECIT — Auditoría de Axiomas (T1–T31)
+Confirma en `lake build` que T1–T31 dependen solo de axiomas estándar de Lean 4
+(`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`.
 -/
 
 #print axioms ECIT.relationalTime_strictMono
@@ -49,3 +49,7 @@ de Lean 4 (`propext`, `Classical.choice`, `Quot.sound`) y no contienen `sorryAx`
 #print axioms ECIT.ablation_alpha_strict_lt
 #print axioms ECIT.ablation_beta_strict_lt
 #print axioms ECIT.ablation_gamma_strict_lt
+#print axioms ECIT.chain_length_bound
+#print axioms ECIT.subsumption_chain_preserves_R
+#print axioms ECIT.order_param_bounds
+#print axioms ECIT.order_param_pcp_evolution
