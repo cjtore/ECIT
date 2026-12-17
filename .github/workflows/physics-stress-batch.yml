@@ -34,6 +34,7 @@ jobs:
           - exp01_kadanoff_phi
           - exp02_relational_time_stiff
           - exp03_lorenz_chaos_stress
+          - exp04_context_order_increment
 
     steps:
       - name: Checkout repository
