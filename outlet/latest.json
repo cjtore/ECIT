@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-17T02:50:24Z",
+  "timestamp_utc": "2026-12-18T11:33:57Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_idea008_ice_chains_and_context.zip",
-  "commit_sha": "4dc4ce2c4e13a86fae69795acd96b69e6027984a",
-  "github_run_id": "49962436912",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/49962436912",
+  "source_zip": "direct_queue_or_dispatch",
+  "commit_sha": "2801dd88c05a0c0edb02180c9393a62b197d044b",
+  "github_run_id": "50286439275",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50286439275",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 37,
+    "audited_count": 43,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -162,6 +162,30 @@
       {
         "theorem": "ECIT.order_param_pcp_evolution",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.stochastic_trajectory_pcp_violation",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.ensemble_pcp_monotone_zero_mean_noise",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.ensemble_kl_nonneg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.direct_cascade_amplitude_growth",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.spectral_phase_coherence_scale_invariant",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.coarse_phase_persistence_dominates_fine",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -170,8 +194,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 25,
-    "total_lean_links_valid": 152,
+    "total_md_scanned": 27,
+    "total_lean_links_valid": 195,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
