@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-18T11:16:45Z",
+  "timestamp_utc": "2026-12-18T11:36:39Z",
   "overall_status": "FALSIFIED_DETECTED",
   "total_experiments": 9,
   "counts": {
-    "PASS": 7,
-    "FALSIFIED": 2,
+    "PASS": 6,
+    "FALSIFIED": 3,
     "ERROR": 0
   },
   "experiments": [
@@ -12,7 +12,7 @@
       "experiment_id": "exp01_kadanoff_phi",
       "ecit_mechanism": "Phi (cambio de nivel de complejidad / coarse-graining)",
       "status": "PASS",
-      "elapsed_seconds": 0.196,
+      "elapsed_seconds": 0.184,
       "agent_source": "ecit-ci-batch",
       "summary": "Flujo Φ (32→16→8): ordenado=0.947→0.980→0.996, crítico=0.714→0.772→0.844, desordenado=0.073→0.089→0.131 (brecha nivel 2=0.865).",
       "failure_mode": ""
@@ -21,7 +21,7 @@
       "experiment_id": "exp02_relational_time_stiff",
       "ecit_mechanism": "RelationalTime (dτ/dt = 1/sqrt(1 + ||ẋ||²))",
       "status": "PASS",
-      "elapsed_seconds": 0.911,
+      "elapsed_seconds": 0.71,
       "agent_source": "ecit-ci-batch",
       "summary": "Van der Pol (μ=20, 500 pasos): reloj_estable=False (RMSE=1e+09) vs. tiempo_relacional_estable=True (RMSE=0.3925); Burgers 1D choque en t=0.262s (min dτ/dt=0.03992).",
       "failure_mode": ""
@@ -30,7 +30,7 @@
       "experiment_id": "exp03_lorenz_chaos_stress",
       "ecit_mechanism": "PCP puntual (límite de validez) + Phi (emergencia de medida SRB)",
       "status": "PASS",
-      "elapsed_seconds": 0.099,
+      "elapsed_seconds": 0.105,
       "agent_source": "ecit-ci-batch",
       "summary": "Lorenz 63 (λ₁≈0.758): PCP puntual NO aplica en caos (R(t) crece en 63.6% de los pasos, div_max=46.69); pero al elevar de nivel vía Φ (medida SRB), PC(I_macro)=0.9518 (TV=0.0482).",
       "failure_mode": ""
@@ -47,26 +47,26 @@
     {
       "experiment_id": "exp05_ising_fss",
       "ecit_mechanism": "PCP (-(ℛ')²) + Tiempo Relacional (dτ/dT) + Métrica Fisher g_ab",
-      "status": "PASS",
-      "elapsed_seconds": 115.075,
+      "status": "FALSIFIED",
+      "elapsed_seconds": 4.527,
       "agent_source": "antigravity",
-      "summary": "Ising 2D FSS L=[32, 64, 128] (5 seeds): T̂c(PCP, L=128)=2.2712 (err=0.0020 < 0.0032), T̂c(χ)=2.2852, ν̂(PCP)=3.0223 vs ν=1; min(dτ/dT): 0.292→0.145.",
-      "failure_mode": ""
+      "summary": "Ising 2D FSS L=[16, 24, 32] (3 seeds): T̂c(PCP, L=32)=2.3308 (err=0.0616 < 0.0852), T̂c(χ)=2.3380, ν̂(PCP)=2.2122 vs ν=1; min(dτ/dT): 0.241→0.197.",
+      "failure_mode": "Fallo FSS: invariants=True, pcp_converges=False (err 0.0852->0.0616), pcp_tracks_chi=True (gap=0.0071), tau_deepens=True."
     },
     {
       "experiment_id": "exp06_ns2d_pseudospectral",
       "ecit_mechanism": "Tiempo Relacional dτ/dt (T23) + Coarse-Graining Espectral Φ_k",
       "status": "FALSIFIED",
-      "elapsed_seconds": 8.41,
+      "elapsed_seconds": 2.115,
       "agent_source": "antigravity",
-      "summary": "NS2D seudoespectral (N=128, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-1.0000; brecha persistencia Φ_k (C_low - C_high)=0.199..0.203; Z_low retención > Z_high en 2/3 viscosidades.",
-      "failure_mode": "Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-0.99997, -1.0, -0.99997]), coarse_beats_fine=False (gaps=[0.1991, 0.1995, 0.203])."
+      "summary": "NS2D seudoespectral (N=64, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-0.9999; brecha persistencia Φ_k (C_low - C_high)=0.469..0.471; Z_low retención > Z_high en 1/3 viscosidades.",
+      "failure_mode": "Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-1.0, -0.99994, -1.0]), coarse_beats_fine=False (gaps=[0.4708, 0.4695, 0.4686])."
     },
     {
       "experiment_id": "exp07_spin_glass_adversarial",
       "ecit_mechanism": "PCP (dℛ/dt ≤ 0) + Proyección Macroscópica Φ (solapamiento q_EA)",
       "status": "FALSIFIED",
-      "elapsed_seconds": 1.192,
+      "elapsed_seconds": 3.745,
       "agent_source": "antigravity",
       "summary": "Vidrio EA 2D (L=[16, 24], quench+anneal): PCP puntual ROTO con 19.1% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 38.0% violaciones (rescate parcial/insuficiente); control ferromagnético=0.0%.",
       "failure_mode": "Ruptura esperada de PCP puntual en régimen vidrioso frustrado (±J): promedio 19.1% pasos con Δℛ_micro>0 por activación térmica sobre barreras metaestables. Proyección Φ(q_EA): violaciones=38.0% (phi_rescues_macro=False)."
@@ -75,16 +75,16 @@
       "experiment_id": "exp08_percolation_3d_ice",
       "ecit_mechanism": "Incremento Contextual (Ω, T31a) + Cadenas ICE / Subsunción 2×2×2 (T29–T30)",
       "status": "PASS",
-      "elapsed_seconds": 0.979,
+      "elapsed_seconds": 0.763,
       "agent_source": "antigravity",
-      "summary": "Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892).",
+      "summary": "Percolación 3D (L=16, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.821 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3'] verificada (gap≥0.900).",
       "failure_mode": ""
     },
     {
       "experiment_id": "exp09_hydration_multiscale_chain",
       "ecit_mechanism": "Subsunción ICE (T30), umbrales C_min (T5/T31) y descarga de tensión R_n(t) vía Φ/Ψ",
       "status": "PASS",
-      "elapsed_seconds": 2.975,
+      "elapsed_seconds": 4.18,
       "agent_source": "ecit-ci-batch",
       "summary": "Cadena ICE Hidratación Global (400d): transiciones=379 nubes, 21 riegos, 767 escorrentías; descarga Ψ_4 ΔR_4=-0.370; estabilización N6→N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%).",
       "failure_mode": ""

@@ -30,7 +30,7 @@
   "failure_mode": "",
   "seed": 42,
   "agent_source": "ecit-ci-batch",
-  "timestamp_utc": "2026-12-18T11:13:06Z",
-  "elapsed_seconds": 0.911,
+  "timestamp_utc": "2026-12-18T11:35:56Z",
+  "elapsed_seconds": 0.71,
   "traceback": ""
 }
