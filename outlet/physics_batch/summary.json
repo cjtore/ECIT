@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-17T04:07:00Z",
+  "timestamp_utc": "2026-12-18T10:52:15Z",
   "overall_status": "FALSIFIED_DETECTED",
-  "total_experiments": 8,
+  "total_experiments": 9,
   "counts": {
-    "PASS": 6,
+    "PASS": 7,
     "FALSIFIED": 2,
     "ERROR": 0
   },
@@ -78,6 +78,15 @@
       "elapsed_seconds": 0.979,
       "agent_source": "antigravity",
       "summary": "Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892).",
+      "failure_mode": ""
+    },
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "ecit_mechanism": "Subsunción ICE (T30), umbrales C_min (T5/T31) y descarga de tensión R_n(t) vía Φ/Ψ",
+      "status": "PASS",
+      "elapsed_seconds": 4.528,
+      "agent_source": "antigravity",
+      "summary": "Cadena ICE Hidratación Global (730d): transiciones=695 nubes, 47 riegos, 1281 escorrentías; descarga Ψ_4 ΔR_4=-0.351; estabilización N6→N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%).",
       "failure_mode": ""
     }
   ]

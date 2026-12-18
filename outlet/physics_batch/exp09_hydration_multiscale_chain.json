@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp09_hydration_multiscale_chain",
+  "title": "Cadena ICE Multi-Escala de Hidratación Global (N0–N6)",
+  "ecit_mechanism": "Subsunción ICE (T30), umbrales C_min (T5/T31) y descarga de tensión R_n(t) vía Φ/Ψ",
+  "hypothesis": "Un sistema acoplado de 6 niveles físicos (termodinámica Clausius-Clapeyron N1, capilaridad/xilema N2, deshielo/escorrentía N3, nubes/lluvia N4, ciclo diurno-estacional N5 y riego activo N6) exhibe transiciones nítidas en C_min^(n), descargas en diente de sierra de R_4(t) y estabilización de la tensión biológica R_2(t) respecto al control ablado.",
+  "falsification_criterion": "FALSIFIED si falta alguna transición física C_min, si la descarga media de R_4 tras precipitación es <= 0.05, o si la retroalimentación N6+estomas no reduce R_2(p95) y R_2(max).",
+  "status": "PASS",
+  "summary": "Cadena ICE Hidratación Global (730d): transiciones=695 nubes, 47 riegos, 1281 escorrentías; descarga Ψ_4 ΔR_4=-0.351; estabilización N6→N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%).",
+  "metrics": {
+    "days_simulated": 730,
+    "dt_days": 0.25,
+    "n1_gamma_range_N_m": [
+      0.0712,
+      0.07653
+    ],
+    "n2_capillary_rise_range_m": [
+      0.9677,
+      1.0401
+    ],
+    "transitions_fired": {
+      "melt_steps": 351,
+      "cloud_events": 695,
+      "runoff_events": 1281,
+      "stomatal_events": 0,
+      "irrig_events": 47
+    },
+    "all_transitions_fired": true,
+    "r4_cloud_mean_discharge_drop": 0.3509,
+    "r2_irrig_mean_discharge_drop": -0.0314,
+    "r2_p95_coupled": 0.5131,
+    "r2_p95_ablated": 0.7672,
+    "r2_max_coupled": 0.6537,
+    "r2_max_ablated": 1.1103,
+    "n2_peak_tension_reduction_pct": 41.12,
+    "cloud_discharge_ok": true,
+    "irrig_stabilizes_n2": true
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "antigravity",
+  "timestamp_utc": "2026-12-18T10:52:10Z",
+  "elapsed_seconds": 4.528,
+  "traceback": ""
+}

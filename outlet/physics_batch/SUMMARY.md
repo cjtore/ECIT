@@ -1,7 +1,7 @@
 # ECIT Physics Stress Batch — `FALSIFIED_DETECTED`
 
-- **Timestamp (UTC):** `2026-12-17T04:07:00Z`
-- **Total experimentos:** 8 (`PASS=6`, `FALSIFIED=2`, `ERROR=0`)
+- **Timestamp (UTC):** `2026-12-18T10:52:15Z`
+- **Total experimentos:** 9 (`PASS=7`, `FALSIFIED=2`, `ERROR=0`)
 
 | ID | Mecanismo ECIT | Estado | Tiempo | Agente | Resumen |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -13,6 +13,7 @@
 | `exp06_ns2d_pseudospectral` | Tiempo Relacional dτ/dt (T23) + Coarse-Graining Espectral Φ_k | **`FALSIFIED`** | 8.41s | `antigravity` | NS2D seudoespectral (N=128, ν∈{1e-3,5e-4,1e-4}): ρ_s(dτ/dt, 2νP)=-1.0000..-1.0000; brecha persistencia Φ_k (C_low - C_high)=0.199..0.203; Z_low retención > Z_high en 2/3 viscosidades. |
 | `exp07_spin_glass_adversarial` | PCP (dℛ/dt ≤ 0) + Proyección Macroscópica Φ (solapamiento q_EA) | **`FALSIFIED`** | 2.07s | `antigravity` | Vidrio EA 2D (L=[32, 48], quench+anneal): PCP puntual ROTO con 35.4% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 37.5% violaciones (rescate parcial/insuficiente); control ferromagnético=17.0%. |
 | `exp08_percolation_3d_ice` | Incremento Contextual (Ω, T31a) + Cadenas ICE / Subsunción 2×2×2 (T29–T30) | **`PASS`** | 0.979s | `antigravity` | Percolación 3D (L=32, p_c=0.3116): E(0.20)=0.00 → E(0.45)=1.00; Ω salta +0.854 con pico dΩ/dp en p̂=0.340; subsunción ICE k=['k=2', 'k=3', 'k=4'] verificada (gap≥0.892). |
+| `exp09_hydration_multiscale_chain` | Subsunción ICE (T30), umbrales C_min (T5/T31) y descarga de tensión R_n(t) vía Φ/Ψ | **`PASS`** | 4.528s | `antigravity` | Cadena ICE Hidratación Global (730d): transiciones=695 nubes, 47 riegos, 1281 escorrentías; descarga Ψ_4 ΔR_4=-0.351; estabilización N6→N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%). |
 
 ## Diagnóstico de Falsaciones y Errores
 
