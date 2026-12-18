@@ -1,6 +1,6 @@
 # ECIT Physics Stress Batch — `FALSIFIED_DETECTED`
 
-- **Timestamp (UTC):** `2026-12-18T11:13:43Z`
+- **Timestamp (UTC):** `2026-12-18T11:16:45Z`
 - **Total experimentos:** 9 (`PASS=7`, `FALSIFIED=2`, `ERROR=0`)
 
 | ID | Mecanismo ECIT | Estado | Tiempo | Agente | Resumen |
