@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-17T02:50:24Z`
-- **Origen:** `ecit_v3_idea008_ice_chains_and_context.zip`
-- **Commit:** `4dc4ce2c4e13a86fae69795acd96b69e6027984a`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/49962436912
-- **Lean 4 Build:** `PASS` (exit=0, auditados=37, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=152, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-18T11:33:57Z`
+- **Origen:** `direct_queue_or_dispatch`
+- **Commit:** `2801dd88c05a0c0edb02180c9393a62b197d044b`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50286439275
+- **Lean 4 Build:** `PASS` (exit=0, auditados=43, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=195, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -48,3 +48,9 @@
 - `ECIT.subsumption_chain_preserves_R` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.order_param_bounds` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.order_param_pcp_evolution` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.stochastic_trajectory_pcp_violation` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.ensemble_pcp_monotone_zero_mean_noise` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.ensemble_kl_nonneg` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.direct_cascade_amplitude_growth` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.spectral_phase_coherence_scale_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.coarse_phase_persistence_dominates_fine` — depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,24 +6,24 @@
   "hypothesis": "El operador Φ (bloques 2×2 por mayoría) refuerza el invariante en T<T_c, mantiene estabilidad relativa en T_c y no induce orden espurio en T>T_c.",
   "falsification_criterion": "FALSIFIED si Φ destruye el orden en T<T_c (m2 < m0-0.03), si |m1-m0|>=0.15 en T_c, o si la brecha orden-desorden tras Φ² cae debajo de 0.60.",
   "status": "PASS",
-  "summary": "Flujo Φ (32→16→8): ordenado=0.948→0.980→0.996, crítico=0.700→0.761→0.829, desordenado=0.074→0.093→0.135 (brecha nivel 2=0.861).",
+  "summary": "Flujo Φ (32→16→8): ordenado=0.947→0.980→0.996, crítico=0.714→0.772→0.844, desordenado=0.073→0.089→0.131 (brecha nivel 2=0.865).",
   "metrics": {
     "ordered_T1_85": {
-      "L32": 0.9475,
-      "L16_Phi": 0.9799,
-      "L8_Phi2": 0.9962
+      "L32": 0.9474,
+      "L16_Phi": 0.9802,
+      "L8_Phi2": 0.996
     },
     "critical_Tc": {
-      "L32": 0.7003,
-      "L16_Phi": 0.7614,
-      "L8_Phi2": 0.8291
+      "L32": 0.7138,
+      "L16_Phi": 0.7723,
+      "L8_Phi2": 0.8435
     },
     "disordered_T3_20": {
-      "L32": 0.0743,
-      "L16_Phi": 0.0934,
-      "L8_Phi2": 0.1348
+      "L32": 0.0727,
+      "L16_Phi": 0.0892,
+      "L8_Phi2": 0.1306
     },
-    "phase_gap_level2": 0.8614,
+    "phase_gap_level2": 0.8654,
     "checks": {
       "ordered_preserved": true,
       "critical_scale_stable": true,
@@ -33,7 +33,7 @@
   "failure_mode": "",
   "seed": 42,
   "agent_source": "ecit-ci-batch",
-  "timestamp_utc": "2026-12-17T03:09:16Z",
-  "elapsed_seconds": 0.456,
+  "timestamp_utc": "2026-12-18T11:36:00Z",
+  "elapsed_seconds": 0.184,
   "traceback": ""
 }

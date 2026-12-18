@@ -6,141 +6,141 @@
   "hypothesis": "En un vidrio de espín 2D Edwards–Anderson (±J, L=32,48), el PCP puntual estricto (Δℛ_micro ≤ 0) se rompe por trampas metaestables y activación térmica; se mide si la proyección macroscópica Φ vía solapamiento q_EA rescata monotonicidad.",
   "falsification_criterion": "FALSIFIED (esperado en régimen vidrioso puntual) si la fracción de pasos con Δℛ_micro(t) > 0 supera el 5% en cualquiera de los protocolos frustrados.",
   "status": "FALSIFIED",
-  "summary": "Vidrio EA 2D (L=[32, 48], quench+anneal): PCP puntual ROTO con 35.4% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 37.5% violaciones (rescate parcial/insuficiente); control ferromagnético=17.0%.",
+  "summary": "Vidrio EA 2D (L=[16, 24], quench+anneal): PCP puntual ROTO con 19.1% de pasos Δℛ_micro>0 (umbral ≤5%); proyección Φ(q_EA) registra 38.0% violaciones (rescate parcial/insuficiente); control ferromagnético=0.0%.",
   "metrics": {
-    "mode": "full",
+    "mode": "fast",
     "hardware": {
-      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
-      "python": "3.13.15"
+      "processor": "",
+      "python": "3.11.18"
     },
     "sizes": [
-      32,
-      48
+      16,
+      24
     ],
-    "n_steps": 700,
-    "window_phi": 24,
+    "n_steps": 220,
+    "window_phi": 16,
     "thresholds": {
       "max_pointwise_violation_frac_for_pass": 0.05,
       "phi_rescue_violation_ceiling": 0.15,
       "phi_rescue_reduction_factor": 0.5,
       "valley_hamming_escape_threshold": 0.05
     },
-    "mean_frac_violations_micro_ea": 0.3537,
-    "mean_frac_violations_phi_ea": 0.375,
+    "mean_frac_violations_micro_ea": 0.1909,
+    "mean_frac_violations_phi_ea": 0.38,
     "phi_rescues_macro_monotonicity": false,
     "strict_pointwise_pcp_holds": false,
     "runs": {
-      "ea_L32_quench": {
-        "L": 32,
+      "ea_L16_quench": {
+        "L": 16,
         "protocol": "quench",
         "frustrated": true,
-        "e_final": -1.3809,
-        "R_micro_initial": 0.3299,
-        "R_micro_final": 0.0151,
-        "frac_pcp_violations_micro": 0.2919,
-        "q_EA_final": 0.8426,
-        "R_phi_final": 0.1574,
-        "frac_pcp_violations_phi": 0.4107,
+        "e_final": -1.3281,
+        "R_micro_initial": 0.3313,
+        "R_micro_final": 0.0527,
+        "frac_pcp_violations_micro": 0.1379,
+        "q_EA_final": 0.7811,
+        "R_phi_final": 0.2189,
+        "frac_pcp_violations_phi": 0.44,
         "escape_stats": {
-          "n_escapes": 18,
-          "median": 32.0,
-          "mean": 35.22,
-          "p90": 60.4,
-          "max": 74,
-          "tail_ratio_max_over_median": 2.31
+          "n_escapes": 26,
+          "median": 6.5,
+          "mean": 7.62,
+          "p90": 13.0,
+          "max": 18,
+          "tail_ratio_max_over_median": 2.77
         },
-        "elapsed_seconds": 0.15
+        "elapsed_seconds": 0.11
       },
-      "ea_L32_anneal": {
-        "L": 32,
+      "ea_L16_anneal": {
+        "L": 16,
         "protocol": "anneal",
         "frustrated": true,
-        "e_final": -1.3945,
-        "R_micro_initial": 0.4567,
-        "R_micro_final": 0.0053,
-        "frac_pcp_violations_micro": 0.363,
-        "q_EA_final": 0.8423,
-        "R_phi_final": 0.1577,
-        "frac_pcp_violations_phi": 0.3036,
+        "e_final": -1.3516,
+        "R_micro_initial": 0.5375,
+        "R_micro_final": 0.036,
+        "frac_pcp_violations_micro": 0.2069,
+        "q_EA_final": 0.7787,
+        "R_phi_final": 0.2213,
+        "frac_pcp_violations_phi": 0.28,
         "escape_stats": {
-          "n_escapes": 11,
-          "median": 26.0,
-          "mean": 35.09,
-          "p90": 77.0,
-          "max": 82,
-          "tail_ratio_max_over_median": 3.15
+          "n_escapes": 7,
+          "median": 14.0,
+          "mean": 14.86,
+          "p90": 27.4,
+          "max": 31,
+          "tail_ratio_max_over_median": 2.21
         },
-        "elapsed_seconds": 0.18
+        "elapsed_seconds": 0.02
       },
-      "ea_L48_quench": {
-        "L": 48,
+      "ea_L24_quench": {
+        "L": 24,
         "protocol": "quench",
         "frustrated": true,
-        "e_final": -1.3663,
-        "R_micro_initial": 0.3363,
-        "R_micro_final": 0.0254,
-        "frac_pcp_violations_micro": 0.3452,
-        "q_EA_final": 0.8118,
-        "R_phi_final": 0.1882,
-        "frac_pcp_violations_phi": 0.4821,
+        "e_final": -1.3854,
+        "R_micro_initial": 0.3239,
+        "R_micro_final": 0.0118,
+        "frac_pcp_violations_micro": 0.1724,
+        "q_EA_final": 0.8162,
+        "R_phi_final": 0.1838,
+        "frac_pcp_violations_phi": 0.44,
         "escape_stats": {
-          "n_escapes": 18,
-          "median": 31.5,
-          "mean": 37.17,
-          "p90": 60.2,
-          "max": 70,
-          "tail_ratio_max_over_median": 2.22
+          "n_escapes": 9,
+          "median": 15.0,
+          "mean": 22.11,
+          "p90": 45.6,
+          "max": 48,
+          "tail_ratio_max_over_median": 3.2
         },
-        "elapsed_seconds": 0.23
+        "elapsed_seconds": 0.02
       },
-      "ea_L48_anneal": {
-        "L": 48,
+      "ea_L24_anneal": {
+        "L": 24,
         "protocol": "anneal",
         "frustrated": true,
-        "e_final": -1.3585,
-        "R_micro_initial": 0.4743,
-        "R_micro_final": 0.031,
-        "frac_pcp_violations_micro": 0.4148,
-        "q_EA_final": 0.8049,
-        "R_phi_final": 0.1951,
-        "frac_pcp_violations_phi": 0.3036,
+        "e_final": -1.3715,
+        "R_micro_initial": 0.4031,
+        "R_micro_final": 0.0217,
+        "frac_pcp_violations_micro": 0.2463,
+        "q_EA_final": 0.8074,
+        "R_phi_final": 0.1926,
+        "frac_pcp_violations_phi": 0.36,
         "escape_stats": {
-          "n_escapes": 13,
-          "median": 23.0,
-          "mean": 32.15,
-          "p90": 61.4,
-          "max": 77,
-          "tail_ratio_max_over_median": 3.35
+          "n_escapes": 3,
+          "median": 14.0,
+          "mean": 38.67,
+          "p90": 75.6,
+          "max": 91,
+          "tail_ratio_max_over_median": 6.5
         },
-        "elapsed_seconds": 0.27
+        "elapsed_seconds": 0.02
       },
       "ferro_control_quench": {
-        "L": 48,
+        "L": 24,
         "protocol": "quench",
         "frustrated": false,
-        "e_final": -1.9045,
-        "R_micro_initial": 0.4714,
-        "R_micro_final": 0.0477,
-        "frac_pcp_violations_micro": 0.1704,
-        "q_EA_final": 0.93,
-        "R_phi_final": 0.07,
-        "frac_pcp_violations_phi": 0.4821,
+        "e_final": -2.0,
+        "R_micro_initial": 0.4549,
+        "R_micro_final": 0.0,
+        "frac_pcp_violations_micro": 0.0,
+        "q_EA_final": 1.0,
+        "R_phi_final": 0.0,
+        "frac_pcp_violations_phi": 0.0,
         "escape_stats": {
-          "n_escapes": 4,
-          "median": 151.0,
-          "mean": 158.75,
-          "p90": 238.1,
-          "max": 248,
-          "tail_ratio_max_over_median": 1.64
+          "n_escapes": 0,
+          "median": 204.0,
+          "mean": 204.0,
+          "p90": 204.0,
+          "max": 204,
+          "tail_ratio_max_over_median": 1.0
         }
       }
     },
     "figure": "outlet/physics_batch/figures/exp07_spin_glass_adversarial.png"
   },
-  "failure_mode": "Ruptura esperada de PCP puntual en régimen vidrioso frustrado (±J): promedio 35.4% pasos con Δℛ_micro>0 por activación térmica sobre barreras metaestables. Proyección Φ(q_EA): violaciones=37.5% (phi_rescues_macro=False).",
+  "failure_mode": "Ruptura esperada de PCP puntual en régimen vidrioso frustrado (±J): promedio 19.1% pasos con Δℛ_micro>0 por activación térmica sobre barreras metaestables. Proyección Φ(q_EA): violaciones=38.0% (phi_rescues_macro=False).",
   "seed": 42,
   "agent_source": "antigravity",
-  "timestamp_utc": "2026-12-17T04:02:45Z",
-  "elapsed_seconds": 2.07,
+  "timestamp_utc": "2026-12-18T11:36:07Z",
+  "elapsed_seconds": 3.745,
   "traceback": ""
 }

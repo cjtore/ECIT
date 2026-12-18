@@ -4,16 +4,17 @@ on:
   push:
     branches:
       - main
-      - v3-lean-formalization
+      - experiments
     paths:
       - 'experiments/**'
+      - 'examples/**'
       - 'scripts/**'
       - 'tests/**'
       - 'requirements.txt'
   pull_request:
     branches:
       - main
-      - v3-lean-formalization
+      - experiments
   workflow_dispatch:
 
 jobs:

@@ -2,7 +2,7 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 10 | `in_progress`: 2 | `formalized`: 2 | `verified`: 6
+**Total de ideas:** 11 | `in_progress`: 2 | `formalized`: 2 | `verified`: 7
 
 ## Resumen de Cola
 
@@ -16,6 +16,7 @@
 | **IDEA-006** | P1 | `verified` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-007** | P1 | `verified` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
 | **IDEA-008** | P1 | `verified` | Jerarquia ICE / Dinamica Intra-Nivel | Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
+| **IDEA-011** | P1 | `verified` | Jerarquia ICE / Sistemas Multi-Escala | Cadena ICE Multi-Escala de Hidratación Global (N0-N6) + exp09 | [`hidratacion_global.md`](../examples/hidratacion_global/hidratacion_global.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
 | **IDEA-004** | P2 | `verified` | PDEs / Fluidos | Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`ForceEnergyField.lean`](../formalization/ECIT/ForceEnergyField.lean) |
 | **IDEA-005** | P3 | `verified` | Sistemas Complejos | Prototipo numerico Ising 2D: deteccion de transiciones de fase con PC(I) y disipacion PCP | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) | [`PCP.lean`](../formalization/ECIT/PCP.lean) |
 
@@ -60,6 +61,11 @@
 - **Dominio:** Jerarquia ICE / Dinamica Intra-Nivel | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-17T03:15:00Z`
 - **Hipótesis / Meta:** Descartando Theta como operador primitivo en favor de deformacion parametrica phi_i(lambda) + PCP, se formalizan la finitud estructural N_max (T29), la subsuncion jerarquica (T30) y el parametro de orden Omega(t) (T31), validando Omega en percolacion 2D (exp04).
 - **Última nota:** Mergeado a main con CI PASS (T1-T31, 37 declaraciones auditadas, 0 sorryAx, 152 enlaces validos, 4/4 Physics Stress Batch PASS).
+
+### IDEA-011 — Cadena ICE Multi-Escala de Hidratación Global (N0-N6) + exp09 (`verified`)
+- **Dominio:** Jerarquia ICE / Sistemas Multi-Escala | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-18T10:52:00Z`
+- **Hipótesis / Meta:** Una cadena ICE acoplada de 7 niveles (N0-N6) en hidratacion global exhibe descarga disipativa Psi_4 (Delta R_4 < 0) y estabilizacion descendente N6->N2 frente al control ablado.
+- **Última nota:** exp09_hydration_multiscale_chain PASS (seed=42, 4.53s): Delta R_4=-0.351, estabilizacion N6->N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%).
 
 ### IDEA-004 — Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) (`verified`)
 - **Dominio:** PDEs / Fluidos | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T17:55:00Z`
