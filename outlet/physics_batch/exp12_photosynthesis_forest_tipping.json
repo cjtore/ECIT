@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp12_photosynthesis_forest_tipping",
+  "title": "Wiki ICE (IDEA-014): Cruce Semilla–Bosque–Clima ↔ Ciclo del Agua",
+  "ecit_mechanism": "Cruce multi-cadena C_min^germ (T5), capacidad contextual K(C) AAS (T37) y sinergia AIC (T39)",
+  "hypothesis": "Al acoplar la cadena forestal (FOR-N0..N4) con la cadena de Hidratación Global (HYD-N1..N5) mediante C_min^germ en nivel bajo y reciclaje de humedad FOR-N4→HYD-N5 en nivel macro, el bucle cruzado sostiene la persistencia forestal en lluvia marginal, exhibe biestabilidad bosque↔sabana con histéresis, apaga estrictamente la germinación bajo θ≤C_min^germ y satisface T39.",
+  "falsification_criterion": "FALSIFIED si la ablación del reciclaje reduce F en <= 0.30, si la brecha de histéresis es <= 0.25, si hay germinación > 0 bajo θ <= C_min^germ, o si I_ICE < log2(3).",
+  "status": "PASS",
+  "summary": "Wiki ICE Bosque↔Agua (3650d): ablación ΔF=0.612 (acoplado=0.69 vs ablado=0.08); histéresis max ΔF=0.400 en P_ext∈[3.859, 3.859]; apagado estricto C_min^germ (1126d, G_max=0.0); AIC=4.145 bits ≥ 1.585.",
+  "metrics": {
+    "days": 3650,
+    "f_coupled_end": 0.6909,
+    "f_ablated_end": 0.0786,
+    "ablation_delta_F": 0.6123,
+    "theta_coupled_mean": 0.3389,
+    "theta_ablated_mean": 0.2311,
+    "hysteresis_max_gap_F": 0.4001,
+    "bistable_P_ext_window_mm_day": [
+      3.859,
+      3.859
+    ],
+    "drought_cmin_violated_days": 1126,
+    "max_germination_below_cmin": 0.0,
+    "f_post_drought_shock": 0.2471,
+    "aic_info_consistency_bits": 4.1453,
+    "aic_t39_lower_bound_bits": 1.585,
+    "ablation_ok": true,
+    "hysteresis_ok": true,
+    "cmin_gate_ok": true,
+    "aic_ok": true
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-19T17:00:53Z",
+  "elapsed_seconds": 1.279,
+  "traceback": ""
+}

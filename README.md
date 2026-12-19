@@ -26,6 +26,7 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 - **Contrato Estándar Multi-Agente (`PASS` / `FALSIFIED` / `ERROR`):** [`experiments/physics_batch/CONTRACT.md`](experiments/physics_batch/CONTRACT.md)
 - **Metodología de Investigación (`incoming/` → `outlet/`):** [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 - **Notas Epistemológicas y Fronteras Críticas (alcance formal y falsaciones):** [`docs/epistemological_notes/README.md`](docs/epistemological_notes/README.md)
+- **Wiki ICE (Grafo de Cadenas Acopladas Agua ↔ Bosque–Clima):** [`examples/ICE_WIKI_GRAPH.md`](examples/ICE_WIKI_GRAPH.md)
 - **Cola de Investigación (Append-Only):** [`research/IDEAS_QUEUE.md`](research/IDEAS_QUEUE.md) (fuente: [`research/ideas_queue.jsonl`](research/ideas_queue.jsonl))
 - **Último Reporte Automático de Verificación:** [`outlet/latest.md`](outlet/latest.md)
 
@@ -41,7 +42,7 @@ ECIT/
 │   ├── incremento_contextual/  # Incremento Contextual v1.0 (T31, sin Θ primitivo)
 │   └── cadenas_ice/            # Cadenas ICE v1.0 (T29–T30, finitud y subsunción)
 ├── paper/                      # Artículos fundacionales (ES / EN)
-├── examples/                   # Casos aplicados (Arquímedes, simbiosis flor–colibrí)
+├── examples/                   # Wiki ICE y cadenas acopladas (Hidratación Global ↔ Bosque–Clima)
 ├── experiments/                # Prototipos empíricos y numéricos reproducibles
 │   ├── teea_prototype/         # IDEA-001: TEEA v2 (TruthfulQA, HaluEval, CV 5-fold)
 │   ├── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
