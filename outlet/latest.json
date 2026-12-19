@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T17:05:23Z",
+  "timestamp_utc": "2026-12-19T17:26:47Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_wiki_ice_forest_water.zip",
-  "commit_sha": "11bf5d507feddee222f51bc0584a40f0cf5eebfd",
-  "github_run_id": "50514842020",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50514842020",
+  "source_zip": "ecit_v3_wiki_ice_biofilm_water.zip",
+  "commit_sha": "adc09434df1a966f0d0c4b13384d88afe02d9143",
+  "github_run_id": "50517107353",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50517107353",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 36,
-    "total_lean_links_valid": 277,
+    "total_md_scanned": 37,
+    "total_lean_links_valid": 285,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
