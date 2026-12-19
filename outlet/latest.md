@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-19T17:46:12Z`
-- **Origen:** `ecit_v3_wiki_ice_sun_earth_moon.zip`
-- **Commit:** `434f1b6f2dfe10b5f765813216309e8219e6959a`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50519109311
+- **Timestamp (UTC):** `2026-12-19T18:17:56Z`
+- **Origen:** `ecit_v3_wiki_ice_quantum_darwinism.zip`
+- **Commit:** `cc93033ca888885a96255ad1f8e93d5f14b833ff`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50522423472
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=297, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=303, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 

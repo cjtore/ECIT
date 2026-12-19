@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp15_quantum_lindblad_darwinism",
+  "title": "Wiki ICE (IDEA-017): Fundamento Cuántico — Decoherencia de Lindblad y Darwinismo Cuántico (QNT-N0..N3 → HYD-N0)",
+  "ecit_mechanism": "Einselección de Lindblad (QNT-N1), meseta de objetividad por Darwinismo Cuántico (QNT-N2) y localización conformacional tipo Zeno/Hund (QNT-N3 → HYD-N0)",
+  "hypothesis": "El acoplamiento abierto con un entorno físico (ecuación maestra GKSL/Lindblad y Darwinismo Cuántico) actúa como compuerta C_min^dec que contrae monótonamente la entropía relativa de coherencia C_rel, produce redundancia objetiva R_0.05 >= 6 y estabiliza estados moleculares localizados que alimentan HYD-N0.",
+  "falsification_criterion": "FALSIFIED si el cross-check con espacio de Hilbert 2^7 excede 1e-11 bits, si C_rel no es monótona o |ρ01(T)| >= 0.01 bajo Lindblad, si R_0.05 < 6 o la ablación aislada no colapsa a 0, si el doble pozo no se localiza (<σz> <= 0.60) bajo γ=8.0, o si I_ICE < log2(3).",
+  "status": "PASS",
+  "summary": "Wiki ICE Cuántico QNT (IDEA-017): cross-check Hilbert 2^7 err=4.4e-16 bits; Lindblad |ρ01|=0.0002 vs unitario 0.50 (max ΔC_rel=-2.2e-09); Darwinismo R_0.05=12.0 (aislado 0.0), meseta=1.0000 bits; localización → HYD-N0 min⟨σz⟩=0.824 vs unitario -1.000; AIC=2.248 bits ≥ 1.585.",
+  "metrics": {
+    "hilbert_crosscheck_max_err_bits": 4.440892098500626e-16,
+    "lindblad_final_coherence": 0.00016773131313267263,
+    "unitary_final_coherence": 0.49999999995497424,
+    "lindblad_crel_initial_bits": 0.9999999999999997,
+    "lindblad_crel_final_bits": 8.117697003484636e-08,
+    "lindblad_max_crel_increase": -2.197551918214913e-09,
+    "darwinism_n_env": 24,
+    "darwinism_h_class_bits": 1.0,
+    "darwinism_plateau_mid_bits": 0.9999999999999976,
+    "darwinism_redundancy_strong": 12.0,
+    "darwinism_redundancy_weak": 2.0,
+    "darwinism_redundancy_isolated": 0.0,
+    "localization_min_sz_unitary": -0.9999999999999151,
+    "localization_min_sz_strong_env": 0.8243354412936891,
+    "localization_final_sz_strong_env": 0.8243354412936891,
+    "aic_bits": 2.248269937799753,
+    "aic_lower_bound_log2_3": 1.584962500721156,
+    "criteria": {
+      "c1_hilbert_crosscheck": true,
+      "c2_lindblad_monotonic_decoherence": true,
+      "c3_darwinism_plateau_and_ablation": true,
+      "c4_molecular_localization_gate": true,
+      "c5_aic_lower_bound": true
+    },
+    "passed": true
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-19T18:12:36Z",
+  "elapsed_seconds": 0.927,
+  "traceback": ""
+}
