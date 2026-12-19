@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T17:26:47Z",
+  "timestamp_utc": "2026-12-19T17:36:45Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_wiki_ice_biofilm_water.zip",
-  "commit_sha": "adc09434df1a966f0d0c4b13384d88afe02d9143",
-  "github_run_id": "50517107353",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50517107353",
+  "source_zip": "ecit_v3_wiki_ice_dictyostelium.zip",
+  "commit_sha": "7074aa8495362f050f5825a4eb9f9baec7ef6c6e",
+  "github_run_id": "50518144337",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50518144337",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 37,
-    "total_lean_links_valid": 285,
+    "total_md_scanned": 38,
+    "total_lean_links_valid": 291,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
