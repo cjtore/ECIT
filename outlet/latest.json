@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T14:21:34Z",
+  "timestamp_utc": "2026-12-19T14:34:02Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_capa13_secondary_axioms.zip",
-  "commit_sha": "65fa7d88ef14686ccf08b60c41f3c31da1bdb6f8",
-  "github_run_id": "50498172086",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50498172086",
+  "source_zip": "ecit_v3_capa14_informational_consistency.zip",
+  "commit_sha": "d6b3786e249df0ffdae4c123a74b16584fd02db4",
+  "github_run_id": "50499424508",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50499424508",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 57,
+    "audited_count": 61,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -242,6 +242,22 @@
       {
         "theorem": "ECIT.eta_relational_energy_identity",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aic_amgm_three_cube",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aic_scale_invariant",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aic_lower_bound_log2_three",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aic_scalar_strictly_positive",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -251,7 +267,7 @@
   "theorem_links": {
     "ok": true,
     "total_md_scanned": 27,
-    "total_lean_links_valid": 223,
+    "total_lean_links_valid": 231,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],

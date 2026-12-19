@@ -12,9 +12,9 @@ import ECIT.ICEChains
 import ECIT.StochasticSpectralBounds
 import ECIT.PrimaryAxioms
 import ECIT.SecondaryAxioms
+import ECIT.InformationalConsistency
 
-/-! # ECIT — Auditoría de Axiomas (T1–T38): solo axiomas estándar, sin `sorryAx`. -/
-
+/-! # ECIT — Auditoría de Axiomas (T1–T39): solo axiomas estándar, sin `sorryAx`. -/
 
 #print axioms ECIT.relationalTime_strictMono
 #print axioms ECIT.relationalTime_bounds
@@ -73,3 +73,7 @@ import ECIT.SecondaryAxioms
 #print axioms ECIT.eta_classical_thermodynamic_limit
 #print axioms ECIT.eta_pcp_order_creation_bound
 #print axioms ECIT.eta_relational_energy_identity
+#print axioms ECIT.aic_amgm_three_cube
+#print axioms ECIT.aic_scale_invariant
+#print axioms ECIT.aic_lower_bound_log2_three
+#print axioms ECIT.aic_scalar_strictly_positive
