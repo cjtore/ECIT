@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-19T13:09:58Z`
-- **Origen:** `ecit_v3_capa12_primary_axioms.zip`
-- **Commit:** `1ad7483805544dfed854a19ba5d43fde4aebec67`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50491160564
-- **Lean 4 Build:** `PASS` (exit=0, auditados=50, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=209, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-19T14:21:34Z`
+- **Origen:** `ecit_v3_capa13_secondary_axioms.zip`
+- **Commit:** `65fa7d88ef14686ccf08b60c41f3c31da1bdb6f8`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50498172086
+- **Lean 4 Build:** `PASS` (exit=0, auditados=57, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=223, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -61,3 +61,10 @@
 - `ECIT.rqa_uncertainty_lower_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.apc_classical_local_limit` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.apc_multipole_flux_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aas_logistic_equilibria` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aas_logistic_positive_interior` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aas_logistic_restoring_above_K` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aas_upper_boundary_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.eta_classical_thermodynamic_limit` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.eta_pcp_order_creation_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.eta_relational_energy_identity` — depends on axioms: [propext, Classical.choice, Quot.sound]

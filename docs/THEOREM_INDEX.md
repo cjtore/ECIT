@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T36)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T38)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T36)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T38)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -67,3 +67,10 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T35c** | Axioma 3 · RQA | [`rqa_uncertainty_lower_bound`](../formalization/ECIT/PrimaryAxioms.lean#L76) | Estándar | [`Audit.lean#L66`](../formalization/ECIT/Audit.lean#L66) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
 | **T36a** | Axioma 5 · APC | [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90) | Estándar | [`Audit.lean#L67`](../formalization/ECIT/Audit.lean#L67) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
 | **T36b** | Axioma 5 · APC | [`apc_multipole_flux_bound`](../formalization/ECIT/PrimaryAxioms.lean#L99) | Estándar | [`Audit.lean#L68`](../formalization/ECIT/Audit.lean#L68) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T37a** | Axioma 6 · AAS | [`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52) | Estándar | [`Audit.lean#L69`](../formalization/ECIT/Audit.lean#L69) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T37b** | Axioma 6 · AAS | [`aas_logistic_positive_interior`](../formalization/ECIT/SecondaryAxioms.lean#L71) | Estándar | [`Audit.lean#L70`](../formalization/ECIT/Audit.lean#L70) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T37c** | Axioma 6 · AAS | [`aas_logistic_restoring_above_K`](../formalization/ECIT/SecondaryAxioms.lean#L79) | Estándar | [`Audit.lean#L71`](../formalization/ECIT/Audit.lean#L71) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T37d** | Axioma 6 · AAS | [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88) | Estándar | [`Audit.lean#L72`](../formalization/ECIT/Audit.lean#L72) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T38a** | Axioma 7 · ETA | [`eta_classical_thermodynamic_limit`](../formalization/ECIT/SecondaryAxioms.lean#L102) | Estándar | [`Audit.lean#L73`](../formalization/ECIT/Audit.lean#L73) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T38b** | Axioma 7 · ETA | [`eta_pcp_order_creation_bound`](../formalization/ECIT/SecondaryAxioms.lean#L111) | Estándar | [`Audit.lean#L74`](../formalization/ECIT/Audit.lean#L74) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T38c** | Axioma 7 · ETA | [`eta_relational_energy_identity`](../formalization/ECIT/SecondaryAxioms.lean#L123) | Estándar | [`Audit.lean#L75`](../formalization/ECIT/Audit.lean#L75) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
