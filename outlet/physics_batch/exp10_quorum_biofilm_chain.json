@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp10_quorum_biofilm_chain",
+  "title": "Wiki ICE (IDEA-012): Quorum Sensing y Biofilmes ↔ Película Hídrica",
+  "ecit_mechanism": "Compuerta hídrica C_min^hyd (HYD-N2→BIO-N1, T5), crecimiento AAS (T37) y sinergia AIC (T39)",
+  "hypothesis": "Al acoplar la cadena de Quorum Sensing y matriz EPS (BIO-N0..N4) con la película de agua de Hidratación Global (HYD-N1/N2), el cruce habilita la transición cooperativa de quórum, protege la biomasa frente a pulsos de antibiótico y sequía, retiene agua local vía hidrogel EPS y satisface la cota informacional T39.",
+  "falsification_criterion": "FALSIFIED si la ablación de QS/EPS reduce B en <= 0.35, si el control seco (θ<=0.16) produce M >= 0.05, si el salto cooperativo ΔM* es <= 0.40, o si I_ICE < log2(3).",
+  "status": "PASS",
+  "summary": "Wiki ICE Biofilm↔Agua (360h): ablación QS/EPS ΔB=0.417 (acoplado=0.44 vs planctónico=0.02); compuerta seca C_min^hyd M_dry=0.0000; salto cooperativo ΔM*=0.818; retención hídrica θ_min=0.162 vs 0.137; AIC=2.308 bits ≥ 1.585.",
+  "metrics": {
+    "hours": 360,
+    "b_coupled_end": 0.4399,
+    "b_ablated_end": 0.0226,
+    "ablation_delta_B": 0.4173,
+    "m_eps_coupled_end": 0.4611,
+    "m_eps_dry_control": 0.0,
+    "theta_min_coupled": 0.1622,
+    "theta_min_ablated": 0.1366,
+    "quorum_jump_M": 0.8176,
+    "aic_info_consistency_bits": 2.3081,
+    "aic_t39_lower_bound_bits": 1.585,
+    "ablation_ok": true,
+    "dry_gate_ok": true,
+    "quorum_jump_ok": true,
+    "aic_ok": true
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-19T17:20:32Z",
+  "elapsed_seconds": 0.98,
+  "traceback": ""
+}
