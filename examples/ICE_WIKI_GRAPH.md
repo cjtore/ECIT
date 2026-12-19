@@ -1,19 +1,27 @@
 ---
-title: "Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala (10⁻¹⁰ m a 10¹¹ m)"
+title: "Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala (10⁻¹¹ m a 10¹¹ m)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala ($10^{-10}\,\text{m}$ a $10^{11}\,\text{m}$)
+# Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala ($10^{-11}\,\text{m}$ a $10^{11}\,\text{m}$)
 
-La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 21 órdenes de magnitud espaciales**, desde la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`)** hasta la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($C_{\min}$)** o forzamiento periódico de otra.
+La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 22 órdenes de magnitud espaciales**, desde la **decoherencia cuántica y el Darwinismo Cuántico (`QNT`, $10^{-11}\,\text{m}$)** hasta la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`, $10^{11}\,\text{m}$)**, convergiendo sobre la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($C_{\min}$)** o forzamiento periódico de otra.
 
-## Mapa Maestro de Cruces Activos (5 Cadenas en `PASS`)
+## Mapa Maestro de Cruces Activos (6 Cadenas en `PASS`)
 
 ```mermaid
 flowchart TB
+  subgraph QNT["Base Cuántica QNT · Lindblad y Darwinismo (IDEA-017, 10⁻¹¹ m)"]
+    QNT0["QNT-N0: Superposición unitaria aislada (γ=0)"]
+    QNT1["QNT-N1: Decoherencia Lindblad y C_rel monótona"]
+    QNT2["QNT-N2: Darwinismo Cuántico (meseta R₀.₀₅=12)"]
+    QNT3["QNT-N3: Localización conformacional Zeno/Hund"]
+    QNT0 --> QNT1 --> QNT2 --> QNT3
+  end
+
   subgraph AST["Macro-Hub AST · Sol–Tierra–Luna (IDEA-016, 10¹¹ m)"]
     AST0["AST-N0: Equilibrio radiativo 1 AU (287.6 K)"]
     AST1["AST-N1: Rotación 24h (día/noche)"]
@@ -22,11 +30,12 @@ flowchart TB
   end
 
   subgraph HYD["Hub HYD · Hidratación Global (IDEA-011, 10⁻¹⁰–10⁷ m)"]
+    HYD0["HYD-N0: Enlace de hidrógeno y dipolo H₂O"]
     HYD1["HYD-N1: Agua líquida y γ(T)"]
     HYD2["HYD-N2: Humedad suelo/película θ(t)"]
     HYD4["HYD-N4: Vapor atmosférico y nubes"]
     HYD5["HYD-N5: Clima y precipitación regional"]
-    HYD1 --> HYD2 --> HYD4 --> HYD5
+    HYD0 --> HYD1 --> HYD2 --> HYD4 --> HYD5
   end
 
   subgraph FOR["Cadena FOR · Bosque–Clima (IDEA-014)"]
@@ -51,6 +60,8 @@ flowchart TB
     DIC0 --> DIC1 --> DIC2
   end
 
+  QNT3 -- "C_min^loc (geometría molecular estable)" --> HYD0
+
   AST0 -- "C_min^hab (273–373 K)" --> HYD1
   AST1 -- "Ciclo diurno PAR" --> FOR1
   AST2 -- "Estaciones ΔQ=333 W/m²" --> HYD5
@@ -72,8 +83,9 @@ flowchart TB
 
 | ID Cadena | Documento Wiki | Experimento | Cruces $C_{\min}$ entrantes | Salidas / retroalimentaciones | Estatus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **QNT (`N0`–`N3`)** | [`decoherencia_darwinismo_cuantico.md`](decoherencia_darwinismo_cuantico/decoherencia_darwinismo_cuantico.md) | [`exp15_quantum_lindblad_darwinism.py`](../experiments/physics_batch/exp15_quantum_lindblad_darwinism.py) | Entorno abierto GKSL ($\gamma > C_{\min}^{\text{dec}}$), $N_E=24$ fragmentos | Estados puntero, meseta objetiva ($R_{0.05}=12.0$) y localización molecular (`HYD-N0`) | `PASS` |
 | **AST (`N0`–`N3`)** | [`sistema_sol_tierra_luna.md`](sistema_sol_tierra_luna/sistema_sol_tierra_luna.md) | [`exp14_sun_earth_moon_hub.py`](../experiments/physics_batch/exp14_sun_earth_moon_hub.py) | Irradiancia $S_0$, distancia $1\,\text{AU}$, oblicuidad $23.44^\circ$, gravedad lunar | Ventana habitable (`HYD-N1`), día/noche (`FOR-N1`), estaciones (`HYD-N5`, `FOR-N3`), mareas (`HYD-N2`) | `PASS` |
-| **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | `AST-N0/N2/N3`, sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
+| **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | `QNT-N3`, `AST-N0/N2/N3`, sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
 | **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `AST-N1/N2`, `HYD-N2` ($\theta > 0.22$), `HYD-N1` | `FOR-N4` $\to$ `HYD-N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
 | **BIO (`N0`–`N4`)** | [`biofilm_quorum_sensing.md`](biofilm_quorum_sensing/biofilm_quorum_sensing.md) | [`exp10_quorum_biofilm_chain.py`](../experiments/physics_batch/exp10_quorum_biofilm_chain.py) | `HYD-N1/N2` ($\theta > 0.16$), mareas (`AST-N3`) | `BIO-N2` $\to$ `HYD-N2` (retención EPS), `BIO-N0` $\to$ `DIC-N0` (presa) | `PASS` |
 | **DIC (`N0`–`N4`)** | [`dictyostelium_agregacion.md`](dictyostelium_agregacion/dictyostelium_agregacion.md) | [`exp11_dictyostelium_multiscale.py`](../experiments/physics_batch/exp11_dictyostelium_multiscale.py) | `HYD-N2` ($\theta > 0.16$) + `BIO-N0` (presa $< 0.25$) | Agregación Keller–Segel y esporulación (`DIC-N4`) | `PASS` |
@@ -82,6 +94,7 @@ flowchart TB
 
 Todas las cadenas del grafo comparten la misma base formal verificada en Lean 4: compuertas $C_{\min}$ ([`exists_min_context`](../formalization/ECIT/Triad.lean#L94), `T5`), finitud y subsunción ([`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31), [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47), `T29–T30`), autoorganización adaptativa AAS ([`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52), [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88), `T37`) y sinergia informacional AIC ([`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88), `T39`).
 
-## Próximo Cruce Planificado
+## Próximos Frentes Planificados
 
+- **Protocolo TEEA (`docs/`):** Formalización del bucle epistémico de destilación ontológica asistida por espacio latente (Humano + LLM + Lean 4 + falsación numérica).
 - **IMM (`IDEA-015`):** Inmuno-epidemiología acoplada hospedador $\leftrightarrow$ población (`exp13_immuno_epidemiology_chain.py`).

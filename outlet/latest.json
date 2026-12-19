@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T17:46:12Z",
+  "timestamp_utc": "2026-12-19T18:17:56Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_wiki_ice_sun_earth_moon.zip",
-  "commit_sha": "434f1b6f2dfe10b5f765813216309e8219e6959a",
-  "github_run_id": "50519109311",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50519109311",
+  "source_zip": "ecit_v3_wiki_ice_quantum_darwinism.zip",
+  "commit_sha": "cc93033ca888885a96255ad1f8e93d5f14b833ff",
+  "github_run_id": "50522423472",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50522423472",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 39,
-    "total_lean_links_valid": 297,
+    "total_md_scanned": 40,
+    "total_lean_links_valid": 303,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
