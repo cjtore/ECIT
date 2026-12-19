@@ -2,14 +2,13 @@ name: Unpack Incoming ZIP & Emit Outlet Report
 
 on:
   push:
-    branches:
+    branches-ignore:
       - main
-      - experiments
     paths:
       - 'incoming/*.zip'
       - 'research/ideas_queue.jsonl'
   workflow_dispatch:
-
+  
 permissions:
   contents: write
 
