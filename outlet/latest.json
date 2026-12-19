@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T14:34:02Z",
+  "timestamp_utc": "2026-12-19T14:54:54Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_capa14_informational_consistency.zip",
-  "commit_sha": "d6b3786e249df0ffdae4c123a74b16584fd02db4",
-  "github_run_id": "50499424508",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50499424508",
+  "source_zip": "ecit_v3_epistemological_notes.zip",
+  "commit_sha": "29cb74319398457d2fe9475ea83fcb9892b3fb1d",
+  "github_run_id": "50501452401",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50501452401",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 27,
-    "total_lean_links_valid": 231,
+    "total_md_scanned": 34,
+    "total_lean_links_valid": 263,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
