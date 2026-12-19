@@ -1,80 +1,87 @@
 ---
-title: "Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala"
+title: "Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala (10⁻¹⁰ m a 10¹¹ m)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala
+# Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala ($10^{-10}\,\text{m}$ a $10^{11}\,\text{m}$)
 
-La **Wiki ICE** organiza las cadenas verificadas de ECIT como un **grafo relacional vivo**, donde los invariantes emergentes de una cadena ingresan explícitamente como **contexto mínimo habilitador ($C_{\min}$)** de otras cadenas y las emergencias macroscópicas cierran **bucles de retroalimentación entre escalas**.
+La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 21 órdenes de magnitud espaciales**, desde la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`)** hasta la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($C_{\min}$)** o forzamiento periódico de otra.
 
-Actualmente la red activa integra **4 cadenas verificadas en `PASS`**: el hub hídrico **`HYD`** conecta simultáneamente a **Bosque–Clima (`FOR`)**, **Biofilmes (`BIO`)** y **Agregación Multicelular en *Dictyostelium* (`DIC`)** —esta última cruzada doblemente con `HYD-N2` (medio acuoso para ondas cAMP) y con `BIO-N0` (agotamiento de presa bacteriana como disparo $C_{\min}^{	ext{starv}}$).
-
-## Mapa de Cruces Activos
+## Mapa Maestro de Cruces Activos (5 Cadenas en `PASS`)
 
 ```mermaid
-flowchart LR
-  subgraph HYD["Cadena HYD · Hidratación Global (IDEA-011)"]
+flowchart TB
+  subgraph AST["Macro-Hub AST · Sol–Tierra–Luna (IDEA-016, 10¹¹ m)"]
+    AST0["AST-N0: Equilibrio radiativo 1 AU (287.6 K)"]
+    AST1["AST-N1: Rotación 24h (día/noche)"]
+    AST2["AST-N2: Traslación 365.25d + eje 23.44° (estaciones)"]
+    AST3["AST-N3: Órbita lunar 29.53d (mareas M2+S2)"]
+  end
+
+  subgraph HYD["Hub HYD · Hidratación Global (IDEA-011, 10⁻¹⁰–10⁷ m)"]
     HYD1["HYD-N1: Agua líquida y γ(T)"]
-    HYD2["HYD-N2: Humedad de suelo/película θ(t)"]
+    HYD2["HYD-N2: Humedad suelo/película θ(t)"]
     HYD4["HYD-N4: Vapor atmosférico y nubes"]
-    HYD5["HYD-N5: Precipitación y clima regional"]
+    HYD5["HYD-N5: Clima y precipitación regional"]
     HYD1 --> HYD2 --> HYD4 --> HYD5
   end
 
-  subgraph FOR["Cadena FOR · Semilla–Bosque–Clima (IDEA-014)"]
-    FOR0["FOR-N0: Germinación semilla (C_min^germ)"]
+  subgraph FOR["Cadena FOR · Bosque–Clima (IDEA-014)"]
+    FOR0["FOR-N0: Semilla (C_min^germ)"]
     FOR1["FOR-N1/N2: Fotosíntesis y xilema"]
-    FOR3["FOR-N3: Dosel forestal F(t) (AAS)"]
-    FOR4["FOR-N4: Reciclaje atmosférico"]
+    FOR3["FOR-N3: Dosel F(t) (AAS)"]
+    FOR4["FOR-N4: Reciclaje húmedo"]
     FOR0 --> FOR1 --> FOR3 --> FOR4
   end
 
-  subgraph BIO["Cadena BIO · Quorum Sensing y Biofilmes (IDEA-012)"]
-    BIO0["BIO-N0: Biomasa bacteriana y AHL"]
-    BIO1["BIO-N1: Interruptor Quorum (C_min^QS)"]
-    BIO2["BIO-N2: Matriz hidrogel EPS M(t)"]
-    BIO3["BIO-N3/N4: Persistencia colectiva"]
-    BIO0 --> BIO1 --> BIO2 --> BIO3
+  subgraph BIO["Cadena BIO · Biofilmes (IDEA-012)"]
+    BIO0["BIO-N0: Bacterias y AHL"]
+    BIO1["BIO-N1: Quorum Sensing"]
+    BIO2["BIO-N2: Hidrogel EPS M(t)"]
+    BIO0 --> BIO1 --> BIO2
   end
 
-  subgraph DIC["Cadena DIC · Dictyostelium discoideum (IDEA-013)"]
+  subgraph DIC["Cadena DIC · Dictyostelium (IDEA-013)"]
     DIC0["DIC-N0: Amebas solitarias"]
-    DIC1["DIC-N1: Relevo cooperativo cAMP"]
-    DIC2["DIC-N2/N3: Agregación Keller–Segel"]
-    DIC4["DIC-N4: Cuerpo fructífero y esporas"]
-    DIC0 --> DIC1 --> DIC2 --> DIC4
+    DIC1["DIC-N1: Señal cAMP"]
+    DIC2["DIC-N2/N4: Agregación y esporas"]
+    DIC0 --> DIC1 --> DIC2
   end
 
-  HYD2 -- "C_min^germ (θ > 0.22)" --> FOR0
-  HYD1 -- "Tensión superficial γ(T)" --> FOR1
-  FOR4 -- "Reciclaje húmedo" --> HYD5
-  FOR3 -- "Sombreado (-60% E_soil)" --> HYD2
+  AST0 -- "C_min^hab (273–373 K)" --> HYD1
+  AST1 -- "Ciclo diurno PAR" --> FOR1
+  AST2 -- "Estaciones ΔQ=333 W/m²" --> HYD5
+  AST2 -- "Fenología estacional" --> FOR3
+  AST3 -- "Mareas vivas/muertas (intermareal)" --> HYD2
 
-  HYD2 -- "C_min^hyd (θ > 0.16, difusión AHL)" --> BIO1
-  HYD1 -- "Medio acuoso difusivo" --> BIO0
-  BIO2 -- "Retención hídrica hidrogel" --> HYD2
+  HYD2 -- "C_min^germ (θ>0.22)" --> FOR0
+  FOR4 -- "Reciclaje lluvia" --> HYD5
+  FOR3 -- "Sombreado (-60% evap)" --> HYD2
 
-  HYD2 -- "C_min^hyd (θ > 0.16, difusión cAMP)" --> DIC1
-  BIO0 -- "C_min^starv (presa < 0.25)" --> DIC0
+  HYD2 -- "C_min^hyd (θ>0.16)" --> BIO1
+  BIO2 -- "Retención hídrica EPS" --> HYD2
+
+  HYD2 -- "C_min^hyd (difusión cAMP)" --> DIC1
+  BIO0 -- "C_min^starv (presa<0.25)" --> DIC0
 ```
 
-## Registro de Cadenas y Enlaces Cruzados
+## Registro de Cadenas Verificadas
 
-| ID Cadena | Documento Wiki | Experimento acoplado | Cruces $C_{\min}$ entrantes | Retroalimentación / salida | Estatus |
+| ID Cadena | Documento Wiki | Experimento | Cruces $C_{\min}$ entrantes | Salidas / retroalimentaciones | Estatus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | Forzamiento solar (`HYD-N5`), sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
-| **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `HYD-N2` ($\theta > 0.22$), `HYD-N1` (cohesión–tensión) | `FOR-N4` $\to$ `HYD-N4/N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
-| **BIO (`N0`–`N4`)** | [`biofilm_quorum_sensing.md`](biofilm_quorum_sensing/biofilm_quorum_sensing.md) | [`exp10_quorum_biofilm_chain.py`](../experiments/physics_batch/exp10_quorum_biofilm_chain.py) | `HYD-N1/N2` ($\theta > 0.16$ difusión AHL) | `BIO-N2` $\to$ `HYD-N2` (retención hídrica EPS), `BIO-N0` $\to$ `DIC-N0` (presa) | `PASS` |
-| **DIC (`N0`–`N4`)** | [`dictyostelium_agregacion.md`](dictyostelium_agregacion/dictyostelium_agregacion.md) | [`exp11_dictyostelium_multiscale.py`](../experiments/physics_batch/exp11_dictyostelium_multiscale.py) | `HYD-N2` ($\theta > 0.16$ difusión cAMP) + `BIO-N0` (presa $< 0.25$) | Agregación espacial Keller–Segel y supervivencia en esporas (`DIC-N4`) | `PASS` |
+| **AST (`N0`–`N3`)** | [`sistema_sol_tierra_luna.md`](sistema_sol_tierra_luna/sistema_sol_tierra_luna.md) | [`exp14_sun_earth_moon_hub.py`](../experiments/physics_batch/exp14_sun_earth_moon_hub.py) | Irradiancia $S_0$, distancia $1\,\text{AU}$, oblicuidad $23.44^\circ$, gravedad lunar | Ventana habitable (`HYD-N1`), día/noche (`FOR-N1`), estaciones (`HYD-N5`, `FOR-N3`), mareas (`HYD-N2`) | `PASS` |
+| **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | `AST-N0/N2/N3`, sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
+| **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `AST-N1/N2`, `HYD-N2` ($\theta > 0.22$), `HYD-N1` | `FOR-N4` $\to$ `HYD-N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
+| **BIO (`N0`–`N4`)** | [`biofilm_quorum_sensing.md`](biofilm_quorum_sensing/biofilm_quorum_sensing.md) | [`exp10_quorum_biofilm_chain.py`](../experiments/physics_batch/exp10_quorum_biofilm_chain.py) | `HYD-N1/N2` ($\theta > 0.16$), mareas (`AST-N3`) | `BIO-N2` $\to$ `HYD-N2` (retención EPS), `BIO-N0` $\to$ `DIC-N0` (presa) | `PASS` |
+| **DIC (`N0`–`N4`)** | [`dictyostelium_agregacion.md`](dictyostelium_agregacion/dictyostelium_agregacion.md) | [`exp11_dictyostelium_multiscale.py`](../experiments/physics_batch/exp11_dictyostelium_multiscale.py) | `HYD-N2` ($\theta > 0.16$) + `BIO-N0` (presa $< 0.25$) | Agregación Keller–Segel y esporulación (`DIC-N4`) | `PASS` |
 
 ## Trazabilidad Teórica Común
 
-Las cuatro cadenas comparten los mismos mecanismos formales verificados en Lean 4: compuertas $C_{\min}$ ([`exists_min_context`](../formalization/ECIT/Triad.lean#L94), `T5`), finitud y subsunción ([`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31), [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47), `T29–T30`), dinámica adaptativa AAS ([`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52), [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88), `T37`) y sinergia informacional AIC ([`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88), `T39`).
+Todas las cadenas del grafo comparten la misma base formal verificada en Lean 4: compuertas $C_{\min}$ ([`exists_min_context`](../formalization/ECIT/Triad.lean#L94), `T5`), finitud y subsunción ([`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31), [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47), `T29–T30`), autoorganización adaptativa AAS ([`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52), [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88), `T37`) y sinergia informacional AIC ([`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88), `T39`).
 
-## Próximos Cruces Planificados en la Wiki ICE
+## Próximo Cruce Planificado
 
-- **AST (`IDEA-016`) — Macro-Hub Astronómico Sol–Tierra–Luna:** insolación y zona habitable (`AST-N0` $\to$ `HYD-N1`), rotación 24 h / ciclo día–noche (`AST-N1` $\to$ `HYD-N5`, `FOR-N1`), traslación y oblicuidad $23.44^\circ$ / estaciones (`AST-N2` $\to$ `HYD-N3/N5`, `FOR-N3`) y órbita lunar / mareas $M_2/S_2$ (`AST-N3` $\to$ `HYD-N2`, zonas intermareales `BIO`).
-- **IMM (`IDEA-015`):** Inmuno-epidemiología acoplada hospedador $\leftrightarrow$ población.
+- **IMM (`IDEA-015`):** Inmuno-epidemiología acoplada hospedador $\leftrightarrow$ población (`exp13_immuno_epidemiology_chain.py`).

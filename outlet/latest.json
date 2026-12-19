@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T17:36:45Z",
+  "timestamp_utc": "2026-12-19T17:46:12Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_wiki_ice_dictyostelium.zip",
-  "commit_sha": "7074aa8495362f050f5825a4eb9f9baec7ef6c6e",
-  "github_run_id": "50518144337",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50518144337",
+  "source_zip": "ecit_v3_wiki_ice_sun_earth_moon.zip",
+  "commit_sha": "434f1b6f2dfe10b5f765813216309e8219e6959a",
+  "github_run_id": "50519109311",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50519109311",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 38,
-    "total_lean_links_valid": 291,
+    "total_md_scanned": 39,
+    "total_lean_links_valid": 297,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
