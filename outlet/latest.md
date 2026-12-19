@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-19T14:34:02Z`
-- **Origen:** `ecit_v3_capa14_informational_consistency.zip`
-- **Commit:** `d6b3786e249df0ffdae4c123a74b16584fd02db4`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50499424508
+- **Timestamp (UTC):** `2026-12-19T17:05:23Z`
+- **Origen:** `ecit_v3_wiki_ice_forest_water.zip`
+- **Commit:** `11bf5d507feddee222f51bc0584a40f0cf5eebfd`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50514842020
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=231, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=277, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 

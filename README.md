@@ -25,6 +25,8 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 - **Tablero de la Batería Física de Falsación:** [`outlet/physics_batch/SUMMARY.md`](outlet/physics_batch/SUMMARY.md)
 - **Contrato Estándar Multi-Agente (`PASS` / `FALSIFIED` / `ERROR`):** [`experiments/physics_batch/CONTRACT.md`](experiments/physics_batch/CONTRACT.md)
 - **Metodología de Investigación (`incoming/` → `outlet/`):** [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
+- **Notas Epistemológicas y Fronteras Críticas (alcance formal y falsaciones):** [`docs/epistemological_notes/README.md`](docs/epistemological_notes/README.md)
+- **Wiki ICE (Grafo de Cadenas Acopladas Agua ↔ Bosque–Clima):** [`examples/ICE_WIKI_GRAPH.md`](examples/ICE_WIKI_GRAPH.md)
 - **Cola de Investigación (Append-Only):** [`research/IDEAS_QUEUE.md`](research/IDEAS_QUEUE.md) (fuente: [`research/ideas_queue.jsonl`](research/ideas_queue.jsonl))
 - **Último Reporte Automático de Verificación:** [`outlet/latest.md`](outlet/latest.md)
 
@@ -40,7 +42,7 @@ ECIT/
 │   ├── incremento_contextual/  # Incremento Contextual v1.0 (T31, sin Θ primitivo)
 │   └── cadenas_ice/            # Cadenas ICE v1.0 (T29–T30, finitud y subsunción)
 ├── paper/                      # Artículos fundacionales (ES / EN)
-├── examples/                   # Casos aplicados (Arquímedes, simbiosis flor–colibrí)
+├── examples/                   # Wiki ICE y cadenas acopladas (Hidratación Global ↔ Bosque–Clima)
 ├── experiments/                # Prototipos empíricos y numéricos reproducibles
 │   ├── teea_prototype/         # IDEA-001: TEEA v2 (TruthfulQA, HaluEval, CV 5-fold)
 │   ├── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia
@@ -48,7 +50,7 @@ ECIT/
 │   ├── r_calibration/          # IDEA-006: Calibración exacta (Langevin/Kalman) y ablación OOD de ℛ(t)
 │   └── physics_batch/          # IDEA-007: Lote físico multi-agente (Kadanoff Φ, Van der Pol τ, Lorenz 63)
 ├── tests/                      # Suite automática de tests Python (pytest / unittest)
-├── docs/                       # Metodología, índice de teoremas y FAQ
+├── docs/                       # Metodología, índice de teoremas y notas epistemológicas
 ├── research/                   # Cola append-only de hipótesis e ideas (ideas_queue.jsonl)
 ├── scripts/                    # Verificador de hipervínculos, render de cola y reporte outlet
 ├── incoming/                   # Buzón de entrada para paquetes .zip automatizados
