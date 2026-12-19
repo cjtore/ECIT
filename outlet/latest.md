@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-19T14:21:34Z`
-- **Origen:** `ecit_v3_capa13_secondary_axioms.zip`
-- **Commit:** `65fa7d88ef14686ccf08b60c41f3c31da1bdb6f8`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50498172086
-- **Lean 4 Build:** `PASS` (exit=0, auditados=57, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=223, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-19T14:34:02Z`
+- **Origen:** `ecit_v3_capa14_informational_consistency.zip`
+- **Commit:** `d6b3786e249df0ffdae4c123a74b16584fd02db4`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50499424508
+- **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=231, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -68,3 +68,7 @@
 - `ECIT.eta_classical_thermodynamic_limit` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.eta_pcp_order_creation_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.eta_relational_energy_identity` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aic_amgm_three_cube` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aic_scale_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aic_lower_bound_log2_three` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.aic_scalar_strictly_positive` — depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T38)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T39)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T38)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T39)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -74,3 +74,7 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T38a** | Axioma 7 · ETA | [`eta_classical_thermodynamic_limit`](../formalization/ECIT/SecondaryAxioms.lean#L102) | Estándar | [`Audit.lean#L73`](../formalization/ECIT/Audit.lean#L73) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
 | **T38b** | Axioma 7 · ETA | [`eta_pcp_order_creation_bound`](../formalization/ECIT/SecondaryAxioms.lean#L111) | Estándar | [`Audit.lean#L74`](../formalization/ECIT/Audit.lean#L74) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
 | **T38c** | Axioma 7 · ETA | [`eta_relational_energy_identity`](../formalization/ECIT/SecondaryAxioms.lean#L123) | Estándar | [`Audit.lean#L75`](../formalization/ECIT/Audit.lean#L75) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T39a** | Axioma 8 · AIC | [`aic_amgm_three_cube`](../formalization/ECIT/InformationalConsistency.lean#L42) | Estándar | [`Audit.lean#L76`](../formalization/ECIT/Audit.lean#L76) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T39b** | Axioma 8 · AIC | [`aic_scale_invariant`](../formalization/ECIT/InformationalConsistency.lean#L63) | Estándar | [`Audit.lean#L77`](../formalization/ECIT/Audit.lean#L77) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T39c** | Axioma 8 · AIC | [`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88) | Estándar | [`Audit.lean#L78`](../formalization/ECIT/Audit.lean#L78) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T39d** | Axioma 8 · AIC | [`aic_scalar_strictly_positive`](../formalization/ECIT/InformationalConsistency.lean#L104) | Estándar | [`Audit.lean#L79`](../formalization/ECIT/Audit.lean#L79) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
