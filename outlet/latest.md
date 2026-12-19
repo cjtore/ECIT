@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-18T11:33:57Z`
-- **Origen:** `direct_queue_or_dispatch`
-- **Commit:** `2801dd88c05a0c0edb02180c9393a62b197d044b`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50286439275
-- **Lean 4 Build:** `PASS` (exit=0, auditados=43, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=195, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-19T13:09:58Z`
+- **Origen:** `ecit_v3_capa12_primary_axioms.zip`
+- **Commit:** `1ad7483805544dfed854a19ba5d43fde4aebec67`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50491160564
+- **Lean 4 Build:** `PASS` (exit=0, auditados=50, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=209, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -54,3 +54,10 @@
 - `ECIT.direct_cascade_amplitude_growth` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.spectral_phase_coherence_scale_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.coarse_phase_persistence_dominates_fine` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.structural_length_reparam_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.structural_distance_triangle` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.rqa_commutator_antisymm` — depends on axioms: [propext]
+- `ECIT.rqa_commutator_jacobi` — depends on axioms: [propext]
+- `ECIT.rqa_uncertainty_lower_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.apc_classical_local_limit` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.apc_multipole_flux_bound` — depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,12 +1,12 @@
 ---
-title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T33)"
+title: "Índice Maestro de Teoremas Verificados en Lean 4 (T1–T36)"
 author: "César Jacinto Briatore"
 date: "2026"
 language: "es"
 license: "CC BY 4.0"
 ---
 
-# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T33)
+# Índice Maestro de Teoremas Verificados en Lean 4 (T1–T36)
 
 Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`** con cero `sorryAx`, cero axiomas propios y auditoría automática en [`ECIT/Audit.lean`](../formalization/ECIT/Audit.lean#L19). Los hipervínculos se verifican automáticamente en cada ejecución mediante `scripts/verify_theorem_links.py`.
 
@@ -60,3 +60,10 @@ Todos los resultados listados compilan en **Lean `v4.14.0` + Mathlib `v4.14.0`**
 | **T33a** | Cascada Directa NS2D | [`direct_cascade_amplitude_growth`](../formalization/ECIT/StochasticSpectralBounds.lean#L98) | Estándar | [`Audit.lean#L59`](../formalization/ECIT/Audit.lean#L59) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
 | **T33b** | Coherencia de Fase $\Phi_k$ | [`spectral_phase_coherence_scale_invariant`](../formalization/ECIT/StochasticSpectralBounds.lean#L105) | Estándar | [`Audit.lean#L60`](../formalization/ECIT/Audit.lean#L60) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
 | **T33c** | Persistencia Espectral $\Phi_k$ | [`coarse_phase_persistence_dominates_fine`](../formalization/ECIT/StochasticSpectralBounds.lean#L112) | Estándar | [`Audit.lean#L61`](../formalization/ECIT/Audit.lean#L61) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) |
+| **T34a** | Axioma 2 · ASR | [`structural_length_reparam_invariant`](../formalization/ECIT/PrimaryAxioms.lean#L47) | Estándar | [`Audit.lean#L62`](../formalization/ECIT/Audit.lean#L62) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T34b** | Axioma 2 · ASR | [`structural_distance_triangle`](../formalization/ECIT/PrimaryAxioms.lean#L55) | Estándar | [`Audit.lean#L63`](../formalization/ECIT/Audit.lean#L63) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T35a** | Axioma 3 · RQA | [`rqa_commutator_antisymm`](../formalization/ECIT/PrimaryAxioms.lean#L66) | Estándar | [`Audit.lean#L64`](../formalization/ECIT/Audit.lean#L64) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T35b** | Axioma 3 · RQA | [`rqa_commutator_jacobi`](../formalization/ECIT/PrimaryAxioms.lean#L71) | Estándar | [`Audit.lean#L65`](../formalization/ECIT/Audit.lean#L65) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T35c** | Axioma 3 · RQA | [`rqa_uncertainty_lower_bound`](../formalization/ECIT/PrimaryAxioms.lean#L76) | Estándar | [`Audit.lean#L66`](../formalization/ECIT/Audit.lean#L66) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T36a** | Axioma 5 · APC | [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90) | Estándar | [`Audit.lean#L67`](../formalization/ECIT/Audit.lean#L67) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |
+| **T36b** | Axioma 5 · APC | [`apc_multipole_flux_bound`](../formalization/ECIT/PrimaryAxioms.lean#L99) | Estándar | [`Audit.lean#L68`](../formalization/ECIT/Audit.lean#L68) | [`ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md) |

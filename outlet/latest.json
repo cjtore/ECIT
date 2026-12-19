@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-18T11:33:57Z",
+  "timestamp_utc": "2026-12-19T13:09:58Z",
   "status": "PASS",
-  "source_zip": "direct_queue_or_dispatch",
-  "commit_sha": "2801dd88c05a0c0edb02180c9393a62b197d044b",
-  "github_run_id": "50286439275",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50286439275",
+  "source_zip": "ecit_v3_capa12_primary_axioms.zip",
+  "commit_sha": "1ad7483805544dfed854a19ba5d43fde4aebec67",
+  "github_run_id": "50491160564",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50491160564",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 43,
+    "audited_count": 50,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -186,6 +186,34 @@
       {
         "theorem": "ECIT.coarse_phase_persistence_dominates_fine",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.structural_length_reparam_invariant",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.structural_distance_triangle",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.rqa_commutator_antisymm",
+        "axioms": "depends on axioms: [propext]"
+      },
+      {
+        "theorem": "ECIT.rqa_commutator_jacobi",
+        "axioms": "depends on axioms: [propext]"
+      },
+      {
+        "theorem": "ECIT.rqa_uncertainty_lower_bound",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.apc_classical_local_limit",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.apc_multipole_flux_bound",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -195,7 +223,7 @@
   "theorem_links": {
     "ok": true,
     "total_md_scanned": 27,
-    "total_lean_links_valid": 195,
+    "total_lean_links_valid": 209,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
