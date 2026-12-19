@@ -591,22 +591,22 @@ En conjunto, el RQA establece que la no conmutatividad es una propiedad relacion
 #### Axioma 4: Holografía Universal (AUH)
 
 **Enunciado:**
-"La información contenida en la frontera $tial V$ de cualquier volumen $V$ en un sistema ICE proporciona un límite superior fundamental a la complejidad de la Emergencia que puede manifestarse en el interior de ese volumen.  Específicamente, la información ($\mathcal{I}(tial V)$) codificada en la frontera $tial V$ debe ser mayor o igual que la entropía volumétrica ($\mathcal{S}(V)$) del sistema en $V$,  corregida por un término que cuantifica la energía libre contextual ($\mathcal{F}(C_{tial V})$) asociada a la frontera.  Este límite holográfico está parametrizado por una constante $\beta = \frac{2\pi}{\hbar \kappa}$ que relaciona constantes fundamentales como la constante de Planck reducida ($\hbar$) y una constante $\kappa$  que depende de las propiedades específicas del sistema y del contexto."
+"La información contenida en la frontera $\partial V$ de cualquier volumen $V$ en un sistema ICE proporciona un límite superior fundamental a la complejidad de la Emergencia que puede manifestarse en el interior de ese volumen.  Específicamente, la información ($\mathcal{I}(\partial V)$) codificada en la frontera $\partial V$ debe ser mayor o igual que la entropía volumétrica ($\mathcal{S}(V)$) del sistema en $V$,  corregida por un término que cuantifica la energía libre contextual ($\mathcal{F}(C_{\partial V})$) asociada a la frontera.  Este límite holográfico está parametrizado por una constante $\beta = \frac{2\pi}{\hbar \kappa}$ que relaciona constantes fundamentales como la constante de Planck reducida ($\hbar$) y una constante $\kappa$  que depende de las propiedades específicas del sistema y del contexto."
 \bigskip
 
 $$
-\mathcal{I}(tial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{tial V}),\quad \beta = \frac{2\pi}{\hbar \kappa}
+\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V}),\quad \beta = \frac{2\pi}{\hbar \kappa}
 $$
 
 **Interpretación:** El Axioma de Holografía Universal (Axiom of Universal Holography - AUH) generaliza el principio holográfico, originalmente propuesto en el contexto de los agujeros negros y la gravedad cuántica, a sistemas ICE de naturaleza universal, abarcando tanto sistemas físicos como abstractos.  El AUH postula que existe un límite fundamental en la cantidad de información y complejidad que puede residir en el volumen de un sistema, y que este límite está determinado por la información codificada en su frontera.
 
-La fórmula del AUH, $\mathcal{I}(tial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{tial V})$,  establece una desigualdad que relaciona tres cantidades fundamentales:
+La fórmula del AUH, $\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})$,  establece una desigualdad que relaciona tres cantidades fundamentales:
 
-- $\mathcal{I}(tial V)$: La información codificada en la frontera $tial V$ del volumen $V$.  Esta información puede entenderse como la cantidad de grados de libertad o estados posibles que pueden ser distinguidos en la frontera del sistema.  En el contexto holográfico,  esta información en la frontera "codifica" toda la información relevante sobre el estado del volumen interior.
+- $\mathcal{I}(\partial V)$: La información codificada en la frontera $\partial V$ del volumen $V$.  Esta información puede entenderse como la cantidad de grados de libertad o estados posibles que pueden ser distinguidos en la frontera del sistema.  En el contexto holográfico,  esta información en la frontera "codifica" toda la información relevante sobre el estado del volumen interior.
 - $\mathcal{S}(V)$: La entropía volumétrica del sistema dentro del volumen $V$.  La entropía $\mathcal{S}(V)$  mide la complejidad o el número de microestados compatibles con un estado macroscópico dado en el volumen $V$.  En términos de la ECIT, la entropía volumétrica puede interpretarse como una medida de la riqueza y diversidad de la Emergencia que se manifiesta en el volumen $V$.
-- $\mathcal{F}(C_{tial V})$:  La energía libre contextual asociada a la frontera $tial V$.  Este término representa una corrección al límite holográfico que tiene en cuenta la influencia del Contexto específico en la frontera del volumen.  La energía libre contextual $\mathcal{F}(C_{tial V})$  cuantifica la energía disponible en la frontera que puede influir en la complejidad de la Emergencia en el interior.  El parámetro $\beta = \frac{2\pi}{\hbar \kappa}$  es una constante de proporcionalidad que depende de constantes fundamentales y propiedades del sistema, y modula la importancia de la energía libre contextual en el límite holográfico.
+- $\mathcal{F}(C_{\partial V})$:  La energía libre contextual asociada a la frontera $\partial V$.  Este término representa una corrección al límite holográfico que tiene en cuenta la influencia del Contexto específico en la frontera del volumen.  La energía libre contextual $\mathcal{F}(C_{\partial V})$  cuantifica la energía disponible en la frontera que puede influir en la complejidad de la Emergencia en el interior.  El parámetro $\beta = \frac{2\pi}{\hbar \kappa}$  es una constante de proporcionalidad que depende de constantes fundamentales y propiedades del sistema, y modula la importancia de la energía libre contextual en el límite holográfico.
 
-La desigualdad $\mathcal{I}(tial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{tial V})$  establece que la información en la frontera $tial V$ siempre debe ser suficiente para "codificar" al menos la entropía volumétrica $\mathcal{S}(V)$,  después de tener en cuenta la corrección debida a la energía libre contextual $\mathcal{F}(C_{tial V})$.  En esencia,  la frontera actúa como un "límite informacional" que restringe la complejidad emergente en el interior.
+La desigualdad $\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})$  establece que la información en la frontera $\partial V$ siempre debe ser suficiente para "codificar" al menos la entropía volumétrica $\mathcal{S}(V)$,  después de tener en cuenta la corrección debida a la energía libre contextual $\mathcal{F}(C_{\partial V})$.  En esencia,  la frontera actúa como un "límite informacional" que restringe la complejidad emergente en el interior.
 
 **Ejemplos:**
 
@@ -616,17 +616,17 @@ La desigualdad $\mathcal{I}(tial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{t
 #### Axioma 5: Causalidad Polivalente (APC)
 
 **Enunciado:**
-"La causalidad en sistemas ICE se manifiesta de forma **polivalente**, extendiéndose más allá de las relaciones causales locales y lineales.  La conservación causal generalizada se expresa mediante una ley integral que relaciona el flujo causal total ($\oint_{tial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$) a través de la frontera $tial \mathcal{M}$ de una región $\mathcal{M}$ con una serie infinita de términos volumétricos ($\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$)  que representan flujos causales de orden superior dentro de $\mathcal{M}$.  Estos términos de orden superior,  involucrando derivadas covariantes $\nabla_{\nu_1}\cdots\nabla_{\nu_k}$  de un tensor causal $\mathcal{T}^{\mu\nu_1\cdots\nu_k}$,  capturan la complejidad de las interconexiones causales no locales y no lineales que emergen en sistemas ICE bajo la influencia del Contexto y la Emergencia."
+"La causalidad en sistemas ICE se manifiesta de forma **polivalente**, extendiéndose más allá de las relaciones causales locales y lineales.  La conservación causal generalizada se expresa mediante una ley integral que relaciona el flujo causal total ($\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$) a través de la frontera $\partial \mathcal{M}$ de una región $\mathcal{M}$ con una serie infinita de términos volumétricos ($\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$)  que representan flujos causales de orden superior dentro de $\mathcal{M}$.  Estos términos de orden superior,  involucrando derivadas covariantes $\nabla_{\nu_1}\cdots\nabla_{\nu_k}$  de un tensor causal $\mathcal{T}^{\mu\nu_1\cdots\nu_k}$,  capturan la complejidad de las interconexiones causales no locales y no lineales que emergen en sistemas ICE bajo la influencia del Contexto y la Emergencia."
 
 \bigskip
 
 $$
-\oint_{tial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu = \sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV
+\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu = \sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV
 $$
 
 **Interpretación:** El Axioma de Causalidad Polivalente (Axiom of Polyvalent Causality - APC) amplía la noción clásica de causalidad, que típicamente se asocia a relaciones lineales y locales, para abarcar la rica diversidad de relaciones causales que pueden surgir en sistemas complejos modelados por la ECIT.  APC reconoce que la causalidad en sistemas ICE no se limita a simples cadenas lineales de causa y efecto, sino que puede manifestarse de múltiples formas, incluyendo efectos no locales, retroalimentaciones, y jerarquías causales.
 
-La fórmula del APC formaliza esta causalidad generalizada mediante una ecuación integral que generaliza las leyes de conservación clásicas (como la conservación de carga o de energía).  El lado izquierdo de la ecuación, $\oint_{tial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$, representa el **flujo causal total** a través de la frontera $tial \mathcal{M}$ de una región $\mathcal{M}$.  $\mathcal{J}^\mu$  es una densidad de corriente causal, y la integral de superficie $\oint_{tial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$  mide la cantidad neta de "causalidad" que fluye hacia afuera (o hacia adentro) de la región $\mathcal{M}$.
+La fórmula del APC formaliza esta causalidad generalizada mediante una ecuación integral que generaliza las leyes de conservación clásicas (como la conservación de carga o de energía).  El lado izquierdo de la ecuación, $\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$, representa el **flujo causal total** a través de la frontera $\partial \mathcal{M}$ de una región $\mathcal{M}$.  $\mathcal{J}^\mu$  es una densidad de corriente causal, y la integral de superficie $\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$  mide la cantidad neta de "causalidad" que fluye hacia afuera (o hacia adentro) de la región $\mathcal{M}$.
 
 El lado derecho de la ecuación, $\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$,  representa una **suma infinita de términos volumétricos** que describen **flujos causales de orden superior** dentro del volumen $\mathcal{M}$.  $\mathcal{T}^{\mu\nu_1\cdots\nu_k}$  es un tensor causal de rango $k+1$  que codifica información sobre las correlaciones causales de orden $k$.  Las derivadas covariantes $\nabla_{\nu_1}\cdots\nabla_{\nu_k}$  generalizan la noción de divergencia para tensores y espacios curvos, y la integral volumétrica $\int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$  mide la contribución de los flujos causales de orden $k$ al balance causal total dentro de $\mathcal{M}$.  La suma infinita $\sum_{k=0}^\infty$  indica que la causalidad polivalente puede involucrar flujos causales de todos los órdenes, desde flujos locales (orden $k=0$) hasta correlaciones no locales complejas (órdenes $k>0$).
 
@@ -649,7 +649,7 @@ Mientras que los axiomas primarios delinean los principios fundamentales y las r
 \bigskip
 
 $$
-tial_t I = \alpha \left(1 - \frac{I}{K(C)}\right) - \beta \nabla_C \cdot (I \nabla_C E)
+\partial_t I = \alpha I \left(1 - \frac{I}{K(C)}\right) - \beta \nabla_C \cdot (I \nabla_C E)
 $$
 
 **Interpretación:** El Axioma de Autoorganización Adaptativa (Axiom of Adaptive Self-Organization - AAS) describe la dinámica intrínseca de las Invariancias ($I$) en un sistema ICE.  No son entidades estáticas e inmutables, sino que evolucionan y se auto-regulan activamente en respuesta a las condiciones internas y externas del sistema.  La ecuación (`eq:autoorganizacion`) formaliza esta autoorganización adaptativa mediante dos términos:
@@ -696,7 +696,7 @@ En conjunto, el Axioma de Termodinámica Extendida (ETA) proporciona un marco te
 \bigskip
 
 $$
-\mathfrak{I}_\text{ICE} = \log_2 \left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}}\right)
+\mathfrak{I}_\text{ICE} = \log_2 \left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{(\det \Sigma_I \det \Sigma_C \det \Sigma_E)^{1/3}}\right)
 $$
 
 **Interpretación:** El Axioma de Consistencia Informacional (Axiom of Informational Consistency - AIC) introduce una métrica, $\mathfrak{I}_\text{ICE}$,  para cuantificar la **información sinérgica** o la **integración informacional** que emerge de la interacción entre Invariancias, Contexto, y Emergencia en un sistema ICE.  Esta medida busca capturar la *novedad* informativa o la *no reductibilidad* de la Emergencia,  es decir,  la medida en que la Emergencia del sistema genera información que no estaba presente ni en las Invariancias ni en el Contexto por separado, sino que surge genuinamente de su interacción conjunta.  La fórmula (`eq:consistencia_informacional`) se basa en la teoría de la información y utiliza matrices de covarianza para cuantificar esta sinergia informacional:
@@ -749,7 +749,7 @@ La minimización del funcional $\mathcal{R}(t)$ a lo largo del tiempo dirige la 
 La dinámica del sistema ICE, gobernada por el Principio de Persistencia Contextual, puede describirse mediante una **Ecuación Maestra de Evolución** que modela la evolución de la distribución de probabilidad $P(x,t)$ en el espacio de estados del sistema:
 
 $$
-tial_t P(x,t) = -\nabla_x \cdot [P \nabla_x \mathcal{R}] + \text{Div}(Q \cdot \nabla_x P) + \lambda \mathcal{N}(P)
+\partial_t P(x,t) = -\nabla_x \cdot [P \nabla_x \mathcal{R}] + \text{Div}(Q \cdot \nabla_x P) + \lambda \mathcal{N}(P)
 $$
 
 Esta ecuación integra varios componentes clave:
@@ -787,7 +787,7 @@ El principio de recursividad jerárquica se formaliza en el **Axioma de Recursiv
 
 - **Un sistema ICE($n-1$) de grado inferior** cuya Emergencia ($E_{n-1}$) define la Invariancia ($I_n$) del sistema ICE($n$).
 - **Un sistema ICE($n+1$) de grado superior** donde la Emergencia ($E_n$) del sistema ICE($n$) actúa como la Invariancia ($I_{n+1}$), estando este sistema sujeto a un Contexto ($C_{n+1}$) de mayor escala.
-- **La transición entre grados**  está típicamente mediada por **rupturas de invariancia crítica** que señalan el paso a un nuevo nivel de organización (e.g., condición de criticidad: $tial \mathcal{R}_n/tial t > R_c$).
+- **La transición entre grados**  está típicamente mediada por **rupturas de invariancia crítica** que señalan el paso a un nuevo nivel de organización (e.g., condición de criticidad: $\partial \mathcal{R}_n/\partial t > R_c$).
 
 ''}}
 
@@ -893,7 +893,7 @@ La jerarquía se estructura como:
 - Existe ICE($n-1$) cuya $E_{n-1}$ define $I_n$
 - Existe ICE($n+1$) donde $E_n$ deviene $I_{n+1}$
 - Para $n=0$: $\exists!\ \text{ICE}(0)$ fundamental sin predecesor
-- Transiciones mediadas por rupturas de invariancia: $tial_t\mathcal{R}_n > \mathcal{R}_c$
+- Transiciones mediadas por rupturas de invariancia: $\partial_t\mathcal{R}_n > \mathcal{R}_c$
 
 ''}}
 

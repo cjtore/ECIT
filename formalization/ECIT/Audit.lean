@@ -10,10 +10,10 @@ import ECIT.NavierStokes
 import ECIT.RCalibration
 import ECIT.ICEChains
 import ECIT.StochasticSpectralBounds
+import ECIT.PrimaryAxioms
 
-/-!
-# ECIT — Auditoría de Axiomas (T1–T33)
-Confirma en `lake build` que T1–T33 dependen solo de axiomas estándar sin `sorryAx`.
+/-! # ECIT — Auditoría de Axiomas (T1–T36)
+Confirma en `lake build` que T1–T36 dependen solo de axiomas estándar sin `sorryAx`.
 -/
 
 #print axioms ECIT.relationalTime_strictMono
@@ -59,3 +59,10 @@ Confirma en `lake build` que T1–T33 dependen solo de axiomas estándar sin `so
 #print axioms ECIT.direct_cascade_amplitude_growth
 #print axioms ECIT.spectral_phase_coherence_scale_invariant
 #print axioms ECIT.coarse_phase_persistence_dominates_fine
+#print axioms ECIT.structural_length_reparam_invariant
+#print axioms ECIT.structural_distance_triangle
+#print axioms ECIT.rqa_commutator_antisymm
+#print axioms ECIT.rqa_commutator_jacobi
+#print axioms ECIT.rqa_uncertainty_lower_bound
+#print axioms ECIT.apc_classical_local_limit
+#print axioms ECIT.apc_multipole_flux_bound
