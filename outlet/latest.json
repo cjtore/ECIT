@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T13:09:58Z",
+  "timestamp_utc": "2026-12-19T14:21:34Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_capa12_primary_axioms.zip",
-  "commit_sha": "1ad7483805544dfed854a19ba5d43fde4aebec67",
-  "github_run_id": "50491160564",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50491160564",
+  "source_zip": "ecit_v3_capa13_secondary_axioms.zip",
+  "commit_sha": "65fa7d88ef14686ccf08b60c41f3c31da1bdb6f8",
+  "github_run_id": "50498172086",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50498172086",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 50,
+    "audited_count": 57,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -214,6 +214,34 @@
       {
         "theorem": "ECIT.apc_multipole_flux_bound",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aas_logistic_equilibria",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aas_logistic_positive_interior",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aas_logistic_restoring_above_K",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.aas_upper_boundary_invariant",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.eta_classical_thermodynamic_limit",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.eta_pcp_order_creation_bound",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.eta_relational_energy_identity",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -223,7 +251,7 @@
   "theorem_links": {
     "ok": true,
     "total_md_scanned": 27,
-    "total_lean_links_valid": 209,
+    "total_lean_links_valid": 223,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],

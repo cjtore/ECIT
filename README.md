@@ -12,7 +12,7 @@
 La **Teoría de Invariancia Contextual Emergente (ECIT)** propone un marco unificado basado en la tríada recursiva **Invariancia–Contexto–Emergencia (ICE)** y el funcional de costo relacional / persistencia contextual $\mathcal{R}(t)$ para analizar sistemas físicos, dinámicos y epistémicos.
 
 En su **versión 3**, el repositorio funciona como un **entorno abierto de verificación y falsación científica** que integra:
-1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 36 teoremas (**T1–T36**) en 12 capas, compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L19).
+1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 38 teoremas (**T1–T38**) en 13 capas, compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L19).
 2. **Corpus teórico unificado en Markdown:** 9 documentos homogeneizados —incluyendo ediciones enriquecidas v2.0 de *Fuerza–Energía–Campo*, *TEEA* (Destilación Ontológica) y *Navier–Stokes*— con hipervínculos `.md` → `.lean` validados automáticamente.
 3. **Validación numérica y batería física de falsación por lotes:** Simulación Ising 2D (`IDEA-005`), calibración exacta sin parámetros libres de $(\alpha, \beta, \gamma)$ en Langevin/Onsager–Machlup y Kalman–Bucy más ablación OOD en Kuramoto (`IDEA-006`), y lote paralelo multi-agente (`IDEA-007`) estresando $\Phi$ (Kadanoff), tiempo relacional $\tau$ (Van der Pol rígido / Burgers 1D) y límites en caos determinista (Lorenz 63).
 4. **Experimentos epistémicos en LLMs:** **TEEA v2** (`IDEA-001`) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`), ejecutables directamente desde GitHub Actions.
@@ -20,7 +20,7 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 
 ## Navegación Rápida
 
-- **Índice Maestro de Teoremas Lean 4 (T1–T36):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
+- **Índice Maestro de Teoremas Lean 4 (T1–T38):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
 - **Especificación Formal del Núcleo ECIT:** [`SPEC_FORMAL.md`](SPEC_FORMAL.md) (anexos: [`docs/SPEC_EXTENSION_IDEA008.md`](docs/SPEC_EXTENSION_IDEA008.md), [`docs/SPEC_EXTENSION_CAPA11.md`](docs/SPEC_EXTENSION_CAPA11.md))
 - **Tablero de la Batería Física de Falsación:** [`outlet/physics_batch/SUMMARY.md`](outlet/physics_batch/SUMMARY.md)
 - **Contrato Estándar Multi-Agente (`PASS` / `FALSIFIED` / `ERROR`):** [`experiments/physics_batch/CONTRACT.md`](experiments/physics_batch/CONTRACT.md)
@@ -32,7 +32,7 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 
 ```text
 ECIT/
-├── formalization/              # Formalización Lean 4 + Mathlib (T1–T36, 12 capas, Audit.lean)
+├── formalization/              # Formalización Lean 4 + Mathlib (T1–T38, 13 capas, Audit.lean)
 ├── theory/                     # Desarrollos teóricos en Markdown
 │   ├── fuerza_energia_campo/   # Fuerza–Energía–Campo v2.0 (T6, T12–T13, T16–T18)
 │   ├── teea/                   # TEEA v2.0 y Destilación Ontológica (T7–T11, T19–T21)
@@ -57,7 +57,7 @@ ECIT/
 
 ## Verificación Local y Ejecución en GitHub Actions
 
-### Lean 4 (T1–T36)
+### Lean 4 (T1–T38)
 ```bash
 cd formalization
 lake exe cache get
