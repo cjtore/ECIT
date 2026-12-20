@@ -37,13 +37,13 @@ El objetivo de este trabajo es exponer de manera detallada la ontología y forma
 En la ECIT, la duración de un estado no está determinada por un reloj externo, sino por la capacidad de una estructura para mantener su identidad bajo un entorno dinámico. La invariancia $I$ se define como una propiedad que persiste bajo ciertas transformaciones, pero solo dentro de un dominio contextual $\Omega_C$ y durante un intervalo de validez $\Delta t$ (ecuación (13) en [1]):
 
 $$
-I(x, t) = \{ T \in \mathcal{G} \mid \exists \Omega_C \subseteq \mathbb{R}^n : I(T(x), t') = I(x, t) \; \forall t' \in [t, t + \Delta t] \}. \tag{1}
+I(x, t) = \lbrace T \in \mathcal{G} \mid \exists \Omega_C \subseteq \mathbb{R}^n : I(T(x), t') = I(x, t) \; \forall t' \in [t, t + \Delta t] \rbrace. \qquad \text{(1)}
 $$
 
 El intervalo de validez $\Delta t$ no es absoluto, sino que depende de la sensibilidad de la invariancia frente a cambios contextuales. La ECIT introduce el intervalo de validez temporal $\Delta t_C$ como una medida de la persistencia de una invariancia en un contexto dado, definido como inversamente proporcional a la norma del gradiente contextual de $I$ (ecuación (52) en [1]):
 
 $$
-\Delta t_C = \frac{1}{\|\nabla_C I\|}, \tag{2}
+\Delta t_C = \frac{1}{\|\nabla_C I\|}, \qquad \text{(2)}
 $$
 
 donde $\nabla_C I$ representa la variación de la invariancia ante modificaciones del contexto $C$. Esta expresión implica que cuanto más sensible es una estructura a las fluctuaciones del entorno, más breve es su tiempo de permanencia. Por el contrario, invariancias robustas (con bajo $\|\nabla_C I\|$) generan intervalos temporales extensos, estabilizando la identidad del sistema. Así, el flujo temporal se acelera o desacelera en función de la densidad de interacción y la rigidez estructural (formalizado en Lean 4 mediante la tasa regularizada en [`timeRate_pos`](../../formalization/ECIT/RelationalTime.lean#L42), [`timeRate_le_one`](../../formalization/ECIT/RelationalTime.lean#L48) y [`relationalTime_strictMono`](../../formalization/ECIT/RelationalTime.lean#L80)).
@@ -53,7 +53,7 @@ donde $\nabla_C I$ representa la variación de la invariancia ante modificacione
 La temporalidad en la ECIT posee una dirección intrínseca garantizada por el operador $\Psi$, que sintetiza la emergencia $E(t)$ a partir de la invariancia actual, su sensibilidad contextual y la historia acumulada de interacciones (ecuación (15) en [1]):
 
 $$
-E(t) = \Psi \left( I(t), \nabla_C I(t), \int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau \right). \tag{3}
+E(t) = \Psi \left( I(t), \nabla_C I(t), \int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau \right). \qquad \text{(3)}
 $$
 
 El término integral $\int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau$ codifica la memoria del sistema, registrando el efecto acumulado de las interacciones pasadas entre invariancias y contextos. Esta memoria es la que otorga al tiempo relacional su cualidad irreversible: el estado presente no puede desvincularse de la trayectoria histórica, y la emergencia actual es siempre dependiente del camino recorrido. Este mecanismo es análogo a la dependencia de la historia en sistemas con histéresis o en procesos fuera del equilibrio [4].
@@ -61,7 +61,7 @@ El término integral $\int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau$ codifica la memor
 Además, el funcional de costo relacional $\mathcal{R}(t)$ (ecuación (46) en [1]) introduce una dependencia explícita del tiempo a través de un término integral que cuantifica la discrepancia entre la emergencia observada y la predicha:
 
 $$
-\mathcal{R}(t) = \alpha \left\| \frac{\delta I}{\delta C} \right\|^2 + \beta S(C \mid I) + \gamma \int_{t_0}^{t} |E_{\text{obs}} - E_{\text{ICE}}|^2\,dt. \tag{4}
+\mathcal{R}(t) = \alpha \left\| \frac{\delta I}{\delta C} \right\|^2 + \beta S(C \mid I) + \gamma \int_{t_0}^{t} |E_{\text{obs}} - E_{\text{ICE}}|^2\,dt. \qquad \text{(4)}
 $$
 
 La minimización de $\mathcal{R}(t)$ a lo largo del tiempo impulsa la evolución del sistema hacia configuraciones de menor tensión relacional, generando una dinámica que puede interpretarse como una flecha del tiempo termodinámica o informacional [6].
@@ -71,7 +71,7 @@ La minimización de $\mathcal{R}(t)$ a lo largo del tiempo impulsa la evolución
 La ECIT postula que el tiempo percibido en un sistema complejo no es una magnitud simple, sino una red de "tiempos efectivos" que operan en diferentes niveles de organización jerárquica. Cada nivel $n$ posee su propia escala temporal $\tau_n$, y el tiempo global del sistema, $t_{\text{ECIT}}$, se formaliza como el producto tensorial (o suma directa categórica) de estas temporalidades locales (ecuación (55) en [1]):
 
 $$
-t_{\text{ECIT}} = \bigoplus_{n=0}^{\infty} \tau_n, \qquad \tau_n = \frac{\mathcal{R}_{n-1}}{\mathcal{R}_n}\Delta t_n, \tag{5}
+t_{\text{ECIT}} = \bigoplus_{n=0}^{\infty} \tau_n, \qquad \tau_n = \frac{\mathcal{R}_{n-1}}{\mathcal{R}_n}\Delta t_n, \qquad \text{(5)}
 $$
 
 donde $\mathcal{R}_n$ es el funcional de persistencia del grado $n$, y $\Delta t_n$ el intervalo de validez característico de ese nivel. Esta estructura permite que subsistemas con frecuencias internas radicalmente distintas se sincronicen al formar una nueva unidad de orden superior ($\text{ICE}_{n+1}$). La sincronización ocurre cuando la interacción entre niveles reduce la tensión relacional global, dando lugar a una temporalidad emergente coherente.
@@ -85,13 +85,13 @@ Por ejemplo, en sistemas biológicos, los procesos moleculares (con tiempos cara
 Bajo la concepción del tiempo relacional, las magnitudes cinemáticas clásicas se reinterpretan como medidas de transformación estructural. La velocidad ya no es el cociente entre un desplazamiento espacial y un intervalo temporal absoluto, sino la tasa de recontextualización dinámica:
 
 $$
-v_{\text{rel}} = \frac{dI}{d\tau} = \nabla_C I \cdot \frac{dC}{d\tau}, \tag{6}
+v_{\text{rel}} = \frac{dI}{d\tau} = \nabla_C I \cdot \frac{dC}{d\tau}, \qquad \text{(6)}
 $$
 
 donde $\tau$ es el tiempo efectivo del nivel considerado. La aceleración, por su parte, se vincula con la variación del gradiente del costo relacional:
 
 $$
-a_{\text{rel}} = \frac{d^2 I}{d\tau^2} \propto -\nabla_I \mathcal{R}, \tag{7}
+a_{\text{rel}} = \frac{d^2 I}{d\tau^2} \propto -\nabla_I \mathcal{R}, \qquad \text{(7)}
 $$
 
 expresando la tendencia del sistema a desplazarse hacia configuraciones de mínima tensión. Así, la dinámica deja de ser un mero desplazamiento en un espacio-tiempo preexistente y pasa a ser un proceso de adaptación estructural guiado por principios variacionales (desarrollado en paralelo en [`fuerza_energia_campo.md`](../fuerza_energia_campo/fuerza_energia_campo.md)).
@@ -111,7 +111,7 @@ La cinemática clásica describe el movimiento mediante la trayectoria $\mathbf{
 En ECIT, esta descripción es válida en el límite donde el intervalo de validez temporal $\Delta t_C$ de la invariancia que define al objeto (su identidad, masa, etc.) es mucho mayor que la escala de observación y permanece constante:
 
 $$
-\Delta t_C = \frac{1}{\|\nabla_C I\|} \gg \Delta t_{\text{obs}} \approx \text{constante}. \tag{8}
+\Delta t_C = \frac{1}{\|\nabla_C I\|} \gg \Delta t_{\text{obs}} \approx \text{constante}. \qquad \text{(8)}
 $$
 
 Bajo esta condición, la "recontextualización dinámica" (el cambio de posición) ocurre sin que la identidad del objeto se vea comprometida. La trayectoria $\mathbf{r}(t)$ emerge como la secuencia de estados estables de la invariancia $I$ a lo largo de una serie de instantes relacionales $\tau_n$ que, en este límite, son uniformes y equivalentes al tiempo clásico. Si la sensibilidad contextual $\|\nabla_C I\|$ fuera alta, el concepto de trayectoria se desdibujaría, manifestando comportamientos no clásicos como los observados en mecánica cuántica.
@@ -123,7 +123,7 @@ La segunda ley de Newton, $\mathbf{F} = m\mathbf{a}$, postula que una fuerza ext
 La aceleración relacional, definida en la ecuación (7), puede reescribirse en términos del gradiente del funcional de costo $\mathcal{R}(t)$:
 
 $$
-\mathbf{a}_{\text{rel}} \propto -\nabla_I \mathcal{R}. \tag{9}
+\mathbf{a}_{\text{rel}} \propto -\nabla_I \mathcal{R}. \qquad \text{(9)}
 $$
 
 Esta expresión representa la tendencia "interna" del sistema a moverse en la dirección que minimiza la tensión relacional. En un sistema aislado y en equilibrio, esta tendencia es nula. La presencia de una fuerza externa $\mathbf{F}$ puede interpretarse como una modificación del paisaje de $\mathcal{R}(t)$, creando un gradiente que el sistema sigue. En el límite clásico, donde las fluctuaciones contextuales son pequeñas y la memoria histórica es despreciable, el gradiente de $\mathcal{R}(t)$ se vuelve proporcional a la fuerza neta, recuperando así la formulación newtoniana.
@@ -133,7 +133,7 @@ Esta expresión representa la tendencia "interna" del sistema a moverse en la di
 La segunda ley de la termodinámica establece la irreversibilidad de los procesos naturales mediante el aumento de la entropía ($dS \ge 0$), definiendo así una flecha del tiempo inequívoca. La ECIT fundamenta esta irreversibilidad en el término de memoria histórica de su operador $\Psi$ (ecuación (3)):
 
 $$
-E(t) = \Psi \left( I(t), \nabla_C I(t), \underbrace{\int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau}_{\text{Memoria Histórica}} \right). \tag{10}
+E(t) = \Psi \left( I(t), \nabla_C I(t), \underbrace{\int_{t_0}^{t} \mathcal{F}(I, C)\,d\tau}_{\text{Memoria Histórica}} \right). \qquad \text{(10)}
 $$
 
 La acumulación de interacciones pasadas ($\int \mathcal{F}\,d\tau$) hace que el estado presente del sistema dependa de su trayectoria, otorgándole al tiempo relacional una cualidad irreversible y acumulativa. El funcional de persistencia $\mathcal{R}(t)$ actúa como un análogo de la energía libre: los sistemas evolucionan para minimizar $\mathcal{R}(t)$, lo que en sistemas termodinámicos clásicos se corresponde con la maximización de la entropía y la disipación de energía hacia el equilibrio. Así, la flecha del tiempo termodinámica emerge de la necesidad de los sistemas ICE de reducir su tensión relacional histórica.
@@ -149,7 +149,7 @@ La ecuación del movimiento describe la evolución de la variable de emergencia 
 Las ecuaciones de Maxwell describen la variación espacio-temporal de los campos eléctrico ($\mathbf{E}$) y magnético ($\mathbf{B}$), con el tiempo como variable independiente. Un ejemplo clave es la ecuación de onda:
 
 $$
-\nabla^2 \mathbf{E} = \mu_0 \epsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{11}
+\nabla^2 \mathbf{E} = \mu_0 \epsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2}. \qquad \text{(11)}
 $$
 
 En ECIT, un campo electromagnético estable (como el de un imán permanente) representa una invariancia ($I$) que persiste en un contexto ($C$) dado. Las ecuaciones de Maxwell, con su dependencia temporal explícita, describen cómo emerge ($E$) una onda electromagnética cuando el contexto cambia (por ejemplo, una carga acelerada). La velocidad de la luz $c = 1/\sqrt{\mu_0 \epsilon_0}$ emerge como una constante relacional que acopla las propiedades del vacío (el contexto fundamental) con la propagación de la perturbación. La validez de las ecuaciones se mantiene mientras el intervalo de validez temporal de las invariancias involucradas (como la conservación de la carga) sea grande comparado con la frecuencia de la onda.

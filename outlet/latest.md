@@ -1,9 +1,9 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-20T15:25:24Z`
-- **Origen:** `ecit_v3_theory_tiempo_relacional.zip`
-- **Commit:** `f65828a8392106bb6f1a34a46f3b87b903028ee9`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50643478149
+- **Timestamp (UTC):** `2026-12-20T15:41:14Z`
+- **Origen:** `ecit_v3_theory_tiempo_relacional_fix_math.zip`
+- **Commit:** `dccad002bcd57081421f310782d67ab38570fb47`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50645189709
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
 - **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=343, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
