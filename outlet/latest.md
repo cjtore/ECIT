@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-20T12:56:17Z`
-- **Origen:** `ecit_v3_kb_schema_auditor.zip`
-- **Commit:** `6be47c39b31ff3ee56c57a4056098abcb6bbb2bc`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50627816563
+- **Timestamp (UTC):** `2026-12-20T13:47:48Z`
+- **Origen:** `ecit_v3_frontier_pilot_qbp_enaqt.zip`
+- **Commit:** `571241acc01757b7864708f6c330db12bf7a7dc2`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50633152915
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=319, rotos=0, avisos=0)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=324, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 

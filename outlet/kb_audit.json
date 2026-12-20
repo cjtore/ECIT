@@ -1,16 +1,16 @@
 {
   "status": "PASS",
   "summary": {
-    "chains_count": 6,
-    "nodes_count": 22,
+    "chains_count": 7,
+    "nodes_count": 25,
     "primitives_count": 7,
-    "cross_chain_edges_count": 15,
+    "cross_chain_edges_count": 19,
     "feedback_edges_count": 3,
     "scale_min_m": 1e-11,
     "scale_max_m": 149600000000.0,
     "scale_orders_of_magnitude": 22.17,
-    "fec_active_count": 15,
-    "relational_time_active_count": 8,
+    "fec_active_count": 18,
+    "relational_time_active_count": 10,
     "errors_count": 0,
     "warnings_count": 0
   },
@@ -42,12 +42,29 @@
       ]
     },
     {
+      "node_id": "AST-N1",
+      "name": "Rotación Terrestre 24h (Ciclo Día/Noche)",
+      "in_degree": 2,
+      "external_consumer_chains": [
+        "FOR",
+        "QBP"
+      ]
+    },
+    {
       "node_id": "AST-N2",
       "name": "Traslación Anual y Oblicuidad Axial (23.44°)",
       "in_degree": 2,
       "external_consumer_chains": [
         "FOR",
         "HYD"
+      ]
+    },
+    {
+      "node_id": "QNT-N1",
+      "name": "Decoherencia de Lindblad y Einselección",
+      "in_degree": 3,
+      "external_consumer_chains": [
+        "QBP"
       ]
     },
     {
@@ -82,7 +99,10 @@
     "BIO-N1",
     "BIO-N2",
     "DIC-N1",
-    "DIC-N2"
+    "DIC-N2",
+    "QBP-N0",
+    "QBP-N1",
+    "QBP-N2"
   ],
   "relational_time_active_nodes": [
     "QNT-N1",
@@ -92,7 +112,9 @@
     "FOR-N0",
     "FOR-N3",
     "BIO-N2",
-    "DIC-N2"
+    "DIC-N2",
+    "QBP-N1",
+    "QBP-N2"
   ],
   "cross_chain_edges": [
     "QNT-N3 --(prerequisite)--> HYD-N0",
@@ -105,11 +127,15 @@
     "HYD-N2 --(prerequisite)--> FOR-N0",
     "AST-N1 --(forcing)--> FOR-N1",
     "HYD-N1 --(prerequisite)--> FOR-N1",
+    "QBP-N2 --(prerequisite)--> FOR-N1",
     "AST-N2 --(forcing)--> FOR-N3",
     "HYD-N1 --(prerequisite)--> BIO-N0",
     "HYD-N2 --(prerequisite)--> BIO-N1",
     "BIO-N0 --(forcing)--> DIC-N0",
-    "HYD-N2 --(prerequisite)--> DIC-N1"
+    "HYD-N2 --(prerequisite)--> DIC-N1",
+    "AST-N1 --(forcing)--> QBP-N0",
+    "QNT-N1 --(prerequisite)--> QBP-N0",
+    "QNT-N1 --(forcing)--> QBP-N1"
   ],
   "feedback_edges": [
     "FOR-N3 --(feedback)--> HYD-N2",
@@ -120,10 +146,10 @@
     "PRIM:GKSL_OPEN_QUANTUM": 4,
     "PRIM:ORBITAL_GRAVITY": 4,
     "PRIM:CELL_MEMBRANE_METABOLISM": 3,
+    "PRIM:CO2_O2_PHOTOSYNTHESIS": 2,
     "PRIM:FICK_DIFFUSION_AQUEOUS": 2,
-    "PRIM:SOLAR_IRRADIANCE": 2,
-    "PRIM:CO2_O2_PHOTOSYNTHESIS": 1,
-    "PRIM:H2O_MOLECULE": 1
+    "PRIM:H2O_MOLECULE": 2,
+    "PRIM:SOLAR_IRRADIANCE": 2
   },
   "errors": [],
   "warnings": []

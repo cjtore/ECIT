@@ -10,7 +10,7 @@ license: "CC BY 4.0"
 
 La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 22 órdenes de magnitud espaciales**, desde la **decoherencia cuántica y el Darwinismo Cuántico (`QNT`, $10^{-11}\,\text{m}$)** hasta la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`, $10^{11}\,\text{m}$)**, convergiendo sobre la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($C_{\min}$)** o forzamiento periódico de otra.
 
-## Mapa Maestro de Cruces Activos (6 Cadenas en `PASS`)
+## Mapa Maestro de Cruces Activos (7 Cadenas en `PASS`)
 
 ```mermaid
 flowchart TB
@@ -20,6 +20,13 @@ flowchart TB
     QNT2["QNT-N2: Darwinismo Cuántico (meseta R₀.₀₅=12)"]
     QNT3["QNT-N3: Localización conformacional Zeno/Hund"]
     QNT0 --> QNT1 --> QNT2 --> QNT3
+  end
+
+  subgraph QBP["Piloto Frontera QBP · Fotosíntesis ENAQT (IDEA-018, 10⁻⁹ m)"]
+    QBP0["QBP-N0: Excitón FMO y estado oscuro |−⟩"]
+    QBP1["QBP-N1: Ventana ENAQT (η=0.870, +40.7 pp)"]
+    QBP2["QBP-N2: Centro de reacción (κ > 0)"]
+    QBP0 --> QBP1 --> QBP2
   end
 
   subgraph AST["Macro-Hub AST · Sol–Tierra–Luna (IDEA-016, 10¹¹ m)"]
@@ -60,6 +67,10 @@ flowchart TB
     DIC0 --> DIC1 --> DIC2
   end
 
+  QNT1 -- "Dinámica abierta GKSL" --> QBP0
+  AST1 -- "Fotones PAR" --> QBP0
+  QBP2 -- "Captura ENAQT (η=0.87)" --> FOR1
+
   QNT3 -- "C_min^loc (geometría molecular estable)" --> HYD0
 
   AST0 -- "C_min^hab (273–373 K)" --> HYD1
@@ -84,6 +95,7 @@ flowchart TB
 | ID Cadena | Documento Wiki | Experimento | Cruces $C_{\min}$ entrantes | Salidas / retroalimentaciones | Estatus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **QNT (`N0`–`N3`)** | [`decoherencia_darwinismo_cuantico.md`](decoherencia_darwinismo_cuantico/decoherencia_darwinismo_cuantico.md) | [`exp15_quantum_lindblad_darwinism.py`](../experiments/physics_batch/exp15_quantum_lindblad_darwinism.py) | Entorno abierto GKSL ($\gamma > C_{\min}^{\text{dec}}$), $N_E=24$ fragmentos | Estados puntero, meseta objetiva ($R_{0.05}=12.0$) y localización molecular (`HYD-N0`) | `PASS` |
+| **QBP (`N0`–`N2`)** | [`fotosintesis_cuantica_enaqt.md`](fotosintesis_cuantica_enaqt/fotosintesis_cuantica_enaqt.md) | [`exp16_enaqt_photosynthesis_pilot.py`](../experiments/physics_batch/exp16_enaqt_photosynthesis_pilot.py) | `QNT-N1` (Lindblad), `AST-N1` (PAR), ruptura de `PRIM:CO2_O2` | Ventana ENAQT (`+40.7 pp`) $\to$ `FOR-N1` (centro de reacción) | `PASS` |
 | **AST (`N0`–`N3`)** | [`sistema_sol_tierra_luna.md`](sistema_sol_tierra_luna/sistema_sol_tierra_luna.md) | [`exp14_sun_earth_moon_hub.py`](../experiments/physics_batch/exp14_sun_earth_moon_hub.py) | Irradiancia $S_0$, distancia $1\,\text{AU}$, oblicuidad $23.44^\circ$, gravedad lunar | Ventana habitable (`HYD-N1`), día/noche (`FOR-N1`), estaciones (`HYD-N5`, `FOR-N3`), mareas (`HYD-N2`) | `PASS` |
 | **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | `QNT-N3`, `AST-N0/N2/N3`, sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
 | **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `AST-N1/N2`, `HYD-N2` ($\theta > 0.22$), `HYD-N1` | `FOR-N4` $\to$ `HYD-N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
