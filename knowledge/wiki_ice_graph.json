@@ -1,0 +1,864 @@
+{
+  "schema_version": "1.0.0",
+  "pruning_policy": {
+    "max_recursion_depth": 3,
+    "hub_promotion_min_in_degree": 2,
+    "relational_time_stiffness_threshold": 100.0,
+    "stop_at_consolidated_primitives": true,
+    "auto_merge_main": false
+  },
+  "chains": [
+    {
+      "chain_id": "QNT",
+      "title": "Decoherencia de Lindblad y Darwinismo Cuántico",
+      "idea_id": "IDEA-017",
+      "experiment_id": "exp15_quantum_lindblad_darwinism",
+      "status": "PASS",
+      "doc_path": "examples/decoherencia_darwinismo_cuantico/decoherencia_darwinismo_cuantico.md"
+    },
+    {
+      "chain_id": "AST",
+      "title": "Macro-Hub Astronómico Sol–Tierra–Luna",
+      "idea_id": "IDEA-016",
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "status": "PASS",
+      "doc_path": "examples/sistema_sol_tierra_luna/sistema_sol_tierra_luna.md"
+    },
+    {
+      "chain_id": "HYD",
+      "title": "Hidratación Global Multi-Escala",
+      "idea_id": "IDEA-011",
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "status": "PASS",
+      "doc_path": "examples/hidratacion_global/hidratacion_global.md"
+    },
+    {
+      "chain_id": "FOR",
+      "title": "Bosque–Clima y Tipping Amazónico",
+      "idea_id": "IDEA-014",
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "status": "PASS",
+      "doc_path": "examples/bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md"
+    },
+    {
+      "chain_id": "BIO",
+      "title": "Quorum Sensing y Biofilmes EPS",
+      "idea_id": "IDEA-012",
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "status": "PASS",
+      "doc_path": "examples/biofilm_quorum_sensing/biofilm_quorum_sensing.md"
+    },
+    {
+      "chain_id": "DIC",
+      "title": "Agregación Multicelular Dictyostelium (Keller–Segel)",
+      "idea_id": "IDEA-013",
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "status": "PASS",
+      "doc_path": "examples/dictyostelium_agregacion/dictyostelium_agregacion.md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "QNT-N0",
+      "chain_id": "QNT",
+      "tier": "verified_pass",
+      "name": "Superposición unitaria aislada",
+      "invariance": "Norma y coherencia unitaria |ρ₀₁|=0.50 bajo γ=0",
+      "c_min_refs": [
+        {
+          "target": "PRIM:GKSL_OPEN_QUANTUM",
+          "role": "prerequisite",
+          "threshold": "γ = 0"
+        }
+      ],
+      "emergence": "Estado cuántico puro sin base puntero clásica",
+      "scale_m": 1e-11,
+      "timescale_s": 1e-15,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Sistema 0D aislado sin gradiente de campo externo."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Oscilación unitaria de una sola frecuencia ω₀."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "QNT-N1",
+      "chain_id": "QNT",
+      "tier": "verified_pass",
+      "name": "Decoherencia de Lindblad y Einselección",
+      "invariance": "Poblaciones en base puntero { |0⟩, |1⟩ } bajo L=σ_z",
+      "c_min_refs": [
+        {
+          "target": "QNT-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:GKSL_OPEN_QUANTUM",
+          "role": "forcing",
+          "threshold": "γ > C_min^dec"
+        }
+      ],
+      "emergence": "Contracción monótona de C_rel(ρ_S) y supresión de coherencias |ρ₀₁|<0.01",
+      "scale_m": 1e-11,
+      "timescale_s": 1e-13,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Acoplamiento disipativo con baño ambiental L=σ_z",
+          "rationale": "El entorno actúa como campo de selección contextual que define un paisaje de estabilidad en el espacio de estados."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 100.0,
+          "rationale": "Separación entre escala de decoherencia rápida y relajación térmica lenta."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94",
+        "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "QNT-N2",
+      "chain_id": "QNT",
+      "tier": "verified_pass",
+      "name": "Darwinismo Cuántico y Meseta de Redundancia",
+      "invariance": "Información mutua clásica I(S:F) ≈ H_class = 1.0 bit en la meseta",
+      "c_min_refs": [
+        {
+          "target": "QNT-N1",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:GKSL_OPEN_QUANTUM",
+          "role": "forcing",
+          "threshold": "N_E=24, θ=π/3"
+        }
+      ],
+      "emergence": "Objetividad clásica redundante (R_0.05 = 12.0 copias independientes)",
+      "scale_m": 1e-10,
+      "timescale_s": 1e-12,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo de fragmentos ambientales E_1..E_NE",
+          "rationale": "La proliferación espacial de copias en el campo del entorno habilita objetividad intersubjetiva."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 10.0,
+          "rationale": "Evaluado en régimen estacionario de meseta."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L31",
+        "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "QNT-N3",
+      "chain_id": "QNT",
+      "tier": "verified_pass",
+      "name": "Localización Conformacional Zeno/Hund",
+      "invariance": "Estado molecular localizado ⟨σ_z⟩ > 0.60 frente a túnel Δ",
+      "c_min_refs": [
+        {
+          "target": "QNT-N2",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:GKSL_OPEN_QUANTUM",
+          "role": "forcing",
+          "threshold": "γ > C_min^loc = Δ"
+        }
+      ],
+      "emergence": "Geometría molecular estable que habilita enlaces químicos clásicos (HYD-N0)",
+      "scale_m": 1e-10,
+      "timescale_s": 1e-11,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Doble pozo molecular acoplado a baño de colisiones",
+          "rationale": "El monitoreo ambiental modifica la tasa efectiva sobre el potencial de doble pozo."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 500.0,
+          "rationale": "Congelamiento Zeno dilata el tiempo de túnel efectivo τ_loc ∝ γ/Δ² frente al período unitario."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94",
+        "ICEChains.lean#L47"
+      ]
+    },
+    {
+      "id": "AST-N0",
+      "chain_id": "AST",
+      "tier": "verified_pass",
+      "name": "Equilibrio Radiativo y Zona Habitable (1 AU)",
+      "invariance": "Temperatura superficial T_surf = 287.6 K ∈ [273.15, 373.15] K",
+      "c_min_refs": [
+        {
+          "target": "PRIM:SOLAR_IRRADIANCE",
+          "role": "forcing",
+          "threshold": "S0=1361 W/m²"
+        },
+        {
+          "target": "PRIM:ORBITAL_GRAVITY",
+          "role": "prerequisite",
+          "threshold": "r=1.0 AU"
+        }
+      ],
+      "emergence": "Ventana térmica estable para agua líquida planetaria (HYD-N1)",
+      "scale_m": 149600000000.0,
+      "timescale_s": 31560000.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo radiativo solar 1/r² y potencial gravitatorio orbital",
+          "rationale": "El balance energético depende directamente del gradiente radial del flujo solar."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Equilibrio radiativo estacionario anual."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "AST-N1",
+      "chain_id": "AST",
+      "tier": "verified_pass",
+      "name": "Rotación Terrestre 24h (Ciclo Día/Noche)",
+      "invariance": "Periodicidad diurna regular P_rot = 24.0 h",
+      "c_min_refs": [
+        {
+          "target": "PRIM:ORBITAL_GRAVITY",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Pulso diario de radiación PAR para fotosíntesis (FOR-N1)",
+      "scale_m": 12740000.0,
+      "timescale_s": 86400.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Modulación cinemática puramente geométrica del ángulo horario."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Oscilación periódica regular de período único 24 h."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L47"
+      ]
+    },
+    {
+      "id": "AST-N2",
+      "chain_id": "AST",
+      "tier": "verified_pass",
+      "name": "Traslación Anual y Oblicuidad Axial (23.44°)",
+      "invariance": "Amplitud estacional ΔQ = 333.3 W/m² a |φ|=38°",
+      "c_min_refs": [
+        {
+          "target": "PRIM:ORBITAL_GRAVITY",
+          "role": "prerequisite",
+          "threshold": "ε = 23.44°"
+        },
+        {
+          "target": "PRIM:SOLAR_IRRADIANCE",
+          "role": "forcing"
+        }
+      ],
+      "emergence": "Estaciones climáticas y fenología vegetal (HYD-N5, FOR-N3)",
+      "scale_m": 149600000000.0,
+      "timescale_s": 31560000.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Modulación geométrica de declinación solar."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 365.25,
+          "rationale": "Escala estacional (365 d) acoplada sobre ciclo diurno rápido (1 d)."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "AST-N3",
+      "chain_id": "AST",
+      "tier": "verified_pass",
+      "name": "Órbita Lunar y Mareas Armónicas M2+S2",
+      "invariance": "Batido mareas vivas/muertas (14.77 d), rango 1.84 m",
+      "c_min_refs": [
+        {
+          "target": "PRIM:ORBITAL_GRAVITY",
+          "role": "forcing",
+          "threshold": "A_M2=0.63 m"
+        }
+      ],
+      "emergence": "Hidratación periódica intermareal habilitando ecosistemas costeros (HYD-N2, BIO)",
+      "scale_m": 384400000.0,
+      "timescale_s": 2551000.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Gradiente del potencial gravitatorio lunar-solar (fuerza de marea ∝ 1/r³)",
+          "rationale": "Las mareas emergen directamente del gradiente diferencial del campo gravitatorio."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 57.0,
+          "rationale": "Razón entre ciclo sinódico (29.5 d) y M2 (12.4 h) < 100."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94",
+        "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "HYD-N0",
+      "chain_id": "HYD",
+      "tier": "verified_pass",
+      "name": "Enlace de Hidrógeno y Dipolo H₂O",
+      "invariance": "Geometría angular 104.5° y red direccional de puentes de hidrógeno",
+      "c_min_refs": [
+        {
+          "target": "QNT-N3",
+          "role": "prerequisite",
+          "threshold": "Localización molecular estable"
+        },
+        {
+          "target": "PRIM:H2O_MOLECULE",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Cohesión molecular y alta capacidad calorífica del agua",
+      "scale_m": 2.8e-10,
+      "timescale_s": 1e-12,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo dipolar electrostático y potencial de enlace H",
+          "rationale": "La anisotropía del campo dipolar organiza la red tetraédrica local."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 10.0,
+          "rationale": "Reorganización de red en picosegundos."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "HYD-N1",
+      "chain_id": "HYD",
+      "tier": "verified_pass",
+      "name": "Agua Líquida y Tensión Superficial γ(T)",
+      "invariance": "Fase líquida continua con transporte capilar",
+      "c_min_refs": [
+        {
+          "target": "HYD-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "AST-N0",
+          "role": "forcing",
+          "threshold": "T ∈ [273.15, 373.15] K"
+        }
+      ],
+      "emergence": "Solvente líquido y columna de cohesión-tensión para biología",
+      "scale_m": 0.001,
+      "timescale_s": 1.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Gradiente de potencial hídrico y tensión superficial γ(T)",
+          "rationale": "El transporte capilar y xilemático responde a gradientes de presión/potencial."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Dinámica hidrodinámica de escala única en este eslabón."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L47"
+      ]
+    },
+    {
+      "id": "HYD-N2",
+      "chain_id": "HYD",
+      "tier": "verified_pass",
+      "name": "Humedad de Suelo y Película Hídrica θ(t)",
+      "invariance": "Continuidad hidráulica superficial por encima de θ_c",
+      "c_min_refs": [
+        {
+          "target": "HYD-N1",
+          "role": "prerequisite"
+        },
+        {
+          "target": "AST-N3",
+          "role": "forcing",
+          "threshold": "Mareas intermareales"
+        },
+        {
+          "target": "FOR-N3",
+          "role": "feedback",
+          "threshold": "Sombreado -60% evap"
+        },
+        {
+          "target": "BIO-N2",
+          "role": "feedback",
+          "threshold": "Retención hidrogel EPS"
+        }
+      ],
+      "emergence": "Hub ecológico que habilita germinación (FOR-N0), quorum sensing (BIO-N1) y quimiotaxis (DIC-N1)",
+      "scale_m": 1.0,
+      "timescale_s": 86400.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Potencial mátrico del suelo ψ(θ)",
+          "rationale": "La disponibilidad hídrica para raíces y microbios está gobernada por gradientes de potencial mátrico."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 20.0,
+          "rationale": "Dinámica diaria–semanal de recarga y evaporación."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "HYD-N5",
+      "chain_id": "HYD",
+      "tier": "verified_pass",
+      "name": "Clima y Precipitación Regional",
+      "invariance": "Balance precipitación–evapotranspiración regional P(t)",
+      "c_min_refs": [
+        {
+          "target": "HYD-N2",
+          "role": "prerequisite"
+        },
+        {
+          "target": "AST-N2",
+          "role": "forcing",
+          "threshold": "Estaciones ΔQ=333 W/m²"
+        },
+        {
+          "target": "FOR-N4",
+          "role": "feedback",
+          "threshold": "Reciclaje húmedo forestal"
+        }
+      ],
+      "emergence": "Régimen pluviométrico acoplado que sostiene o colapsa biomas terrestres",
+      "scale_m": 1000000.0,
+      "timescale_s": 2592000.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Gradientes barométricos y de humedad atmosférica",
+          "rationale": "El transporte de humedad regional opera como campo advectivo-convectivo."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 365.0,
+          "rationale": "Acopla tormentas diarias con memoria climática anual/plurianual."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L31"
+      ]
+    },
+    {
+      "id": "FOR-N0",
+      "chain_id": "FOR",
+      "tier": "verified_pass",
+      "name": "Semilla Latente y Germinación",
+      "invariance": "Viabilidad embrionaria en latencia hasta umbral hídrico",
+      "c_min_refs": [
+        {
+          "target": "HYD-N2",
+          "role": "prerequisite",
+          "threshold": "θ > 0.22 (C_min^germ)"
+        },
+        {
+          "target": "PRIM:CELL_MEMBRANE_METABOLISM",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Activación metabólica y reclutamiento de plántulas",
+      "scale_m": 0.01,
+      "timescale_s": 604800.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Compuerta discreta de activación local por imbibición."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 1000.0,
+          "rationale": "Latencia de semillas (años) frente a germinación activa (días)."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "FOR-N1",
+      "chain_id": "FOR",
+      "tier": "verified_pass",
+      "name": "Fotosíntesis y Transporte Xilemático",
+      "invariance": "Flujo carbono–agua regulado por estomas",
+      "c_min_refs": [
+        {
+          "target": "FOR-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "AST-N1",
+          "role": "forcing",
+          "threshold": "Ciclo PAR diurno"
+        },
+        {
+          "target": "HYD-N1",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:CO2_O2_PHOTOSYNTHESIS",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Producción primaria neta y transpiración foliar",
+      "scale_m": 10.0,
+      "timescale_s": 3600.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Gradiente suelo–planta–atmósfera (SPAC)",
+          "rationale": "El ascenso de savia responde al gradiente de potencial hídrico negativo."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 24.0,
+          "rationale": "Respuesta estomática acoplada al ciclo diurno."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L47"
+      ]
+    },
+    {
+      "id": "FOR-N3",
+      "chain_id": "FOR",
+      "tier": "verified_pass",
+      "name": "Dosel Forestal Biestable F(t) (AAS)",
+      "invariance": "Atractores alternativos bosque vs. sabana con histéresis ΔF=0.40",
+      "c_min_refs": [
+        {
+          "target": "FOR-N1",
+          "role": "prerequisite"
+        },
+        {
+          "target": "AST-N2",
+          "role": "forcing",
+          "threshold": "Fenología estacional"
+        }
+      ],
+      "emergence": "Microclima sombreado (-60% evaporación) y supresión de fuego por percolación",
+      "scale_m": 10000.0,
+      "timescale_s": 315600000.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Dinámica poblacional agregada de fracción de dosel F(t)."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 3650.0,
+          "rationale": "Crecimiento decadal del dosel frente a incendios rápidos (días)."
+        }
+      },
+      "lean_refs": [
+        "SecondaryAxioms.lean#L52",
+        "SecondaryAxioms.lean#L88"
+      ]
+    },
+    {
+      "id": "FOR-N4",
+      "chain_id": "FOR",
+      "tier": "verified_pass",
+      "name": "Reciclaje Húmedo Atmosférico",
+      "invariance": "Aporte biótico de evapotranspiración a precipitación regional",
+      "c_min_refs": [
+        {
+          "target": "FOR-N3",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Retroalimentación positiva FOR-N4 → HYD-N5 que estabiliza el bioma",
+      "scale_m": 1000000.0,
+      "timescale_s": 2592000.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Flujo advectivo de vapor biótico (ríos voladores)",
+          "rationale": "Acoplamiento espacial de humedad entre dosel y cuenca."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 30.0,
+          "rationale": "Reciclaje en escala mensual."
+        }
+      },
+      "lean_refs": [
+        "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "BIO-N0",
+      "chain_id": "BIO",
+      "tier": "verified_pass",
+      "name": "Población Bacteriana y Autoinductor AHL",
+      "invariance": "Crecimiento logístico basal y secreción constitutiva de AHL",
+      "c_min_refs": [
+        {
+          "target": "HYD-N1",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:CELL_MEMBRANE_METABOLISM",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Densidad celular crítica y recurso presa para depredadores (DIC-N0)",
+      "scale_m": 1e-06,
+      "timescale_s": 1800.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Población bien mezclada previa a estructuración de matriz."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Escala única de división celular (~30 min)."
+        }
+      },
+      "lean_refs": [
+        "SecondaryAxioms.lean#L52"
+      ]
+    },
+    {
+      "id": "BIO-N1",
+      "chain_id": "BIO",
+      "tier": "verified_pass",
+      "name": "Quorum Sensing (Conmutador Colectivo)",
+      "invariance": "Activación cooperativa Hill cuando [AHL] > K_QS en película húmeda",
+      "c_min_refs": [
+        {
+          "target": "BIO-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "HYD-N2",
+          "role": "prerequisite",
+          "threshold": "θ > 0.16 (C_min^hyd)"
+        },
+        {
+          "target": "PRIM:FICK_DIFFUSION_AQUEOUS",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Decisión génica sincronizada para producir matriz extracelular",
+      "scale_m": 0.0001,
+      "timescale_s": 3600.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo de concentración difusiva de AHL",
+          "rationale": "La señal química espacializada coordina la transición de estado colectivo."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 10.0,
+          "rationale": "Difusión y respuesta transcripcional en escala horaria."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "BIO-N2",
+      "chain_id": "BIO",
+      "tier": "verified_pass",
+      "name": "Hidrogel EPS y Retención Hídrica",
+      "invariance": "Matriz polimérica M(t) que sostiene θ_min > 0.16 bajo sequía",
+      "c_min_refs": [
+        {
+          "target": "BIO-N1",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Ingeniería de nicho microbiano (retroalimentación BIO-N2 → HYD-N2)",
+      "scale_m": 0.001,
+      "timescale_s": 86400.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Potencial osmótico-higroscópico del hidrogel EPS",
+          "rationale": "Retiene agua reduciendo el gradiente de evaporación local."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 200.0,
+          "rationale": "Persistencia del hidrogel (días) frente a pulsos rápidos de desecación."
+        }
+      },
+      "lean_refs": [
+        "SecondaryAxioms.lean#L88",
+        "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "DIC-N0",
+      "chain_id": "DIC",
+      "tier": "verified_pass",
+      "name": "Amebas Solitarias y Compuerta de Inanición",
+      "invariance": "Estado vegetativo solitario mientras presa bacteriana >= 0.25",
+      "c_min_refs": [
+        {
+          "target": "BIO-N0",
+          "role": "forcing",
+          "threshold": "Presa < 0.25 (C_min^starv)"
+        },
+        {
+          "target": "PRIM:CELL_MEMBRANE_METABOLISM",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Transición a programa de desarrollo multicelular ante escasez",
+      "scale_m": 1e-05,
+      "timescale_s": 3600.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Compuerta metabólica local de detección de nutrientes."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 1.0,
+          "rationale": "Fase vegetativa estacionaria."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "DIC-N1",
+      "chain_id": "DIC",
+      "tier": "verified_pass",
+      "name": "Campo Quimiotáctico cAMP",
+      "invariance": "Gradientes espaciales de cAMP propagados en película acuosa",
+      "c_min_refs": [
+        {
+          "target": "DIC-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "HYD-N2",
+          "role": "prerequisite",
+          "threshold": "θ > 0.16 (difusión cAMP)"
+        },
+        {
+          "target": "PRIM:FICK_DIFFUSION_AQUEOUS",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Señal de coordinación de largo alcance para agregación",
+      "scale_m": 0.001,
+      "timescale_s": 360.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo quimiotáctico ∇cAMP(x,t)",
+          "rationale": "Instanciación directa de FEC: el movimiento efectivo sigue el gradiente del campo de contexto químico."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 10.0,
+          "rationale": "Ondas cAMP cada ~6 minutos."
+        }
+      },
+      "lean_refs": [
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "DIC-N2",
+      "chain_id": "DIC",
+      "tier": "verified_pass",
+      "name": "Agregación Keller–Segel y Esporulación",
+      "invariance": "Contraste espacial 5.82 y fracción de esporas viables 0.93",
+      "c_min_refs": [
+        {
+          "target": "DIC-N1",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Cuerpo fructífero multicelular y latencia de esporas resistentes",
+      "scale_m": 0.005,
+      "timescale_s": 86400.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Flujo quimiotáctico χ ρ ∇cAMP (Keller–Segel)",
+          "rationale": "La agregación macroscópica emerge del acoplamiento no lineal densidad–campo."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 5000.0,
+          "rationale": "Las esporas congelan el reloj biológico durante meses frente a la agregación de 24 h."
+        }
+      },
+      "lean_refs": [
+        "ICEChains.lean#L47",
+        "InformationalConsistency.lean#L88"
+      ]
+    }
+  ]
+}
