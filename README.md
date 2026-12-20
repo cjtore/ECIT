@@ -13,7 +13,7 @@ La **Teoría de Invariancia Contextual Emergente (ECIT)** propone un marco unifi
 
 En su **versión 3**, el repositorio funciona como un **entorno abierto de verificación y falsación científica** que integra:
 1. **Formalización verificada en Lean 4 (`v4.14.0` + Mathlib):** 39 teoremas (**T1–T39**) en 14 capas, compilados en CI con cero `sorryAx`, cero axiomas propios y auditoría automática en [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean#L19).
-2. **Corpus teórico unificado en Markdown:** 9 documentos homogeneizados —incluyendo ediciones enriquecidas v2.0 de *Fuerza–Energía–Campo*, *TEEA* (Destilación Ontológica) y *Navier–Stokes*— con hipervínculos `.md` → `.lean` validados automáticamente.
+2. **Corpus teórico unificado en Markdown:** 10 documentos homogeneizados —incluyendo ediciones enriquecidas v2.0 de *Fuerza–Energía–Campo*, *TEEA* (Destilación Ontológica) y *Navier–Stokes*— con hipervínculos `.md` → `.lean` validados automáticamente.
 3. **Validación numérica y batería física de falsación por lotes:** Simulación Ising 2D (`IDEA-005`), calibración exacta sin parámetros libres de $(\alpha, \beta, \gamma)$ en Langevin/Onsager–Machlup y Kalman–Bucy más ablación OOD en Kuramoto (`IDEA-006`), y lote paralelo multi-agente (`IDEA-007`) estresando $\Phi$ (Kadanoff), tiempo relacional $\tau$ (Van der Pol rígido / Burgers 1D) y límites en caos determinista (Lorenz 63).
 4. **Experimentos epistémicos en LLMs:** **TEEA v2** (`IDEA-001`) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`), ejecutables directamente desde GitHub Actions.
 5. **Pipeline automatizado y contrato multi-agente (`incoming/` → CI → `outlet/`):** Procesamiento automático de paquetes `.zip`, cola de investigación *append-only* y reportes estructurados en `outlet/latest.md` y `outlet/physics_batch/SUMMARY.md`, listo para recibir experimentos de múltiples frameworks (GitHub Actions, Antigravity, DeepSeek Harness, etc.).
@@ -26,7 +26,8 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 - **Contrato Estándar Multi-Agente (`PASS` / `FALSIFIED` / `ERROR`):** [`experiments/physics_batch/CONTRACT.md`](experiments/physics_batch/CONTRACT.md)
 - **Metodología de Investigación (`incoming/` → `outlet/`):** [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 - **Notas Epistemológicas y Fronteras Críticas (alcance formal y falsaciones):** [`docs/epistemological_notes/README.md`](docs/epistemological_notes/README.md)
-- **Wiki ICE (Grafo de 6 Cadenas Acopladas, $10^{-11}$ a $10^{11}\,\text{m}$):** [`examples/ICE_WIKI_GRAPH.md`](examples/ICE_WIKI_GRAPH.md)
+- **Wiki ICE (Grafo de 7 Cadenas Acopladas, $10^{-11}$ a $10^{11}\,\text{m}$):** [`examples/ICE_WIKI_GRAPH.md`](examples/ICE_WIKI_GRAPH.md)
+- **Base de Conocimiento Automatizable y Auditor (`knowledge/`):** [`docs/ECIT_KB_AUTOMATION_SPEC.md`](docs/ECIT_KB_AUTOMATION_SPEC.md)
 - **Protocolo TEEA de Descubrimiento Asistido por Espacio Latente:** [`docs/TEEA_LATENT_DISCOVERY_PROTOCOL.md`](docs/TEEA_LATENT_DISCOVERY_PROTOCOL.md)
 - **Cola de Investigación (Append-Only):** [`research/IDEAS_QUEUE.md`](research/IDEAS_QUEUE.md) (fuente: [`research/ideas_queue.jsonl`](research/ideas_queue.jsonl))
 - **Último Reporte Automático de Verificación:** [`outlet/latest.md`](outlet/latest.md)
@@ -41,9 +42,11 @@ ECIT/
 │   ├── teea/                   # TEEA v2.0 y Destilación Ontológica (T7–T11, T19–T21)
 │   ├── navier_stokes/          # Navier–Stokes v2.1 (T22–T25, T33)
 │   ├── incremento_contextual/  # Incremento Contextual v1.0 (T31, sin Θ primitivo)
-│   └── cadenas_ice/            # Cadenas ICE v1.0 (T29–T30, finitud y subsunción)
+│   ├── cadenas_ice/            # Cadenas ICE v1.0 (T29–T30, finitud y subsunción)
+│   └── tiempo_relacional/      # Tiempo Relacional v2.0 (RelationalTime.lean, T36, T38)
 ├── paper/                      # Artículos fundacionales (ES / EN)
-├── examples/                   # Wiki ICE (6 cadenas acopladas QNT → HYD ↔ FOR/BIO/DIC ← AST)
+├── examples/                   # Wiki ICE (7 cadenas acopladas QNT → QBP/HYD ↔ FOR/BIO/DIC ← AST)
+├── knowledge/                  # Esquema JSON, primitivas Tier-0 y grafo machine-readable
 ├── experiments/                # Prototipos empíricos y numéricos reproducibles
 │   ├── teea_prototype/         # IDEA-001: TEEA v2 (TruthfulQA, HaluEval, CV 5-fold)
 │   ├── holographic_ood/        # IDEA-003: Estrés Holográfico OOD y Cartografía de la Ignorancia

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-20T12:56:17Z",
+  "timestamp_utc": "2026-12-20T15:25:24Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_kb_schema_auditor.zip",
-  "commit_sha": "6be47c39b31ff3ee56c57a4056098abcb6bbb2bc",
-  "github_run_id": "50627816563",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50627816563",
+  "source_zip": "ecit_v3_theory_tiempo_relacional.zip",
+  "commit_sha": "f65828a8392106bb6f1a34a46f3b87b903028ee9",
+  "github_run_id": "50643478149",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50643478149",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,8 +266,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 42,
-    "total_lean_links_valid": 319,
+    "total_md_scanned": 44,
+    "total_lean_links_valid": 343,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],

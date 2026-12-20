@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "exp16_enaqt_photosynthesis_pilot",
+  "title": "Piloto Frontera KB (IDEA-018): Transporte Cuántico Asistido por Entorno ENAQT (QBP → FOR-N1)",
+  "ecit_mechanism": "Ventana contextual no monótona C_min^enaqt < γ < C_max^enaqt (Lindblad + Zeno) puenteando QNT-N1 con fotosíntesis FOR-N1",
+  "hypothesis": "En el triángulo cromóforo canónico con estado oscuro cuántico (Caruso–Plenio 2009), el desfasaje ambiental moderado (Lindblad) rompe la interferencia destructiva y eleva la eficiencia de captura > 25 pp sobre el caso aislado (γ=0), mientras que γ=150 la colapsa por efecto Zeno.",
+  "falsification_criterion": "FALSIFIED si se viola conservación de probabilidad (>=1e-7), si el óptimo ENAQT no supera al unitario en > 25 pp, si γ=150 no cae por debajo del 50% del óptimo, si κ=0 no da captura 0, o si I_ICE < log2(3).",
+  "status": "PASS",
+  "summary": "Piloto Frontera QBP/ENAQT (IDEA-018, QNT-N1→FOR-N1): η(γ=0)=0.464 → η_opt(γ=1.63)=0.870 (+40.7 pp) → Zeno(γ=150)=0.293; sin RC (κ=0)=0.000; cons_err=1.6e-14; AIC=2.010 bits.",
+  "metrics": {
+    "eta_unitary_gamma0": 0.46353,
+    "gamma_opt": 1.6288,
+    "eta_enaqt_optimal": 0.87022,
+    "enaqt_gain_abs": 0.40668,
+    "gamma_zeno_high": 150.0,
+    "eta_zeno_high": 0.29274,
+    "eta_nosink_ablation": 0.0,
+    "prob_conservation_max_err": 1.554312234475219e-14,
+    "strang_vs_exact_liouvillian_err": 0.0,
+    "aic_bits": 2.0097,
+    "aic_lower_bound_log2_3": 1.585,
+    "criteria": {
+      "c1_conservation_and_crosscheck": true,
+      "c2_enaqt_beats_unitary": true,
+      "c3_zeno_upper_cutoff": true,
+      "c4_sink_ablation_zero": true,
+      "c5_aic_lower_bound": true
+    },
+    "passed": true
+  },
+  "failure_mode": "",
+  "seed": 42,
+  "agent_source": "ecit-ci-batch",
+  "timestamp_utc": "2026-12-20T13:25:09Z",
+  "elapsed_seconds": 1.219,
+  "traceback": ""
+}
