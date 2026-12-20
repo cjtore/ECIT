@@ -26,3 +26,7 @@ En todo el repositorio rige una regla de separación estricta en tres estratos:
 | 04 | [`04_navier_stokes_y_turbulencia.md`](04_navier_stokes_y_turbulencia.md) | No-reclamo sobre el Problema del Milenio 3D; falsación de amplitud 2D (`exp06`) y paso a fase $\Phi_k$. | `T22–T25`, `T33a–T33c` |
 | 05 | [`05_analogias_cuanticas_holograficas.md`](05_analogias_cuanticas_holograficas.md) | Separación entre álgebra general (RQA / AUH) y mecánica cuántica ($\hbar$) o gravedad cuántica. | `T11`, `T35a–T35c` |
 | 06 | [`06_consistencia_informacional_aic.md`](06_consistencia_informacional_aic.md) | Corrección dimensional de $\sqrt{\cdot}$ a $(\cdot)^{1/3}$ en AIC y alcance 1D vs. $n\times n$. | `T39a–T39d` |
+
+## Protocolo Metodológico Relacionado
+
+- **Protocolo TEEA de Descubrimiento Científico Asistido por Espacio Latente:** [`docs/TEEA_LATENT_DISCOVERY_PROTOCOL.md`](../TEEA_LATENT_DISCOVERY_PROTOCOL.md) — especifica el bucle operativo Humano + Espacio Latente LLM + Lean 4 (`T19–T20`) + Falsación Numérica No Circular usado para construir y auditar ECIT v3.
