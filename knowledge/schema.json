@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cjtore/ECIT/knowledge/schema.json",
+  "title": "ECIT Frontier Knowledge Base & Wiki ICE Graph Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pruning_policy",
+    "chains",
+    "nodes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "pruning_policy": {
+      "type": "object",
+      "required": [
+        "max_recursion_depth",
+        "hub_promotion_min_in_degree",
+        "relational_time_stiffness_threshold",
+        "stop_at_consolidated_primitives",
+        "auto_merge_main"
+      ],
+      "properties": {
+        "max_recursion_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "hub_promotion_min_in_degree": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "relational_time_stiffness_threshold": {
+          "type": "number",
+          "minimum": 10.0
+        },
+        "stop_at_consolidated_primitives": {
+          "type": "boolean",
+          "const": true
+        },
+        "auto_merge_main": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chain_id",
+          "title",
+          "idea_id",
+          "experiment_id",
+          "status",
+          "doc_path"
+        ],
+        "properties": {
+          "chain_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "idea_id": {
+            "type": "string",
+            "pattern": "^IDEA-[0-9]{3}$"
+          },
+          "experiment_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FALSIFIED",
+              "CANDIDATE",
+              "FRONTIER_DRAFT"
+            ]
+          },
+          "doc_path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "chain_id",
+          "tier",
+          "name",
+          "invariance",
+          "c_min_refs",
+          "emergence",
+          "scale_m",
+          "timescale_s",
+          "lenses"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}-N[0-9]+$"
+          },
+          "chain_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "verified_pass",
+              "candidate",
+              "frontier_draft"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "invariance": {
+            "type": "string"
+          },
+          "c_min_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "target",
+                "role"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "prerequisite",
+                    "forcing",
+                    "feedback"
+                  ]
+                },
+                "threshold": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "emergence": {
+            "type": "string"
+          },
+          "scale_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "timescale_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lenses": {
+            "type": "object",
+            "required": [
+              "fec",
+              "relational_time"
+            ],
+            "properties": {
+              "fec": {
+                "type": "object",
+                "required": [
+                  "active",
+                  "rationale"
+                ],
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "potential_or_field": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              },
+              "relational_time": {
+                "type": "object",
+                "required": [
+                  "active",
+                  "stiffness_ratio",
+                  "rationale"
+                ],
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "stiffness_ratio": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 1.0
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "lean_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

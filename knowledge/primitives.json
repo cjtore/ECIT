@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Estrato 0 — Primitivas físicas y químicas consolidadas donde la recursión de C_min se detiene por defecto, salvo ruptura de régimen en ciencia de frontera.",
+  "primitives": [
+    {
+      "id": "PRIM:GKSL_OPEN_QUANTUM",
+      "name": "Dinámica Cuántica Abierta (Semigrupo CPTP / GKSL)",
+      "category": "quantum_postulate",
+      "si_bounds": {
+        "hbar_Js": 1.054571817e-34
+      },
+      "standard_regime": "Acoplamiento markoviano sistema–baño sin memoria no-markoviana fuerte",
+      "frontier_break_conditions": [
+        "Acoplamiento fuerte no-markoviano (backflow de información)",
+        "Gravedad cuántica o decoherencia gravitacional experimental"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:SOLAR_IRRADIANCE",
+      "name": "Irradiancia Solar y Radiación de Cuerpo Negro (Stefan–Boltzmann)",
+      "category": "physical_constant",
+      "si_bounds": {
+        "S0_Wm2": 1361.0,
+        "sigma_SB": 5.670374419e-08
+      },
+      "standard_regime": "Estrella de secuencia principal tipo G2V en equilibrio radiativo",
+      "frontier_break_conditions": [
+        "Fulguraciones extremas en enanas M (habitabilidad exoplanetaria)",
+        "Efecto invernadero desbocado (runaway greenhouse)"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:ORBITAL_GRAVITY",
+      "name": "Gravitación Newtoniana / Potencial de Marea (Tierra–Sol–Luna)",
+      "category": "physical_constant",
+      "si_bounds": {
+        "G_SI": 6.6743e-11,
+        "AU_m": 149597870700.0
+      },
+      "standard_regime": "Régimen no relativista de cuerpos rígidos/fluidos en órbita estable",
+      "frontier_break_conditions": [
+        "Régimen relativista fuerte o calentamiento por marea en lunas heladas (Europa/Encélado)"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:H2O_MOLECULE",
+      "name": "Molécula de Agua (H₂O) y Transiciones de Fase Estándar",
+      "category": "molecule",
+      "si_bounds": {
+        "T_freeze_K": 273.15,
+        "T_boil_K": 373.15,
+        "H_bond_kJ_mol": 20.0
+      },
+      "standard_regime": "Presión atmosférica ~1 atm, fase líquida/vapor/hielo Ih",
+      "frontier_break_conditions": [
+        "Agua superiónica a presiones de GPa",
+        "Efectos túnel nucleares cuánticos en redes de puentes de hidrógeno a baja T"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:CO2_O2_PHOTOSYNTHESIS",
+      "name": "Estequiometría Fotosintética (PAR 400–700 nm, CO₂ + H₂O)",
+      "category": "reaction",
+      "si_bounds": {
+        "PAR_min_nm": 400,
+        "PAR_max_nm": 700
+      },
+      "standard_regime": "Fotosíntesis oxigénica C3/C4 en biosfera terrestre",
+      "frontier_break_conditions": [
+        "Coherencia vibrónica cuántica en complejos antena FMO / LH2 a temperatura ambiente"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:FICK_DIFFUSION_AQUEOUS",
+      "name": "Difusión Molecular de Fick en Medio Acuoso (AHL / cAMP)",
+      "category": "phase_transition",
+      "si_bounds": {
+        "D_small_mol_m2_s": 5e-10
+      },
+      "standard_regime": "Difusión browniana clásica en película hídrica continua (θ > θ_c)",
+      "frontier_break_conditions": [
+        "Subdifusión anómala en citoplasmas hacinados o hidrogeles viscoelásticos"
+      ],
+      "stop_recursion": true
+    },
+    {
+      "id": "PRIM:CELL_MEMBRANE_METABOLISM",
+      "name": "Membrana Lipídica y Metabolismo Celular Basal (ATP)",
+      "category": "reaction",
+      "si_bounds": {
+        "membrane_thickness_m": 5e-09
+      },
+      "standard_regime": "Homeostasis osmótica y energética en bacterias y eucariotas",
+      "frontier_break_conditions": [
+        "Protocélulas sintéticas mínimas y origen químico de la quiralidad"
+      ],
+      "stop_recursion": true
+    }
+  ]
+}

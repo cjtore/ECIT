@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-19T18:34:07Z",
+  "timestamp_utc": "2026-12-20T12:56:17Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_teea_discovery_protocol.zip",
-  "commit_sha": "79b6bd38c6aa15735dd9dd6dccb1029c28fcefb2",
-  "github_run_id": "50524172814",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50524172814",
+  "source_zip": "ecit_v3_kb_schema_auditor.zip",
+  "commit_sha": "6be47c39b31ff3ee56c57a4056098abcb6bbb2bc",
+  "github_run_id": "50627816563",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50627816563",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,7 +266,7 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 41,
+    "total_md_scanned": 42,
     "total_lean_links_valid": 319,
     "broken_links_count": 0,
     "warnings_count": 0,

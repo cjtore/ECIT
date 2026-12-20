@@ -1,9 +1,9 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-19T18:34:07Z`
-- **Origen:** `ecit_v3_teea_discovery_protocol.zip`
-- **Commit:** `79b6bd38c6aa15735dd9dd6dccb1029c28fcefb2`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50524172814
+- **Timestamp (UTC):** `2026-12-20T12:56:17Z`
+- **Origen:** `ecit_v3_kb_schema_auditor.zip`
+- **Commit:** `6be47c39b31ff3ee56c57a4056098abcb6bbb2bc`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50627816563
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
 - **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=319, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
