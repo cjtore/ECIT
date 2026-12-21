@@ -12,7 +12,7 @@ Este documento desarrolla las propiedades estructurales de las **Cadenas ICE**, 
 
 ## 1. Definición Formal y Principio de Subsunción Jerárquica
 
-Una **Cadena ICE** de longitud $N$ es una sucesión finita de tríadas $\big\{(I_n, C_n, E_n)\big\}_{n=0}^{N}$ vinculadas por los operadores fundamentales:
+Una **Cadena ICE** de longitud $N$ es una sucesión finita de tríadas $`\big\{(I_n, C_n, E_n)\big\}_{n=0}^{N}`$ vinculadas por los operadores fundamentales:
 
 $$
 I_{n+1} = \Psi(E_n), \qquad C_{n+1} = \Phi(E_n, C_{\text{macro}}^{(n)})
@@ -20,7 +20,7 @@ $$
 
 ### Principio de Subsunción Jerárquica (T30)
 
-Para cada transición estable $n \to n+1$, existe una inmersión inyectiva $\iota_n : I_n \hookrightarrow I_{n+1}$ que preserva el funcional de persistencia:
+Para cada transición estable $n \to n+1$, existe una inmersión inyectiva $`\iota_n : I_n \hookrightarrow I_{n+1}`$ que preserva el funcional de persistencia:
 
 $$
 \mathcal{R}_{n+1} \circ \iota_n = \mathcal{R}_n
@@ -32,7 +32,7 @@ Como se demuestra formalmente en [`subsumption_chain_preserves_R`](../../formali
 
 ### 2.1 Cota Dinámica por Crecimiento Multiplicativo (T29)
 
-Si cada salto de complejidad incrementa el costo relacional mínimo por un factor $\kappa > 1$ (es decir, $\mathcal{R}_n \ge \mathcal{R}_0 \kappa^n$ con $\mathcal{R}_0 > 0$) y el sistema colapsa al superar un umbral crítico $\mathcal{R}_c$ ($\mathcal{R}_n \le \mathcal{R}_c$), entonces la longitud de toda cadena estable está estrictamente acotada ([`chain_length_bound`](../../formalization/ECIT/ICEChains.lean#L31), T29):
+Si cada salto de complejidad incrementa el costo relacional mínimo por un factor $\kappa > 1$ (es decir, $`\mathcal{R}_n \ge \mathcal{R}_0 \kappa^n`$ con $`\mathcal{R}_0 > 0`$) y el sistema colapsa al superar un umbral crítico $`\mathcal{R}_c`$ ($`\mathcal{R}_n \le \mathcal{R}_c`$), entonces la longitud de toda cadena estable está estrictamente acotada ([`chain_length_bound`](../../formalization/ECIT/ICEChains.lean#L31), T29):
 
 $$
 N \le \left\lfloor \frac{\ln(\mathcal{R}_c / \mathcal{R}_0)}{\ln \kappa} \right\rfloor
@@ -42,22 +42,22 @@ Esta cota descarta regresiones infinitas en cualquier sistema con presupuesto fi
 
 ### 2.2 Cota Conjetural por Presupuesto de Acción (Corrección Dimensional)
 
-En sistemas físicos acotados por un presupuesto total de acción $\Delta A = \Delta E \cdot T_{\text{tot}}$ donde cada nivel consume al menos un cuanto de acción contextual $\Delta E_n \Delta t_n \ge \frac{\hbar \lambda}{2\pi}$ (con $\lambda$ adimensional), la suma $\sum_{n=1}^N \Delta E_n \Delta t_n \le \Delta E \cdot T_{\text{tot}}$ conduce a la cota heurística adimensional:
+En sistemas físicos acotados por un presupuesto total de acción $`\Delta A = \Delta E \cdot T_{\text{tot}}`$ donde cada nivel consume al menos un cuanto de acción contextual $`\Delta E_n \Delta t_n \ge \frac{\hbar \lambda}{2\pi}`$ (con $\lambda$ adimensional), la suma $`\sum_{n=1}^N \Delta E_n \Delta t_n \le \Delta E \cdot T_{\text{tot}}`$ conduce a la cota heurística adimensional:
 
 $$
 N_{\text{acción}} \le \left\lfloor \frac{2\pi \, \Delta E \, T_{\text{tot}}}{\hbar \lambda} \right\rfloor
 $$
 
-*(Nota de auditoría: se corrigió respecto del borrador original incluyendo el horizonte temporal $T_{\text{tot}}$ para garantizar consistencia dimensional; su estatus se mantiene como conjetura física.)*
+*(Nota de auditoría: se corrigió respecto del borrador original incluyendo el horizonte temporal $`T_{\text{tot}}`$ para garantizar consistencia dimensional; su estatus se mantiene como conjetura física.)*
 
 ## 3. Emergencias Múltiples, Secuenciales y Colapso por Carencia Contextual
 
-- **Emergencias simultáneas y secuenciales:** una misma invariancia $I_k$ puede sustentar múltiples emergencias $E_k^{(1)}, \dots, E_k^{(m)}$ si sus gradientes contextuales satisfacen la condición adimensional de baja interferencia $|\cos\theta_{ij}| < \varepsilon \ll 1$, o generar una cadena secuencial de adaptación (p. ej., plasticidad sináptica $I_k \to E_k \to I_{k+1}$).
-- **Colapso por carencia contextual:** cuando el contexto de un nivel inferior cae por debajo de $C_{\min}$ (deprivación energética, destrucción topológica o ruido extremo), la pérdida de soporte se propaga verticalmente (consistente con la resonancia vertical formalizada en T21, [`ECIT/TEEA.lean`](../../formalization/ECIT/TEEA.lean#L139)). El sistema puede colapsar al nivel $n-1$ o reconfigurarse hacia una rama alternativa con menor $\mathcal{R}$.
+- **Emergencias simultáneas y secuenciales:** una misma invariancia $`I_k`$ puede sustentar múltiples emergencias $`E_k^{(1)}, \dots, E_k^{(m)}`$ si sus gradientes contextuales satisfacen la condición adimensional de baja interferencia $`|\cos\theta_{ij}| < \varepsilon \ll 1`$, o generar una cadena secuencial de adaptación (p. ej., plasticidad sináptica $`I_k \to E_k \to I_{k+1}`$).
+- **Colapso por carencia contextual:** cuando el contexto de un nivel inferior cae por debajo de $`C_{\min}`$ (deprivación energética, destrucción topológica o ruido extremo), la pérdida de soporte se propaga verticalmente (consistente con la resonancia vertical formalizada en T21, [`ECIT/TEEA.lean`](../../formalization/ECIT/TEEA.lean#L139)). El sistema puede colapsar al nivel $n-1$ o reconfigurarse hacia una rama alternativa con menor $\mathcal{R}$.
 
 ## 4. Multiplicidad de Perspectivas y Redes de Cadenas
 
-Dos observadores o contextos distintos $C^{(a)}, C^{(b)}$ aplicados sobre una misma invariancia $I$ inducen perspectivas distintas que en general **no conmutan** (en correspondencia con la existencia de tríadas no conmutativas T4, [`ECIT/Models.lean`](../../formalization/ECIT/Models.lean#L54)). Al acoplarse múltiples cadenas ICE mediante contextos compartidos, la jerarquía deja de ser una línea aislada y forma una **red dirigida de cadenas**, donde la resiliencia global crece con la redundancia de caminos de soporte contextual.
+Dos observadores o contextos distintos $C^{(a)}, C^{(b)}$ aplicados sobre una misma invariancia $I$ inducen perspectivas distintas que en general **no conmutan** (en correspondencia con la existencia de tríadas no conmutativas T4, [`ECIT/Models.lean`](../../formalization/ECIT/Triad.lean#L82)). Al acoplarse múltiples cadenas ICE mediante contextos compartidos, la jerarquía deja de ser una línea aislada y forma una **red dirigida de cadenas**, donde la resiliencia global crece con la redundancia de caminos de soporte contextual.
 
 ## 5. Ciclicidad y Auto-Replicación Generalizada
 
@@ -71,8 +71,8 @@ Una cadena puede cerrarse mediante un **morfismo de retorno** $\varphi : \mathrm
 
 | Resultado / Concepto | Estatus | Soporte en el Repositorio |
 | :--- | :---: | :--- |
-| Finitud estructural $N \le \ln(\mathcal{R}_c/\mathcal{R}_0)/\ln\kappa$ | **Demostrado (Lean 4)** | [`ICEChains.lean#L31`](../../formalization/ECIT/ICEChains.lean#L31) (T29) |
+| Finitud estructural $`N \le \ln(\mathcal{R}_c/\mathcal{R}_0)/\ln\kappa`$ | **Demostrado (Lean 4)** | [`ICEChains.lean#L31`](../../formalization/ECIT/ICEChains.lean#L31) (T29) |
 | Subsunción jerárquica transitiva preservando $\mathcal{R}$ e inyectividad | **Demostrado (Lean 4)** | [`ICEChains.lean#L47`](../../formalization/ECIT/ICEChains.lean#L47), [`#L54`](../../formalization/ECIT/ICEChains.lean#L54) (T30) |
-| Propagación vertical de colapso y no conmutatividad | **Demostrado (Lean 4)** | [`TEEA.lean#L139`](../../formalization/ECIT/TEEA.lean#L139) (T21), [`Models.lean#L54`](../../formalization/ECIT/Models.lean#L54) (T4) |
-| Cota por presupuesto de acción $N_{\text{acción}}$ y cuantización de $\Delta\dim(C)$ | **Conjetura física** | Corregida dimensionalmente; pendiente de test empírico |
+| Propagación vertical de colapso y no conmutatividad | **Demostrado (Lean 4)** | [`TEEA.lean#L139`](../../formalization/ECIT/TEEA.lean#L139) (T21), [`Triad.lean#L82`](../../formalization/ECIT/Triad.lean#L82) (T4) |
+| Cota por presupuesto de acción $`N_{\text{acción}}`$ y cuantización de $\Delta\dim(C)$ | **Conjetura física** | Corregida dimensionalmente; pendiente de test empírico |
 | Ciclicidad / auto-replicación y redes de cadenas | **Marco conceptual** | Candidato para formalización categórica futura |
