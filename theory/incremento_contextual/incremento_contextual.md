@@ -8,14 +8,14 @@
 
 ## Resumen
 
-En la **Teoría de Invariancia Contextual Emergente (ECIT)**, una emergencia $`E_n`$ no surge espontáneamente a partir de una invariancia aislada $`I_n`$, sino cuando el contexto $`C_n(t)`$ alcanza y supera un umbral mínimo $`C_{\min}(E_n)`$ (teorema T5). Este documento sistematiza los **cinco mecanismos de incremento contextual** dentro de un mismo nivel jerárquico, distingue los sistemas donde basta la **masividad** de aquellos que requieren **masividad + orden topológico**, y formaliza el **parámetro de orden estructural** $`\Omega(t) = 1 - S(C|I)/S_{\max} \in [0, 1]`$ gobernado directamente por la deformación paramétrica de los campos $`\phi_i(\lambda)`$ y la relajación del **Principio de Persistencia Contextual (PCP)** —sin introducir operadores primitivos adicionales fuera de $\Psi$ y $\Phi$.
+En la **Teoría de Invariancia Contextual Emergente (ECIT)**, una emergencia $`E_n`$ no surge espontáneamente a partir de una invariancia aislada $`I_n`$, sino cuando el contexto $`C_n(t)`$ alcanza y supera un umbral mínimo $`C_{\min}(E_n)`$` (teorema T5). Este documento sistematiza los **cinco mecanismos de incremento contextual** dentro de un mismo nivel jerárquico, distingue los sistemas donde basta la **masividad** de aquellos que requieren **masividad + orden topológico**, y formaliza el **parámetro de orden estructural** `$`\Omega(t) = 1 - S(C|I)/S_{\max} \in [0, 1]`$ gobernado directamente por la deformación paramétrica de los campos $`\phi_i(\lambda)`$` y la relajación del **Principio de Persistencia Contextual (PCP)** —sin introducir operadores primitivos adicionales fuera de `$\Psi$ y $\Phi$.
 
 ## 1. Naturaleza del Contexto en ECIT
 
 El contexto dinámico en un nivel $n$ se define como la variedad estructural dotada de campos contextuales paramétricos:
 
 $$
-C(t; \lambda) = \left\langle \mathcal{M}(t), \{\phi_i(t; \lambda) : X \to \mathbb{R}\}_{i=1}^k \right\rangle
+C(t; \lambda) = \left\langle \mathcal{M}(t), \lbrace \phi_i(t; \lambda) : X \to \mathbb{R}\rbrace _{i=1}^k \right\rangle
 $$
 
 donde $\lambda$ representa parámetros de control externos o ambientales (temperatura, campo eléctrico, densidad de ocupación, bombeo óptico, fuerzas externas). Su tensión respecto de la invariancia $I$ y la emergencia $E$ está medida por el funcional de persistencia contextual ([`ECIT/Persistence.lean`](../../formalization/ECIT/Persistence.lean#L42)):
@@ -45,7 +45,7 @@ Para que $C(t)$ cruce el umbral $`C_{\min}`$ de una nueva emergencia dentro del 
 5. **Incremento por Ordenamiento Estructural (Topológico):** Restricción selectiva del espacio de configuraciones hacia una topología objetivo $`\mathcal{T}_{\text{objetivo}}`$:
 
    $$
-   C_{\min}(E) = \arg\min \left\{ \dim(C) \;\middle|\; E(I, C) \neq 0 \;\land\; \mathcal{T}(\mathcal{M}) = \mathcal{T}_{\text{objetivo}} \right\}
+   C_{\min}(E) = \arg\min \left\lbrace  \dim(C) \;\middle|\; E(I, C) \neq 0 \;\land\; \mathcal{T}(\mathcal{M}) = \mathcal{T}_{\text{objetivo}} \right\rbrace 
    $$
 
 ## 3. Transiciones Orden–Desorden sin Operadores Primitivos Adicionales
@@ -64,7 +64,7 @@ Verificado formalmente en [`order_param_bounds`](../../formalization/ECIT/ICECha
 
 En lugar de postular un tercer operador primitivo fuera de $\Psi$ y $\Phi$, toda transición orden–desorden dentro de un nivel $n$ se descompone en dos mecanismos ya presentes en el núcleo de ECIT:
 
-1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $\mathcal{R}(C; \lambda)$. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo ($\mathcal{R}$ supera $`R_c`$).
+1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $\mathcal{R}(C; \lambda)$`. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo (`$\mathcal{R}$ supera $`R_c`$).
 2. **Relajación determinista por PCP:** dado el paisaje deformado $`\mathcal{R}_\lambda`$, el estado evoluciona por flujo de gradiente $`\dot{x} = -\nabla_x \mathcal{R}_\lambda`$ ([`pcp_dissipation_rate`](../../formalization/ECIT/PCP.lean#L35), T12). Por regla de la cadena, la evolución determinista de $\Omega$ satisface exactamente ([`order_param_pcp_evolution`](../../formalization/ECIT/ICEChains.lean#L72), T31b):
 
 $$
@@ -82,7 +82,7 @@ $$
 - **Emergencia por solo masividad:** sistemas con variedad $\mathcal{M}$ homogénea (gases, fluidos, percolación isotrópica), donde $`\Omega_{\min} = 0`$ en la configuración microscópica previa y la transición emerge al cruzar un umbral de densidad $N$ o $`p_c`$.
 - **Emergencia por masividad + orden topológico:** sistemas que exigen simultáneamente escala y arquitectura específica (ADN, microprocesadores, estructuras portantes), donde $`\Omega(t) > \Omega_{\min} > 0`$.
 - **Acoplamiento con $\Phi$ (cambio vertical de nivel):** el orden alcanzado horizontalmente determina el régimen del operador de recontextualización $`C_{n+1} = \Phi(E_n, C_{\text{macro}})`$:
-  - **Modo homeomórfico ($`\Omega > \Omega_{\min}`$):** $\Phi$ preserva la topología estructural del nivel inferior.
+  - **Modo homeomórfico ($`\Omega > \Omega_{\min}`$`):** `$\Phi$ preserva la topología estructural del nivel inferior.
   - **Modo isotrópico ($\Omega \approx 0$):** $\Phi$ promedia microestados (como el *coarse-graining* de Kadanoff validado en `exp01_kadanoff_phi`).
 
 ## 5. Validación Numérica (`exp04_context_order_increment`)

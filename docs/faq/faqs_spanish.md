@@ -52,7 +52,7 @@ $$
 Incluye:
 
 - Tensión relacional ($\delta \mathcal{R}$)
-- Variables emergentes ($\Lambda_k$)
+- Variables emergentes ($`\Lambda_k`$)
 
 ## Naturaleza del Tiempo
 
@@ -112,7 +112,7 @@ $$
 Incorpora:
 
 - Historial de interacciones ($\int \mathcal{F} d\tau$)
-- Sensibilidad contextual ($\nabla_C I$)
+- Sensibilidad contextual ($`\nabla_C I`$)
 
 ## Unificación Gravedad-Cuántica
 

@@ -32,8 +32,8 @@ $$
 
 Para evaluar este sistema bajo la ECIT, realizamos una deconstrucción ontológica del fluido en los componentes del nivel jerárquico base $\text{ICE}(n)$:
 
-- **Invariancia ($`I_n`$):** Representa la estructura geométrica actual del flujo laminar. El campo de velocidades continuo $\mathbf{u}(\mathbf{x}, t)$ es la propiedad estructural que pretende conservarse idéntica frente a las transformaciones.
-- **Contexto ($`C_n`$):** Es el ecosistema dinámico y regulador que modula al fluido. Está parametrizado por los campos del gradiente de presión $-\nabla p$, la disipación viscosa $\mu \nabla^2 \mathbf{u}$ y las restricciones de frontera del conducto.
+- **Invariancia ($`I_n`$`):** Representa la estructura geométrica actual del flujo laminar. El campo de velocidades continuo `$\mathbf{u}(\mathbf{x}, t)$ es la propiedad estructural que pretende conservarse idéntica frente a las transformaciones.
+- **Contexto ($`C_n`$`):** Es el ecosistema dinámico y regulador que modula al fluido. Está parametrizado por los campos del gradiente de presión `$-\nabla p$, la disipación viscosa $\mu \nabla^2 \mathbf{u}$ y las restricciones de frontera del conducto.
 - **Emergencia ($`E_n`$):** Es el resultado de la interacción no lineal entre la velocidad del flujo y sus restricciones. Inicialmente se manifiesta como la eficiencia del transporte y, críticamente, en el juicio de continuidad geométrica del campo.
 
 ## Deconstrucción Meticulosa de la Derivada Material
@@ -112,7 +112,7 @@ Para comprender cabalmente por qué la ECIT disuelve el problema en lugar de res
 
 - La *Invariancia inicial* $`I_n`$ es el flujo cónico laminar.
 - El *Contexto* $`C_n`$ no es el aire quieto aparente, sino el gradiente de corte entre la velocidad del humo y el aire estático, más las mínimas asimetrías térmicas de la habitación.
-- La formación de torbellinos densos es la manifestación exacta del colapso de $`\Delta t_C`$. El gradiente $`|\nabla_C I|`$ se dispara porque la advección ($\mathbf{u} \cdot \nabla \mathbf{u}$) supera la capacidad disipativa del contexto. La ECIT predice que el sistema no puede mantener la suavidad; *debe* activar el operador $\Psi$ para empaquetar la energía en vórtices discretos. Cada torbellino es una nueva Invariancia $`I_{n+1}`$, y el ciclo de sub-vórtices son las transiciones $\text{ICE}(n) \to \text{ICE}(n+1)$ sucesivas hasta que la viscosidad molecular disipa la energía.
+- La formación de torbellinos densos es la manifestación exacta del colapso de $`\Delta t_C`$. El gradiente $`|\nabla_C I|`$ se dispara porque la advección ($\mathbf{u} \cdot \nabla \mathbf{u}$`) supera la capacidad disipativa del contexto. La ECIT predice que el sistema no puede mantener la suavidad; *debe* activar el operador `$\Psi$ para empaquetar la energía en vórtices discretos. Cada torbellino es una nueva Invariancia $`I_{n+1}`$, y el ciclo de sub-vórtices son las transiciones $\text{ICE}(n) \to \text{ICE}(n+1)$ sucesivas hasta que la viscosidad molecular disipa la energía.
 
 Este ejemplo demuestra que la naturaleza **no tiene soluciones suaves eternas** en esos puntos críticos, sino que recurre a la creación de estructuras jerárquicas. Por lo tanto, la pregunta del Instituto Clay parte de una premisa ontológicamente insostenible.
 
@@ -152,7 +152,7 @@ Para asegurar la solidez del planteamiento, se detallan las redefiniciones físi
 
 1. **Fuerza Emergente ($`F = -\nabla_x R`$):** La fuerza deja de ser una interacción fundamental o una causa primaria. Se define rigurosamente como el gradiente negativo del funcional de persistencia contextual.
 2. **Energía Contextual ($`E_\tau = -R(\tau)`$):** La energía no es una sustancia física que se posee. Es la medida directa de la estabilidad, coherencia y resiliencia de una invariancia dentro de su contexto.
-3. **Campo Mediador ($`C(t) = \langle M(t), \{\phi_i(t)\}\rangle`$):** El campo pierde su carácter de entidad aislada. Se define como el componente dinámico del contexto encargado de codificar las reglas de interacción y determinar la geometría métrica emergente ($`g_{ab} = \delta^2 R/\delta \phi^a \delta \phi^b`$).
+3. **Campo Mediador ($`C(t) = \langle M(t), \{\phi_i(t)\}\rangle`$`):** El campo pierde su carácter de entidad aislada. Se define como el componente dinámico del contexto encargado de codificar las reglas de interacción y determinar la geometría métrica emergente (`$`g_{ab} = \delta^2 R/\delta \phi^a \delta \phi^b`$).
 
 ## Anexo C: Validación Epistemológica Cuantitativa mediante el Enfoque TEEA
 
@@ -183,7 +183,7 @@ Para validar la resolución ECIT del problema de Navier-Stokes, diseñamos el si
 
 > **Nota de estatus epistémico (v2.0):** Los valores siguientes corresponden a una **parametrización ilustrativa** (con aritmética verificada de la fórmula de $`I_{\text{ICE}}`$); no constituyen una simulación DNS de Navier–Stokes 3D. Las unidades son adimensionales.
 
-| **Nivel** | **det**$`(\Sigma_I)`$ | **det**$`(\Sigma_C)`$ | **det**$`(\Sigma_E)`$ | **det**$`(\Sigma_I+\Sigma_C+\Sigma_E)`$ |
+| **Nivel** | **det**$`(\Sigma_I)`$` | **det**`$`(\Sigma_C)`$` | **det**`$`(\Sigma_E)`$` | **det**`$`(\Sigma_I+\Sigma_C+\Sigma_E)`$ |
 | — | — | — | — | — |
 | Laminar ($n=0$) | $2.4 \times 10^{-3}$ | $1.8 \times 10^{-3}$ | $3.1 \times 10^{-4}$ | $4.7 \times 10^{-3}$ |
 | Vórtice ($n=1$) | $8.7 \times 10^{-3}$ | $6.2 \times 10^{-3}$ | $4.5 \times 10^{-3}$ | $2.1 \times 10^{-2}$ |
@@ -228,7 +228,7 @@ Aplicando la fórmula de $`I_{\text{ICE}}`$:
 
 ### C.4. Interpretación y Significado Epistemológico
 
-1. **Disminución de $`I_{\text{ICE}}`$ con la jerarquía:** Observamos que $`I_{\text{ICE}}`$ decrece desde 7.00 bits en el régimen laminar hasta 5.10 bits en el régimen de subvórtices. Esto indica que, a medida que el sistema asciende en la jerarquía ICE, la información sinérgica generada por la interacción $I-C-E$ se reduce. En términos epistemológicos, los niveles superiores son *más predecibles* a partir de los inferiores: la estructura vorticial contiene menos "sorpresa" informacional que el flujo laminar original.
+1. **Disminución de $`I_{\text{ICE}}`$` con la jerarquía:** Observamos que `$`I_{\text{ICE}}`$ decrece desde 7.00 bits en el régimen laminar hasta 5.10 bits en el régimen de subvórtices. Esto indica que, a medida que el sistema asciende en la jerarquía ICE, la información sinérgica generada por la interacción $I-C-E$ se reduce. En términos epistemológicos, los niveles superiores son *más predecibles* a partir de los inferiores: la estructura vorticial contiene menos "sorpresa" informacional que el flujo laminar original.
 2. **Umbral de consistencia:** Un valor de $`I_{\text{ICE}} > 5`$ bits se considera, en este dominio, indicativo de una alta consistencia informacional. Todos los niveles superan este umbral, lo que certifica que la transición jerárquica no es una mera ficción matemática, sino que posee una estructura informacional robusta.
 3. **Comparación con un modelo no jerárquico:** Si forzamos un modelo que intente describir la turbulencia sin la transición ICE (es decir, pretendiendo que el flujo laminar se extiende hasta la disipación), obtenemos $`I_{\text{ICE}} \approx 1.2`$ bits. La diferencia abismal (5.1 vs. 1.2 bits) demuestra que la omisión de la jerarquía destruye la consistencia informacional del sistema, validando así la necesidad de la transición $\text{ICE}(n) \to \text{ICE}(n+1)$.
 
@@ -245,8 +245,8 @@ En este anexo se desarrolla el papel del Principio Dinámico (minimización del 
 El Principio Dinámico de la ECIT postula que todo sistema ICE evoluciona para minimizar el funcional $\mathcal{R}(t)$ (Sección *El Colapso del Funcional de Persistencia*). Este principio no actúa como una fuerza externa que se aplica por etapas, sino como un *termostato de la complejidad* que opera en todas las escalas simultáneamente. Su acción en la cascada se desglosa así:
 
 1. **Nivel $n$ (flujo laminar):** El sistema minimiza $\mathcal{R}(t)$ manteniendo bajo el gradiente contextual $\|\delta I / \delta C\|$. La advección ($\mathbf{u} \cdot \nabla \mathbf{u}$) inyecta energía en los modos de corte, aumentando progresivamente la *rigidez contextual*. El funcional $\mathcal{R}(t)$ crece lentamente (tensión acumulada).
-2. **Umbral crítico ($`\mathcal{R}(t) > R_c`$):** Cuando la disipación viscosa ($\mu \nabla^2 \mathbf{u}$) ya no puede compensar la inyección advectiva, el gradiente $`\nabla_C I`$ diverge. El término de deriva determinista de la Ecuación Maestra (Ec. 47) intenta guiar el sistema hacia un mínimo local, pero **no existe un mínimo suave** en esa vecindad. El paisaje de $R$ se vuelve convexo y sin fondo.
-3. **Activación del régimen estocástico y transición:** El término de difusión estocástica $`\operatorname{Div}(Q \cdot \nabla_x P)`$ toma el control. El sistema salta fuera del espacio de soluciones continuas, y el operador $\Psi$ sintetiza una nueva entidad (el vórtice $`I_{n+1}`$) que provoca un *descenso abrupto* de $\mathcal{R}(t)$. La nueva estructura tiene un gradiente interno mucho menor porque la energía ya no está distribuida en un campo continuo, sino confinada en una topología compacta.
+2. **Umbral crítico ($`\mathcal{R}(t) > R_c`$`):** Cuando la disipación viscosa (`$\mu \nabla^2 \mathbf{u}$) ya no puede compensar la inyección advectiva, el gradiente $`\nabla_C I`$` diverge. El término de deriva determinista de la Ecuación Maestra (Ec. 47) intenta guiar el sistema hacia un mínimo local, pero **no existe un mínimo suave** en esa vecindad. El paisaje de `$R$ se vuelve convexo y sin fondo.
+3. **Activación del régimen estocástico y transición:** El término de difusión estocástica $`\operatorname{Div}(Q \cdot \nabla_x P)`$ toma el control. El sistema salta fuera del espacio de soluciones continuas, y el operador $\Psi$ sintetiza una nueva entidad (el vórtice $`I_{n+1}`$`) que provoca un *descenso abrupto* de `$\mathcal{R}(t)$. La nueva estructura tiene un gradiente interno mucho menor porque la energía ya no está distribuida en un campo continuo, sino confinada en una topología compacta.
 4. **Ciclo repetido en $n+1$:** El vórtice, al girar, crea un nuevo gradiente de corte con el fluido circundante. Ese gradiente es la nueva fuente de tensión. La minimización de $\mathcal{R}(t)$ vuelve a aumentar la tensión hasta que se dispara otro sub-vórtice ($n+2$), y así sucesivamente.
 
 En definitiva, el Principio Dinámico no impide la singularidad, sino que *gestiona la energía liberada* en la singularidad creando estructuras discretas que mantienen $\mathcal{R}(t)$ acotado en cada escala. La cascada termina cuando la viscosidad molecular logra disipar la energía al mismo ritmo que la advección la inyecta, haciendo que $`\Delta t_C \to \infty`$ en la escala de Kolmogorov y el humo se disipe uniformemente.
@@ -343,7 +343,7 @@ $$
 
 ### E.3. Frontera de Alto Reynolds: Coherencia Espectral de Fase vs. Cascada Directa de Enstrofía (T33)
 
-Las simulaciones seudoespectrales de turbulencia 2D en decaimiento (`exp06_ns2d_pseudospectral`, $N=128$, $\nu \in \{10^{-3}, 5\cdot 10^{-4}, 10^{-4}\}$, corte $`\Phi_k`$ en $`k_c=8`$) confirmaron el teorema **T23** con correlación de Spearman $`\rho_s(d\tau/dt, 2\nu P) = -1.0000`$ en las tres viscosidades y una vida media de autocorrelación de fase $4\times$ superior en modos gruesos frente a modos finos ($`t_{1/2}^{\text{low}} \approx 0.70`$ vs. $`t_{1/2}^{\text{high}} = 0.175`$). Sin embargo, a baja viscosidad ($\nu = 10^{-4}$), la cascada directa de enstrofía de Kraichnan–Batchelor bombea amplitud hacia modos altos ($`\Pi > 2\nu P_{\text{high}}`$, haciendo crecer $`Z_{\text{high}}(t)/Z_{\text{high}}(0) = 1.1095 > 1`$) aun cuando sus fases ya están decorrelacionadas.
+Las simulaciones seudoespectrales de turbulencia 2D en decaimiento (`exp06_ns2d_pseudospectral`, $N=128$, $\nu \in \{10^{-3}, 5\cdot 10^{-4}, 10^{-4}\}$, corte $`\Phi_k`$ en $`k_c=8`$`) confirmaron el teorema **T23** con correlación de Spearman `$`\rho_s(d\tau/dt, 2\nu P) = -1.0000`$ en las tres viscosidades y una vida media de autocorrelación de fase $4\times$ superior en modos gruesos frente a modos finos ($`t_{1/2}^{\text{low}} \approx 0.70`$ vs. $`t_{1/2}^{\text{high}} = 0.175`$). Sin embargo, a baja viscosidad ($\nu = 10^{-4}$), la cascada directa de enstrofía de Kraichnan–Batchelor bombea amplitud hacia modos altos ($`\Pi > 2\nu P_{\text{high}}`$, haciendo crecer $`Z_{\text{high}}(t)/Z_{\text{high}}(0) = 1.1095 > 1`$) aun cuando sus fases ya están decorrelacionadas.
 
 En consecuencia, la Capa 11 formaliza explícitamente esta distinción (**T33**):
 1. **Invalidez del proxy de amplitud bruta ([`direct_cascade_amplitude_growth`](../../formalization/ECIT/StochasticSpectralBounds.lean#L98)):** cuando el flujo de cascada directa excede la disipación viscosa de banda alta, la enstrofía de modos finos crece sin implicar persistencia estructural.

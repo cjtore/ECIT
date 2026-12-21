@@ -8,7 +8,7 @@ license: "CC BY 4.0"
 
 # Wiki ICE — Grafo de Cadenas Acopladas Multi-Escala ($10^{-11}\,\text{m}$ a $10^{11}\,\text{m}$)
 
-La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 22 órdenes de magnitud espaciales**, desde la **decoherencia cuántica y el Darwinismo Cuántico (`QNT`, $10^{-11}\,\text{m}$)** hasta la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`, $10^{11}\,\text{m}$)**, convergiendo sobre la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($C_{\min}$)** o forzamiento periódico de otra.
+La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 22 órdenes de magnitud espaciales**, desde la **decoherencia cuántica y el Darwinismo Cuántico (`QNT`, $10^{-11}\,\text{m}$)** hasta la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`, $10^{11}\,\text{m}$)**, convergiendo sobre la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($`C_{\min}`$)** o forzamiento periódico de otra.
 
 ## Mapa Maestro de Cruces Activos (7 Cadenas en `PASS`)
 
@@ -92,11 +92,11 @@ flowchart TB
 
 ## Registro de Cadenas Verificadas
 
-| ID Cadena | Documento Wiki | Experimento | Cruces $C_{\min}$ entrantes | Salidas / retroalimentaciones | Estatus |
+| ID Cadena | Documento Wiki | Experimento | Cruces $`C_{\min}`$ entrantes | Salidas / retroalimentaciones | Estatus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **QNT (`N0`–`N3`)** | [`decoherencia_darwinismo_cuantico.md`](decoherencia_darwinismo_cuantico/decoherencia_darwinismo_cuantico.md) | [`exp15_quantum_lindblad_darwinism.py`](../experiments/physics_batch/exp15_quantum_lindblad_darwinism.py) | Entorno abierto GKSL ($\gamma > C_{\min}^{\text{dec}}$), $N_E=24$ fragmentos | Estados puntero, meseta objetiva ($R_{0.05}=12.0$) y localización molecular (`HYD-N0`) | `PASS` |
+| **QNT (`N0`–`N3`)** | [`decoherencia_darwinismo_cuantico.md`](decoherencia_darwinismo_cuantico/decoherencia_darwinismo_cuantico.md) | [`exp15_quantum_lindblad_darwinism.py`](../experiments/physics_batch/exp15_quantum_lindblad_darwinism.py) | Entorno abierto GKSL ($`\gamma > C_{\min}^{\text{dec}}`$), $`N_E=24`$ fragmentos | Estados puntero, meseta objetiva ($`R_{0.05}=12.0`$) y localización molecular (`HYD-N0`) | `PASS` |
 | **QBP (`N0`–`N2`)** | [`fotosintesis_cuantica_enaqt.md`](fotosintesis_cuantica_enaqt/fotosintesis_cuantica_enaqt.md) | [`exp16_enaqt_photosynthesis_pilot.py`](../experiments/physics_batch/exp16_enaqt_photosynthesis_pilot.py) | `QNT-N1` (Lindblad), `AST-N1` (PAR), ruptura de `PRIM:CO2_O2` | Ventana ENAQT (`+40.7 pp`) $\to$ `FOR-N1` (centro de reacción) | `PASS` |
-| **AST (`N0`–`N3`)** | [`sistema_sol_tierra_luna.md`](sistema_sol_tierra_luna/sistema_sol_tierra_luna.md) | [`exp14_sun_earth_moon_hub.py`](../experiments/physics_batch/exp14_sun_earth_moon_hub.py) | Irradiancia $S_0$, distancia $1\,\text{AU}$, oblicuidad $23.44^\circ$, gravedad lunar | Ventana habitable (`HYD-N1`), día/noche (`FOR-N1`), estaciones (`HYD-N5`, `FOR-N3`), mareas (`HYD-N2`) | `PASS` |
+| **AST (`N0`–`N3`)** | [`sistema_sol_tierra_luna.md`](sistema_sol_tierra_luna/sistema_sol_tierra_luna.md) | [`exp14_sun_earth_moon_hub.py`](../experiments/physics_batch/exp14_sun_earth_moon_hub.py) | Irradiancia $`S_0`$, distancia $1\,\text{AU}$, oblicuidad $23.44^\circ$, gravedad lunar | Ventana habitable (`HYD-N1`), día/noche (`FOR-N1`), estaciones (`HYD-N5`, `FOR-N3`), mareas (`HYD-N2`) | `PASS` |
 | **HYD (`N0`–`N6`)** | [`hidratacion_global.md`](hidratacion_global/hidratacion_global.md) | [`exp09_hydration_multiscale_chain.py`](../experiments/physics_batch/exp09_hydration_multiscale_chain.py) | `QNT-N3`, `AST-N0/N2/N3`, sombreado (`FOR-N3`), reciclaje (`FOR-N4`), hidrogel (`BIO-N2`) | Agua líquida (`HYD-N1`), humedad $\theta(t)$ (`HYD-N2`), lluvia (`HYD-N5`) | `PASS` |
 | **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `AST-N1/N2`, `HYD-N2` ($\theta > 0.22$), `HYD-N1` | `FOR-N4` $\to$ `HYD-N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
 | **BIO (`N0`–`N4`)** | [`biofilm_quorum_sensing.md`](biofilm_quorum_sensing/biofilm_quorum_sensing.md) | [`exp10_quorum_biofilm_chain.py`](../experiments/physics_batch/exp10_quorum_biofilm_chain.py) | `HYD-N1/N2` ($\theta > 0.16$), mareas (`AST-N3`) | `BIO-N2` $\to$ `HYD-N2` (retención EPS), `BIO-N0` $\to$ `DIC-N0` (presa) | `PASS` |
@@ -104,7 +104,7 @@ flowchart TB
 
 ## Trazabilidad Teórica Común
 
-Todas las cadenas del grafo comparten la misma base formal verificada en Lean 4: compuertas $C_{\min}$ ([`exists_min_context`](../formalization/ECIT/Triad.lean#L94), `T5`), finitud y subsunción ([`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31), [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47), `T29–T30`), autoorganización adaptativa AAS ([`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52), [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88), `T37`) y sinergia informacional AIC ([`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88), `T39`).
+Todas las cadenas del grafo comparten la misma base formal verificada en Lean 4: compuertas $`C_{\min}`$ ([`exists_min_context`](../formalization/ECIT/Triad.lean#L94), `T5`), finitud y subsunción ([`chain_length_bound`](../formalization/ECIT/ICEChains.lean#L31), [`subsumption_chain_preserves_R`](../formalization/ECIT/ICEChains.lean#L47), `T29–T30`), autoorganización adaptativa AAS ([`aas_logistic_equilibria`](../formalization/ECIT/SecondaryAxioms.lean#L52), [`aas_upper_boundary_invariant`](../formalization/ECIT/SecondaryAxioms.lean#L88), `T37`) y sinergia informacional AIC ([`aic_lower_bound_log2_three`](../formalization/ECIT/InformationalConsistency.lean#L88), `T39`).
 
 ## Próximos Frentes Planificados
 

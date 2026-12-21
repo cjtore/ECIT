@@ -13,12 +13,12 @@ license: "CC BY 4.0"
 
 ## 1. Objetivo
 
-Establecer un contrato legible por máquina para expandir recursivamente los contextos habilitadores ($C_{\min}$) de fenómenos científicos de frontera **sin explosión exponencial**, **sin inflación retórica** y **sin auto-merge a `main`**.
+Establecer un contrato legible por máquina para expandir recursivamente los contextos habilitadores ($`C_{\min}`$) de fenómenos científicos de frontera **sin explosión exponencial**, **sin inflación retórica** y **sin auto-merge a `main`**.
 
 ## 2. Reglas de Poda de la Recursión (`pruning_policy`)
 
 1. **Parada en Primitivas Consolidadas (`Estrato 0`):** Todo elemento básico de física o química de manual se registra una sola vez en `knowledge/primitives.json` con `stop_recursion: true` y su lista explícita de `frontier_break_conditions`. La expansión automática se detiene al tocar una primitiva salvo ruptura de régimen documentada.
-2. **Promoción por Grado de Hub (`hub_promotion_min_in_degree = 2`):** Un nodo intermedio solo justifica un experimento Python dedicado (`expNN`) cuando abastece como $C_{\min}$ a al menos dos cadenas independientes o resuelve un cruce de frontera prioritario.
+2. **Promoción por Grado de Hub (`hub_promotion_min_in_degree = 2`):** Un nodo intermedio solo justifica un experimento Python dedicado (`expNN`) cuando abastece como $`C_{\min}`$ a al menos dos cadenas independientes o resuelve un cruce de frontera prioritario.
 3. **Cota de Profundidad (`max_recursion_depth = 3`):** Todo barrido desatendido corta a profundidad 3 y encola hojas no resueltas en `research/ideas_queue.jsonl` (correlato operativo de `T29` `chain_length_bound`).
 4. **Prohibición de Auto-Merge (`auto_merge_main = false`):** Un agente desatendido solo puede abrir borradores en `experiments` o reportes en `outlet/`; la promoción a `main` requiere CI verde + revisión humana.
 

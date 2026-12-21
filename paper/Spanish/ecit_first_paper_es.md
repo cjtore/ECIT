@@ -169,7 +169,7 @@ El tratamiento ECIT de la dicotomía reduccionismo-holismo presenta ventajas sig
 2. **Contextualización Dinámica:** El contexto $C(t)$ actúa como mediador entre niveles:
 
    $$
-   C(t) = \langle M(t), \{\phi_i(t)\}_{i=1}^k \rangle
+   C(t) = \langle M(t), \lbrace \phi_i(t)\rbrace _{i=1}^k \rangle
    $$
 
 3. **Emergencia Cuantificable:** La emergencia se expresa como:
@@ -213,7 +213,7 @@ ECIT proporciona un marco matemático riguroso que trasciende la dicotomía redu
 Una invariancia representa una propiedad que mantiene su identidad esencial bajo transformaciones específicas, *pero solo dentro de un dominio contextual acotado*. Formalmente:
 
 $$
-I(x,t) = \left\{ T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\}
+I(x,t) = \left\lbrace  T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\rbrace 
 $$
 
 donde:
@@ -229,7 +229,7 @@ donde:
 El contexto no es un simple *escenario pasivo*, sino un entramado dinámico que codifica las reglas de interacción y las condiciones de frontera:
 
 $$
-C(t) = \langle \mathcal{M}(t), \{\phi_i(t): X \to \mathbb{R}\}_{i=1}^k \rangle
+C(t) = \langle \mathcal{M}(t), \lbrace \phi_i(t): X \to \mathbb{R}\rbrace _{i=1}^k \rangle
 $$
 
 - $\mathcal{M}(t)$: Variedad diferencial que representa las relaciones estructurales entre componentes
@@ -270,7 +270,7 @@ La capacidad predictiva de la ECIT se fundamenta en la identificación de puntos
 Los puntos críticos de una invariancia se definen formalmente como:
 
 $$
-PC(I) = \{x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\}
+PC(I) = \lbrace x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\rbrace 
 $$
 
 donde $H(I,C)$ es la matriz Hessiana del sistema. La estabilidad en estos puntos se caracteriza por:
@@ -286,7 +286,7 @@ donde $`\lambda_i`$ son los autovalores de $H(I,C)$.
 El contexto mínimo necesario para una emergencia dada se define como:
 
 $$
-C_{\text{min}}(E) = \arg\min\{\dim(C) \,|\, E(I,C) \neq 0\}
+C_{\text{min}}(E) = \arg\min\lbrace \dim(C) \,|\, E(I,C) \neq 0\rbrace 
 $$
 
 sujeto a las restricciones:
@@ -338,7 +338,7 @@ El proceso predictivo en ECIT se implementa en cuatro etapas interrelacionadas:
    Definir el sistema mediante la cuaterna fundamental:
 
    $$
-   S = \{\,I,\, C,\, E,\, R\,\}
+   S = \lbrace \,I,\, C,\, E,\, R\,\rbrace 
    $$
 
    donde:
@@ -410,7 +410,7 @@ donde $`\varepsilon_{\text{crit}} = 0.1R_c`$ define el umbral de interferencia c
 - **Sensibilidad Contextual Acumulada ($`\sum\alpha_k\nabla_{C_k}I`$):**
   - $`\nabla_{C_k}I`$: Gradiente contextual que cuantifica cómo varía $I$ ante cambios en el contexto $`C_k`$
   - $`\alpha_k`$: Coeficiente de acoplamiento que pondera la influencia relativa de cada contexto (0 < $`\alpha_k`$ < 1, $`\sum\alpha_k = 1`$)
-- **Historial Relacional ($`\bigotimes F(I,C_k)`$):** Producto tensorial que codifica la memoria histórica de interacciones entre $I$ y cada contexto $`C_k`$, donde:
+- **Historial Relacional ($`\bigotimes F(I,C_k)`$`):** Producto tensorial que codifica la memoria histórica de interacciones entre `$I$ y cada contexto $`C_k`$, donde:
 
   $$
   F(I,C_k) = \int_{t_0}^t \frac{\delta I}{\delta C_k} d\tau
@@ -626,9 +626,9 @@ $$
 
 **Interpretación:** El Axioma de Causalidad Polivalente (Axiom of Polyvalent Causality - APC) amplía la noción clásica de causalidad, que típicamente se asocia a relaciones lineales y locales, para abarcar la rica diversidad de relaciones causales que pueden surgir en sistemas complejos modelados por la ECIT.  APC reconoce que la causalidad en sistemas ICE no se limita a simples cadenas lineales de causa y efecto, sino que puede manifestarse de múltiples formas, incluyendo efectos no locales, retroalimentaciones, y jerarquías causales.
 
-La fórmula del APC formaliza esta causalidad generalizada mediante una ecuación integral que generaliza las leyes de conservación clásicas (como la conservación de carga o de energía).  El lado izquierdo de la ecuación, $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$, representa el **flujo causal total** a través de la frontera $\partial \mathcal{M}$ de una región $\mathcal{M}$.  $\mathcal{J}^\mu$  es una densidad de corriente causal, y la integral de superficie $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$  mide la cantidad neta de "causalidad" que fluye hacia afuera (o hacia adentro) de la región $\mathcal{M}$.
+La fórmula del APC formaliza esta causalidad generalizada mediante una ecuación integral que generaliza las leyes de conservación clásicas (como la conservación de carga o de energía).  El lado izquierdo de la ecuación, $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$`, representa el **flujo causal total** a través de la frontera `$\partial \mathcal{M}$ de una región $\mathcal{M}$.  $\mathcal{J}^\mu$  es una densidad de corriente causal, y la integral de superficie $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$  mide la cantidad neta de "causalidad" que fluye hacia afuera (o hacia adentro) de la región $\mathcal{M}$.
 
-El lado derecho de la ecuación, $`\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$,  representa una **suma infinita de términos volumétricos** que describen **flujos causales de orden superior** dentro del volumen $\mathcal{M}$.  $`\mathcal{T}^{\mu\nu_1\cdots\nu_k}`$  es un tensor causal de rango $k+1$  que codifica información sobre las correlaciones causales de orden $k$.  Las derivadas covariantes $`\nabla_{\nu_1}\cdots\nabla_{\nu_k}`$  generalizan la noción de divergencia para tensores y espacios curvos, y la integral volumétrica $`\int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$  mide la contribución de los flujos causales de orden $k$ al balance causal total dentro de $\mathcal{M}$.  La suma infinita $`\sum_{k=0}^\infty`$  indica que la causalidad polivalente puede involucrar flujos causales de todos los órdenes, desde flujos locales (orden $k=0$) hasta correlaciones no locales complejas (órdenes $k>0$).
+El lado derecho de la ecuación, $`\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$`,  representa una **suma infinita de términos volumétricos** que describen **flujos causales de orden superior** dentro del volumen `$\mathcal{M}$.  $`\mathcal{T}^{\mu\nu_1\cdots\nu_k}`$  es un tensor causal de rango $k+1$  que codifica información sobre las correlaciones causales de orden $k$.  Las derivadas covariantes $`\nabla_{\nu_1}\cdots\nabla_{\nu_k}`$  generalizan la noción de divergencia para tensores y espacios curvos, y la integral volumétrica $`\int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$  mide la contribución de los flujos causales de orden $k$ al balance causal total dentro de $\mathcal{M}$.  La suma infinita $`\sum_{k=0}^\infty`$  indica que la causalidad polivalente puede involucrar flujos causales de todos los órdenes, desde flujos locales (orden $k=0$) hasta correlaciones no locales complejas (órdenes $k>0$).
 
 En esencia, el APC establece que el flujo causal total que atraviesa la frontera de una región debe ser igual al balance neto de todos los flujos causales de todos los órdenes que ocurren dentro de esa región.  Esta ley de conservación generalizada captura la naturaleza polivalente y compleja de la causalidad en sistemas ICE.
 
@@ -655,7 +655,7 @@ $$
 **Interpretación:** El Axioma de Autoorganización Adaptativa (Axiom of Adaptive Self-Organization - AAS) describe la dinámica intrínseca de las Invariancias ($I$) en un sistema ICE.  No son entidades estáticas e inmutables, sino que evolucionan y se auto-regulan activamente en respuesta a las condiciones internas y externas del sistema.  La ecuación (`eq:autoorganizacion`) formaliza esta autoorganización adaptativa mediante dos términos:
 
 - **Término de Crecimiento/Decaimiento Logístico:** El primer término, $\alpha \left(1 - \frac{I}{K(C)}\right)$,  representa una dinámica de crecimiento o decaimiento intrínseco de las Invariancias.  En ausencia del segundo término, este término solo describe una dinámica logística, donde las Invariancias tienden a crecer exponencialmente a una tasa $\alpha$  cuando $I$ es pequeño, pero este crecimiento se satura a medida que $I$ se acerca a una capacidad de carga máxima $K(C)$.  Es crucial destacar que la capacidad de carga $K(C)$ no es constante, sino que depende del Contexto $C$.  Esto significa que el Contexto modula la capacidad del sistema para sostener sus Invariancias.  Un Contexto favorable puede aumentar $K(C)$ (permitiendo el desarrollo de invariancias más complejas), mientras que un Contexto desfavorable puede reducir $K(C)$ (limitando el crecimiento de las invariancias o incluso induciendo su decaimiento).
-- **Término de Flujo Adaptativo Guiado por la Emergencia:** El segundo término, $`- \beta \nabla_C \cdot (I \nabla_C E)`$,  introduce el componente adaptativo y autoorganizativo del axioma.  Este término describe un flujo de modificación de las Invariancias que está guiado por los gradientes de la Emergencia ($`\nabla_C E`$) en el espacio del Contexto.  El gradiente $`\nabla_C E`$  indica la dirección en el espacio contextual en la que la Emergencia $E$  cambia más rápidamente.  El término $`\nabla_C \cdot (I \nabla_C E)`$  representa esencialmente una "divergencia" de este flujo adaptativo ponderado por las Invariancias $I$.  El signo negativo  "-"  indica que este flujo tiende a **reducir los gradientes de la Emergencia**.  En otras palabras, las Invariancias se modifican de manera adaptativa para minimizar las variaciones bruscas o las "tensiones" en la Emergencia inducidas por el Contexto.  El parámetro $\beta$  controla la fuerza de este flujo adaptativo.
+- **Término de Flujo Adaptativo Guiado por la Emergencia:** El segundo término, $`- \beta \nabla_C \cdot (I \nabla_C E)`$,  introduce el componente adaptativo y autoorganizativo del axioma.  Este término describe un flujo de modificación de las Invariancias que está guiado por los gradientes de la Emergencia ($`\nabla_C E`$) en el espacio del Contexto.  El gradiente $`\nabla_C E`$  indica la dirección en el espacio contextual en la que la Emergencia $E$  cambia más rápidamente.  El término $`\nabla_C \cdot (I \nabla_C E)`$  representa esencialmente una "divergencia" de este flujo adaptativo ponderado por las Invariancias $I$`.  El signo negativo  "-"  indica que este flujo tiende a **reducir los gradientes de la Emergencia**.  En otras palabras, las Invariancias se modifican de manera adaptativa para minimizar las variaciones bruscas o las "tensiones" en la Emergencia inducidas por el Contexto.  El parámetro `$\beta$  controla la fuerza de este flujo adaptativo.
 
 En conjunto, el Axioma de Autoorganización Adaptativa (AAS) describe un proceso dinámico donde las Invariancias se auto-regulan continuamente para mantener un equilibrio con el Contexto y minimizar las tensiones emergentes.  Este proceso de autoorganización adaptativa permite a los sistemas ICE ajustar su estructura interna (Invariancias) para persistir y funcionar de manera robusta en entornos cambiantes.
 
@@ -679,7 +679,7 @@ $$
 
 - **Término de Energía Relacional ($\frac{\delta\mathcal{R}}{T}$):** El primer término, $\frac{\delta\mathcal{R}}{T}$,  introduce el Funcional de Costo Relacional $\mathcal{R}$  en la ecuación termodinámica como una forma de Energía relacional o Trabajo contextual.  El cambio en el funcional de costo $\delta\mathcal{R}$  representa una variación en la *tensión* o el *desequilibrio* relacional en el sistema ICE.  Este término sugiere que las fluctuaciones en el Funcional de Costo Relacional contribuyen al cambio en la entropía del sistema, de manera análoga a cómo el calor ($\delta Q = T dS$)  contribuye al cambio de entropía en la termodinámica clásica.  La temperatura $T$ actúa aquí como un factor de escala que relaciona el cambio en la energía relacional con el cambio entrópico.
 - **Término Extensivo Clásico ($\mu d\mathcal{N}$):** El segundo término, $\mu d\mathcal{N}$,  representa el término extensivo clásico de la termodinámica, asociado al trabajo realizado por variables extensivas como el número de partículas o componentes ($\mathcal{N}$).  $\mu$  representa el potencial químico asociado a la variable extensiva $\mathcal{N}$.  Este término es análogo al término $PdV$  (trabajo presión-volumen) en la termodinámica de gases, pero aquí se generaliza a otras variables extensivas relevantes para el sistema ICE.
-- **Términos No Extensivos de Orden Superior ($`\sum_{k=1}^\infty \theta_k d\Lambda_k`$):** El tercer término, $`-\sum_{k=1}^\infty \theta_k d\Lambda_k`$,  es una **suma infinita de términos no extensivos** que generalizan aún más la termodinámica para sistemas complejos.  Los $`\Lambda_k`$  representan **parámetros de orden emergente** que caracterizan la organización y la estructura emergente del sistema (e.g., patrones espaciales, ritmos temporales, jerarquías funcionales, etc.).  Los $`\theta_k`$  son **fuerzas termodinámicas generalizadas**  (análogas a la presión o la temperatura) que están conjugadas a los parámetros de orden $`\Lambda_k`$.  Estos términos no extensivos capturan la contribución de la emergencia y la autoorganización a la termodinámica del sistema,  y permiten describir sistemas donde la entropía no es simplemente una función de variables extensivas clásicas, sino que también depende de parámetros de orden emergente que describen la complejidad de la organización del sistema.  La suma infinita  $`\sum_{k=1}^\infty`$  indica que la termodinámica extendida puede involucrar un número potencialmente infinito de parámetros de orden, reflejando la riqueza y diversidad de las estructuras emergentes que pueden surgir en sistemas ICE.  El signo negativo "-"  en este término se debe a convenciones termodinámicas relacionadas con la definición de trabajo y energía libre.
+- **Términos No Extensivos de Orden Superior ($`\sum_{k=1}^\infty \theta_k d\Lambda_k`$`):** El tercer término, `$`-\sum_{k=1}^\infty \theta_k d\Lambda_k`$`,  es una **suma infinita de términos no extensivos** que generalizan aún más la termodinámica para sistemas complejos.  Los `$`\Lambda_k`$`  representan **parámetros de orden emergente** que caracterizan la organización y la estructura emergente del sistema (e.g., patrones espaciales, ritmos temporales, jerarquías funcionales, etc.).  Los `$`\theta_k`$`  son **fuerzas termodinámicas generalizadas**  (análogas a la presión o la temperatura) que están conjugadas a los parámetros de orden `$`\Lambda_k`$.  Estos términos no extensivos capturan la contribución de la emergencia y la autoorganización a la termodinámica del sistema,  y permiten describir sistemas donde la entropía no es simplemente una función de variables extensivas clásicas, sino que también depende de parámetros de orden emergente que describen la complejidad de la organización del sistema.  La suma infinita  $`\sum_{k=1}^\infty`$  indica que la termodinámica extendida puede involucrar un número potencialmente infinito de parámetros de orden, reflejando la riqueza y diversidad de las estructuras emergentes que pueden surgir en sistemas ICE.  El signo negativo "-"  en este término se debe a convenciones termodinámicas relacionadas con la definición de trabajo y energía libre.
 
 En conjunto, el Axioma de Termodinámica Extendida (ETA) proporciona un marco termodinámico generalizado para sistemas ICE, que va más allá de la termodinámica clásica al incorporar la dinámica relacional (a través de $\mathcal{R}$) y la emergencia (a través de los términos no extensivos $`\sum_{k=1}^\infty \theta_k d\Lambda_k`$).  Este axioma permite analizar la termodinámica de sistemas complejos que se autoorganizan y generan emergencia,  capturando la interdependencia entre la energía relacional, las variables extensivas clásicas, y los parámetros de orden emergente en la dinámica entrópica del sistema.
 
@@ -701,15 +701,15 @@ $$
 
 **Interpretación:** El Axioma de Consistencia Informacional (Axiom of Informational Consistency - AIC) introduce una métrica, $`\mathfrak{I}_\text{ICE}`$,  para cuantificar la **información sinérgica** o la **integración informacional** que emerge de la interacción entre Invariancias, Contexto, y Emergencia en un sistema ICE.  Esta medida busca capturar la *novedad* informativa o la *no reductibilidad* de la Emergencia,  es decir,  la medida en que la Emergencia del sistema genera información que no estaba presente ni en las Invariancias ni en el Contexto por separado, sino que surge genuinamente de su interacción conjunta.  La fórmula (`eq:consistencia_informacional`) se basa en la teoría de la información y utiliza matrices de covarianza para cuantificar esta sinergia informacional:
 
-- **Matrices de Covarianza ($`\Sigma_I, \Sigma_C, \Sigma_E`$):** La fórmula del AIC se basa en la noción de matrices de covarianza asociadas a las Invariancias ($I$), el Contexto ($C$), y la Emergencia ($E$).  Se asume que las Invariancias, el Contexto y la Emergencia pueden ser representados como vectores aleatorios o campos aleatorios, y que se pueden calcular sus matrices de covarianza $`\Sigma_I, \Sigma_C, \Sigma_E`$, respectivamente.  Estas matrices de covarianza capturan la estructura de correlaciones y varianzas dentro de cada componente ICE.
-- **Determinantes de Matrices de Covarianza ($`\det \Sigma_I, \det \Sigma_C, \det \Sigma_E, \det(\Sigma_I + \Sigma_C + \Sigma_E)`$):** La fórmula del AIC involucra los determinantes de estas matrices de covarianza.  El determinante de una matriz de covarianza ($`\det \Sigma_X`$)  puede interpretarse como una medida del "volumen" o la "extensión" del espacio de estados cubierto por la variable $X$.  En términos informacionales, $`\det \Sigma_X`$  está relacionado con la entropía diferencial de la variable $X$.  El determinante de la suma de matrices de covarianza, $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$,  está relacionado con la información conjunta de las variables $I, C, E$.
-- **Logaritmo Binario ( $`\log_2`$ ) y Normalización:** La fórmula utiliza el logaritmo binario ($`\log_2`$) para expresar la información en bits.  La expresión dentro del logaritmo, $`\left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{(\det \Sigma_I \det \Sigma_C \det \Sigma_E)^{1/3}}\right)`$,  es una razón de determinantes que normaliza la información conjunta $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$  con respecto a la "información independiente" que se obtendría si las Invariancias, el Contexto y la Emergencia fueran estadísticamente independientes (representada por $`(\det \Sigma_I \det \Sigma_C \det \Sigma_E)^{1/3}`$).
+- **Matrices de Covarianza ($`\Sigma_I, \Sigma_C, \Sigma_E`$`):** La fórmula del AIC se basa en la noción de matrices de covarianza asociadas a las Invariancias (`$I$), el Contexto ($C$), y la Emergencia ($E$).  Se asume que las Invariancias, el Contexto y la Emergencia pueden ser representados como vectores aleatorios o campos aleatorios, y que se pueden calcular sus matrices de covarianza $`\Sigma_I, \Sigma_C, \Sigma_E`$, respectivamente.  Estas matrices de covarianza capturan la estructura de correlaciones y varianzas dentro de cada componente ICE.
+- **Determinantes de Matrices de Covarianza ($`\det \Sigma_I, \det \Sigma_C, \det \Sigma_E, \det(\Sigma_I + \Sigma_C + \Sigma_E)`$`):** La fórmula del AIC involucra los determinantes de estas matrices de covarianza.  El determinante de una matriz de covarianza (`$`\det \Sigma_X`$)  puede interpretarse como una medida del "volumen" o la "extensión" del espacio de estados cubierto por la variable $X$.  En términos informacionales, $`\det \Sigma_X`$  está relacionado con la entropía diferencial de la variable $X$.  El determinante de la suma de matrices de covarianza, $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$,  está relacionado con la información conjunta de las variables $I, C, E$.
+- **Logaritmo Binario ( $`\log_2`$` ) y Normalización:** La fórmula utiliza el logaritmo binario (`$`\log_2`$) para expresar la información en bits.  La expresión dentro del logaritmo, $`\left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{(\det \Sigma_I \det \Sigma_C \det \Sigma_E)^{1/3}}\right)`$,  es una razón de determinantes que normaliza la información conjunta $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$  con respecto a la "información independiente" que se obtendría si las Invariancias, el Contexto y la Emergencia fueran estadísticamente independientes (representada por $`(\det \Sigma_I \det \Sigma_C \det \Sigma_E)^{1/3}`$).
 
-En esencia, la Consistencia Informacional $`\mathfrak{I}_\text{ICE}`$  cuantifica **cuánto más información contiene la interacción ICE conjunta que la simple suma de la información contenida en Invariancias y Contexto por separado**.  Valores altos de $`\mathfrak{I}_\text{ICE}`$  indican una **alta sinergia informacional** y una **emergencia fuerte y genuinamente no reducible**,  donde la Emergencia aporta una novedad informativa que va más allá de lo que se esperaría de las partes constituyentes (Invariancias y Contexto) consideradas aisladamente.  Valores bajos de $`\mathfrak{I}_\text{ICE}`$  sugieren una emergencia más débil o reducible, donde la información de la Emergencia puede ser explicada en gran medida por la información ya presente en las Invariancias y el Contexto por separado.
+En esencia, la Consistencia Informacional $`\mathfrak{I}_\text{ICE}`$`  cuantifica **cuánto más información contiene la interacción ICE conjunta que la simple suma de la información contenida en Invariancias y Contexto por separado**.  Valores altos de `$`\mathfrak{I}_\text{ICE}`$`  indican una **alta sinergia informacional** y una **emergencia fuerte y genuinamente no reducible**,  donde la Emergencia aporta una novedad informativa que va más allá de lo que se esperaría de las partes constituyentes (Invariancias y Contexto) consideradas aisladamente.  Valores bajos de `$`\mathfrak{I}_\text{ICE}`$  sugieren una emergencia más débil o reducible, donde la información de la Emergencia puede ser explicada en gran medida por la información ya presente en las Invariancias y el Contexto por separado.
 
 **Ejemplos:**
 
-- **Físico: Superconductividad en cupratos (Transición a $`T_c`$)**: En la superconductividad de alta temperatura en cupratos, las Invariancias ($`\Sigma_I`$)  podrían representar las correlaciones electrónicas de corto alcance (interacciones locales entre electrones en la red cristalina).  El Contexto ($`\Sigma_C`$)  estaría dado por la estructura reticular del material (la disposición de los átomos en la red cristalina, que influye en el movimiento de los electrones).  La Emergencia ($`\Sigma_E`$)  sería la formación de pares de Cooper y la aparición del estado superconductor (caracterizado por la conductividad eléctrica sin resistencia).  El Axioma AIC, a través de $`\mathfrak{I}_\text{ICE}`$,  cuantifica la consistencia informacional de la superconductividad en cupratos.  Valores altos de $`\mathfrak{I}_\text{ICE}`$  en la fase superconductora indicarían que la superconductividad en cupratos es una propiedad genuinamente emergente,  que surge de la interacción sinérgica entre las correlaciones electrónicas locales y la estructura reticular, y que no es simplemente reducible a la suma de las propiedades de los electrones y la red cristalina por separado.  La transición a la temperatura crítica $`T_c`$  podría estar marcada por un aumento significativo en $`\mathfrak{I}_\text{ICE}`$,  reflejando el punto donde la emergencia superconductora se vuelve dominante y no reducible.
+- **Físico: Superconductividad en cupratos (Transición a $`T_c`$`)**: En la superconductividad de alta temperatura en cupratos, las Invariancias (`$`\Sigma_I`$)  podrían representar las correlaciones electrónicas de corto alcance (interacciones locales entre electrones en la red cristalina).  El Contexto ($`\Sigma_C`$)  estaría dado por la estructura reticular del material (la disposición de los átomos en la red cristalina, que influye en el movimiento de los electrones).  La Emergencia ($`\Sigma_E`$)  sería la formación de pares de Cooper y la aparición del estado superconductor (caracterizado por la conductividad eléctrica sin resistencia).  El Axioma AIC, a través de $`\mathfrak{I}_\text{ICE}`$,  cuantifica la consistencia informacional de la superconductividad en cupratos.  Valores altos de $`\mathfrak{I}_\text{ICE}`$  en la fase superconductora indicarían que la superconductividad en cupratos es una propiedad genuinamente emergente,  que surge de la interacción sinérgica entre las correlaciones electrónicas locales y la estructura reticular, y que no es simplemente reducible a la suma de las propiedades de los electrones y la red cristalina por separado.  La transición a la temperatura crítica $`T_c`$  podría estar marcada por un aumento significativo en $`\mathfrak{I}_\text{ICE}`$,  reflejando el punto donde la emergencia superconductora se vuelve dominante y no reducible.
 - **Abstracto: Redes neuronales profundas (Emergencia de características en transformers)**: En redes neuronales profundas, especialmente en modelos Transformer utilizados en procesamiento del lenguaje natural y visión, las Invariancias ($`\Sigma_I`$)  podrían representar los pesos sinápticos de la red (la estructura de conexiones aprendida durante el entrenamiento).  El Contexto ($`\Sigma_C`$)  serían los datos de entrada (el texto o las imágenes que se presentan a la red).  La Emergencia ($`\Sigma_E`$)  serían las representaciones latentes o las "características" abstractas que la red neuronal aprende a extraer de los datos de entrada en sus capas ocultas (e.g., representaciones semánticas del lenguaje, características visuales de alto nivel).  El Axioma AIC,  a través de $`\mathfrak{I}_\text{ICE}`$,  cuantifica la consistencia informacional en redes neuronales profundas.  Valores altos de $`\mathfrak{I}_\text{ICE}`$  indicarían que la capacidad de las redes neuronales profundas para aprender representaciones abstractas y resolver tareas complejas (como la traducción automática o el reconocimiento de objetos) es una forma de emergencia no reducible,  que surge de la interacción sinérgica entre la estructura de la red (pesos sinápticos) y los datos de entrada, y que no se puede explicar simplemente como una suma de las propiedades de la red y los datos por separado.  La emergencia de "características" abstractas en las capas Transformer, que permiten a la red realizar tareas complejas de procesamiento de información,  estaría asociada a valores elevados de $`\mathfrak{I}_\text{ICE}`$.
 
 ## Principio Dinámico Central: Persistencia Contextual (PCP-ECIT)
@@ -769,9 +769,9 @@ La idea central de la Jerarquía ICE (Invariancia-Contexto-Emergencia) radica en
 En la ECIT, definimos un **grado** ($n$) como un nivel específico dentro de la jerarquía de organización. Cada grado se caracteriza por un sistema ICE particular:
 
 - **ICE($n$): Sistema de Grado *n***
-  - Compuesto por la tríada fundamental: Invariancia de grado *n* ($`I_n`$), Contexto de grado *n* ($`C_n`$), y Emergencia de grado *n* ($`E_n`$).
+  - Compuesto por la tríada fundamental: Invariancia de grado *n* ($`I_n`$`), Contexto de grado *n* (`$`C_n`$`), y Emergencia de grado *n* (`$`E_n`$).
 - **ICE($n+1$): Sistema de Grado *n+1* (Superior)**
-  - Surge del grado inferior, donde la **Emergencia del grado *n* ($`E_n`$) se convierte en la Invariancia del grado *n+1* ($`I_{n+1}`$)**.
+  - Surge del grado inferior, donde la **Emergencia del grado *n* ($`E_n`$`) se convierte en la Invariancia del grado *n+1* (`$`I_{n+1}`$)**.
   - El Contexto del grado *n+1* ($`C_{n+1}`$) emerge de la interacción entre esta nueva Invariancia de grado superior ($`I_{n+1}`$) y un nuevo contexto que opera a una escala mayor.
 
 Esencialmente, la **Jerarquía ICE** describe una cadena recursiva donde la emergencia de un nivel se transforma en la invariancia del siguiente, creando una estructura jerárquica de sistemas ICE anidados. Esta transición entre grados se puede conceptualizar mediante una **función de acoplamiento jerárquico** ($\mathcal{F}$) que conecta la emergencia de un nivel con el contexto del siguiente nivel superior: $`\mathcal{F}: E_n \times C_{\text{macro}} \rightarrow C_{n+1}`$.
@@ -801,17 +801,17 @@ La recursividad inherente a la Jerarquía ICE se puede expresar matemáticamente
 
 #### 3.1. Relación entre Grados: Emergencia como Invariancia Superior
 
-La Invariancia de un sistema ICE en el grado ($n+1$), denotada como $`I_{n+1}`$,  es **funcionalmente dependiente de la Emergencia** del sistema ICE en el grado inferior ($n$), $`E_n`$.  Esta relación se puede formalizar mediante un **operador de renormalización** $\Psi$:
+La Invariancia de un sistema ICE en el grado ($n+1$), denotada como $`I_{n+1}`$`,  es **funcionalmente dependiente de la Emergencia** del sistema ICE en el grado inferior (`$n$), $`E_n`$`.  Esta relación se puede formalizar mediante un **operador de renormalización** `$\Psi$:
 
 $$
 I_{n+1} = \Psi(E_n)
 $$
 
-El operador $\Psi$ representa un proceso de 'congelación' o 'abstracción' donde las propiedades dinámicas y complejas de la Emergencia $`E_n`$ se consolidan y se *renormalizan* en una Invariancia más estable y de mayor escala, $`I_{n+1}`$.  Este proceso de renormalización esencialmente encapsula la información relevante de la emergencia del nivel inferior para servir como base estructural para el nivel superior.
+El operador $\Psi$ representa un proceso de 'congelación' o 'abstracción' donde las propiedades dinámicas y complejas de la Emergencia $`E_n`$` se consolidan y se *renormalizan* en una Invariancia más estable y de mayor escala, `$`I_{n+1}`$.  Este proceso de renormalización esencialmente encapsula la información relevante de la emergencia del nivel inferior para servir como base estructural para el nivel superior.
 
 #### 3.2. Contexto como Puente entre Grados: Integración y Escala
 
-El Contexto de un sistema ICE en el grado ($n+1$), $`C_{n+1}`$, actúa como un puente entre la Emergencia del grado inferior ($`E_n`$) y factores contextuales que operan a una escala aún mayor, representados como un **Contexto macro** ($`C_{\text{macro}}`$). Esta integración se puede describir mediante un **operador de mediación contextual** $\Phi$:
+El Contexto de un sistema ICE en el grado ($n+1$), $`C_{n+1}`$, actúa como un puente entre la Emergencia del grado inferior ($`E_n`$`) y factores contextuales que operan a una escala aún mayor, representados como un **Contexto macro** (`$`C_{\text{macro}}`$`). Esta integración se puede describir mediante un **operador de mediación contextual** `$\Phi$:
 
 $$
 C_{n+1} = \Phi(E_n, C_{\text{macro}})
@@ -848,7 +848,7 @@ Este conjunto de relaciones matemáticas proporciona un marco formal para compre
 El **grado cero** ($n=0$) representa el estado primordial indiferenciado donde la tríada ICE existe en equilibrio crítico:
 
 $$
-\text{ICE}(0) = \left\{ (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\}
+\text{ICE}(0) = \left\lbrace  (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\rbrace 
 $$
 
 donde $\mathcal{H} = L^2(\mathbb{U}) \otimes \mathfrak{g}$ es el espacio de configuraciones potenciales y $\mathfrak{g}$ el álgebra de simetrías fundamentales.
@@ -928,7 +928,7 @@ En la **Teoría de Invariancia Contextual Emergente (ECIT)**, el tiempo se forma
 - **Contexto temporalizado:**
 
   $$
-  C(t) = \left\langle \mathcal{M}(\tau), \{\phi_i(\tau)\} \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
+  C(t) = \left\langle \mathcal{M}(\tau), \lbrace \phi_i(\tau)\rbrace  \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
   $$
 
 - **Emergencia histórica:**
@@ -1096,7 +1096,7 @@ Las invariancias fundamentales en este sistema cuántico son:
 El contexto experimental es lo que **modula** la manifestación de las invariancias. Definimos:
 
 $$
-C = \langle M_{exp}, \{ \phi_{rendijas}, \phi_{detector} \} \rangle
+C = \langle M_{exp}, \lbrace  \phi_{rendijas}, \phi_{detector} \rbrace  \rangle
 $$
 
 Donde:

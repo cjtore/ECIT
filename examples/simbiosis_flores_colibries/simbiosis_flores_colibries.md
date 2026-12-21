@@ -33,11 +33,11 @@ Donde $\Psi$ representa la transición estructural y $\Phi$ el proceso emergente
 > Para las flores, definimos:
 >
 >
-> - **Invariancia ($I_{flor}$)**: Características estructurales persistentes (forma tubular, producción de néctar, patrones de color UV)
+> - **Invariancia ($`I_{flor}`$)**: Características estructurales persistentes (forma tubular, producción de néctar, patrones de color UV)
 >
-> - **Contexto ($C_{flor}$)**: Disponibilidad de polinizadores, condiciones ambientales estacionales
+> - **Contexto ($`C_{flor}`$)**: Disponibilidad de polinizadores, condiciones ambientales estacionales
 >
-> - **Emergencia ($E_{flor}$)**: Polinización exitosa y producción de semillas viables
+> - **Emergencia ($`E_{flor}`$)**: Polinización exitosa y producción de semillas viables
 
 ### Sistema de Colibríes
 
@@ -45,11 +45,11 @@ Donde $\Psi$ representa la transición estructural y $\Phi$ el proceso emergente
 > Para los colibríes, definimos:
 >
 >
-> - **Invariancia ($I_{colibrí}$)**: Adaptaciones morfológicas (pico largo, metabolismo acelerado, capacidad de vuelo estacionario)
+> - **Invariancia ($`I_{colibrí}`$)**: Adaptaciones morfológicas (pico largo, metabolismo acelerado, capacidad de vuelo estacionario)
 >
-> - **Contexto ($C_{colibrí}$)**: Disponibilidad de flores con néctar, competencia con otros polinizadores
+> - **Contexto ($`C_{colibrí}`$)**: Disponibilidad de flores con néctar, competencia con otros polinizadores
 >
-> - **Emergencia ($E_{colibrí}$)**: Obtención eficiente de alimento y éxito reproductivo
+> - **Emergencia ($`E_{colibrí}`$)**: Obtención eficiente de alimento y éxito reproductivo
 
 ## Tiempo Relacional en la Simbiosis
 
@@ -68,14 +68,14 @@ $$
 $$
 
     
-- **En presencia de colibríes**: $\|\nabla I_{flor} E_{flor}\|$ es bajo $\rightarrow$ $\tau_{flor} \approx t$
+- **En presencia de colibríes**: $`\|\nabla I_{flor} E_{flor}\|`$ es bajo $\rightarrow$ $`\tau_{flor} \approx t`$
     
-- **En ausencia de colibríes**: $\|\nabla I_{flor} E_{flor}\|$ aumenta $\rightarrow$ $\tau_{flor}$ avanza más lentamente que $t$
+- **En ausencia de colibríes**: $`\|\nabla I_{flor} E_{flor}\|`$ aumenta $\rightarrow$ $`\tau_{flor}`$ avanza más lentamente que $t$
 
 Este comportamiento satisface el **Axioma RQA** de la ECIT:
 
 > **Axioma (RQA).**
-> $[\hat{I}_\alpha, \phi_i] \circledast \neq 0$
+> $`[\hat{I}_\alpha, \phi_i] \circledast \neq 0`$
 
 Este axioma establece la interdependencia esencial entre las invariantes florales y el contexto de polinización.
 
@@ -86,9 +86,9 @@ $$
 $$
 
     
-- **En temporada de floración**: $\|\nabla I_{colibrí} E_{colibrí}\|$ es bajo $\rightarrow$ $\tau_{colibrí} \approx t$
+- **En temporada de floración**: $`\|\nabla I_{colibrí} E_{colibrí}\|`$ es bajo $\rightarrow$ $`\tau_{colibrí} \approx t`$
     
-- **En escasez de flores**: $\|\nabla I_{colibrí} E_{colibrí}\|$ aumenta drásticamente $\rightarrow$ $\tau_{colibrí}$ se dilata
+- **En escasez de flores**: $`\|\nabla I_{colibrí} E_{colibrí}\|`$ aumenta drásticamente $\rightarrow$ $`\tau_{colibrí}`$ se dilata
 
 Este fenómeno refleja la **Dilatación cognitiva** mencionada en la ECIT, donde situaciones de estrés ($\|\nabla IE\| \gg 1$) frenan el tiempo relacional $\tau$.
 
@@ -119,7 +119,7 @@ C_{colibrí}' &= \Phi(E_{colibrí}, A_{colibrí})
 \end{aligned}
 $$
 
-Donde $A_{flor}$ y $A_{colibrí}$ son los atractores de desarrollo para cada sistema.
+Donde $`A_{flor}`$ y $`A_{colibrí}`$ son los atractores de desarrollo para cada sistema.
 
 ### Fase 3: Reset holográfico
 
@@ -140,7 +140,7 @@ Este ciclo simbiótico satisface el Teorema 5 de la ECIT:
 
 1. dim($C'$) = dim($C$)
   >
-2. Ker([$I_{\alpha}, C_{\beta}$]$\circledast$)' = Ker([$I_{\alpha}, C_{\beta}$]$\circledast$)
+2. Ker([$`I_{\alpha}, C_{\beta}`$]$\circledast$)' = Ker([$`I_{\alpha}, C_{\beta}`$]$\circledast$)
   >
 3. $I(\partial V') = I(\partial V)$
   >
@@ -180,6 +180,7 @@ Esto significa que:
 Además, el **Axioma ETA** explica este equilibrio:
 
 > **Axioma (ETA).**
+>
 > $$
 > dS = \frac{\delta R}{T} + \mu dN - \sum_{k=1}^{\infty} \theta_k d\Lambda_k
 > $$
@@ -202,7 +203,7 @@ $$
 \mathbf{F}_{evol} = -\nabla_x R_{simbiosis}
 $$
 
-Donde $R_{simbiosis}$ mide la tensión relacional entre ambos sistemas.
+Donde $`R_{simbiosis}`$ mide la tensión relacional entre ambos sistemas.
 
 ### Energía como Persistencia Contextual
 

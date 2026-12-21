@@ -26,15 +26,20 @@ $$
 #### Component Analysis
 
 - **Structural Invariances ($I(t)$)**: Represent persistent patterns constrained by:
+
   $$
-  I(t) = \{ T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n : I(T(x),t') = I(x,t) \, \forall t' \in [t,t+\Delta t] \}
+  I(t) = \lbrace  T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n : I(T(x),t') = I(x,t) \, \forall t' \in [t,t+\Delta t] \rbrace 
   $$
-  where $\mathcal{G}$ is the symmetry group and $\Omega_C$ the contextual domain.
-- **Contextual Sensitivity ($\nabla_C I(t)$)**: Measures invariance response to contextual changes:
+
+  where $\mathcal{G}$ is the symmetry group and $`\Omega_C`$ the contextual domain.
+- **Contextual Sensitivity ($`\nabla_C I(t)`$)**: Measures invariance response to contextual changes:
+
   $$
   \nabla_C I = \lim_{\delta C \to 0} \frac{I(C+\delta C) - I(C)}{\|\delta C\|}
   $$
+
 - **Interaction History ($\int \mathcal{F}(I,C)d\tau$)**: Cumulative memory of $I$-$C$ coupling:
+
   $$
   \mathcal{F}(I,C) = \frac{\delta I}{\delta C} \otimes \frac{\delta C}{\delta I}
   $$
@@ -97,7 +102,7 @@ $$
 C_{\text{layer}}^{k+1} = \opPhi_{\text{NN}}(E_{\text{activation}}^k, C_{\text{topology}})
 $$
 
-where $\opPsi_{\text{NN}}$ implements backpropagation as:
+where $`\opPsi_{\text{NN}}`$ implements backpropagation as:
 
 $$
 E_{\text{loss}} = \opPsi_{\text{NN}}\left(W, \nabla_W \mathcal{L}, \int \text{ReLU}(WX)d\tau\right)
@@ -125,7 +130,7 @@ $$
 \frac{d}{dt}\left( \frac{\delta \Psi}{\delta \dot{I}} \cdot \frac{\delta \Phi}{\delta C} \right) = \frac{\partial \mathcal{L}_{\text{ECIT}}}{\partial t}
 $$
 
-where $\mathcal{L}_{\text{ECIT}} = \Psi \circledast \Phi - \mathcal{R}$ is the ICE Lagrangian.
+where $`\mathcal{L}_{\text{ECIT}} = \Psi \circledast \Phi - \mathcal{R}`$ is the ICE Lagrangian.
 
 ## References
 

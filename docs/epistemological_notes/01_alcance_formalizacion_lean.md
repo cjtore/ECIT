@@ -23,4 +23,4 @@ En particular, al formalizar axiomas del documento fundacional que contenían se
 Lean 4 **no** demuestra que un sistema físico real satisfaga las hipótesis de ningún teorema de ECIT. Cuando un experimento numérico viola una hipótesis —como ocurrió con el PCP puntual en vidrio de espín (`exp07`) o con la razón de amplitud en turbulencia 2D (`exp06`)—, el repositorio registra la falsación y restringe formalmente el alcance de los teoremas mediante una capa nueva (Capa 11).
 
 ## Qué sigue abierto
-El paso de sumas finitas ($N$ o $M$ modos) a límites asintóticos infinitos requiere normas específicas de decaimiento (por ejemplo, sumabilidad absoluta $\sum |M_k| < \infty$ o decaimiento espectral $\sum |\theta_k d\Lambda_k| < \infty$) que dependen del sistema físico concreto y deben justificarse dominio por dominio.
+El paso de sumas finitas ($N$ o $M$ modos) a límites asintóticos infinitos requiere normas específicas de decaimiento (por ejemplo, sumabilidad absoluta $`\sum |M_k| < \infty`$ o decaimiento espectral $`\sum |\theta_k d\Lambda_k| < \infty`$) que dependen del sistema físico concreto y deben justificarse dominio por dominio.

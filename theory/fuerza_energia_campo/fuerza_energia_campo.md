@@ -72,14 +72,19 @@ $$
 
 > **Demostración.**
 > Como $\frac{\mathrm{d}\tau}{\mathrm{d}t} = (1 + g(t)^2)^{-1/2} > 0$, la regla de la cadena entrega directamente:
+>
 > $$
 > v_\tau = \frac{\mathrm{d}x}{\mathrm{d}\tau} = \frac{\mathrm{d}x/\mathrm{d}t}{\mathrm{d}\tau/\mathrm{d}t} = \sqrt{1 + g(t)^2}\,v(t).
 > $$
+>
 > Derivando $`v_\tau`$ respecto de $t$:
+>
 > $$
 > \frac{\mathrm{d}v_\tau}{\mathrm{d}t} = \frac{g(t)\,g'(t)}{\sqrt{1 + g(t)^2}}\,v(t) + \sqrt{1 + g(t)^2}\,a(t).
 > $$
+>
 > Multiplicando por $\frac{\mathrm{d}t}{\mathrm{d}\tau} = \sqrt{1 + g(t)^2}$ se obtiene:
+>
 > $$
 > a_\tau = \frac{\mathrm{d}v_\tau}{\mathrm{d}\tau} = \sqrt{1 + g(t)^2}\,\frac{\mathrm{d}v_\tau}{\mathrm{d}t} = \left(1 + g(t)^2\right) a(t) + g(t)\,g'(t)\,v(t). \qquad \square
 > $$
@@ -119,7 +124,7 @@ $$
 
 1. **Fuerza emergente:** $F(x) = -\frac{\partial \mathcal{R}}{\partial x} = -k(x - c)$, exactamente la ley de Hooke centrada en el contexto $c$ ([`force_eq_neg_deriv_R`](../../formalization/ECIT/Models.lean#L35)).
 2. **Caso clásico ($g(t) = 0$):** $\tau(t) = t$, $`a_\tau = \ddot{x}`$ y la solución es $x(t) = c + A\cos(\omega t)$ con $\omega = \sqrt{k/m}$.
-3. **Caso con sensibilidad emergente constante ($`g(t) = g_0 > 0`$):** entonces $g'(t) = 0$, $`\tau(t) = t / \sqrt{1 + g_0^2}`$ y la ecuación de movimiento resulta:
+3. **Caso con sensibilidad emergente constante ($`g(t) = g_0 > 0`$`):** entonces `$g'(t) = 0$, $`\tau(t) = t / \sqrt{1 + g_0^2}`$ y la ecuación de movimiento resulta:
 
    $$
    m(1 + g_0^2)\ddot{x} = -k(x - c) \implies \omega_{\text{ef}} = \frac{\sqrt{k/m}}{\sqrt{1 + g_0^2}} < \omega.
@@ -137,7 +142,7 @@ $$
 E_\tau(\tau) = -\mathcal{R}(\tau)
 $$
 
-Para evitar confusiones con la energía potencial clásica $V$ (que los sistemas minimizan), $`E_\tau`$ debe interpretarse físicamente como **energía de ligadura o estabilidad estructural** (análoga a $-V$ o a la negentropía): cuanto menor es la tensión $\mathcal{R}$, mayor es la coherencia y estabilidad del sistema.
+Para evitar confusiones con la energía potencial clásica $V$ (que los sistemas minimizan), $`E_\tau`$` debe interpretarse físicamente como **energía de ligadura o estabilidad estructural** (análoga a `$-V$ o a la negentropía): cuanto menor es la tensión $\mathcal{R}$, mayor es la coherencia y estabilidad del sistema.
 
 ### Teorema 4.1 (Crecimiento de estabilidad bajo PCP y conservación en equilibrio — verificado en `ECIT/ForceEnergyField.lean`)
 
@@ -162,9 +167,9 @@ $$
 \mathcal{R}(x) = (x^2 - 1)^2 - 0.3\,x + 1.5
 $$
 
-- **Reactivos ($`x_R \approx -0.96`$):** $`\mathcal{R}(x_R) \approx 1.79 \implies E_\tau(x_R) \approx -1.79`$ (mínimo local metaestable, menor estabilidad).
-- **Barrera de activación ($`x_B \approx -0.075`$):** $`\mathcal{R}(x_B) \approx 2.51 \implies E_\tau(x_B) \approx -2.51`$ (máxima tensión contextual; $`\mathcal{R}'(x_B) = 0`$ inestable).
-- **Productos ($`x_P \approx +1.036`$):** $`\mathcal{R}(x_P) \approx 1.19 \implies E_\tau(x_P) \approx -1.19`$ (mínimo global, mayor estabilidad).
+- **Reactivos ($`x_R \approx -0.96`$`):** `$`\mathcal{R}(x_R) \approx 1.79 \implies E_\tau(x_R) \approx -1.79`$ (mínimo local metaestable, menor estabilidad).
+- **Barrera de activación ($`x_B \approx -0.075`$`):** `$`\mathcal{R}(x_B) \approx 2.51 \implies E_\tau(x_B) \approx -2.51`$ (máxima tensión contextual; $`\mathcal{R}'(x_B) = 0`$ inestable).
+- **Productos ($`x_P \approx +1.036`$`):** `$`\mathcal{R}(x_P) \approx 1.19 \implies E_\tau(x_P) \approx -1.19`$ (mínimo global, mayor estabilidad).
 
 Al superar la barrera, el salto $`\Delta \mathcal{R} = \mathcal{R}(x_P) - \mathcal{R}(x_R) \approx -0.60`$ implica una ganancia de estabilidad $`\Delta E_\tau = +0.60`$ que se disipa al entorno conforme a la termodinámica contextual generalizada (Axioma ETA):
 
@@ -178,7 +183,7 @@ donde $\delta \mathcal{R}/T$ cuantifica el trabajo relacional intercambiado con 
 
 ### 5.1 Definición de campo y corrección del acoplamiento temporal
 
-En ECIT, el contexto $`C(\tau) = \langle \mathcal{M}(\tau), \{\phi_i(\tau)\}_{i=1}^k \rangle`$ contiene **campos mediadores** $`\phi_i : \mathcal{D} \times \mathbb{T}_R \to \mathbb{S}`$ que acoplan invariantes. En la versión anterior de este documento, el factor de acoplamiento temporal aparecía con exponentes negativos singulares ($`\|\nabla_I E\|^{-1/2}`$ y $\|\delta E/\delta \phi\|^{-1}$) que divergían en el límite clásico $`\|\nabla_I E\| \to 0`$. La forma consistente con $`\mathrm{d}\tau/\mathrm{d}t = (1 + \|\nabla_I E\|^2)^{-1/2}`$ y libre de singularidades es:
+En ECIT, el contexto $`C(\tau) = \langle \mathcal{M}(\tau), \{\phi_i(\tau)\}_{i=1}^k \rangle`$` contiene **campos mediadores** `$`\phi_i : \mathcal{D} \times \mathbb{T}_R \to \mathbb{S}`$ que acoplan invariantes. En la versión anterior de este documento, el factor de acoplamiento temporal aparecía con exponentes negativos singulares ($`\|\nabla_I E\|^{-1/2}`$ y $\|\delta E/\delta \phi\|^{-1}$) que divergían en el límite clásico $`\|\nabla_I E\| \to 0`$. La forma consistente con $`\mathrm{d}\tau/\mathrm{d}t = (1 + \|\nabla_I E\|^2)^{-1/2}`$ y libre de singularidades es:
 
 $$
 \partial_t \phi_i = \frac{\mathrm{d}\tau}{\mathrm{d}t}\,\partial_\tau \phi_i = -\frac{k}{\sqrt{1 + \|\nabla_I E\|^2}}\,\nabla_{\phi_i}\mathcal{R}
@@ -188,7 +193,7 @@ De este modo, cuando $`\|\nabla_I E\| \to 0`$ se recupera limpiamente el flujo r
 
 ### 5.2 Proposición 5.1 (Existencia de campo óptimo $`\phi^*`$)
 
-Sea $\mathcal{H}$ un espacio de Hilbert real (o $\mathbb{R}^n$) y $\mathcal{R} : \mathcal{H} \to \mathbb{R}$ un funcional continuo, **estrictamente convexo** y **coercivo** ($`\lim_{\|\phi\|\to\infty}\mathcal{R}(\phi) = +\infty`$). Entonces existe un **único** campo de equilibrio $`\phi^* \in \mathcal{H}`$ que minimiza $\mathcal{R}$; si además $\mathcal{R}$ es diferenciable en Fréchet, entonces $`\phi^*`$ satisface $`\frac{\delta \mathcal{R}}{\delta \phi}\big|_{\phi^*} = 0`$.
+Sea $\mathcal{H}$ un espacio de Hilbert real (o $\mathbb{R}^n$) y $\mathcal{R} : \mathcal{H} \to \mathbb{R}$ un funcional continuo, **estrictamente convexo** y **coercivo** ($`\lim_{\|\phi\|\to\infty}\mathcal{R}(\phi) = +\infty`$`). Entonces existe un **único** campo de equilibrio `$`\phi^* \in \mathcal{H}`$ que minimiza $\mathcal{R}$; si además $\mathcal{R}$ es diferenciable en Fréchet, entonces $`\phi^*`$ satisface $`\frac{\delta \mathcal{R}}{\delta \phi}\big|_{\phi^*} = 0`$.
 
 > **Esquema de demostración.**
 > La coercividad garantiza que todo conjunto de subnivel $`\{\phi : \mathcal{R}(\phi) \le \mathcal{R}(\phi_0)\}`$ es acotado; la convexidad continua implica semicontinuidad inferior débil, por lo que el teorema directo del cálculo de variaciones (Weierstrass débil) asegura la existencia de un mínimo global $`\phi^*`$. La convexidad estricta garantiza la unicidad, y la condición de primer orden entrega $`\delta\mathcal{R}/\delta\phi|_{\phi^*} = 0`$. $\square$
@@ -217,11 +222,11 @@ $$
 g_{ab}(\mu_0, \sigma_0) = \left.\frac{\partial^2 \mathcal{R}_{\text{info}}}{\partial C^a \partial C^b}\right|_{C^*} = \begin{pmatrix} \dfrac{1}{\sigma_0^2} & 0 \\ 0 & \dfrac{2}{\sigma_0^2} \end{pmatrix}
 $$
 
-Esta matriz es **simétrica y estrictamente definida positiva** para todo $`\sigma_0 > 0`$, y coincide exactamente con la **métrica de información de Fisher–Rao** de la familia normal (geometría hiperbólica del semiplano de Poincaré). Esto ilustra cómo el Axioma ASR ($`g_{ab} = \delta^2\mathcal{R}/\delta C^a\delta C^b`$) genera geometría no euclídea sin suponerla de antemano.
+Esta matriz es **simétrica y estrictamente definida positiva** para todo $`\sigma_0 > 0`$`, y coincide exactamente con la **métrica de información de Fisher–Rao** de la familia normal (geometría hiperbólica del semiplano de Poincaré). Esto ilustra cómo el Axioma ASR (`$`g_{ab} = \delta^2\mathcal{R}/\delta C^a\delta C^b`$) genera geometría no euclídea sin suponerla de antemano.
 
 ### 5.4 Derivación variacional de las ecuaciones de Maxwell
 
-Para recuperar el electromagnetismo clásico desde $`\delta \mathcal{R}/\delta A_\nu = 0`$, es necesario **especificar explícitamente el funcional** $`\mathcal{R}_{\text{EM}}`$ sobre el cuadripotencial $`A_\mu`$ y el tensor de campo $`F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu`$:
+Para recuperar el electromagnetismo clásico desde $`\delta \mathcal{R}/\delta A_\nu = 0`$`, es necesario **especificar explícitamente el funcional** `$`\mathcal{R}_{\text{EM}}`$ sobre el cuadripotencial $`A_\mu`$ y el tensor de campo $`F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu`$:
 
 $$
 \mathcal{R}_{\text{EM}}[A_\mu] = \int_{\mathcal{M}} \left(\frac{1}{4} F_{\mu\nu} F^{\mu\nu} + J^\mu A_\mu\right) \mathrm{d}^4 x
@@ -231,13 +236,17 @@ donde $`\frac{1}{4}F_{\mu\nu}F^{\mu\nu}`$ representa la densidad de rigidez cont
 
 > **Derivación (Euler–Lagrange).**
 > Variando $`A_\nu \mapsto A_\nu + \delta A_\nu`$ con $`\delta A_\nu = 0`$ en $\partial\mathcal{M}$:
+>
 > $$
 > \delta \mathcal{R}_{\text{EM}} = \int_{\mathcal{M}} \left(\frac{1}{2} F^{\mu\nu} (\partial_\mu \delta A_\nu - \partial_\nu \delta A_\mu) + J^\nu \delta A_\nu\right) \mathrm{d}^4 x.
 > $$
+>
 > Usando la antisimetría $F^{\mu\nu} = -F^{\nu\mu}$, el primer término es $`F^{\mu\nu}\partial_\mu \delta A_\nu`$. Integrando por partes y anulando el término de frontera:
+>
 > $$
 > \delta \mathcal{R}_{\text{EM}} = \int_{\mathcal{M}} \left(-\partial_\mu F^{\mu\nu} + J^\nu\right)\delta A_\nu\,\mathrm{d}^4 x = 0 \quad \forall \delta A_\nu \implies \partial_\mu F^{\mu\nu} = J^\nu.
 > $$
+>
 > Estas son exactamente las **ecuaciones inhomogéneas de Maxwell** (ley de Gauss y Ampère–Maxwell), mientras que las ecuaciones homogéneas ($`\partial_{[\lambda}F_{\mu\nu]} = 0`$) se cumplen idénticamente por la definición $`F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu`$. $\square$
 
 *Nota epistemológica:* la derivación variacional es exacta; el paso físico no trivial es la **identificación del funcional** $`\mathcal{R}_{\text{EM}}`$ con la acción de Maxwell, que en ECIT actúa como caso particular del principio de mínima tensión contextual.
@@ -256,13 +265,17 @@ $$
 
 > **Demostración.**
 > Definimos los operadores centrados $`\tilde{A} = \hat{\phi}_i - \langle\hat{\phi}_i\rangle I`$ y $\tilde{B} = \hat{\Psi} - \langle\hat{\Psi}\rangle I$. Por Cauchy–Schwarz:
+>
 > $$
 > (\Delta \phi_i)^2 (\Delta \Psi)^2 = \|\tilde{A}\psi\|^2 \|\tilde{B}\psi\|^2 \ge |\langle \tilde{A}\psi, \tilde{B}\psi \rangle|^2 = |\langle \psi | \tilde{A}\tilde{B} | \psi \rangle|^2.
 > $$
+>
 > Descomponiendo $\tilde{A}\tilde{B} = \frac{1}{2}\{\tilde{A}, \tilde{B}\} + \frac{1}{2}[\tilde{A}, \tilde{B}]$ en su parte real (anticonmutador) e imaginaria pura (conmutador $`[\tilde{A},\tilde{B}] = [\hat{\phi}_i, \hat{\Psi}] = -i\lambda \hat{D}`$):
+>
 > $$
 > |\langle \psi | \tilde{A}\tilde{B} | \psi \rangle|^2 \ge \left(\frac{1}{2i}\langle \psi | [\hat{\phi}_i, \hat{\Psi}] | \psi \rangle\right)^2 = \frac{\lambda^2}{4}\,|\langle \psi | \hat{D} | \psi \rangle|^2.
 > $$
+>
 > Tomando raíz cuadrada se obtiene $`\Delta \phi_i \cdot \Delta \Psi \ge \frac{|\lambda|}{2}|\langle \hat{D} \rangle|`$. $\square$
 
 ### Manifestaciones transdisciplinarias de fuerza, energía y campo

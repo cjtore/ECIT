@@ -24,8 +24,8 @@ Los teoremas de `NavierStokes.lean` formalizan propiedades internas del **modelo
 En el experimento pseudoespectral 2D `exp06_ns2d_pseudospectral`, la hipótesis ingenua de usar la **razón bruta de amplitud/enstrofía** en banda alta como proxy universal de persistencia contextual resultó **`FALSIFIED`** debido a la cascada directa de enstrofía.
 
 Ese resultado empírico condujo al refinamiento formal de la Capa 11:
-- [`direct_cascade_amplitude_growth`](../../formalization/ECIT/StochasticSpectralBounds.lean#L98) formaliza por qué la amplitud de banda alta crece cuando el flujo de cascada supera la disipación viscosa ($\Pi > 2\nu P_{\text{high}}$).
-- [`spectral_phase_coherence_scale_invariant`](../../formalization/ECIT/StochasticSpectralBounds.lean#L105) y [`coarse_phase_persistence_dominates_fine`](../../formalization/ECIT/StochasticSpectralBounds.lean#L112) reemplazan la amplitud por la **coherencia de fase espectral $\Phi_k$**, invariante ante amplificación por cascada.
+- [`direct_cascade_amplitude_growth`](../../formalization/ECIT/StochasticSpectralBounds.lean#L98) formaliza por qué la amplitud de banda alta crece cuando el flujo de cascada supera la disipación viscosa ($`\Pi > 2\nu P_{\text{high}}`$).
+- [`spectral_phase_coherence_scale_invariant`](../../formalization/ECIT/StochasticSpectralBounds.lean#L105) y [`coarse_phase_persistence_dominates_fine`](../../formalization/ECIT/StochasticSpectralBounds.lean#L112) reemplazan la amplitud por la **coherencia de fase espectral $`\Phi_k`$**, invariante ante amplificación por cascada.
 
 ## Qué sigue abierto
-Vincular cuantitativamente el funcional $\mathcal{R}(t)$ y la coherencia de fase $\Phi_k$ con estimaciones rigurosas de ecuaciones en derivadas parciales (espacios de Sobolev $H^s$, criterio de Beale–Kato–Majda) en turbulencia 3D real.
+Vincular cuantitativamente el funcional $\mathcal{R}(t)$ y la coherencia de fase $`\Phi_k`$ con estimaciones rigurosas de ecuaciones en derivadas parciales (espacios de Sobolev $H^s$, criterio de Beale–Kato–Majda) en turbulencia 3D real.

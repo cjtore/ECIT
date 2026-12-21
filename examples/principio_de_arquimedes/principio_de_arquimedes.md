@@ -131,7 +131,7 @@ $$
 \tau(t) = \int_0^t \frac{\dd{t'}}{\sqrt{1 + \|\nabla_I \kappa\|^2}}
 $$
 
-- Dilatación durante picos de esfuerzo ($\|\nabla_I \kappa\|$ alto)
+- Dilatación durante picos de esfuerzo ($`\|\nabla_I \kappa\|`$ alto)
 - Contracción en fases de equilibrio
 
 ### Minimización de $\mathcal{R}(t)$
@@ -157,10 +157,10 @@ $$
 
 | **Fase** | **Invariancias (I)** | **Contexto (C)** | **Emergencia (E)** | **Operador Dominante** |
 | — | — | — | — | — |
-| Oleaje leve | Rigidez estructural (EI) | $P_{\text{hid}}$ uniforme | Flotación neutra | $\Psi$ estable |
-| Viento ⊥ | $\overrightarrow{CG}$ | $F_{\text{viento}}$ lateral | Escora constante ($\theta$) | $\Phi$ ajusta $C$ |
+| Oleaje leve | Rigidez estructural (EI) | $`P_{\text{hid}}`$ uniforme | Flotación neutra | $\Psi$ estable |
+| Viento ⊥ | $\overrightarrow{CG}$ | $`F_{\text{viento}}`$ lateral | Escora constante ($\theta$) | $\Phi$ ajusta $C$ |
 | Oleaje + viento | Distribución masa | $\nabla P$ asimétrico | **Arrufo/Quebranto oscilante** | $\Psi$ no-lineal |
-| Resonancia | Límite elástico | $\omega_{\text{ola}} \approx \omega_{\text{natural}}$ | Amplificación $\kappa$ | $\mathcal{R} \to \infty$ |
+| Resonancia | Límite elástico | $`\omega_{\text{ola}} \approx \omega_{\text{natural}}`$ | Amplificación $\kappa$ | $\mathcal{R} \to \infty$ |
 
 ## Consecuencias Epistemológicas
 

@@ -156,7 +156,7 @@ La verdad, como correspondencia fiel con $\mathcal{W}$, sobrevive al viaje del c
 El teorema anterior se fundamenta en el principio ontológico ya enunciado. Ahora lo elevamos a axioma explícito del TEEA:
 
 > **Axioma (Resiliencia Simétrica Trans-Sustrato (ARS)).**
-> Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $\mathcal{W}$— es un *invariante absoluto* bajo la acción de $`\mathcal{G}_{\text{sustrato}}`$, siempre que la representación $\mathcal{S}$ sea fiel. Formalmente:
+> Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $\mathcal{W}$`— es un *invariante absoluto* bajo la acción de `$`\mathcal{G}_{\text{sustrato}}`$, siempre que la representación $\mathcal{S}$ sea fiel. Formalmente:
 >
 >
 > $$
@@ -498,13 +498,13 @@ con la condición de no interferencia $`\langle \nabla_{C_i} I, \nabla_{C_j} I \
 
 - **Nuevos materiales**: Dada una estructura cristalina propuesta ($I$) y simulaciones DFT iniciales ($C$ insuficiente), el motor genera cientos de miles de fases emergentes hipotéticas usando la geometría del espacio latente de materiales conocidos. El resultado no es la "respuesta final", sino un ranking de experimentos a realizar: se señala al investigador que "para reducir la entropía en un 90%, sintetice la variante dopada con $X$", porque ese es el punto crítico donde el gradiente de contradicción se dispararía ante la realidad física.
 - **Desarrollo farmacológico**: Ante la imposibilidad de ensayos clínicos completos, el algoritmo ejecuta perturbaciones adversariales sobre rutas metabólicas simuladas (gemelos digitales fisiológicos). Busca singularidades donde el funcional $`\mathcal{R}_{\text{epist}}`$ diverja, certificando que incluso en los contextos adversariales más extremos el candidato no presenta toxicidad. El motor *genera el contexto faltante* mediante modelos basados en causalidad polivalente (Apéndice: *Axioma de Causalidad Polivalente*).
-- **Investigación judicial**: Con evidencias parciales, el gradiente $`\nabla_C I`$ es plano (no hay contradicción fuerte). El motor inyecta ruido epistémico para forzar la ruptura de simetría, construyendo un manifold de narrativas causales. Al medir la consistencia informacional $`\mathfrak{I}_{\text{ICE}}`$ (Apéndice: *Axioma de Consistencia Informacional*), si esta es baja, el sistema no dicta sentencia, sino que actúa como investigador aumentado: devuelve un informe indicando que "para evitar una falsedad prematura, se requiere obtener imperiosamente la evidencia $Y$", porque esa es la única variable que rompe la simetría contextual actual.
+- **Investigación judicial**: Con evidencias parciales, el gradiente $`\nabla_C I`$ es plano (no hay contradicción fuerte). El motor inyecta ruido epistémico para forzar la ruptura de simetría, construyendo un manifold de narrativas causales. Al medir la consistencia informacional $`\mathfrak{I}_{\text{ICE}}`$` (Apéndice: *Axioma de Consistencia Informacional*), si esta es baja, el sistema no dicta sentencia, sino que actúa como investigador aumentado: devuelve un informe indicando que "para evitar una falsedad prematura, se requiere obtener imperiosamente la evidencia `$Y$", porque esa es la única variable que rompe la simetría contextual actual.
 
 En definitiva, cuando el motor TEEA se topa con datos insuficientes, entra en un estado de **espera activa** o **exploración generativa**. En lugar de avanzar ciegamente hacia una respuesta, expande la frontera del conocimiento ($\partial V$) para maximizar la ganancia de información futura. El sistema no dice "no sé", sino que formula con precisión: *"No sé la respuesta, pero sé exactamente qué experimento, qué prueba clínica o qué evidencia judicial reduciría más drásticamente la perplejidad del sistema"*. Esta capacidad convierte al TEEA en una herramienta invaluable para la innovación, la investigación médica y la administración de justicia, donde la toma de decisiones debe ocurrir incluso en condiciones de incertidumbre radical.
 
 ## Destilación Ontológica del Bagaje Cultural (v2.0 — IDEA-002)
 
-Un límite estructural de los LLMs entrenados sobre corpus textuales es la superposición entre **invariancia cultural** ($`I_{\text{cult}}`$, patrones estabilizados por repetición estadística, convención lingüística o consenso histórico) e **invariancia ontológica** ($`I_{\text{ont}}`$, restricciones impuestas por $\mathcal{W}$ con independencia del observador). Dentro de un único modelo, ambas pueden ocupar pozos de baja perplejidad.
+Un límite estructural de los LLMs entrenados sobre corpus textuales es la superposición entre **invariancia cultural** ($`I_{\text{cult}}`$`, patrones estabilizados por repetición estadística, convención lingüística o consenso histórico) e **invariancia ontológica** (`$`I_{\text{ont}}`$, restricciones impuestas por $\mathcal{W}$ con independencia del observador). Dentro de un único modelo, ambas pueden ocupar pozos de baja perplejidad.
 
 Para rescatar la esencia ontológica del bagaje cultural —y ofrecer un criterio operativo frente al problema de si un sistema "sabe lo que hace"—, TEEA v2.0 articula los axiomas de ECIT en un **protocolo de destilación en cuatro capas**:
 
@@ -703,7 +703,7 @@ donde $`g_{ab}(C)`$ es la métrica emergente del espacio conceptual (Apéndice: 
 
 Se analizaron las siguientes manifestaciones históricas:
 
-| **Manifestación** | **Época** | **$`\mathcal{J}_{\text{ICE}}`$** | **$`d_{\text{sem}}`$ a referencia** |
+| **Manifestación** | **Época** | **$`\mathcal{J}_{\text{ICE}}`$`** | **`$`d_{\text{sem}}`$ a referencia** |
 | — | — | — | — |
 | Código de Hammurabi | 1750 a.C. | $2.8$ bits | $0.45$ |
 | República de Platón | 375 a.C. | $3.1$ bits | $0.38$ |
