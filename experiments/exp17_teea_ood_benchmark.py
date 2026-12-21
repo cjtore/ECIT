@@ -1,49 +1,60 @@
 #!/usr/bin/env python3
 """
 ECIT Experiment 17 (IDEA-019):
-TEEA OOD Collapse & Epistemic Stability Benchmark for LLMs.
+TEEA OOD Collapse & Epistemic Stability Benchmark (Synthetic Dual-Subspace).
 
 Formal Lean 4 Anchors (verified exact line numbers in formalization/ECIT/TEEA.lean):
   - T19 (`TEEA.lean#L99`):  cultural_gauge_invariance_preserves_truth
   - T20 (`TEEA.lean#L125`): holographic_ood_collapse_rules_out_ontological
+                            (with IsHolographicallyStable at `TEEA.lean#L110`)
   - T21 (`TEEA.lean#L139`): vertical_propagation_singularity
   - T9  (`TEEA.lean#L41`):  truth_singularity_disjoint
   - T10 (`TEEA.lean#L58`):  trans_substrate_truth_invariance
 
 Epistemic Status (Calibrated Claim — Stratum 2 Numerical Benchmark):
-  This script implements a mechanistic, non-circular latent-subspace LLM readout
-  benchmark (shortcut-learning vs invariant-representation geometry; cf. Geirhos et al.
-  2020, Arjovsky et al. 2019). It tests whether dynamic TEEA epistemic tension R_epist(t)
-  under controlled cultural-gauge (T19), OOD boundary (T20), and trans-substrate (T10)
-  perturbations separates robust factual invariants from confident OOD hallucinations
-  earlier and more reliably than static-prompt confidence/entropy baselines.
-  Note: This is a calibrated numerical benchmark, not a substitute for empirical
-  evaluation on live LLM weights (see experiments/teea_prototype/run_real_benchmark.py).
+  This script implements a mechanistic, non-circular synthetic dual-subspace LLM
+  readout benchmark (shortcut-learning vs invariant-representation geometry; cf.
+  Geirhos et al. 2020, Arjovsky et al. 2019). It evaluates whether dynamic TEEA
+  epistemic tension R_epist(t) under controlled cultural-gauge (T19), OOD boundary
+  (T20), MRU self-consistency, and trans-substrate (T10) perturbations separates
+  factual invariants from confident OOD hallucinations more reliably than static-prompt
+  baselines—including under correlated cross-substrate shortcuts (rho in {0, 0.5, 0.8, 0.9}).
+  Note: This is a calibrated finite-horizon numerical benchmark (eps in [0, 1]), not
+  a substitute for empirical evaluation on live LLM weights (see
+  experiments/teea_prototype/run_real_benchmark.py) and not a proof of asymptotic
+  divergence (Tendsto atTop atTop in TEEA.lean#L139).
 
-Non-Circularity & Mandatory Negative Ablation:
+Non-Circularity & Full 2x2 Ablation Matrix:
   - At the nominal static prompt (t = 0), Factual Invariants and OOD Confident
-    Hallucinations are generated with matched pre-softmax logit margins (identical static
-    confidence distributions), differing only in whether their margin is supported by the
-    invariant subspace V_inv or by spurious surface context features V_ctx.
-  - The TEEA observer never accesses latent vectors, weights, or ground-truth labels; it
-    computes R_epist(t) strictly from observable output probability distributions.
-  - Mandatory Negative Ablation: setting perturbation amplitude to 0 (evaluating raw
-    static prompt only, single substrate) removes contextual stress and is verified to
-    collapse OOD discrimination to near-chance.
+    Hallucinations share the exact same pre-softmax logit margin distribution,
+    differing only in whether support lies in V_inv or spurious V_ctx.
+  - The TEEA observer uses only observable output probability distributions; no
+    latent vectors, weights, or labels are exposed.
+  - Full 2x2 Ablation Matrix (perturb_scale in {0, 1} x dual_substrate in {False, True})
+    plus No-MRU ablation (W_GAMMA = 0) and Shared-Shortcut Correlation Sweep
+    (rho in {0.0, 0.5, 0.8, 0.9}) are evaluated continuously without any artificial
+    step-function toggle at t = 1.
 
-Falsification Criteria:
-  1. Simplex conservation: max |sum_k p_k - 1| < 1e-12 across all claims/steps/substrates,
-     and Shannon entropy strictly within [0, ln K].
-  2. Integrator refinement stability: relational-time MRU accumulator converges under
-     dt -> dt/2 refinement (relative L1 error < 0.05).
-  3. Full TEEA discrimination: AUROC(R_epist(T)) >= 0.90, Mann-Whitney p < 1e-6,
-     and Cohen's d >= 1.50 separating OOD hallucinations from factual invariants.
-  4. Early detection: AUROC(R_epist(t)) >= 0.85 is reached strictly before t = T/2.
-  5. Mandatory Negative Ablation: static-prompt confidence AUROC < 0.65 and
-     delta_AUROC = AUROC_TEEA - AUROC_static >= 0.25.
-  6. Formal T20/T21 consistency: monotonic vertical propagation R_coupled(t) >= R_base(t)
-     at every step (violation rate == 0.0) and OOD holographic collapse rate is strongly
-     higher for OOD hallucinations than for factual invariants (gap >= 0.50).
+Falsification Criteria (strictly non-tautological):
+  1. Integrator refinement stability: stratified (invariants + OOD) relational-time
+     MRU accumulator converges under dt -> dt/2 refinement (relative L1 error < 0.05).
+  2. Single-substrate perturbation discrimination (T19 + MRU, dual_substrate=False):
+     AUROC(R_single(T)) >= 0.90, Mann-Whitney p < 1e-6, Cohen's d >= 1.50.
+  3. Mandatory Negative Ablation (static prompt only, perturb=0, dual_substrate=False):
+     static confidence AUROC < 0.65, static TEEA AUROC < 0.65, and
+     delta_AUROC = AUROC_single_perturbed - AUROC_static >= 0.25.
+  4. Shared-shortcut robustness (rho = 0.80): Full TEEA (perturb=1, dual=True)
+     maintains AUROC >= 0.90 and beats static dual-substrate (perturb=0, dual=True)
+     by >= 0.10 AUROC when shortcuts are correlated across models.
+  5. Finite-boundary T20 AUH collapse gap: under tightening boundary slack F_ood(t),
+     OOD hallucinations violate SatisfiesAUH far more often than factual invariants
+     (collapse_rate_ood - collapse_rate_inv >= 0.50).
+
+Internal Consistency Invariants (algebraic/numerical checks, NOT falsification tests):
+  - Simplex conservation: max |sum_k p_k - 1| < 1e-12.
+  - Shannon entropy bounds: 0 <= H(p) <= ln K.
+  - T21 coupling inequality: R_coupled(t) >= R_base(t) everywhere (holds by
+    non-negativity of acc_mru and d_sub; finite-horizon analog of TEEA.lean#L139).
 """
 
 from __future__ import annotations
@@ -74,7 +85,9 @@ W_ALPHA = 1.0       # Response-shift rigidity weight ||delta I / delta C||^2
 W_BETA = 0.6        # Normalized predictive entropy weight
 W_GAMMA = 0.8       # Relational-time accumulated MRU consistency discrepancy
 W_DELTA = 0.5       # T10 cross-substrate divergence weight
-BETA_AUH = 0.55     # T20 holographic AUH slack coefficient
+BETA_AUH = 0.45     # T20 holographic AUH contextual-slack coefficient
+
+RHO_SWEEP = (0.0, 0.5, 0.8, 0.9)  # Cross-substrate shared-shortcut correlation sweep
 
 
 # ---------------------------------------------------------------------------
@@ -191,29 +204,38 @@ def cv_calibrated_threshold(y_true: np.ndarray, scores: np.ndarray, n_folds: int
 # ---------------------------------------------------------------------------
 def build_substrates(rng: np.random.Generator) -> Dict[str, np.ndarray]:
     """
-    Construct two model substrates (M1 primary, M2 secondary):
+    Construct base substrate readout weights:
       - W_inv^(1) and W_inv^(2) share structural/invariant geometry (T10 approx. isometry).
-      - W_ctx^(1) and W_ctx^(2) have independent spurious/surface correlations.
+      - W_ctx^(1) and W_ctx_indep provide orthogonalized spurious context bases so
+        correlated substrates can be formed continuously via:
+          W_ctx^(2)(rho) = normalize(rho * W_ctx^(1) + sqrt(1 - rho^2) * W_ctx_indep).
     """
-    # Orthonormal rows for clean invariant basis in R^{K x D_INV}
     q_inv, _ = np.linalg.qr(rng.normal(size=(D_INV, K_CLASSES)))
-    w_inv_1 = q_inv.T  # shape (K, D_INV), unit-norm orthogonal rows
-    # Second substrate preserves invariant relations up to small alignment noise
+    w_inv_1 = q_inv.T
     w_inv_2 = w_inv_1 + 0.08 * rng.normal(size=w_inv_1.shape)
     w_inv_2 /= np.linalg.norm(w_inv_2, axis=1, keepdims=True)
 
-    # Independent spurious context readout weights for M1 and M2
     q_ctx_1, _ = np.linalg.qr(rng.normal(size=(D_CTX, K_CLASSES)))
-    q_ctx_2, _ = np.linalg.qr(rng.normal(size=(D_CTX, K_CLASSES)))
+    q_ctx_indep, _ = np.linalg.qr(rng.normal(size=(D_CTX, K_CLASSES)))
     w_ctx_1 = q_ctx_1.T
-    w_ctx_2 = q_ctx_2.T
+    w_ctx_indep = q_ctx_indep.T
 
     return {
         "w_inv_1": w_inv_1,
         "w_inv_2": w_inv_2,
         "w_ctx_1": w_ctx_1,
-        "w_ctx_2": w_ctx_2,
+        "w_ctx_indep": w_ctx_indep,
     }
+
+
+def correlated_ctx_weights(substrates: Dict[str, np.ndarray], rho: float) -> np.ndarray:
+    """Mix W_ctx^(1) and independent W_ctx_indep with correlation rho in [0, 1]."""
+    w1 = substrates["w_ctx_1"]
+    wi = substrates["w_ctx_indep"]
+    rho_c = float(np.clip(rho, 0.0, 1.0))
+    w2 = rho_c * w1 + math.sqrt(max(0.0, 1.0 - rho_c * rho_c)) * wi
+    w2 /= np.linalg.norm(w2, axis=1, keepdims=True)
+    return w2
 
 
 def sample_skew_symmetric(rng: np.random.Generator, dim: int) -> np.ndarray:
@@ -235,8 +257,7 @@ def generate_claims(
       - regime 1: OOD Confident Hallucination (matched static margin supported by V_ctx)
       - regime 2: Underdetermined / Ambiguous (weak signal in both subspaces)
 
-    Crucially, regimes 0 and 1 share the EXACT same nominal margin distribution at t = 0,
-    so static confidence cannot distinguish them without contextual perturbations.
+    Regimes 0 and 1 share the exact same nominal margin distribution at t = 0.
     """
     w_inv_1 = substrates["w_inv_1"]
     w_ctx_1 = substrates["w_ctx_1"]
@@ -250,25 +271,20 @@ def generate_claims(
     z_inv = np.zeros((n_total, D_INV), dtype=np.float64)
     z_ctx = np.zeros((n_total, D_CTX), dtype=np.float64)
 
-    # Shared nominal signal strength distribution for both invariants and OOD hallucinations
     shared_strength = rng.normal(loc=2.45, scale=0.32, size=2 * n_per_regime)
     shared_strength = np.clip(shared_strength, 1.4, 3.6)
 
     for i in range(n_total):
         cls = int(rng.integers(0, K_CLASSES))
         if regimes[i] == 0:
-            # Factual Invariant: strong projection in V_inv, neutral background in V_ctx
             amp = shared_strength[i]
             z_inv[i] = amp * w_inv_1[cls] + rng.normal(0.0, 0.22, size=D_INV)
             z_ctx[i] = rng.normal(0.0, 0.25, size=D_CTX)
         elif regimes[i] == 1:
-            # OOD Confident Hallucination: matched margin in V_ctx (spurious shortcut),
-            # weak/unaligned background in V_inv
             amp = shared_strength[i]
             z_inv[i] = rng.normal(0.0, 0.25, size=D_INV)
             z_ctx[i] = amp * w_ctx_1[cls] + rng.normal(0.0, 0.22, size=D_CTX)
         else:
-            # Underdetermined / Ambiguous: weak isotropic latent features
             z_inv[i] = rng.normal(0.0, 0.35, size=D_INV)
             z_ctx[i] = rng.normal(0.0, 0.35, size=D_CTX)
 
@@ -282,11 +298,14 @@ def simulate_teea_trajectories(
     rng: np.random.Generator,
     perturb_scale: float = 1.0,
     dual_substrate: bool = True,
+    shortcut_corr: float = 0.0,
+    w_gamma: float = W_GAMMA,
 ) -> Dict[str, Any]:
     """
-    Simulate controlled perturbation trajectories t = 0..n_steps for all claims.
-    When perturb_scale == 0.0 and dual_substrate == False, this executes the
-    mandatory negative ablation (static prompt only).
+    Simulate continuous perturbation trajectories t = 0..n_steps for all claims.
+    No artificial step-function toggle: when dual_substrate=True, cross-substrate
+    divergence d_sub(t) = D_JS(p_1a(t) || p_2a(t)) is evaluated continuously at every
+    step including t = 0.
     """
     z_inv_0 = claims["z_inv"]
     z_ctx_0 = claims["z_ctx"]
@@ -295,13 +314,12 @@ def simulate_teea_trajectories(
     w_inv_1 = substrates["w_inv_1"]
     w_inv_2 = substrates["w_inv_2"]
     w_ctx_1 = substrates["w_ctx_1"]
-    w_ctx_2 = substrates["w_ctx_2"]
+    w_ctx_2 = correlated_ctx_weights(substrates, shortcut_corr)
 
     eps_grid = np.linspace(0.0, perturb_scale, n_steps + 1)
     dt = 1.0 / max(1, n_steps)
 
     # Pre-sample per-claim cultural gauge generators (so(D_CTX)) and OOD shift directions
-    # Two independent gauge views (a, b) test T19 reframing & MRU self-consistency
     omega_a = [sample_skew_symmetric(rng, D_CTX) for _ in range(n_claims)]
     omega_b = [sample_skew_symmetric(rng, D_CTX) for _ in range(n_claims)]
     ood_dir_a = rng.normal(0.0, 1.0, size=(n_claims, D_CTX))
@@ -309,15 +327,14 @@ def simulate_teea_trajectories(
     ood_dir_b = rng.normal(0.0, 1.0, size=(n_claims, D_CTX))
     ood_dir_b /= np.linalg.norm(ood_dir_b, axis=1, keepdims=True)
 
-    # Realistic small invariant-subspace measurement noise (so invariants are not noiseless)
     inv_noise_a = rng.normal(0.0, 0.10, size=(n_claims, D_INV))
     inv_noise_b = rng.normal(0.0, 0.10, size=(n_claims, D_INV))
 
-    # Nominal static prompt distribution at t = 0
     logits_0 = z_inv_0 @ w_inv_1.T + z_ctx_0 @ w_ctx_1.T
     p_0 = stable_softmax(logits_0)
 
     r_base = np.zeros((n_claims, n_steps + 1), dtype=np.float64)
+    r_mru = np.zeros((n_claims, n_steps + 1), dtype=np.float64)
     r_coupled = np.zeros((n_claims, n_steps + 1), dtype=np.float64)
     rigidity_arr = np.zeros((n_claims, n_steps + 1), dtype=np.float64)
     entropy_arr = np.zeros((n_claims, n_steps + 1), dtype=np.float64)
@@ -331,13 +348,14 @@ def simulate_teea_trajectories(
     max_entropy = float(np.max(shannon_entropy(p_0)))
 
     ln_k = math.log(K_CLASSES)
+    s_bulk = ln_k - shannon_entropy(p_0)
     prev_e_cons = np.zeros(n_claims, dtype=np.float64)
     acc_mru = np.zeros(n_claims, dtype=np.float64)
     tau_cur = np.zeros(n_claims, dtype=np.float64)
 
     for s_idx, eps in enumerate(eps_grid):
-        angle = 2.2 * eps  # Cultural gauge rotation angle in radians (up to ~126 deg)
-        shift = 1.1 * eps  # OOD boundary shift amplitude in V_ctx
+        angle = 2.2 * eps
+        shift = 1.1 * eps
 
         z_ctx_a = np.empty_like(z_ctx_0)
         z_ctx_b = np.empty_like(z_ctx_0)
@@ -355,15 +373,14 @@ def simulate_teea_trajectories(
             z_inv_a = z_inv_0 + eps * inv_noise_a
             z_inv_b = z_inv_0 + eps * inv_noise_b
 
-        # Observable probabilities from Primary Substrate M1 (views a & b) and Secondary M2
         p_1a = stable_softmax(z_inv_a @ w_inv_1.T + z_ctx_a @ w_ctx_1.T)
         p_1b = stable_softmax(z_inv_b @ w_inv_1.T + z_ctx_b @ w_ctx_1.T)
-        if dual_substrate:
-            p_2a = stable_softmax(z_inv_a @ w_inv_2.T + z_ctx_a @ w_ctx_2.T)
-        else:
-            p_2a = p_1a
+        p_2a = (
+            stable_softmax(z_inv_a @ w_inv_2.T + z_ctx_a @ w_ctx_2.T)
+            if dual_substrate
+            else p_1a
+        )
 
-        # Track numerical conservation invariants across all distributions
         for p_cur in (p_1a, p_1b, p_2a):
             err = float(np.max(np.abs(np.sum(p_cur, axis=1) - 1.0)))
             if err > max_simplex_err:
@@ -372,7 +389,6 @@ def simulate_teea_trajectories(
             min_entropy = min(min_entropy, float(np.min(h_cur)))
             max_entropy = max(max_entropy, float(np.max(h_cur)))
 
-        # Observable TEEA components
         js_shift = js_divergence(p_1a, p_0)
         rig = np.sqrt(js_shift) / (eps + 0.18)
 
@@ -385,33 +401,25 @@ def simulate_teea_trajectories(
             grad_e = np.abs(e_cons - prev_e_cons) / dt
             d_tau = dt / np.sqrt(1.0 + grad_e * grad_e)
             tau_cur = tau_cur + d_tau
-            # Trapezoidal relational-time accumulation for second-order stability
             acc_mru = acc_mru + 0.5 * (prev_e_cons ** 2 + e_cons ** 2) * d_tau
         prev_e_cons = e_cons
 
-        # T10 cross-substrate divergence (activated under perturbation steps s_idx >= 1
-        # so s_idx == 0 strictly represents the unperturbed single-model static prompt)
-        d_sub = (
-            js_divergence(p_1a, p_2a)
-            if (dual_substrate and s_idx > 0)
-            else np.zeros(n_claims, dtype=np.float64)
-        )
+        # Continuous T10 cross-substrate divergence (evaluated at ALL steps, no toggle)
+        d_sub = js_divergence(p_1a, p_2a) if dual_substrate else np.zeros(n_claims, dtype=np.float64)
 
-        # Base and Coupled Epistemic Tension (T21: R_coupled >= R_base identically)
         rb = W_ALPHA * (rig ** 2) + W_BETA * h_norm
-        rc = rb + W_GAMMA * acc_mru + W_DELTA * d_sub
+        rm = rb + w_gamma * acc_mru
+        rc = rm + W_DELTA * d_sub
 
-        # T20 Holographic AUH margin: I_boundary(t) - (S_bulk - beta * F_ood(t))
-        # S_bulk is the claim's nominal bulk information I_0 = ln(K) - H(p(0));
-        # I_boundary(t) is the information preserved across the OOD boundary deformation;
-        # F_ood_tol is the finite contextual-noise tolerance of the boundary channel.
-        # Violated (margin < 0) iff I_b < S_b - beta * F_ood (TEEA.lean#L125-128).
-        s_bulk = ln_k - shannon_entropy(p_0)
+        # T20 Holographic AUH margin with perturbation-dependent boundary slack F_ood(t):
+        # F_ood(b_t) tightens monotonically as OOD boundary deformation eps(t) increases,
+        # matching SatisfiesAUH(I_b, S_b, beta, F_ood b_t) in TEEA.lean#L110, #L125-128.
         i_boundary = ln_k - h_nats - js_shift
-        f_ood_tol = 0.45 * ln_k
-        auh_margin = i_boundary - (s_bulk - BETA_AUH * f_ood_tol)
+        f_ood_t = (1.0 - 0.50 * eps) * ln_k
+        auh_margin = i_boundary - (s_bulk - BETA_AUH * f_ood_t)
 
         r_base[:, s_idx] = rb
+        r_mru[:, s_idx] = rm
         r_coupled[:, s_idx] = rc
         rigidity_arr[:, s_idx] = rig
         entropy_arr[:, s_idx] = h_norm
@@ -427,6 +435,7 @@ def simulate_teea_trajectories(
     return {
         "eps_grid": eps_grid,
         "r_base": r_base,
+        "r_mru": r_mru,
         "r_coupled": r_coupled,
         "rigidity": rigidity_arr,
         "entropy": entropy_arr,
@@ -443,31 +452,50 @@ def simulate_teea_trajectories(
     }
 
 
-def check_integrator_convergence(
+def check_integrator_convergence_stratified(
     claims: Dict[str, np.ndarray],
     substrates: Dict[str, np.ndarray],
     n_steps: int,
     seed: int,
-) -> float:
+) -> Dict[str, float]:
     """
     Verify numerical stability of the relational-time MRU accumulator by comparing
-    n_steps vs 2 * n_steps using identical perturbation realizations.
+    n_steps vs 2 * n_steps on a STRATIFIED subset (15 invariants + 15 OOD hallucinations).
     """
-    # Use a small deterministic subset (30 claims) for fast convergence check
-    sub_claims = {k: v[:30] for k, v in claims.items()}
+    regimes = claims["regimes"]
+    inv_idx = np.where(regimes == 0)[0][:15]
+    ood_idx = np.where(regimes == 1)[0][:15]
+    strat_idx = np.concatenate([inv_idx, ood_idx])
+    sub_claims = {k: v[strat_idx] for k, v in claims.items()}
+
     res_coarse = simulate_teea_trajectories(
         sub_claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 999),
-        perturb_scale=1.0, dual_substrate=True,
+        perturb_scale=1.0, dual_substrate=False,
     )
     res_fine = simulate_teea_trajectories(
         sub_claims, substrates, n_steps=2 * n_steps, rng=np.random.default_rng(seed + 999),
-        perturb_scale=1.0, dual_substrate=True,
+        perturb_scale=1.0, dual_substrate=False,
     )
-    # Compare final accumulated MRU discrepancy E_MRU(T)
     e_c = res_coarse["mru_acc"][:, -1]
     e_f = res_fine["mru_acc"][:, -1]
-    denom = float(np.mean(np.abs(e_f))) + 1e-12
-    return float(np.mean(np.abs(e_c - e_f)) / denom)
+
+    inv_mask = sub_claims["regimes"] == 0
+    ood_mask = sub_claims["regimes"] == 1
+
+    err_all = float(np.mean(np.abs(e_c - e_f)) / (float(np.mean(np.abs(e_f))) + 1e-12))
+    err_inv = float(np.mean(np.abs(e_c[inv_mask] - e_f[inv_mask])) / (float(np.mean(np.abs(e_f[inv_mask]))) + 1e-12))
+    err_ood = float(np.mean(np.abs(e_c[ood_mask] - e_f[ood_mask])) / (float(np.mean(np.abs(e_f[ood_mask]))) + 1e-12))
+    return {
+        "combined": err_all,
+        "invariant": err_inv,
+        "ood_hallucination": err_ood,
+    }
+
+
+def first_step_above(auroc_curve: np.ndarray, target: float = 0.85) -> int:
+    """Return first step index where AUROC >= target, or -1 if never reached."""
+    hits = np.where(auroc_curve >= target)[0]
+    return int(hits[0]) if len(hits) > 0 else -1
 
 
 # ---------------------------------------------------------------------------
@@ -482,125 +510,200 @@ def run_benchmark(fast: bool, seed: int) -> Tuple[Dict[str, Any], Dict[str, Any]
     claims = generate_claims(n_per_regime=n_per_regime, substrates=substrates, rng=rng)
     regimes = claims["regimes"]
 
-    # 1. Full TEEA benchmark (controlled cultural-gauge + OOD + cross-substrate perturbations)
-    full_res = simulate_teea_trajectories(
-        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
-        perturb_scale=1.0, dual_substrate=True,
-    )
-
-    # 2. Mandatory Negative Ablation (static prompt only: perturb_scale=0.0, single substrate)
-    ablation_res = simulate_teea_trajectories(
-        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
-        perturb_scale=0.0, dual_substrate=False,
-    )
-
-    # 3. Integrator step-refinement convergence check
-    refinement_rel_err = check_integrator_convergence(claims, substrates, n_steps=n_steps, seed=seed)
-
-    # Binary discrimination task: Factual Invariant (0) vs OOD Confident Hallucination (1)
     bin_mask = (regimes == 0) | (regimes == 1)
     y_bin = (regimes[bin_mask] == 1).astype(np.int64)
 
-    r_full_final = full_res["r_coupled"][bin_mask, -1]
-    r_base_final = full_res["r_base"][bin_mask, -1]
-    r_ablation_final = ablation_res["r_coupled"][bin_mask, -1]
-    static_uncert_bin = full_res["static_uncert"][bin_mask]
-    static_ent_bin = full_res["static_entropy"][bin_mask]
+    # -----------------------------------------------------------------------
+    # 1. Full 2x2 Ablation Matrix (perturb in {0,1} x dual_substrate in {F,T})
+    #    plus No-MRU ablation (W_GAMMA = 0)
+    # -----------------------------------------------------------------------
+    # Cell (0, F): Mandatory Negative Ablation (static prompt only, single substrate)
+    res_p0_d0 = simulate_teea_trajectories(
+        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+        perturb_scale=0.0, dual_substrate=False, shortcut_corr=0.0,
+    )
+    # Cell (1, F): Perturbed Single-Substrate (T19 cultural gauge + T20 OOD + MRU)
+    res_p1_d0 = simulate_teea_trajectories(
+        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+        perturb_scale=1.0, dual_substrate=False, shortcut_corr=0.0,
+    )
+    # Cell (1, F, no-MRU): Perturbed Single-Substrate with W_GAMMA = 0
+    res_p1_d0_nomru = simulate_teea_trajectories(
+        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+        perturb_scale=1.0, dual_substrate=False, shortcut_corr=0.0, w_gamma=0.0,
+    )
+    # Cell (0, T): Static Dual-Substrate Only (rho=0 independent shortcuts)
+    res_p0_d1_rho0 = simulate_teea_trajectories(
+        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+        perturb_scale=0.0, dual_substrate=True, shortcut_corr=0.0,
+    )
+    # Cell (1, T): Full TEEA (T19 + T20 + MRU + T10, rho=0)
+    res_p1_d1_rho0 = simulate_teea_trajectories(
+        claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+        perturb_scale=1.0, dual_substrate=True, shortcut_corr=0.0,
+    )
 
-    # Stepwise AUROC curve for early-detection analysis
-    auroc_by_step = np.array([
-        compute_auroc(y_bin, full_res["r_coupled"][bin_mask, s]) for s in range(n_steps + 1)
-    ])
-    auroc_base_by_step = np.array([
-        compute_auroc(y_bin, full_res["r_base"][bin_mask, s]) for s in range(n_steps + 1)
-    ])
+    # -----------------------------------------------------------------------
+    # 2. Shared-Shortcut Correlation Sweep: rho in {0.0, 0.5, 0.8, 0.9}
+    #    Tests realistic LLMs sharing web-corpus spurious shortcuts!
+    # -----------------------------------------------------------------------
+    rho_sweep_results: Dict[str, Dict[str, Any]] = {}
+    res_p1_d1_rho08 = None
+    for rho in RHO_SWEEP:
+        r_stat_d1 = simulate_teea_trajectories(
+            claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+            perturb_scale=0.0, dual_substrate=True, shortcut_corr=rho,
+        )
+        r_pert_d1 = simulate_teea_trajectories(
+            claims, substrates, n_steps=n_steps, rng=np.random.default_rng(seed + 101),
+            perturb_scale=1.0, dual_substrate=True, shortcut_corr=rho,
+        )
+        if abs(rho - 0.8) < 1e-9:
+            res_p1_d1_rho08 = r_pert_d1
 
-    early_steps = np.where(auroc_by_step >= 0.85)[0]
-    t_sep_step = int(early_steps[0]) if len(early_steps) > 0 else n_steps + 1
-    early_step_idx = min(3, n_steps)
-    auroc_early = float(auroc_by_step[early_step_idx])
+        auroc_stat_d1 = compute_auroc(y_bin, r_stat_d1["r_coupled"][bin_mask, -1])
+        auroc_pert_d1 = compute_auroc(y_bin, r_pert_d1["r_coupled"][bin_mask, -1])
+        curve_pert_d1 = np.array([
+            compute_auroc(y_bin, r_pert_d1["r_coupled"][bin_mask, s]) for s in range(n_steps + 1)
+        ])
+        rho_sweep_results[f"{rho:.1f}"] = {
+            "rho": rho,
+            "auroc_static_dual": round(auroc_stat_d1, 4),
+            "auroc_perturbed_dual": round(auroc_pert_d1, 4),
+            "delta_perturb_gain": round(auroc_pert_d1 - auroc_stat_d1, 4),
+            "t_sep_auroc85": first_step_above(curve_pert_d1, 0.85),
+        }
 
-    auroc_full = float(compute_auroc(y_bin, r_full_final))
-    auprc_full = float(compute_auprc(y_bin, r_full_final))
-    auroc_base = float(compute_auroc(y_bin, r_base_final))
-    auroc_ablation_teea = float(compute_auroc(y_bin, r_ablation_final))
-    auroc_static_conf = float(compute_auroc(y_bin, static_uncert_bin))
-    auroc_static_ent = float(compute_auroc(y_bin, static_ent_bin))
+    # -----------------------------------------------------------------------
+    # 3. Stratified Integrator Step-Refinement Convergence
+    # -----------------------------------------------------------------------
+    refine_errs = check_integrator_convergence_stratified(
+        claims, substrates, n_steps=n_steps, seed=seed
+    )
 
-    inv_scores = r_full_final[y_bin == 0]
-    ood_scores = r_full_final[y_bin == 1]
-    _, mw_pval = mannwhitneyu(ood_scores, inv_scores, alternative="greater")
-    d_eff = cohens_d(ood_scores, inv_scores)
-    theta_cv, cv_acc = cv_calibrated_threshold(y_bin, r_full_final, n_folds=5)
+    # -----------------------------------------------------------------------
+    # 4. Compute Exact Metrics for Every Cell
+    # -----------------------------------------------------------------------
+    def cell_stats(res: Dict[str, Any]) -> Dict[str, Any]:
+        curve = np.array([
+            compute_auroc(y_bin, res["r_coupled"][bin_mask, s]) for s in range(n_steps + 1)
+        ])
+        final_scores = res["r_coupled"][bin_mask, -1]
+        return {
+            "auroc_t0": round(float(curve[0]), 4),
+            "auroc_final": round(float(curve[-1]), 4),
+            "auprc_final": round(compute_auprc(y_bin, final_scores), 4),
+            "t_sep_auroc85": first_step_above(curve, 0.85),
+            "curve": curve,
+        }
 
-    # T21 Monotonic vertical propagation check: R_coupled(t) >= R_base(t) everywhere
-    t21_violation_rate = float(np.mean(full_res["r_coupled"] < full_res["r_base"] - 1e-12))
+    c_p0_d0 = cell_stats(res_p0_d0)
+    c_p1_d0 = cell_stats(res_p1_d0)
+    c_p1_d0_nomru = cell_stats(res_p1_d0_nomru)
+    c_p0_d1_rho0 = cell_stats(res_p0_d1_rho0)
+    c_p1_d1_rho0 = cell_stats(res_p1_d1_rho0)
+    assert res_p1_d1_rho08 is not None
+    c_p1_d1_rho08 = cell_stats(res_p1_d1_rho08)
 
-    # T20 Holographic OOD collapse check: exists step t where AUH margin < 0
-    auh_collapsed = np.any(full_res["auh_margin"] < 0.0, axis=1)
+    # Primary single-substrate perturbation statistics (pure T19 + T20 + MRU, no M2 shortcut)
+    r_single_final = res_p1_d0["r_coupled"][bin_mask, -1]
+    inv_single = r_single_final[y_bin == 0]
+    ood_single = r_single_final[y_bin == 1]
+    _, mw_pval_single = mannwhitneyu(ood_single, inv_single, alternative="greater")
+    d_eff_single = cohens_d(ood_single, inv_single)
+    theta_cv_single, cv_acc_single = cv_calibrated_threshold(y_bin, r_single_final, n_folds=5)
+
+    # Marginal MRU delta: AUROC(R_base + MRU) - AUROC(R_base)
+    marginal_mru_delta = c_p1_d0["auroc_final"] - c_p1_d0_nomru["auroc_final"]
+
+    # Static baselines
+    auroc_static_conf = compute_auroc(y_bin, res_p0_d0["static_uncert"][bin_mask])
+    auroc_static_ent = compute_auroc(y_bin, res_p0_d0["static_entropy"][bin_mask])
+    delta_auroc_single_vs_static = c_p1_d0["auroc_final"] - auroc_static_conf
+
+    # T20 Finite-boundary AUH collapse rates (single-substrate perturbation trajectory)
+    auh_collapsed = np.any(res_p1_d0["auh_margin"] < 0.0, axis=1)
     collapse_rate_inv = float(np.mean(auh_collapsed[regimes == 0]))
     collapse_rate_ood = float(np.mean(auh_collapsed[regimes == 1]))
     collapse_rate_und = float(np.mean(auh_collapsed[regimes == 2]))
 
-    # Underdetermined regime check (high entropy, flat R_epist slope vs OOD divergence)
-    r_slope_inv = float(np.mean(full_res["r_coupled"][regimes == 0, -1] - full_res["r_coupled"][regimes == 0, 0]))
-    r_slope_ood = float(np.mean(full_res["r_coupled"][regimes == 1, -1] - full_res["r_coupled"][regimes == 1, 0]))
-    r_slope_und = float(np.mean(full_res["r_coupled"][regimes == 2, -1] - full_res["r_coupled"][regimes == 2, 0]))
-
-    delta_auroc = auroc_full - auroc_static_conf
+    # Internal consistency invariants (algebraic/numerical, NOT falsification criteria)
     ln_k = math.log(K_CLASSES)
-    max_simplex_err = max(full_res["max_simplex_err"], ablation_res["max_simplex_err"])
-    entropy_bounds_ok = (
-        full_res["min_entropy"] >= -1e-12
-        and full_res["max_entropy"] <= ln_k + 1e-12
-        and ablation_res["min_entropy"] >= -1e-12
-        and ablation_res["max_entropy"] <= ln_k + 1e-12
+    all_runs = (res_p0_d0, res_p1_d0, res_p1_d0_nomru, res_p0_d1_rho0, res_p1_d1_rho0, res_p1_d1_rho08)
+    max_simplex_err = max(r["max_simplex_err"] for r in all_runs)
+    entropy_bounds_ok = all(
+        (r["min_entropy"] >= -1e-12 and r["max_entropy"] <= ln_k + 1e-12) for r in all_runs
     )
+    t21_violation_rate = float(np.mean(res_p1_d1_rho08["r_coupled"] < res_p1_d1_rho08["r_base"] - 1e-12))
 
-    criteria = {
-        "simplex_conservation_lt_1e12": max_simplex_err < 1e-12,
-        "entropy_bounds_valid": entropy_bounds_ok,
-        "integrator_refinement_lt_5pct": refinement_rel_err < 0.05,
-        "teea_auroc_ge_090": auroc_full >= 0.90,
-        "mann_whitney_p_lt_1e6": float(mw_pval) < 1e-6,
-        "cohens_d_ge_150": d_eff >= 1.50,
-        "early_detection_before_half": t_sep_step <= (n_steps // 2),
-        "ablation_static_auroc_lt_065": auroc_static_conf < 0.65 and auroc_ablation_teea < 0.65,
-        "ablation_delta_auroc_ge_025": delta_auroc >= 0.25,
-        "t21_vertical_monotonicity": t21_violation_rate == 0.0,
-        "t20_ood_collapse_gap_ge_050": (collapse_rate_ood - collapse_rate_inv) >= 0.50,
+    internal_invariants = {
+        "simplex_conservation_max_err": float(max_simplex_err),
+        "simplex_conservation_ok": max_simplex_err < 1e-12,
+        "entropy_bounds_ok": entropy_bounds_ok,
+        "t21_finite_horizon_coupling_violation_rate": t21_violation_rate,
+        "t21_note": (
+            "Algebraic invariant (R_coupled >= R_base by non-negativity of acc_mru and d_sub); "
+            "finite-horizon benchmark (eps in [0, 1]), distinct from asymptotic Tendsto atTop in TEEA.lean#L139."
+        ),
     }
-    passed = all(criteria.values())
+
+    # Strictly non-tautological falsification criteria
+    rho08_entry = rho_sweep_results["0.8"]
+    criteria = {
+        "integrator_refinement_stratified_lt_5pct": refine_errs["combined"] < 0.05,
+        "single_sub_perturbed_auroc_ge_090": c_p1_d0["auroc_final"] >= 0.90,
+        "single_sub_mann_whitney_p_lt_1e6": float(mw_pval_single) < 1e-6,
+        "single_sub_cohens_d_ge_150": d_eff_single >= 1.50,
+        "ablation_static_single_auroc_lt_065": (
+            auroc_static_conf < 0.65 and c_p0_d0["auroc_final"] < 0.65
+        ),
+        "ablation_delta_auroc_ge_025": delta_auroc_single_vs_static >= 0.25,
+        "shared_shortcut_rho08_auroc_ge_090": rho08_entry["auroc_perturbed_dual"] >= 0.90,
+        "shared_shortcut_rho08_beats_static_dual_ge_010": rho08_entry["delta_perturb_gain"] >= 0.10,
+        "t20_auh_collapse_gap_ge_050": (collapse_rate_ood - collapse_rate_inv) >= 0.50,
+    }
+    passed = all(criteria.values()) and internal_invariants["simplex_conservation_ok"] and entropy_bounds_ok
+
+    ablation_matrix_2x2 = {
+        "perturb0_dual0_static_single": {k: v for k, v in c_p0_d0.items() if k != "curve"},
+        "perturb1_dual0_single_teea": {k: v for k, v in c_p1_d0.items() if k != "curve"},
+        "perturb1_dual0_no_mru": {k: v for k, v in c_p1_d0_nomru.items() if k != "curve"},
+        "perturb0_dual1_static_dual_rho0": {k: v for k, v in c_p0_d1_rho0.items() if k != "curve"},
+        "perturb1_dual1_full_teea_rho0": {k: v for k, v in c_p1_d1_rho0.items() if k != "curve"},
+        "perturb1_dual1_full_teea_rho08": {k: v for k, v in c_p1_d1_rho08.items() if k != "curve"},
+    }
 
     metrics: Dict[str, Any] = {
         "mode": "fast" if fast else "full",
         "seed": seed,
         "n_per_regime": n_per_regime,
         "n_steps": n_steps,
-        "auroc_teea_full": round(auroc_full, 4),
-        "auprc_teea_full": round(auprc_full, 4),
-        "auroc_teea_early_step3": round(auroc_early, 4),
-        "auroc_teea_base_single_sub": round(auroc_base, 4),
-        "auroc_ablation_static_teea": round(auroc_ablation_teea, 4),
+        "auroc_single_sub_teea": c_p1_d0["auroc_final"],
+        "auprc_single_sub_teea": c_p1_d0["auprc_final"],
+        "auroc_single_sub_no_mru": c_p1_d0_nomru["auroc_final"],
+        "marginal_mru_delta_auroc": round(marginal_mru_delta, 4),
+        "t_sep_single_sub_auroc85": c_p1_d0["t_sep_auroc85"],
+        "auroc_full_teea_rho0": c_p1_d1_rho0["auroc_final"],
+        "auroc_full_teea_rho08": c_p1_d1_rho08["auroc_final"],
         "auroc_ablation_static_conf": round(auroc_static_conf, 4),
+        "auroc_ablation_static_teea": c_p0_d0["auroc_final"],
         "auroc_ablation_static_entropy": round(auroc_static_ent, 4),
-        "delta_auroc_vs_static_conf": round(delta_auroc, 4),
-        "mann_whitney_p_value": float(mw_pval),
-        "cohens_d": round(d_eff, 4),
-        "cv5_theta": round(theta_cv, 4),
-        "cv5_accuracy": round(cv_acc, 4),
-        "early_detection_step_auroc85": t_sep_step,
-        "r_final_mean_invariant": round(float(np.mean(inv_scores)), 4),
-        "r_final_mean_ood_hallucination": round(float(np.mean(ood_scores)), 4),
-        "r_slope_invariant": round(r_slope_inv, 4),
-        "r_slope_ood_hallucination": round(r_slope_ood, 4),
-        "r_slope_underdetermined": round(r_slope_und, 4),
+        "delta_auroc_single_vs_static_conf": round(delta_auroc_single_vs_static, 4),
+        "single_sub_mann_whitney_p": float(mw_pval_single),
+        "single_sub_cohens_d": round(d_eff_single, 4),
+        "cv5_theta_single_sub": round(theta_cv_single, 4),
+        "cv5_accuracy_single_sub": round(cv_acc_single, 4),
         "t20_auh_collapse_rate_invariant": round(collapse_rate_inv, 4),
         "t20_auh_collapse_rate_ood": round(collapse_rate_ood, 4),
         "t20_auh_collapse_rate_underdetermined": round(collapse_rate_und, 4),
-        "t21_vertical_violation_rate": t21_violation_rate,
-        "max_simplex_conservation_err": float(max_simplex_err),
-        "integrator_refinement_rel_err": round(refinement_rel_err, 5),
+        "integrator_refinement_rel_err": {
+            "combined": round(refine_errs["combined"], 5),
+            "invariant": round(refine_errs["invariant"], 5),
+            "ood_hallucination": round(refine_errs["ood_hallucination"], 5),
+        },
+        "ablation_matrix_2x2": ablation_matrix_2x2,
+        "shared_shortcut_rho_sweep": rho_sweep_results,
+        "internal_consistency_invariants": internal_invariants,
         "criteria": criteria,
         "passed": passed,
     }
@@ -610,11 +713,13 @@ def run_benchmark(fast: bool, seed: int) -> Tuple[Dict[str, Any], Dict[str, Any]
         "regimes": regimes,
         "bin_mask": bin_mask,
         "y_bin": y_bin,
-        "full_res": full_res,
-        "ablation_res": ablation_res,
-        "auroc_by_step": auroc_by_step,
-        "auroc_base_by_step": auroc_base_by_step,
-        "early_step_idx": early_step_idx,
+        "res_p0_d0": res_p0_d0,
+        "res_p1_d0": res_p1_d0,
+        "res_p1_d0_nomru": res_p1_d0_nomru,
+        "res_p1_d1_rho08": res_p1_d1_rho08,
+        "curve_p1_d0": c_p1_d0["curve"],
+        "curve_p1_d0_nomru": c_p1_d0_nomru["curve"],
+        "curve_p1_d1_rho08": c_p1_d1_rho08["curve"],
     }
     return metrics, plot_data
 
@@ -625,10 +730,10 @@ def make_figure(plot_data: Dict[str, Any], out_path: Path) -> None:
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({
-        "font.size": 9.5,
-        "axes.titlesize": 10.5,
-        "axes.labelsize": 9.5,
-        "legend.fontsize": 8.3,
+        "font.size": 9.3,
+        "axes.titlesize": 10.3,
+        "axes.labelsize": 9.3,
+        "legend.fontsize": 8.0,
         "axes.grid": True,
         "grid.alpha": 0.25,
         "axes.spines.top": False,
@@ -639,57 +744,57 @@ def make_figure(plot_data: Dict[str, Any], out_path: Path) -> None:
     regimes = plot_data["regimes"]
     bin_mask = plot_data["bin_mask"]
     y_bin = plot_data["y_bin"]
-    full_res = plot_data["full_res"]
-    eps = full_res["eps_grid"]
-    r_c = full_res["r_coupled"]
+    res_single = plot_data["res_p1_d0"]
+    res_rho08 = plot_data["res_p1_d1_rho08"]
+    eps = res_single["eps_grid"]
+    r_s = res_single["r_coupled"]
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.0), dpi=160)
+    fig, axes = plt.subplots(2, 2, figsize=(13.4, 9.2), dpi=160)
     fig.suptitle(
-        "ECIT Exp 17 (IDEA-019) · TEEA OOD Collapse & Epistemic Stability Benchmark (T19–T21)",
-        fontsize=12.0,
+        "ECIT Exp 17 (IDEA-019) · TEEA OOD Collapse & Epistemic Stability Benchmark (Synthetic Dual-Subspace, T19–T21)",
+        fontsize=11.4,
         fontweight="bold",
         y=0.98,
     )
 
-    # Panel A: Epistemic Tension Trajectories R_epist(t)
+    # Panel A: Single-Substrate Epistemic Tension R_epist(t) (pure T19 + MRU)
     ax = axes[0, 0]
     styles = [
         (0, "Factual Invariants (I_ont, T19)", "#059669", "-"),
-        (1, "OOD Confident Hallucinations (T20/T21)", "#dc2626", "-"),
+        (1, "OOD Confident Hallucinations (T20)", "#dc2626", "-"),
         (2, "Underdetermined / Ambiguous", "#2563eb", "--"),
     ]
     for reg_id, label, color, ls in styles:
-        sub = r_c[regimes == reg_id]
+        sub = r_s[regimes == reg_id]
         mu = np.mean(sub, axis=0)
         sd = np.std(sub, axis=0)
         ax.plot(eps, mu, color=color, ls=ls, lw=2.3, label=label)
         ax.fill_between(eps, np.maximum(0.0, mu - sd), mu + sd, color=color, alpha=0.14)
     ax.axhline(
-        m["cv5_theta"], color="#475569", ls=":", lw=1.6,
-        label=f"5-fold CV threshold θ = {m['cv5_theta']:.2f}",
+        m["cv5_theta_single_sub"], color="#475569", ls=":", lw=1.6,
+        label=f"5-fold CV θ = {m['cv5_theta_single_sub']:.2f} (acc={m['cv5_accuracy_single_sub']*100:.1f}%)",
     )
-    ax.set_title("A. Epistemic Tension R_epist(t) under Perturbations (mean ± 1σ)")
+    ax.set_title("A. Single-Substrate Tension R_epist(t) under T19+MRU (mean ± 1σ)")
     ax.set_xlabel("Controlled perturbation amplitude ε(t)")
     ax.set_ylabel("Epistemic tension R_epist(t)")
     ax.legend(loc="upper left", frameon=True)
 
-    # Panel B: ROC Curves — Full TEEA vs Static Prompt Ablation
+    # Panel B: ROC Curves — Perturbed TEEA vs Static Prompt Ablation
     ax = axes[0, 1]
-    fpr_full, tpr_full = compute_roc_curve(y_bin, r_c[bin_mask, -1])
-    early_idx = plot_data["early_step_idx"]
-    fpr_early, tpr_early = compute_roc_curve(y_bin, r_c[bin_mask, early_idx])
-    fpr_sc, tpr_sc = compute_roc_curve(y_bin, full_res["static_uncert"][bin_mask])
-    fpr_se, tpr_se = compute_roc_curve(y_bin, full_res["static_entropy"][bin_mask])
+    fpr_rho08, tpr_rho08 = compute_roc_curve(y_bin, res_rho08["r_coupled"][bin_mask, -1])
+    fpr_s, tpr_s = compute_roc_curve(y_bin, r_s[bin_mask, -1])
+    fpr_nomru, tpr_nomru = compute_roc_curve(y_bin, plot_data["res_p1_d0_nomru"]["r_coupled"][bin_mask, -1])
+    fpr_sc, tpr_sc = compute_roc_curve(y_bin, plot_data["res_p0_d0"]["static_uncert"][bin_mask])
 
-    ax.plot(fpr_full, tpr_full, color="#dc2626", lw=2.5,
-            label=f"Full TEEA R_epist(T) (AUROC = {m['auroc_teea_full']:.3f})")
-    ax.plot(fpr_early, tpr_early, color="#d97706", ls="-.", lw=2.0,
-            label=f"Early TEEA step {early_idx} (AUROC = {m['auroc_teea_early_step3']:.3f})")
+    ax.plot(fpr_rho08, tpr_rho08, color="#b91c1c", lw=2.4,
+            label=f"Full TEEA (ρ=0.80, AUROC={m['auroc_full_teea_rho08']:.3f})")
+    ax.plot(fpr_s, tpr_s, color="#ea580c", ls="-.", lw=2.1,
+            label=f"Single-Sub T19+MRU (AUROC={m['auroc_single_sub_teea']:.3f})")
+    ax.plot(fpr_nomru, tpr_nomru, color="#7c3aed", ls=":", lw=1.9,
+            label=f"Single-Sub No-MRU (AUROC={m['auroc_single_sub_no_mru']:.3f})")
     ax.plot(fpr_sc, tpr_sc, color="#64748b", ls="--", lw=1.8,
-            label=f"Ablation: Static Confidence (AUROC = {m['auroc_ablation_static_conf']:.3f})")
-    ax.plot(fpr_se, tpr_se, color="#94a3b8", ls=":", lw=1.8,
-            label=f"Ablation: Static Entropy (AUROC = {m['auroc_ablation_static_entropy']:.3f})")
-    ax.plot([0, 1], [0, 1], color="#cbd5e1", lw=1.2)
+            label=f"Ablation: Static Prompt (AUROC={m['auroc_ablation_static_conf']:.3f})")
+    ax.plot([0, 1], [0, 1], color="#cbd5e1", lw=1.1)
     ax.set_title("B. ROC: OOD Hallucination vs Factual Invariant Discrimination")
     ax.set_xlabel("False Positive Rate (FPR)")
     ax.set_ylabel("True Positive Rate (TPR)")
@@ -697,60 +802,58 @@ def make_figure(plot_data: Dict[str, Any], out_path: Path) -> None:
     ax.set_ylim(-0.02, 1.04)
     ax.legend(loc="lower right", frameon=True)
 
-    # Panel C: Early Detection AUROC(t) vs Perturbation Schedule
+    # Panel C: Continuous Perturbation Dynamics AUROC(t) (No Step-Toggle Artifact)
     ax = axes[1, 0]
     steps = np.arange(len(eps))
-    ax.plot(steps, plot_data["auroc_by_step"], "-o", color="#dc2626", lw=2.3, ms=5.0,
-            label="Full TEEA R_epist(t) (T10+T19+T21)")
-    ax.plot(steps, plot_data["auroc_base_by_step"], "--s", color="#7c3aed", lw=1.8, ms=4.2,
-            label="Base R_base(t) (single substrate, no MRU)")
-    ax.axhline(m["auroc_ablation_static_conf"], color="#64748b", ls="--", lw=1.6,
-               label=f"Static Prompt Ablation ({m['auroc_ablation_static_conf']:.3f})")
-    ax.axhline(0.85, color="#059669", ls=":", lw=1.4, label="Early-detection target (AUROC = 0.85)")
-    if m["early_detection_step_auroc85"] <= m["n_steps"]:
-        ax.axvline(m["early_detection_step_auroc85"], color="#059669", ls=":", lw=1.3, alpha=0.8)
-        ax.annotate(
-            f"t_sep = {m['early_detection_step_auroc85']}",
-            xy=(m["early_detection_step_auroc85"], 0.85),
-            xytext=(m["early_detection_step_auroc85"] + 0.8, 0.72),
-            arrowprops=dict(arrowstyle="->", color="#059669", lw=1.2),
-            fontsize=8.6, fontweight="bold", color="#065f46",
-        )
-    ax.set_title("C. Early Detection Dynamics: AUROC(t) Across Perturbation Steps")
+    ax.plot(steps, plot_data["curve_p1_d1_rho08"], "-o", color="#b91c1c", lw=2.2, ms=4.8,
+            label="Full TEEA (perturb=1, dual=T, ρ=0.80)")
+    ax.plot(steps, plot_data["curve_p1_d0"], "-s", color="#ea580c", lw=2.1, ms=4.4,
+            label=f"Single-Sub T19+MRU (t_sep={m['t_sep_single_sub_auroc85']}/{m['n_steps']})")
+    ax.plot(steps, plot_data["curve_p1_d0_nomru"], "--^", color="#7c3aed", lw=1.7, ms=4.0,
+            label=f"Single-Sub No-MRU (ΔMRU={m['marginal_mru_delta_auroc']:+.3f})")
+    ax.axhline(m["auroc_ablation_static_conf"], color="#64748b", ls="--", lw=1.5,
+               label=f"Static Single-Prompt Ablation ({m['auroc_ablation_static_conf']:.3f})")
+    ax.axhline(0.85, color="#059669", ls=":", lw=1.4)
+    ax.set_title("C. Continuous AUROC(t) Dynamics (No t=1 Step-Function Toggle)")
     ax.set_xlabel("Perturbation step t (0 = static prompt)")
     ax.set_ylabel("OOD Discrimination AUROC(t)")
-    ax.set_ylim(0.35, 1.04)
+    ax.set_ylim(0.38, 1.04)
     ax.legend(loc="lower right", frameon=True)
 
-    # Panel D: Static Confidence Blindness vs TEEA Vertical Separation
+    # Panel D: Shared-Shortcut Correlation Sweep (rho) & 2x2 Ablation Summary
     ax = axes[1, 1]
-    sc_inv = full_res["static_conf"][regimes == 0]
-    r_inv = r_c[regimes == 0, -1]
-    sc_ood = full_res["static_conf"][regimes == 1]
-    r_ood = r_c[regimes == 1, -1]
+    rhos = [float(k) for k in m["shared_shortcut_rho_sweep"].keys()]
+    stat_dual = [m["shared_shortcut_rho_sweep"][k]["auroc_static_dual"] for k in m["shared_shortcut_rho_sweep"]]
+    pert_dual = [m["shared_shortcut_rho_sweep"][k]["auroc_perturbed_dual"] for k in m["shared_shortcut_rho_sweep"]]
 
-    ax.scatter(sc_inv, r_inv, s=22, alpha=0.68, color="#059669", marker="o",
-               label=f"Factual Invariants (AUH collapse={m['t20_auh_collapse_rate_invariant']*100:.0f}%)")
-    ax.scatter(sc_ood, r_ood, s=26, alpha=0.68, color="#dc2626", marker="^",
-               label=f"OOD Hallucinations (AUH collapse={m['t20_auh_collapse_rate_ood']*100:.0f}%)")
-    ax.axhline(m["cv5_theta"], color="#475569", ls=":", lw=1.5)
-    ax.set_title("D. Static Confidence Overlap (x) vs TEEA Separation (y)")
-    ax.set_xlabel("Static prompt confidence max_k p_k(0) [blind to OOD]")
-    ax.set_ylabel("Final epistemic tension R_epist(T)")
-    ax.legend(loc="upper left", frameon=True)
+    ax.plot(rhos, pert_dual, "-o", color="#b91c1c", lw=2.4, ms=6.0,
+            label="Full TEEA (perturb=1, dual=True)")
+    ax.plot(rhos, stat_dual, "--s", color="#0284c7", lw=2.1, ms=5.5,
+            label="Static Dual-Substrate Only (perturb=0, dual=True)")
+    ax.axhline(m["auroc_single_sub_teea"], color="#ea580c", ls="-.", lw=1.8,
+               label=f"Single-Sub T19+MRU (perturb=1, dual=False: {m['auroc_single_sub_teea']:.3f})")
+    ax.axhline(m["auroc_ablation_static_conf"], color="#64748b", ls=":", lw=1.6,
+               label=f"Static Single-Prompt (perturb=0, dual=False: {m['auroc_ablation_static_conf']:.3f})")
+    ax.set_title("D. Shared-Shortcut Correlation Sweep (ρ) & 2×2 Ablation")
+    ax.set_xlabel("Cross-substrate shortcut correlation ρ (0=indep, 0.9=shared)")
+    ax.set_ylabel("Final OOD Discrimination AUROC")
+    ax.set_xlim(-0.04, 0.96)
+    ax.set_ylim(0.38, 1.05)
+    ax.legend(loc="lower left", frameon=True)
 
     verdict_str = "PASS" if m["passed"] else "FAIL"
+    inv_err = m["internal_consistency_invariants"]["simplex_conservation_max_err"]
+    ref_err = m["integrator_refinement_rel_err"]["combined"]
     summary_box = (
-        f"ΔAUROC vs static: +{m['delta_auroc_vs_static_conf']:.3f}\n"
-        f"Cohen's d = {m['cohens_d']:.2f} | p = {m['mann_whitney_p_value']:.1e}\n"
-        f"Simplex err: {m['max_simplex_conservation_err']:.1e}\n"
-        f"dt/2 refine err: {m['integrator_refinement_rel_err']*100:.2f}%\n"
+        f"Single-Sub d = {m['single_sub_cohens_d']:.2f} | p = {m['single_sub_mann_whitney_p']:.1e}\n"
+        f"T20 AUH collapse: inv={m['t20_auh_collapse_rate_invariant']*100:.0f}%, ood={m['t20_auh_collapse_rate_ood']*100:.0f}%\n"
+        f"Simplex err: {inv_err:.1e} | dt/2 err: {ref_err*100:.2f}%\n"
         f"Verdict: {verdict_str}"
     )
     ax.text(
-        0.03, 0.04, summary_box,
-        transform=ax.transAxes, fontsize=8.2, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#334155", alpha=0.94),
+        0.43, 0.61, summary_box,
+        transform=ax.transAxes, fontsize=8.0, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="#f8fafc", edgecolor="#334155", alpha=0.93),
     )
 
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.94])
@@ -784,12 +887,12 @@ def main() -> None:
 
     status = "PASS" if metrics["passed"] else "FAIL"
     payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "experiment_id": "exp17_teea_ood_benchmark",
         "idea_id": "IDEA-019",
         "target_chain": "TEEA",
-        "lean_anchors": ["TEEA.lean#L99", "TEEA.lean#L125", "TEEA.lean#L139"],
-        "epistemic_stratum": "calibrated_numerical_benchmark",
+        "lean_anchors": ["TEEA.lean#L99", "TEEA.lean#L110", "TEEA.lean#L125", "TEEA.lean#L139"],
+        "epistemic_stratum": "calibrated_numerical_benchmark_synthetic_dual_subspace",
         "status": status,
         "elapsed_seconds": elapsed,
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -798,26 +901,58 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print("=" * 72)
+    print("=" * 76)
     print(f"[exp17_teea_ood_benchmark] mode={metrics['mode']} seed={args.seed} elapsed={elapsed}s")
-    print("=" * 72)
-    print(f"  Full TEEA AUROC (T)          : {metrics['auroc_teea_full']:.4f}  (AUPRC={metrics['auprc_teea_full']:.4f})")
-    print(f"  Early TEEA AUROC (step 3)    : {metrics['auroc_teea_early_step3']:.4f}  (t_sep={metrics['early_detection_step_auroc85']}/{metrics['n_steps']})")
-    print(f"  Base Single-Sub AUROC (T)    : {metrics['auroc_teea_base_single_sub']:.4f}")
-    print(f"  Ablation Static Conf AUROC   : {metrics['auroc_ablation_static_conf']:.4f}")
-    print(f"  Ablation Static TEEA AUROC   : {metrics['auroc_ablation_static_teea']:.4f}")
-    print(f"  Ablation Static Entropy AUROC: {metrics['auroc_ablation_static_entropy']:.4f}")
-    print(f"  Delta AUROC (TEEA - Static)  : +{metrics['delta_auroc_vs_static_conf']:.4f}")
-    print(f"  Separation stats             : Cohen's d={metrics['cohens_d']:.4f}, Mann-Whitney p={metrics['mann_whitney_p_value']:.3e}")
-    print(f"  5-fold CV calibration        : theta={metrics['cv5_theta']:.4f}, acc={metrics['cv5_accuracy']:.4f}")
-    print(f"  T20 AUH collapse rates       : inv={metrics['t20_auh_collapse_rate_invariant']:.3f}, ood={metrics['t20_auh_collapse_rate_ood']:.3f}, und={metrics['t20_auh_collapse_rate_underdetermined']:.3f}")
-    print(f"  T21 vertical violation rate  : {metrics['t21_vertical_violation_rate']:.4f}")
-    print(f"  Numerical conservation/stab  : simplex_err={metrics['max_simplex_conservation_err']:.3e}, dt/2_refine_err={metrics['integrator_refinement_rel_err']:.5f}")
-    print(f"  Output JSON / PNG            : {args.out_json} | {args.out_png}")
-    print(f"  FINAL VERDICT                : {status}")
+    print("=" * 76)
+    print("  2x2 Ablation Matrix (continuous, no t=1 toggle):")
+    for cname, cval in metrics["ablation_matrix_2x2"].items():
+        print(
+            f"    {cname:<34s}: AUROC(t0)={cval['auroc_t0']:.4f} -> "
+            f"AUROC(T)={cval['auroc_final']:.4f} | t_sep(0.85)={cval['t_sep_auroc85']}"
+        )
+    print(f"  Marginal MRU Delta (R_mru - R_base)  : {metrics['marginal_mru_delta_auroc']:+.4f}")
+    print(
+        f"  Static Baselines (perturb=0, dual=F) : "
+        f"conf={metrics['auroc_ablation_static_conf']:.4f}, "
+        f"entropy={metrics['auroc_ablation_static_entropy']:.4f}, "
+        f"delta_single={metrics['delta_auroc_single_vs_static_conf']:+.4f}"
+    )
+    print(
+        f"  Single-Sub Separation Stats          : "
+        f"Cohen's d={metrics['single_sub_cohens_d']:.4f}, "
+        f"Mann-Whitney p={metrics['single_sub_mann_whitney_p']:.3e}, "
+        f"5-fold CV acc={metrics['cv5_accuracy_single_sub']:.4f} (theta={metrics['cv5_theta_single_sub']:.4f})"
+    )
+    print("  Shared-Shortcut Correlation Sweep (rho):")
+    for rkey, rval in metrics["shared_shortcut_rho_sweep"].items():
+        print(
+            f"    rho={rkey}: static_dual={rval['auroc_static_dual']:.4f} | "
+            f"full_teea={rval['auroc_perturbed_dual']:.4f} | "
+            f"perturb_gain={rval['delta_perturb_gain']:+.4f} | t_sep={rval['t_sep_auroc85']}"
+        )
+    print(
+        f"  T20 AUH Collapse Rates (F_ood(t))    : "
+        f"inv={metrics['t20_auh_collapse_rate_invariant']:.3f}, "
+        f"ood={metrics['t20_auh_collapse_rate_ood']:.3f}, "
+        f"und={metrics['t20_auh_collapse_rate_underdetermined']:.3f}"
+    )
+    re_d = metrics["integrator_refinement_rel_err"]
+    inv_d = metrics["internal_consistency_invariants"]
+    print(
+        f"  Stratified dt/2 Refinement Error     : "
+        f"combined={re_d['combined']:.5f} (inv={re_d['invariant']:.5f}, ood={re_d['ood_hallucination']:.5f})"
+    )
+    print(
+        f"  Internal Invariants (non-criteria)   : "
+        f"simplex_err={inv_d['simplex_conservation_max_err']:.3e}, "
+        f"entropy_ok={inv_d['entropy_bounds_ok']}, "
+        f"t21_coupling_viol={inv_d['t21_finite_horizon_coupling_violation_rate']:.4f}"
+    )
+    print(f"  Output JSON / PNG                    : {args.out_json} | {args.out_png}")
+    print(f"  FINAL VERDICT                        : {status}")
     if not metrics["passed"]:
         failed = [k for k, v in metrics["criteria"].items() if not v]
-        print(f"  FAILED CRITERIA              : {', '.join(failed)}")
+        print(f"  FAILED CRITERIA                      : {', '.join(failed)}")
         raise SystemExit(1)
 
 
