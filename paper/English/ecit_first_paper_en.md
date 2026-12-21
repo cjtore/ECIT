@@ -165,14 +165,19 @@ This structure allows for a dynamic interaction between levels that preserves bo
 The ECIT treatment of the reductionism-holism dichotomy presents significant advantages over previous approaches:
 
 1. **Mathematical Formalization:** The relationship between levels is expressed by the persistence functional:
+
   $$
   \mathcal{R}(t) = \alpha \left\|\frac{\delta I}{\delta C}\right\|^2 + \beta S(C|I) + \gamma \int |E_{\text{obs}} - E_{\text{ICE}}|^2 dt
   $$
+
 2. **Dynamic Contextualization:** The context $C(t)$ acts as a mediator between levels:
+
   $$
-  C(t) = \langle M(t), \{\phi_i(t)\}_{i=1}^k \rangle
+  C(t) = \langle M(t), \lbrace \phi_i(t)\rbrace _{i=1}^k \rangle
   $$
+
 3. **Quantifiable Emergence:** The emergence is expressed as:
+
   $$
   E(t) = \Psi\left(I(t), \nabla_C I(t), \int_{t_0}^t F(I,C)d\tau\right)
   $$
@@ -190,10 +195,13 @@ The ECIT resolution of the dichotomy has profound implications:
 The validation of the ECIT approach is evident in several fields:
 
 1. **Materials Physics:**
+
   $$
   \text{Atoms} \xrightarrow{\text{ICE}} \text{Structure} \xrightarrow{\text{ICE}} \text{Properties}
   $$
+
 2. **Neural Systems**
+
   $$
   \text{Neurons} \xrightarrow{\text{ICE}} \text{Networks} \xrightarrow{\text{ICE}} \text{Cognition}
   $$
@@ -216,7 +224,7 @@ An invariance represents a property that maintains its essential identity under 
 Formally:
 
 $$
-I(x,t) = \left\{ T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\}
+I(x,t) = \left\lbrace  T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\rbrace 
 $$
 
 donde:
@@ -232,7 +240,7 @@ donde:
 The context is not a simple *passive scenario*, but a dynamic framework that encodes the rules of interaction and boundary conditions:
 
 $$
-C(t) = \langle \mathcal{M}(t), \{\phi_i(t): X \to \mathbb{R}\}_{i=1}^k \rangle
+C(t) = \langle \mathcal{M}(t), \lbrace \phi_i(t): X \to \mathbb{R}\rbrace _{i=1}^k \rangle
 $$
 
 - $\mathcal{M}(t)$: Differential variety that represents the structural relationships between components
@@ -254,7 +262,7 @@ where:
 - $\mathcal{F}(I,C)$: History of $I$-$C$ interactions
 - $\Psi$: Non-linear operator that synthesizes relational dynamics
 
-The concept of relational irreducibility in emergence highlights that the emergent property, \(E(t)\), cannot be fully explained or predicted by simply summing the individual contributions of the invariance, \(I(t)\), and the context, \(C(t)\). This aligns with Shannon's information theory [Shannon1948], where the information content of the whole exceeds the sum of its parts. In other words, the emergent property possesses novel information and functionalities that were not present or predictable in the isolated components, reflecting a synergistic and transformative interaction between invariance and context.
+The concept of relational irreducibility in emergence highlights that the emergent property, $E(t)$, cannot be fully explained or predicted by simply summing the individual contributions of the invariance, $I(t)$, and the context, $C(t)$. This aligns with Shannon's information theory [Shannon1948], where the information content of the whole exceeds the sum of its parts. In other words, the emergent property possesses novel information and functionalities that were not present or predictable in the isolated components, reflecting a synergistic and transformative interaction between invariance and context.
 \bigskip
 
 **Social example:** Collective consciousness ($E$) emerges from individual cognitive invariances ($I$) under the context of communication networks ($C$).
@@ -276,7 +284,7 @@ The predictive capacity of the ECIT is based on the identification of critical p
 The critical points of an invariance are formally defined as:
 
 $$
-PC(I) = \{x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\}
+PC(I) = \lbrace x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\rbrace 
 $$
 
 where $H(I,C)$ is the Hessian matrix of the system. Stability at these points is characterized by:
@@ -292,7 +300,7 @@ where $\lambda_i$ are the eigenvalues of $H(I,C)$.
 The minimum context necessary for a given emergence is defined as:
 
 $$
-C_{\text{min}}(E) = \arg\min\{\dim(C) \,|\, E(I,C) \neq 0\}
+C_{\text{min}}(E) = \arg\min\lbrace \dim(C) \,|\, E(I,C) \neq 0\rbrace 
 $$
 
 subject to restrictions:
@@ -340,9 +348,11 @@ $$
 The predictive process in ECIT is implemented in four interrelated stages:
 
 1. **System characterization** \\    Define the system using the fundamental quaternary:
+
   $$
-  S = \{\,I,\, C,\, E,\, R\,\}
+  S = \lbrace \,I,\, C,\, E,\, R\,\rbrace 
   $$
+
   where:
   - $I$: Structural invariances (Eq. `eq:invariancia`)
   - $C(t)$: Dynamic context (Eq. `eq:contexto`)
@@ -350,27 +360,33 @@ The predictive process in ECIT is implemented in four interrelated stages:
   - $\mathcal{R}(t)$: Persistence Functional (Eq. `eq:R`)
 2. **Stability analysis** 
   Identify critical points by:
+
   $$
   \begin{aligned}
   \nabla_C I &= 0 \quad \text{(Functional extremes)} \\
   \det(H(I,C)) &= 0 \quad \text{(Criticality threshold)}
   \end{aligned}
   $$
+
   where $H(I,C)$ is the Hessian matrix of the system.
 3. **Determining the minimum context** 
   Establish the conditions for stable emergence:
+
   $$
   \begin{aligned}
   \dim(C) &\to \min \quad \text{(Principle of contextual parsimony)} \\
   \mathcal{R}(I,C,E) &\leq R_c \quad \text{(Persistence threshold)}
   \end{aligned}
   $$
+
   where $R_c$ is the critical value of the functional (Eq. `eq:R`).
 4. **Emergence prediction** 
   Calculate emergent properties by:
+
   $$
   E(t) = \Psi\big(I(t),\, C(t),\, t\big) \quad \text{for} \quad C \geq C_{\text{min}}
   $$
+
   where $\Psi$ is the nonlinear emergent synthesis operator (Eq. `eq:psi`).
 
 ### Applications and Validation
@@ -413,9 +429,11 @@ where $\varepsilon_{\text{crit}} = 0.1R_c$ defines the contextual interference t
   - $\nabla_{C_k}I$: Contextual gradient that quantifies how $I$ varies with changes in context $C_k$
   - $\alpha_k$: Coupling coefficient that weighs the relative influence of each context(0 < $\alpha_k$ < 1, $\sum\alpha_k = 1$)
 - **Relational History ($\bigotimes F(I,C_k)$):** Tensor product encoding the historical memory of interactions between $I$ and each context $C_k$, where:
+
   $$
   F(I,C_k) = \int_{t_0}^t \frac{\delta I}{\delta C_k} d\tau
   $$
+
 - **Non-Interference Condition ($\langle\nabla_{C_i}I, \nabla_{C_j}I\rangle < \varepsilon_{\text{crit}}$):**
   - $\varepsilon_{\text{crit}} = 0.1R_c$ (critical threshold of the persistence functional)
   - Ensures contextual independence through approximate orthogonality of gradients
@@ -860,7 +878,7 @@ This set of mathematical relationships provides a formal framework for understan
 The **zero degree** ($n=0$) represents the primordial undifferentiated state where the ICE triad exists in critical equilibrium:
 
 $$
-\text{ICE}(0) = \left\{ (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\}
+\text{ICE}(0) = \left\lbrace  (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\rbrace 
 $$
 
 where $\mathcal{H} = L^2(\mathbb{U}) \otimes \mathfrak{g}$ is the space of potential configurations and $\mathfrak{g}$ the algebra of fundamental symmetries.
@@ -932,14 +950,19 @@ $$
 In Emergent Contextual Invariance Theory (ECIT), time is formalized as an emergent property of the $I$-$C$-$E$ interaction:
 
 - **Temporal persistence of invariances:**
+
   $$
   I(x,t_0) = I(T(x),t_1) \quad \forall t_1 \in [t_0, t_0 + \Delta t_C], \quad \Delta t_C = \frac{1}{\|\nabla_C I\|}
   $$
+
 - **Temporal context:**
+
   $$
-  C(t) = \left\langle \mathcal{M}(\tau), \{\phi_i(\tau)\} \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
+  C(t) = \left\langle \mathcal{M}(\tau), \lbrace \phi_i(\tau)\rbrace  \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
   $$
+
 - **Historic emergence:**
+
   $$
   E(t) = \Psi\left(I(t), C(t), \int_{t_0}^t \mathcal{F}(I,C) \cdot e^{-\lambda(t-\tau)} d\tau \right)
   $$
@@ -1063,7 +1086,7 @@ This approach transcends memorization, cultivating **relational intuition** that
 
 **Multi-scale causal integration:**  The fundamental architecture of ECIT, the ICE recursive hierarchy (Eq. `subsec:axioma_recursividad`), enables the modeling of diverse phenomena, from superconductivity to cognition, while maintaining an intrinsic connection with its fundamental components. This integration capability is clearly manifested in the use cases presented (Appendix A1-A2-A3), where the application of ECIT to physical, biological, and abstract phenomena is observed with remarkable robustness regardless of the dimension of the problem.
 
-**Quantitative Tools for Emergence:**  ECIT provides rigorous metrics for the design and analysis of complex systems. The persistence functional \(\mathcal{R}(t)\) (Eq.`eq:R`) and the informational consistency $\mathfrak{I}_\text{ICE}$ (Eq. `eq:consistencia_informacional`) offer precise quantitative tools for characterizing and predicting emergence in systems as varied as quantum materials and self-adaptive algorithms. These tools overcome the limitations of purely descriptive approaches, opening the door to first-principles-based complexity engineering.
+**Quantitative Tools for Emergence:**  ECIT provides rigorous metrics for the design and analysis of complex systems. The persistence functional $\mathcal{R}(t)$ (Eq.`eq:R`) and the informational consistency $\mathfrak{I}_\text{ICE}$ (Eq. `eq:consistencia_informacional`) offer precise quantitative tools for characterizing and predicting emergence in systems as varied as quantum materials and self-adaptive algorithms. These tools overcome the limitations of purely descriptive approaches, opening the door to first-principles-based complexity engineering.
 
 **Overcoming disciplinary barriers:**  ECIT transcends the limitations of classical frameworks by proposing a reformulation of time as a relational construct (Eq. `tECIT`) and by capturing polyvalent causality (Axiom 5 `eq:APC_formula`). This innovative view allows for bridging traditionally separate disciplines. Applications as diverse as quantum cosmology and logistics route optimization exemplify the breadth and versatility of ECIT in addressing complex problems in radically different contexts. As more research develops and empirical data is collected, it will be possible to further validate and refine these theoretical models, exploring new applications in additional fields.
 
@@ -1109,19 +1132,19 @@ $$ C = \langle M_{exp}, \{ \phi_{rendijas}, \phi_{detector} \} \rangle $$
 
 Where:
 
-- \(M_{exp}\): The geometry of the experimental apparatus, including the distance between the slits \(d\), the distance to the screen, and the general layout.
-- \(\phi_{slits}(x)\): A function describing the presence of the slits. It can be modeled as two delta functions:
+- $M_{exp}$: The geometry of the experimental apparatus, including the distance between the slits $d$, the distance to the screen, and the general layout.
+- $\phi_{slits}(x)$: A function describing the presence of the slits. It can be modeled as two delta functions:
   $$ \phi_{slits}(x) = \delta(x - d/2) + \delta(x + d/2) $$
-- \(\phi_{detector}\): A binary context field indicating whether there is a detector at one of the slits (\(\phi_{detector} = 1\)) or not (\(\phi_{detector} = 0\)). This is the crucial element that modifies the context and emergence.
+- $\phi_{detector}$: A binary context field indicating whether there is a detector at one of the slits ($\phi_{detector} = 1$) or not ($\phi_{detector} = 0$). This is the crucial element that modifies the context and emergence.
 
 #### Emergence (E)
 
 Emergence is the observable outcome of the experiment, which depends on the context.
 
-- **No Detector (\(\phi_{detector} = 0\)):** The emergence is an interference pattern on the detection screen. The probability distribution function on the screen is:
+- **No Detector ($\phi_{detector} = 0$):** The emergence is an interference pattern on the detection screen. The probability distribution function on the screen is:
   $$ E_{interferencia}(x) \propto |\psi_1(x) + \psi_2(x)|^2 $$
-  Where \(\psi_1(x)\) and \(\psi_2(x)\) are the wave functions passing through each slit, respectively.
-- **With Detector (\(\phi_{detector} = 1\)):** Emergence is the absence of the interference pattern. The particles pass through a single slit and a two-band pattern is observed, as if they were classical particles. The probability distribution is:
+  Where $\psi_1(x)$ and $\psi_2(x)$ are the wave functions passing through each slit, respectively.
+- **With Detector ($\phi_{detector} = 1$):** Emergence is the absence of the interference pattern. The particles pass through a single slit and a two-band pattern is observed, as if they were classical particles. The probability distribution is:
   $$ E_{particulas}(x) \propto |\psi_1(x)|^2 + |\psi_2(x)|^2$$
 
 ### ECIT Analysis of Wave Function Collapse
@@ -1134,8 +1157,8 @@ $$ ICE_{cuantico} \xrightarrow{\phi_{detector} = 1} ICE_{clasico} $$
 
 Where:
 
-- **\(ICE_{quantum}\):** Phase invariance + Context (without detector) + Interference pattern.
-- **\(ICE_{classic}\):** Loss of local phase invariance (due to measurement) + Context (with detector) + Two-band pattern.
+- **$ICE_{quantum}$:** Phase invariance + Context (without detector) + Interference pattern.
+- **$ICE_{classic}$:** Loss of local phase invariance (due to measurement) + Context (with detector) + Two-band pattern.
 
 The key is that the **context** (the presence of the detector) is what forces the transition from one behavior to another.
 
@@ -1149,7 +1172,7 @@ The visibility of the interference pattern is defined as:
 
 $$ V = \frac{I_{max} - I_{min}}{I_{max} + I_{min}} $$
 
-Where \(I_{max}\) and \(I_{min}\) are the maximum and minimum intensities of the interference pattern.
+Where $I_{max}$ and $I_{min}$ are the maximum and minimum intensities of the interference pattern.
 
 The ECIT predicts that the visibility of the interference pattern will depend on the **strength of the interaction between the particle and the detector**. If the interaction is weak (the detector perturbs the system little), the visibility will be high. If the interaction is strong (the detector perturbs the system a lot), the visibility will be low or zero.
 
@@ -1175,11 +1198,11 @@ We analyze the surplus offspring strategy at two levels: the individual species 
  
 **- Reproductive Potential (R):** Represents the maximum intrinsic potential of the species to reproduce. It depends on genetic and physiological factors. It can be modeled as:
 $$ R = f(G, F) $$
-where \(G\) represents the genome (constant within the species) and \(F\) the physiological characteristics (also relatively constant).
+where $G$ represents the genome (constant within the species) and $F$ the physiological characteristics (also relatively constant).
 
 **- Basal Metabolic Rate (B):** It is the minimum energy required for maintenance.
 
-**- Physical Constraints (\(\Omega_F\)):** Limitations imposed by the laws of physics and chemistry (e.g.: maximum egg size, minimum gestation time).
+**- Physical Constraints ($\Omega_F$):** Limitations imposed by the laws of physics and chemistry (e.g.: maximum egg size, minimum gestation time).
     
 \bigskip
 **Context (C):**
@@ -1187,10 +1210,10 @@ where \(G\) represents the genome (constant within the species) and \(F\) the ph
 Context modulates the expression of reproductive potential.
 $$ C = \langle \rho, \pi, \varepsilon, \tau \rangle $$
 where:\par
-- \(\rho\): Population density of species A. The higher the density, the greater the competition for resources.\par
-- \(\pi\): Predation pressure. It is the probability that a young is preyed upon.\par
-- \(\varepsilon\): Resource availability.\par
-- \(\tau\): Environmental variability (e.g. climate, disease). It is modeled as a probability distribution function.\par
+- $\rho$: Population density of species A. The higher the density, the greater the competition for resources.\par
+- $\pi$: Predation pressure. It is the probability that a young is preyed upon.\par
+- $\varepsilon$: Resource availability.\par
+- $\tau$: Environmental variability (e.g. climate, disease). It is modeled as a probability distribution function.\par
     
 \bigskip
 **Emergence (E):**
@@ -1241,16 +1264,16 @@ $$ \mathcal{R}(t) \approx \alpha [1 - S(\rho, \pi, \varepsilon, \tau)] + \beta [
 
 where:
 
-- \(\alpha\) and \(\beta\) are weights reflecting the relative importance of species survival and ecosystem stability.
-- \(S\) is the survival rate of species A (a function of context).
-- \(\Xi\) is the stability of the ecosystem (also a function of context).
+- $\alpha$ and $\beta$ are weights reflecting the relative importance of species survival and ecosystem stability.
+- $S$ is the survival rate of species A (a function of context).
+- $\Xi$ is the stability of the ecosystem (also a function of context).
 
-The ECIT predicts that species A will evolve toward a reproductive strategy that minimizes \(\mathcal{R}(t)\). This means that the species will adjust its reproductive potential (R) to maximize \(S\) and \(\Xi\), subject to the constraints imposed by its physiology and environment.
+The ECIT predicts that species A will evolve toward a reproductive strategy that minimizes $\mathcal{R}(t)$. This means that the species will adjust its reproductive potential (R) to maximize $S$ and $\Xi$, subject to the constraints imposed by its physiology and environment.
 
 #### Interpretation:
 
-- If \(S\) is very low (high mortality of offspring), the first term in \(\mathcal{R}(t)\) will be high. The species will tend to increase \(R\) to compensate for the mortality.
-- If \(\Xi\) is low (the ecosystem is unstable), the second term will be high. If species A is key to stability (e.g. as a food source), then the ecosystem will *pressure* species A to maintain a high reproductive rate, even if many offspring die.
+- If $S$ is very low (high mortality of offspring), the first term in $\mathcal{R}(t)$ will be high. The species will tend to increase $R$ to compensate for the mortality.
+- If $\Xi$ is low (the ecosystem is unstable), the second term will be high. If species A is key to stability (e.g. as a food source), then the ecosystem will *pressure* species A to maintain a high reproductive rate, even if many offspring die.
 
 #### Prediction:
 
@@ -1276,21 +1299,21 @@ This appendix explores how Emergent Contextual Invariance Theory (ECIT) can be a
 
 **Invariances (I):**
 
-- **Logical Principles (\(\Lambda\)):** The rules of inference and logical consistency that must be followed.
-- **Initial Empirical Data (\(D_0\)):** The observations that motivate the theory.
-- **Mathematical Constraints (\(\Gamma\)):** The mathematical formalisms used.
+- **Logical Principles ($\Lambda$):** The rules of inference and logical consistency that must be followed.
+- **Initial Empirical Data ($D_0$):** The observations that motivate the theory.
+- **Mathematical Constraints ($\Gamma$):** The mathematical formalisms used.
 
 **Context (C):**
 
-- **Prior Knowledge (\(K\)):** The theories and models accepted at the time.
-- **Experimental Tools (\(H\)):** The ability to perform measurements and experiments.
-- **Scientific Paradigms (\(\Pi\)):** The prevailing beliefs and assumptions.
+- **Prior Knowledge ($K$):** The theories and models accepted at the time.
+- **Experimental Tools ($H$):** The ability to perform measurements and experiments.
+- **Scientific Paradigms ($\Pi$):** The prevailing beliefs and assumptions.
 
 **Emergence (E):**
 
-- **Theory T (\(T\)):** The set of postulates, equations, and predictions.
-- **Predictions of T (\(P_T\)):** The claims about the world that follow from the theory.
-- **Degree of Explanation (\(\Sigma\)):** How much the theory explains empirical data.
+- **Theory T ($T$):** The set of postulates, equations, and predictions.
+- **Predictions of T ($P_T$):** The claims about the world that follow from the theory.
+- **Degree of Explanation ($\Sigma$):** How much the theory explains empirical data.
 
 $$ \Sigma = f(T, D_0, K) $$
 
@@ -1298,21 +1321,21 @@ $$ \Sigma = f(T, D_0, K) $$
 
 **Invariances (I):**
 
-- **The Scientific Method (\(M_C\)):** The systematic process of hypothesis formulation, experiment design, data collection, and analysis.
-- **Falsifiability Criteria (\(F\)):** The ability of a theory to be refuted by empirical evidence.
-- **Occam's Razor (\(O\)):** The principle that the simplest explanation is usually the correct one.
+- **The Scientific Method ($M_C$):** The systematic process of hypothesis formulation, experiment design, data collection, and analysis.
+- **Falsifiability Criteria ($F$):** The ability of a theory to be refuted by empirical evidence.
+- **Occam's Razor ($O$):** The principle that the simplest explanation is usually the correct one.
 
 **Context (C):**
 
-- **New Empirical Data (\(D_N\)):** Data that was not known when the theory was formulated.
-- **New Experimental Techniques (\(H_N\)):** New ways of measuring and observing.
-- **Scientific Community (\(C_S\)):** The group of researchers who evaluate the theory.
+- **New Empirical Data ($D_N$):** Data that was not known when the theory was formulated.
+- **New Experimental Techniques ($H_N$):** New ways of measuring and observing.
+- **Scientific Community ($C_S$):** The group of researchers who evaluate the theory.
 
 **Emergence (E):**
 
-- **Validation or Refutation of T (\(V_T\)):** Determining whether the theory is consistent with new data.
-- **Theory Refinement (\(T'\)):** Modifying the theory to fit the new data.
-- **New Theory (\(T_{NEW}\)):** If the original theory is disproven, a new theory is sought.
+- **Validation or Refutation of T ($V_T$):** Determining whether the theory is consistent with new data.
+- **Theory Refinement ($T'$):** Modifying the theory to fit the new data.
+- **New Theory ($T_{NEW}$):** If the original theory is disproven, a new theory is sought.
 
 ### Involved Axioms
 
@@ -1332,9 +1355,9 @@ $$ \Sigma = f(T, D_0, K) $$
 
 ECIT posits that the process of theoretical evolution is driven by the need to minimize relational tension (\mathcal{R}(t)) between:
 
-1. The theory (\(T\)).
-2. Empirical data (\(D\)).
-3. Prior knowledge (\(K\)).
+1. The theory ($T$).
+2. Empirical data ($D$).
+3. Prior knowledge ($K$).
 
 The relational tension functional can be modeled as:
 
@@ -1342,15 +1365,15 @@ $$ \mathcal{R}(t) = \alpha \cdot \Delta(T, D) + \beta \cdot \Omega(T, K) + \gamm
 
 Where:
 
-- \(\alpha\), \(\beta\), and \(\gamma\) are weights that reflect the relative importance of each term.
-- \(\Delta(T, D)\) is a measure of the discrepancy between the predictions of the theory and the empirical data. The greater the discrepancy, the greater the tension.
-- \(\Omega(T, K)\) is a measure of the inconsistency between the theory and prior knowledge. The more the theory contradicts what is already known, the greater the tension.
-- \(\Xi(T,F)\) is a metric that represents whether the theory is falsifiable.
+- $\alpha$, $\beta$, and $\gamma$ are weights that reflect the relative importance of each term.
+- $\Delta(T, D)$ is a measure of the discrepancy between the predictions of the theory and the empirical data. The greater the discrepancy, the greater the tension.
+- $\Omega(T, K)$ is a measure of the inconsistency between the theory and prior knowledge. The more the theory contradicts what is already known, the greater the tension.
+- $\Xi(T,F)$ is a metric that represents whether the theory is falsifiable.
 
 #### Interpretation:
 
-- A high \(\Delta(T, D)\) (the theory does not predict the data well) generates high tension, prompting scientists to modify or reject the theory.
-- A high \(\Omega(T, K)\) (the theory strongly contradicts prior knowledge) also generates tension, but can be overcome if the theory offers a significantly better explanation.
+- A high $\Delta(T, D)$ (the theory does not predict the data well) generates high tension, prompting scientists to modify or reject the theory.
+- A high $\Omega(T, K)$ (the theory strongly contradicts prior knowledge) also generates tension, but can be overcome if the theory offers a significantly better explanation.
 - If a theory is not falsifiable, it means that the scientific community is unable to improve its understanding.
 - Reducing relational tension drives the evolution of theories, even if they start from *incorrect* ideas.
 - Reducing relational tension drives the evolution of theory and therefore the advancement of cognitive systems.

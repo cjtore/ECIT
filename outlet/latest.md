@@ -1,9 +1,9 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-21T13:39:15Z`
-- **Origen:** `ecit_v3_teea_fix_all_math.zip`
-- **Commit:** `4d263a25c5e28f53e1be7cfd60a2ca597f4fdfe3`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50812981685
+- **Timestamp (UTC):** `2026-12-21T13:44:46Z`
+- **Origen:** `ecit_v3_fix_all_github_math.zip`
+- **Commit:** `ed1233e85bad00d63da3e9a9f3135ab0a3380e6a`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50813873975
 - **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
 - **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=343, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`

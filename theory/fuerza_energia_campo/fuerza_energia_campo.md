@@ -120,9 +120,11 @@ $$
 1. **Fuerza emergente:** $F(x) = -\frac{\partial \mathcal{R}}{\partial x} = -k(x - c)$, exactamente la ley de Hooke centrada en el contexto $c$ ([`force_eq_neg_deriv_R`](../../formalization/ECIT/Models.lean#L35)).
 2. **Caso clásico ($g(t) = 0$):** $\tau(t) = t$, $a_\tau = \ddot{x}$ y la solución es $x(t) = c + A\cos(\omega t)$ con $\omega = \sqrt{k/m}$.
 3. **Caso con sensibilidad emergente constante ($g(t) = g_0 > 0$):** entonces $g'(t) = 0$, $\tau(t) = t / \sqrt{1 + g_0^2}$ y la ecuación de movimiento resulta:
+
    $$
    m(1 + g_0^2)\ddot{x} = -k(x - c) \implies \omega_{\text{ef}} = \frac{\sqrt{k/m}}{\sqrt{1 + g_0^2}} < \omega.
    $$
+
    **Predicción concreta:** el aumento de la sensibilidad emergente $g_0$ actúa como una masa inercial efectiva $m_{\text{ef}} = m(1 + g_0^2)$, reduciendo la frecuencia de oscilación en tiempo reloj $t$ exactamente por el factor de dilatación relacional $(1 + g_0^2)^{-1/2}$.
 
 ## 4. Energía como estabilidad y ligadura relacional
