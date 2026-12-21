@@ -1,0 +1,46 @@
+name: ECIT Quality Gates (MathJax, KB Audit & Pattern Discovery)
+
+on:
+  push:
+    branches: [main, experiments]
+  pull_request:
+    branches: [main, experiments]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ecit-quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gate 1 — GitHub Flavored Markdown + MathJax Lint
+        run: python3 scripts/lint_github_math.py --strict
+
+      - name: Gate 2 — ECIT Knowledge Base Contract Audit
+        run: python3 scripts/audit_ecit_kb.py --strict
+
+      - name: Gate 3 — Cross-Domain ICE Pattern & Frontier Discovery
+        run: |
+          python3 scripts/discover_ice_patterns.py \
+            --top 8 \
+            --json-out artifacts/ice_patterns_ci.json \
+            --markdown-out artifacts/ice_patterns_ci.md
+          cat artifacts/ice_patterns_ci.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Pattern Discovery Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecit-pattern-discovery-report
+          path: |
+            artifacts/ice_patterns_ci.json
+            artifacts/ice_patterns_ci.md
+          retention-days: 30
