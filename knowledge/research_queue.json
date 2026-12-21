@@ -89,7 +89,7 @@
       "priority": 3,
       "track": "frontier_break",
       "title": "Non-Markovian Quantum Information Backflow (QNT Frontier)",
-      "status": "queued",
+      "status": "pass_candidate",
       "assigned_playbook": ".agents/experiment_builder.md",
       "branch": "agent/idea-020-nonmarkovian",
       "target_script": "experiments/exp18_nonmarkovian_backflow.py",
@@ -108,7 +108,36 @@
         "Quantifies BLP non-Markovianity measure N > 0 vs Markovian control N = 0",
         "Flags exact formal gap for lean_prover.md (memory-kernel context operator)",
         "Passes audit_ecit_kb.py --strict and --fast/full modes"
-      ]
+      ],
+      "results": {
+        "verdict": "PASS",
+        "seed": 42,
+        "figure": "experiments/exp18_nonmarkovian_backflow.png",
+        "blp_nonmarkovian_full": 1.188237,
+        "blp_nonmarkovian_fast": 1.18213,
+        "blp_mc_max_64_pairs": 1.186553,
+        "backflow_episodes": 3,
+        "negative_gamma_fraction": 0.446,
+        "blp_markovian_ablation": 0.0,
+        "blp_weak_coupling_ablation": 0.0,
+        "phase_boundary_max_blp_below_0p5": 0.0,
+        "pseudomode_vs_exact_max_err_full": 1.38e-10,
+        "max_trace_err_full": 8.88e-16,
+        "max_hermiticity_err_full": 0.0,
+        "min_eigenvalue_full": 0.0,
+        "dt_convergence_max_d_err_full": 2.26e-11,
+        "relational_time_tau_final_nm": 11.4899,
+        "relational_time_min_dtau_nm": 0.00635,
+        "aic_bits_full": 2.8024
+      },
+      "formal_gap_for_lean_prover": {
+        "target_playbook": ".agents/lean_prover.md",
+        "verified_anchors": [
+          "formalization/ECIT/RelationalTime.lean#L80 (relationalTime_strictMono)",
+          "formalization/ECIT/InformationalConsistency.lean#L88 (aic_lower_bound_log2_three)"
+        ],
+        "gap_summary": "Current Lean 4 formalization assumes a temporally local (memoryless) context operator, under which RelationalTime.lean#L80 proves strict monotonicity of tau(t). Under strong structured-bath coupling (gamma_0/lambda > 0.5), GKSL CP-divisibility breaks (gamma(t) < 0, dD/dt > 0, dC_rel/dt > 0, BLP N = 1.188 > 0) while dilated relational time tau(t) remains strictly monotonic. Required Lean 4 extension: define a Nakajima-Zwanzig memory-kernel context operator C_mem[rho](t) = int_0^t K(t-s) D(rho(s)) ds and prove a separation theorem distinguishing composite monotonic relational time tau_{S+E}(t) from reduced non-monotonic local information flow sigma_S(t) = dD/dt."
+      }
     },
     {
       "id": "IDEA-021",
