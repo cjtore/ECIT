@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-21T13:16:14Z",
+  "timestamp_utc": "2026-12-21T13:39:15Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_teea_fix_math.zip",
-  "commit_sha": "893a00e8982d747d5f94a8ad2c8f908780070d0c",
-  "github_run_id": "50808700111",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50808700111",
+  "source_zip": "ecit_v3_teea_fix_all_math.zip",
+  "commit_sha": "4d263a25c5e28f53e1be7cfd60a2ca597f4fdfe3",
+  "github_run_id": "50812981685",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50812981685",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
