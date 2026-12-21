@@ -28,6 +28,8 @@ DEFAULT_TARGETS = ("theory", "paper", "docs", "examples")
 INLINE_DOLLAR_RE = re.compile(r"(?<!\$)\$(?!\$|`)(.+?)(?<!\$|`)\$(?!\$)")
 # Matches GitHub backtick-protected inline math $`...`$
 INLINE_BACKTICK_MATH_RE = re.compile(r"\$`[^`]+`\$")
+# Matches single-line display/inline $$...$$
+SINGLE_LINE_DD_RE = re.compile(r"\$\$(.+?)\$\$")
 # Matches raw LaTeX commands that should never appear outside math/code spans
 RAW_LATEX_RE = re.compile(
     r"\\(?:mathcal|mathbb|mathfrak|nabla|frac|sum|int|prod|bigoplus|bigotimes|xrightarrow|underbrace|substack)\b"
@@ -64,9 +66,10 @@ def _needs_backtick_protection(line: str, start: int, end: int, inner: str) -> b
 
 
 def strip_code_and_math_for_raw_scan(line: str) -> str:
-    """Remove $`...`$, inline `...`, and balanced $...$ spans to detect raw LaTeX leaks."""
+    """Remove $`...`$, inline `...`, single-line $$...$$, and balanced $...$ spans."""
     s = INLINE_BACKTICK_MATH_RE.sub(" ", line)
     s = re.sub(r"`[^`]+`", " ", s)
+    s = SINGLE_LINE_DD_RE.sub(" ", s)
     s = INLINE_DOLLAR_RE.sub(" ", s)
     return s
 
@@ -80,9 +83,10 @@ def count_unprotected_dollars(line: str) -> int:
 
 
 def _mask_code_and_backtick_math(line: str) -> str:
-    """Replace $`...`$ and `...` with spaces of equal length to preserve character offsets."""
+    """Replace $`...`$, `...`, and $$...$$ with spaces of equal length to preserve offsets."""
     masked = INLINE_BACKTICK_MATH_RE.sub(lambda m: " " * len(m.group(0)), line)
     masked = re.sub(r"`[^`]+`", lambda m: " " * len(m.group(0)), masked)
+    masked = SINGLE_LINE_DD_RE.sub(lambda m: " " * len(m.group(0)), masked)
     return masked
 
 
