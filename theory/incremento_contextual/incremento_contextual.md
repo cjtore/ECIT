@@ -64,7 +64,7 @@ Verificado formalmente en [`order_param_bounds`](../../formalization/ECIT/ICECha
 
 En lugar de postular un tercer operador primitivo fuera de $\Psi$ y $\Phi$, toda transición orden–desorden dentro de un nivel $n$ se descompone en dos mecanismos ya presentes en el núcleo de ECIT:
 
-1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $`\mathcal{R}(C; \lambda)$`. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo (`$\mathcal{R}`$ supera $`R_c`$).
+1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $``\mathcal{R}(C; \lambda)$`. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo (`$\mathcal{R}``$ supera $`R_c`$).
 2. **Relajación determinista por PCP:** dado el paisaje deformado $`\mathcal{R}_\lambda`$, el estado evoluciona por flujo de gradiente $`\dot{x} = -\nabla_x \mathcal{R}_\lambda`$ ([`pcp_dissipation_rate`](../../formalization/ECIT/PCP.lean#L35), T12). Por regla de la cadena, la evolución determinista de $\Omega$ satisface exactamente ([`order_param_pcp_evolution`](../../formalization/ECIT/ICEChains.lean#L72), T31b):
 
 $$
