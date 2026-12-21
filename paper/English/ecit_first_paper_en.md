@@ -55,14 +55,14 @@ $$
 where:
 
 - $I(t)$ are the structural invariances of the system.
-- $\nabla_C I(t)$ measures the sensitivity of invariances to contextual changes.
+- $`\nabla_C I(t)`$ measures the sensitivity of invariances to contextual changes.
 - $F(I, C)$ is the history of interactions between $I$ and $C$, accumulated over time.
 
 The operator $\Psi$ captures the non-linear and irreducible nature of emergence, allowing to model phenomena such as phase transitions, self-organization or collective properties, consistent with Haken’s principles of synergetics [Haken1983] and Prigogine’s framework of dissipative structures in non-equilibrium systems [NicolisPrigogine1977].
 
 #### $\Phi$ Operator: Dynamic Recontextualization
 
-The operator $\Phi$ redefines the context at each hierarchical transition, integrating previous emergent properties ($E_n$) with macroscopic parameters ($C_{\text{macro}}$). Its action is expressed as:
+The operator $\Phi$ redefines the context at each hierarchical transition, integrating previous emergent properties ($`E_n`$) with macroscopic parameters ($`C_{\text{macro}}`$). Its action is expressed as:
 
 $$
 C_{n+1} = \Phi(E_n, C_{\text{macro}}),
@@ -70,8 +70,8 @@ $$
 
 where:
 
-- $E_n$ represents current level emergencies.
-- $C_{\text{macro}}$ includes external or global conditions that influence the system.
+- $`E_n`$ represents current level emergencies.
+- $`C_{\text{macro}}`$ includes external or global conditions that influence the system.
 
 The $\Phi$ operator acts as a geometric modulator that adjusts contextual rules for the next hierarchical level, ensuring causal consistency and structural stability.
 
@@ -99,7 +99,7 @@ The operators $\Psi$ and $\Phi$ establish a unifying language for complex phenom
 | **Property** | $\boldsymbol{\Psi}$ | $\boldsymbol{\Phi}$ |
 | — | — | — |
 | Main Role | Emergence Synthesis | Contextual Reconfiguration |
-| Temporary Dependency | Historical ($\int F \, dt$) | Instantaneous ($C_n \rightarrow C_{n+1}$) |
+| Temporary Dependency | Historical ($\int F \, dt$) | Instantaneous ($`C_n \rightarrow C_{n+1}`$) |
 | Nonlinearity | Exponential ($\sigma$) | Geometric (manifolds) |
 | Physical Manifestation | Phase Transitions | Symmetry Breaks |
 
@@ -165,14 +165,19 @@ This structure allows for a dynamic interaction between levels that preserves bo
 The ECIT treatment of the reductionism-holism dichotomy presents significant advantages over previous approaches:
 
 1. **Mathematical Formalization:** The relationship between levels is expressed by the persistence functional:
+
   $$
   \mathcal{R}(t) = \alpha \left\|\frac{\delta I}{\delta C}\right\|^2 + \beta S(C|I) + \gamma \int |E_{\text{obs}} - E_{\text{ICE}}|^2 dt
   $$
+
 2. **Dynamic Contextualization:** The context $C(t)$ acts as a mediator between levels:
+
   $$
-  C(t) = \langle M(t), \{\phi_i(t)\}_{i=1}^k \rangle
+  C(t) = \langle M(t), \lbrace \phi_i(t)\rbrace _{i=1}^k \rangle
   $$
+
 3. **Quantifiable Emergence:** The emergence is expressed as:
+
   $$
   E(t) = \Psi\left(I(t), \nabla_C I(t), \int_{t_0}^t F(I,C)d\tau\right)
   $$
@@ -190,10 +195,13 @@ The ECIT resolution of the dichotomy has profound implications:
 The validation of the ECIT approach is evident in several fields:
 
 1. **Materials Physics:**
+
   $$
   \text{Atoms} \xrightarrow{\text{ICE}} \text{Structure} \xrightarrow{\text{ICE}} \text{Properties}
   $$
+
 2. **Neural Systems**
+
   $$
   \text{Neurons} \xrightarrow{\text{ICE}} \text{Networks} \xrightarrow{\text{ICE}} \text{Cognition}
   $$
@@ -216,29 +224,29 @@ An invariance represents a property that maintains its essential identity under 
 Formally:
 
 $$
-I(x,t) = \left\{ T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\}
+I(x,t) = \left\lbrace  T \in \mathcal{G} \,|\, \exists \Omega_C \subseteq \mathbb{R}^n: I(T(x), t') = I(x,t) \ \forall t' \in [t, t + \Delta t] \right\rbrace 
 $$
 
 donde:
 
 - $\mathcal{G}$: Group of allowed transformations (rotations, translations, etc.)
-- $\Omega_C$: Contextual domain where $I$ remains invariant
+- $`\Omega_C`$: Contextual domain where $I$ remains invariant
 - $\Delta t$: Time interval of validity (not absolute but dependent on $C$)
 
-**Physical example:** The electric charge ($I$) is invariant under gauge transformations ($\mathcal{G}$), but its manifestation depends on the electromagnetic coupling context ($\Omega_C$).
+**Physical example:** The electric charge ($I$) is invariant under gauge transformations ($\mathcal{G}$), but its manifestation depends on the electromagnetic coupling context ($`\Omega_C`$).
 
 ### Context (C(t)): Dynamic Modulator of Interactions
 
 The context is not a simple *passive scenario*, but a dynamic framework that encodes the rules of interaction and boundary conditions:
 
 $$
-C(t) = \langle \mathcal{M}(t), \{\phi_i(t): X \to \mathbb{R}\}_{i=1}^k \rangle
+C(t) = \langle \mathcal{M}(t), \lbrace \phi_i(t): X \to \mathbb{R}\rbrace _{i=1}^k \rangle
 $$
 
 - $\mathcal{M}(t)$: Differential variety that represents the structural relationships between components
-- $\phi_i(t)$: Contextual fields that parameterize interactions (e.g. thermodynamic potentials, spatiotemporal metrics)
+- $`\phi_i(t)`$: Contextual fields that parameterize interactions (e.g. thermodynamic potentials, spatiotemporal metrics)
 
-**Biological example:** In a cell, $\mathcal{M}(t)$ represents the topology of the metabolic network and $\phi_i(t)$ the substrate concentrations.
+**Biological example:** In a cell, $\mathcal{M}(t)$ represents the topology of the metabolic network and $`\phi_i(t)`$ the substrate concentrations.
 
 ### Emergence (E): Relational Irreducibility
 
@@ -250,11 +258,11 @@ $$
 
 where:
 
-- $\nabla_C I(t)$: Sensitivity of invariances to contextual changes
+- $`\nabla_C I(t)`$: Sensitivity of invariances to contextual changes
 - $\mathcal{F}(I,C)$: History of $I$-$C$ interactions
 - $\Psi$: Non-linear operator that synthesizes relational dynamics
 
-The concept of relational irreducibility in emergence highlights that the emergent property, \(E(t)\), cannot be fully explained or predicted by simply summing the individual contributions of the invariance, \(I(t)\), and the context, \(C(t)\). This aligns with Shannon's information theory [Shannon1948], where the information content of the whole exceeds the sum of its parts. In other words, the emergent property possesses novel information and functionalities that were not present or predictable in the isolated components, reflecting a synergistic and transformative interaction between invariance and context.
+The concept of relational irreducibility in emergence highlights that the emergent property, $E(t)$, cannot be fully explained or predicted by simply summing the individual contributions of the invariance, $I(t)$, and the context, $C(t)$. This aligns with Shannon's information theory [Shannon1948], where the information content of the whole exceeds the sum of its parts. In other words, the emergent property possesses novel information and functionalities that were not present or predictable in the isolated components, reflecting a synergistic and transformative interaction between invariance and context.
 \bigskip
 
 **Social example:** Collective consciousness ($E$) emerges from individual cognitive invariances ($I$) under the context of communication networks ($C$).
@@ -276,7 +284,7 @@ The predictive capacity of the ECIT is based on the identification of critical p
 The critical points of an invariance are formally defined as:
 
 $$
-PC(I) = \{x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\}
+PC(I) = \lbrace x \in \Omega_C \,|\, \nabla_C I(x) = 0 \wedge \det(H(I,C)) = 0\rbrace 
 $$
 
 where $H(I,C)$ is the Hessian matrix of the system. Stability at these points is characterized by:
@@ -285,14 +293,14 @@ $$
 S(x) = \text{sign}(\lambda_1,\ldots,\lambda_n)
 $$
 
-where $\lambda_i$ are the eigenvalues of $H(I,C)$.
+where $`\lambda_i`$ are the eigenvalues of $H(I,C)$.
 
 ### Minimum Context for Emergence
 
 The minimum context necessary for a given emergence is defined as:
 
 $$
-C_{\text{min}}(E) = \arg\min\{\dim(C) \,|\, E(I,C) \neq 0\}
+C_{\text{min}}(E) = \arg\min\lbrace \dim(C) \,|\, E(I,C) \neq 0\rbrace 
 $$
 
 subject to restrictions:
@@ -309,14 +317,14 @@ $$
 \newtheorem{theorem}{Theorem}
 
 > **Theorem.**
-> For each emergence $E$ there exists a minimal context $C_{\text{min}}$ such that:
+> For each emergence $E$ there exists a minimal context $`C_{\text{min}}`$ such that:
 > 
 
-1. $E$ is stable under perturbations of $C > C_{\text{min}}$
+1. $E$ is stable under perturbations of $`C > C_{\text{min}}`$
   >
-2. $E$ collapses for all $C < C_{\text{min}}$
+2. $E$ collapses for all $`C < C_{\text{min}}`$
   >
-3. $\dim(C_{\text{min}})$ is quantized in fundamental units
+3. $`\dim(C_{\text{min}})`$ is quantized in fundamental units
   >
 
 ### Predictive Structure
@@ -340,9 +348,11 @@ $$
 The predictive process in ECIT is implemented in four interrelated stages:
 
 1. **System characterization** \\    Define the system using the fundamental quaternary:
+
   $$
-  S = \{\,I,\, C,\, E,\, R\,\}
+  S = \lbrace \,I,\, C,\, E,\, R\,\rbrace 
   $$
+
   where:
   - $I$: Structural invariances (Eq. `eq:invariancia`)
   - $C(t)$: Dynamic context (Eq. `eq:contexto`)
@@ -350,27 +360,33 @@ The predictive process in ECIT is implemented in four interrelated stages:
   - $\mathcal{R}(t)$: Persistence Functional (Eq. `eq:R`)
 2. **Stability analysis** 
   Identify critical points by:
+
   $$
   \begin{aligned}
   \nabla_C I &= 0 \quad \text{(Functional extremes)} \\
   \det(H(I,C)) &= 0 \quad \text{(Criticality threshold)}
   \end{aligned}
   $$
+
   where $H(I,C)$ is the Hessian matrix of the system.
 3. **Determining the minimum context** 
   Establish the conditions for stable emergence:
+
   $$
   \begin{aligned}
   \dim(C) &\to \min \quad \text{(Principle of contextual parsimony)} \\
   \mathcal{R}(I,C,E) &\leq R_c \quad \text{(Persistence threshold)}
   \end{aligned}
   $$
-  where $R_c$ is the critical value of the functional (Eq. `eq:R`).
+
+  where $`R_c`$ is the critical value of the functional (Eq. `eq:R`).
 4. **Emergence prediction** 
   Calculate emergent properties by:
+
   $$
   E(t) = \Psi\big(I(t),\, C(t),\, t\big) \quad \text{for} \quad C \geq C_{\text{min}}
   $$
+
   where $\Psi$ is the nonlinear emergent synthesis operator (Eq. `eq:psi`).
 
 ### Applications and Validation
@@ -387,7 +403,7 @@ $$
 E = \text{order} \times \exp(-|C - C_c|/\xi)
 $$
 
-where $C_c$ is the critical point and $\xi$ the correlation length.
+where $`C_c`$ is the critical point and $\xi$ the correlation length.
 
 ### Multicontextuality and Simultaneous Emergence
 
@@ -398,10 +414,10 @@ $$
 E_{\text{total}} = \Psi\left(I, \sum\limits_{k=1}^N \alpha_k \nabla_{C_k}I, \bigotimes\limits_{k=1}^N F(I,C_k)\right) \quad \text{with} \quad \langle \nabla_{C_i}I, \nabla_{C_j}I \rangle < \varepsilon_{\text{crit}}
 $$
 
-where $\varepsilon_{\text{crit}} = 0.1R_c$ defines the contextual interference threshold (Eq. `eq:R`). 
+where $`\varepsilon_{\text{crit}} = 0.1R_c`$ defines the contextual interference threshold (Eq. `eq:R`). 
 
 \bigskip
- Equation (`eq:superposicion`) encapsulates a core principle of ECIT: the capacity for a single invariance *I*, to give rise to multiple, coexisting emergences under distinct contextual influences. This multicontextual superposition expands the explanatory power of ECIT, allowing it to model systems where diverse functionalities arise from a shared underlying structure. The non-interference condition, $\langle \nabla_{C_i}I, \nabla_{C_j}I \rangle < \varepsilon_{crit}$, ensures that these contextual influences remain sufficiently orthogonal, preventing destructive interference and allowing for stable, simultaneous emergences. This principle resonates with observations across diverse domains, from the parallel processing capabilities of neural networks to the multifaceted behaviors of social systems, where a single entity can exhibit a range of context-dependent actions ([Hofstadter1979].
+ Equation (`eq:superposicion`) encapsulates a core principle of ECIT: the capacity for a single invariance *I*, to give rise to multiple, coexisting emergences under distinct contextual influences. This multicontextual superposition expands the explanatory power of ECIT, allowing it to model systems where diverse functionalities arise from a shared underlying structure. The non-interference condition, $`\langle \nabla_{C_i}I, \nabla_{C_j}I \rangle < \varepsilon_{crit}`$, ensures that these contextual influences remain sufficiently orthogonal, preventing destructive interference and allowing for stable, simultaneous emergences. This principle resonates with observations across diverse domains, from the parallel processing capabilities of neural networks to the multifaceted behaviors of social systems, where a single entity can exhibit a range of context-dependent actions ([Hofstadter1979].
 
 \bigskip
  The capacity for a single underlying structure to generate diverse emergent properties under different contexts is analogous to the principles of generative grammar proposed by Chomsky [Chomsky1957], where a finite set of rules can generate an infinite variety of grammatical sentences.
@@ -409,15 +425,17 @@ where $\varepsilon_{\text{crit}} = 0.1R_c$ defines the contextual interference t
 #### Semantic Decomposition of the Equation
 
 - **Invariance Core (I):** It represents the persistent structural property that acts as a common substrate for all contextual emergencies. It corresponds to the formal definition of invariance in ECIT (Ec. `eq:invariancia`).
-- **Cumulative Contextual Sensitivity ($\sum\alpha_k\nabla_{C_k}I$):**
-  - $\nabla_{C_k}I$: Contextual gradient that quantifies how $I$ varies with changes in context $C_k$
-  - $\alpha_k$: Coupling coefficient that weighs the relative influence of each context(0 < $\alpha_k$ < 1, $\sum\alpha_k = 1$)
-- **Relational History ($\bigotimes F(I,C_k)$):** Tensor product encoding the historical memory of interactions between $I$ and each context $C_k$, where:
+- **Cumulative Contextual Sensitivity ($`\sum\alpha_k\nabla_{C_k}I`$):**
+  - $`\nabla_{C_k}I`$: Contextual gradient that quantifies how $I$ varies with changes in context $`C_k`$
+  - $`\alpha_k`$: Coupling coefficient that weighs the relative influence of each context(0 < $`\alpha_k`$ < 1, $`\sum\alpha_k = 1`$)
+- **Relational History ($`\bigotimes F(I,C_k)`$):** Tensor product encoding the historical memory of interactions between $I$ and each context $`C_k`$, where:
+
   $$
   F(I,C_k) = \int_{t_0}^t \frac{\delta I}{\delta C_k} d\tau
   $$
-- **Non-Interference Condition ($\langle\nabla_{C_i}I, \nabla_{C_j}I\rangle < \varepsilon_{\text{crit}}$):**
-  - $\varepsilon_{\text{crit}} = 0.1R_c$ (critical threshold of the persistence functional)
+
+- **Non-Interference Condition ($`\langle\nabla_{C_i}I, \nabla_{C_j}I\rangle < \varepsilon_{\text{crit}}`$):**
+  - $`\varepsilon_{\text{crit}} = 0.1R_c`$ (critical threshold of the persistence functional)
   - Ensures contextual independence through approximate orthogonality of gradients
 
 #### ECIT interpretation
@@ -444,9 +462,9 @@ $$
 
 Key applications include:
 
-- **Multiferroic materials:** Coexistence of electrical ($C_1$) and magnetic ($C_2$) order when $\nabla_{C_1}I_{\text{ret}} \perp \nabla_{C_2}I_{\text{spin}}$
-- **Neural networks:** Parallel processing using perceptual ($C_p$) and emotional contexts ($C_e$) con $\dim(C_p \cap C_e) < \frac{1}{3}\min(\dim(C_p), \dim(C_e))$.
-- **Quantum systems:** Superposition of photonics ($E_1$) and transport ($E_2$) under the criterion $\frac{\delta R}{\delta E_1} \cdot \frac{\delta R}{\delta E_2} \approx 0$
+- **Multiferroic materials:** Coexistence of electrical ($`C_1`$) and magnetic ($`C_2`$) order when $`\nabla_{C_1}I_{\text{ret}} \perp \nabla_{C_2}I_{\text{spin}}`$
+- **Neural networks:** Parallel processing using perceptual ($`C_p`$) and emotional contexts ($`C_e`$) con $`\dim(C_p \cap C_e) < \frac{1}{3}\min(\dim(C_p), \dim(C_e))`$.
+- **Quantum systems:** Superposition of photonics ($`E_1`$) and transport ($`E_2`$) under the criterion $`\frac{\delta R}{\delta E_1} \cdot \frac{\delta R}{\delta E_2} \approx 0`$
 
 Quantization of contextual dimensions:
 
@@ -462,7 +480,7 @@ The current predictive framework has limitations in:
 
 - Computational complexity
 - Sensitivity to initial conditions
-- Uncertainty in determining $C_{\text{min}}$
+- Uncertainty in determining $`C_{\text{min}}`$
 
 Future developments will include:
 
@@ -524,7 +542,7 @@ To formalize the theoretical framework of ECIT, a hierarchy of fundamental axiom
 
 **Statement:**
 
-> Every $\Sigma$ system belonging to the Universal Universe $\mathbb{U}$ possesses a fundamental symmetry group $\mathfrak{G}$. However, in the presence of a Context $C$, this symmetry reduces to a subgroup $\mathfrak{H} \subseteq \mathfrak{G}$. This symmetry reduction is modeled by a contextual morphism $\varphi_C$ which maps the fundamental symmetry group $\mathfrak{G}$ to transformations in the Context space $\text{Diff}(C)$, with the subgroup $\mathfrak{H}$ being the kernel of this morphism, i.e., $\mathfrak{H} = \text{Ker}(\varphi_C)$.
+> Every $\Sigma$ system belonging to the Universal Universe $\mathbb{U}$ possesses a fundamental symmetry group $\mathfrak{G}$. However, in the presence of a Context $C$, this symmetry reduces to a subgroup $\mathfrak{H} \subseteq \mathfrak{G}$. This symmetry reduction is modeled by a contextual morphism $`\varphi_C`$ which maps the fundamental symmetry group $\mathfrak{G}$ to transformations in the Context space $\text{Diff}(C)$, with the subgroup $\mathfrak{H}$ being the kernel of this morphism, i.e., $`\mathfrak{H} = \text{Ker}(\varphi_C)`$.
 
     
 
@@ -535,20 +553,20 @@ $$
 **Interpretation:** 
 The Axiom of Symmetry and Multidomain Breaking (ASMB) states that symmetry is an inherent property of every physical or abstract system ($\Sigma$) within the Universal Universe ($\mathbb{U}$). This initial symmetry is represented by a group $\mathfrak{G}$, which describes the transformations under which the system remains invariant. However, the manifestation of this symmetry is affected by the Context ($C$) in which the system is immersed. The context acts as a filter or a modifier of the original symmetry.
 
-The symmetry reduction of $\mathfrak{G}$ to a subgroup $\mathfrak{H}$ is formalized by the context morphism $\varphi_C$. This morphism maps elements of the fundamental symmetry group $\mathfrak{G}$ to transformations in the Context space ($\text{Diff}(C)$ represents the diffeomorphism group of the Context, i.e., smooth and invertible transformations of the Context). The kernel of the morphism, $\text{Ker}(\varphi_C)$, precisely defines the symmetry subgroup $\mathfrak{H}$ that remains *visible* or *realized* in the Context $C$. In other words, $\mathfrak{H}$ represents the symmetries of the system that are not *broken* or *hidden* by the influence of the context.
+The symmetry reduction of $\mathfrak{G}$ to a subgroup $\mathfrak{H}$ is formalized by the context morphism $`\varphi_C`$. This morphism maps elements of the fundamental symmetry group $\mathfrak{G}$ to transformations in the Context space ($\text{Diff}(C)$ represents the diffeomorphism group of the Context, i.e., smooth and invertible transformations of the Context). The kernel of the morphism, $`\text{Ker}(\varphi_C)`$, precisely defines the symmetry subgroup $\mathfrak{H}$ that remains *visible* or *realized* in the Context $C$. In other words, $\mathfrak{H}$ represents the symmetries of the system that are not *broken* or *hidden* by the influence of the context.
 
 The condition $\mathfrak{H} \subseteq \text{Aut}(\Sigma)$ states that the realized symmetry subgroup $\mathfrak{H}$ remains a subgroup of the automorphism group of the system ($\text{Aut}(\Sigma)$), ensuring that $\mathfrak{H}$ consists of genuine symmetries of the system, although possibly a restricted subset of the fundamental symmetries $\mathfrak{G}$.
 
 **Examples:**
 
 - **Physicist: Gauge breaking in field theories (Weinberg, 1995)**: In particle physics, gauge symmetry breaking is a fundamental mechanism. For example, the electroweak theory initially has a SU(2) $\times$ U(1) gauge symmetry. However, at low energies, this symmetry is broken, leaving only the U(1) symmetry of quantum electrodynamics. The context, in this case, can be associated with the energy conditions of the universe.
-- **Abstract: Symmetry breaking in graphs (Erdős, 1960)**: In graph theory, a complete graph $K_n$ has a very large symmetry group (the symmetric group $S_n$). However, when considering a random graph generated in a certain context (e.g. under certain connection probabilities), the symmetry is drastically reduced. In most random graphs, the only automorphism is the identity, which implies an almost complete breaking of the original symmetry of the complete graph. The "context" here would be defined by the random generation process of the graph.
+- **Abstract: Symmetry breaking in graphs (Erdős, 1960)**: In graph theory, a complete graph $`K_n`$ has a very large symmetry group (the symmetric group $`S_n`$). However, when considering a random graph generated in a certain context (e.g. under certain connection probabilities), the symmetry is drastically reduced. In most random graphs, the only automorphism is the identity, which implies an almost complete breaking of the original symmetry of the complete graph. The "context" here would be defined by the random generation process of the graph.
 
 #### Axiom 2: Structural Relativity (ASR)
 
 **Statement:**
 
-> Every geometry, whether physical or conceptual, fundamentally emerges from the relational structure defined by the Relational Cost Functional $\mathcal{R}$. Specifically, the intrinsic geometry of a system is determined by how the Relational Cost Functional $\mathcal{R}$ responds to variations in Context $C$, with the metric $g_{ab}$ of this geometry being proportional to the functional second derivatives of $\mathcal{R}$ with respect to the Context components $C^a$ and $C^b$. The structural distance $\mathcal{D}_s$ between two points in context space is then defined as the infimum of the lengths of the curves $\gamma$ connecting these points, measured by the emergent metric $g_{ab}(C)$.
+> Every geometry, whether physical or conceptual, fundamentally emerges from the relational structure defined by the Relational Cost Functional $\mathcal{R}$. Specifically, the intrinsic geometry of a system is determined by how the Relational Cost Functional $\mathcal{R}$ responds to variations in Context $C$, with the metric $`g_{ab}`$ of this geometry being proportional to the functional second derivatives of $\mathcal{R}$ with respect to the Context components $C^a$ and $C^b$. The structural distance $`\mathcal{D}_s`$ between two points in context space is then defined as the infimum of the lengths of the curves $\gamma$ connecting these points, measured by the emergent metric $`g_{ab}(C)`$.
 
 \bigskip
 
@@ -558,9 +576,9 @@ $$
 
 **Interpretation:** The Axiom of Structural Relativity (ASR) postulates that the notion of geometry is not primary or fundamental, but rather emerges as a derived property of the relational dynamics of the system, as captured by the Relational Cost Functional $\mathcal{R}$. Rather than assuming a pre-existing geometry, ASR proposes that geometry itself is a manifestation of how the system *responds* to changes in its Context.
 
-The central ASR formula defines the metric $g_{ab}$ as the second functional derivatives of the Relational Cost Functional $\mathcal{R}$ with respect to the Context components ($C^a$ and $C^b$). The functional derivatives $\frac{\delta^2 \mathcal{R}}{\delta C^a \delta C^b}$ capture the curvature or sensitivity of the Cost Functional $\mathcal{R}$ to infinitesimal fluctuations in the Context. This metric $g_{ab}(C)$ locally defines the notion of *distance or separation* in the context space at point $C$.
+The central ASR formula defines the metric $`g_{ab}`$ as the second functional derivatives of the Relational Cost Functional $\mathcal{R}$ with respect to the Context components ($C^a$ and $C^b$). The functional derivatives $\frac{\delta^2 \mathcal{R}}{\delta C^a \delta C^b}$ capture the curvature or sensitivity of the Cost Functional $\mathcal{R}$ to infinitesimal fluctuations in the Context. This metric $`g_{ab}(C)`$ locally defines the notion of *distance or separation* in the context space at point $C$.
 
-Once the metric $g_{ab}(C)$ is defined, the structural distance $\mathcal{D}_s$ between two contextual configurations is defined as the geodesic, i.e. the curve of minimum length $\gamma$ connecting these two points in the contextual space, measured using the metric $g_{ab}(C)$. The integral $\int_\gamma \sqrt{g_{ab}(C)\dot{x}^a\dot{x}^b} dt$ computes the length of a curve $\gamma$ in the contextual space with respect to the emergent metric $g_{ab}(C)$, and the infimum $\inf_{\gamma \in \Gamma}$ searches for the shortest curve (geodesic) among all possible paths $\Gamma$.
+Once the metric $`g_{ab}(C)`$ is defined, the structural distance $`\mathcal{D}_s`$ between two contextual configurations is defined as the geodesic, i.e. the curve of minimum length $\gamma$ connecting these two points in the contextual space, measured using the metric $`g_{ab}(C)`$. The integral $`\int_\gamma \sqrt{g_{ab}(C)\dot{x}^a\dot{x}^b} dt`$ computes the length of a curve $\gamma$ in the contextual space with respect to the emergent metric $`g_{ab}(C)`$, and the infimum $`\inf_{\gamma \in \Gamma}`$ searches for the shortest curve (geodesic) among all possible paths $\Gamma$.
 
 In short, ASR proposes that geometry is not a fixed setting in which dynamics unfold, but rather is an emergent property of the dynamics itself, encoded in the way the Relational Cost Functional $\mathcal{R}$ depends on and responds to variations in Context $C$.
 
@@ -573,7 +591,7 @@ In short, ASR proposes that geometry is not a fixed setting in which dynamics un
 
 **Enunciado:**
 
-> The relations between Invariances ($\hat{I}_\alpha$) and Contexts ($\hat{C}_\beta$) in an ICE system are fundamentally characterized by non-commutativity. This non-commutativity is expressed through generalized commutation relations $[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast}$, which are proportional to the Emergence ($\hat{E}_\gamma$) of the system, with a proportionality constant $i\lambda$ that parameterizes the intensity of the quantum or non-commutative effects induced by the Context. Additionally, the commutation relations may include topological terms $\kappa \mathcal{T}_{\alpha\beta}(E)$ that depend on the emergent structure of the system and that modulate the non-commutativity as a function of the topology of the state or configuration space.
+> The relations between Invariances ($`\hat{I}_\alpha`$) and Contexts ($`\hat{C}_\beta`$) in an ICE system are fundamentally characterized by non-commutativity. This non-commutativity is expressed through generalized commutation relations $`[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast}`$, which are proportional to the Emergence ($`\hat{E}_\gamma`$) of the system, with a proportionality constant $i\lambda$ that parameterizes the intensity of the quantum or non-commutative effects induced by the Context. Additionally, the commutation relations may include topological terms $`\kappa \mathcal{T}_{\alpha\beta}(E)`$ that depend on the emergent structure of the system and that modulate the non-commutativity as a function of the topology of the state or configuration space.
 
 \bigskip
 
@@ -583,10 +601,10 @@ $$
 
 **Interpretation:** The Relational Quantization Axiom (RQA) introduces the idea that noncommutativity is a fundamental feature of the relationship between Invariances and Contexts in ICE systems. Instead of assuming that Invariances and Contexts commute (as in classical physics), RQA postulates that their interaction intrinsically generates noncommutativity relations, analogous to quantum commutation relations in quantum mechanics.
 
-The RQA formula $[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast} = i\lambda \epsilon_{\alpha\beta}^\gamma \hat{E}_\gamma + \kappa \mathcal{T}_{\alpha\beta}(E)$ formalizes this idea. The generalized commutator $[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast}$ (which is not necessarily the standard commutator $[A,B]=AB-BA$, but may be a context-appropriate generalization, denoted by $\circledast$) between Invariance ($\hat{I}_\alpha$) and Context ($\hat{C}_\beta$) operators is not zero, but equals two terms:
+The RQA formula $`[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast} = i\lambda \epsilon_{\alpha\beta}^\gamma \hat{E}_\gamma + \kappa \mathcal{T}_{\alpha\beta}(E)`$ formalizes this idea. The generalized commutator $`[\hat{I}_\alpha, \hat{C}_\beta]_{\circledast}`$ (which is not necessarily the standard commutator $[A,B]=AB-BA$, but may be a context-appropriate generalization, denoted by $\circledast$) between Invariance ($`\hat{I}_\alpha`$) and Context ($`\hat{C}_\beta`$) operators is not zero, but equals two terms:
 
-- A leading term $i\lambda \epsilon_{\alpha\beta}^\gamma \hat{E}_\gamma$ which is proportional to the Emergence ($\hat{E}_\gamma$) and an imaginary constant $i\lambda$. The parameter $\lambda$ quantifies the *strength* of noncommutative or quantum effects induced by the Context. The tensor $\epsilon_{\alpha\beta}^\gamma$ is a structural tensor (like the structure tensor of a Lie algebra) which determines how the commutation relations are *closed* over the Emergence.
-- An additional term $\kappa \mathcal{T}_{\alpha\beta}(E)$ which represents topological corrections to the commutation relations. The factor $\kappa$ weights the importance of these topological terms, and $\mathcal{T}_{\alpha\beta}(E)$ is a functional that depends on the structure of the Emergence $E$ and encodes information about the topology of the state space or configurations of the system. These topological terms allow noncommutativity to be modulated by the geometry or emergent topology of the system.
+- A leading term $`i\lambda \epsilon_{\alpha\beta}^\gamma \hat{E}_\gamma`$ which is proportional to the Emergence ($`\hat{E}_\gamma`$) and an imaginary constant $i\lambda$. The parameter $\lambda$ quantifies the *strength* of noncommutative or quantum effects induced by the Context. The tensor $`\epsilon_{\alpha\beta}^\gamma`$ is a structural tensor (like the structure tensor of a Lie algebra) which determines how the commutation relations are *closed* over the Emergence.
+- An additional term $`\kappa \mathcal{T}_{\alpha\beta}(E)`$ which represents topological corrections to the commutation relations. The factor $\kappa$ weights the importance of these topological terms, and $`\mathcal{T}_{\alpha\beta}(E)`$ is a functional that depends on the structure of the Emergence $E$ and encodes information about the topology of the state space or configurations of the system. These topological terms allow noncommutativity to be modulated by the geometry or emergent topology of the system.
 
 Taken together, RQA establishes that non-commutativity is a fundamental relational property between Invariances and Contexts, and that this non-commutativity is intrinsically linked to Emergence and the topology of the system.
 
@@ -599,7 +617,7 @@ Taken together, RQA establishes that non-commutativity is a fundamental relation
 
 **Enunciado:**
 
-> The information contained in the $\partial V$ boundary of any volume $V$ in an ICE system provides a fundamental upper bound on the complexity of the Emergence that can manifest inside that volume. Specifically, the information ($\mathcal{I}(\partial V)$) encoded in the $\partial V$ boundary must be greater than or equal to the volumetric entropy ($\mathcal{S}(V)$) of the system at $V$, corrected by a term quantifying the contextual free energy ($\mathcal{F}(C_{\partial V})$) associated with the boundary. This holographic bound is parameterized by a constant $\beta = \frac{2\pi}{\hbar \kappa}$ relating fundamental constants such as the reduced Planck constant ($\hbar$) and a constant $\kappa$ that depends on system- and context-specific properties.
+> The information contained in the $\partial V$ boundary of any volume $V$ in an ICE system provides a fundamental upper bound on the complexity of the Emergence that can manifest inside that volume. Specifically, the information ($\mathcal{I}(\partial V)$) encoded in the $\partial V$ boundary must be greater than or equal to the volumetric entropy ($\mathcal{S}(V)$) of the system at $V$, corrected by a term quantifying the contextual free energy ($`\mathcal{F}(C_{\partial V})`$) associated with the boundary. This holographic bound is parameterized by a constant $\beta = \frac{2\pi}{\hbar \kappa}$ relating fundamental constants such as the reduced Planck constant ($\hbar$) and a constant $\kappa$ that depends on system- and context-specific properties.
 
 $$
 \mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V}),\quad \beta = \frac{2\pi}{\hbar \kappa}
@@ -609,13 +627,13 @@ $$
 
 **Interpretation:** The Axiom of Universal Holography (AUH) generalizes the holographic principle, originally proposed in the context of black holes and quantum gravity, to ICE systems of a universal nature, encompassing both physical and abstract systems. The AUH postulates that there is a fundamental limit to the amount of information and complexity that can reside in the volume of a system, and that this limit is determined by the information encoded at its boundary.
 
-The AUH formula, $\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})$, states an inequality relating three fundamental quantities:
+The AUH formula, $`\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})`$, states an inequality relating three fundamental quantities:
 
 - $\mathcal{I}(\partial V)$: The information encoded at the boundary $\partial V$ of the volume $V$. This information can be understood as the number of degrees of freedom or possible states that can be distinguished at the boundary of the system. In the holographic context, this boundary information *encodes* all relevant information about the state of the interior volume.
 - $\mathcal{S}(V)$: The volumetric entropy of the system within the volume $V$. The entropy $\mathcal{S}(V)$ measures the complexity or number of microstates compatible with a given macroscopic state in the volume $V$. In terms of the ECIT, the volumetric entropy can be interpreted as a measure of the richness and diversity of Emergence manifested in the volume $V$.
-- $\mathcal{F}(C_{\partial V})$: The contextual free energy associated with the $\partial V$ boundary. This term represents a correction to the holographic boundary that takes into account the influence of the specific Context at the volume boundary. The contextual free energy $\mathcal{F}(C_{\partial V})$ quantifies the energy available at the boundary that can influence the complexity of the Emergence inside. The parameter $\beta = \frac{2\pi}{\hbar \kappa}$ is a proportionality constant that depends on fundamental constants and properties of the system, and modulates the importance of the contextual free energy at the holographic boundary.
+- $`\mathcal{F}(C_{\partial V})`$: The contextual free energy associated with the $\partial V$ boundary. This term represents a correction to the holographic boundary that takes into account the influence of the specific Context at the volume boundary. The contextual free energy $`\mathcal{F}(C_{\partial V})`$ quantifies the energy available at the boundary that can influence the complexity of the Emergence inside. The parameter $\beta = \frac{2\pi}{\hbar \kappa}$ is a proportionality constant that depends on fundamental constants and properties of the system, and modulates the importance of the contextual free energy at the holographic boundary.
 
-The inequality $\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})$ states that the information at the boundary $\partial V$ must always be sufficient to *encode* at least the volumetric entropy $\mathcal{S}(V)$, after accounting for the correction due to the contextual free energy $\mathcal{F}(C_{\partial V})$. In essence, the boundary acts as an *informational boundary* that restricts the emergent complexity within the interior.
+The inequality $`\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(C_{\partial V})`$ states that the information at the boundary $\partial V$ must always be sufficient to *encode* at least the volumetric entropy $\mathcal{S}(V)$, after accounting for the correction due to the contextual free energy $`\mathcal{F}(C_{\partial V})`$. In essence, the boundary acts as an *informational boundary* that restricts the emergent complexity within the interior.
 
 **Examples:**
 
@@ -626,8 +644,8 @@ The inequality $\mathcal{I}(\partial V) \geq \mathcal{S}(V) - \beta \mathcal{F}(
 
 **Statement:**
 
-> Causality in ICE systems manifests itself in a **polyvalent** way, extending beyond local and linear causal relations. Generalized causal conservation is expressed by an integral law relating the total causal flux ($\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$) across the boundary $\partial \mathcal{M}$ of a region $\mathcal{M}$ to an infinite set of volumetric terms \par
-> ($\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$) representing higher-order causal fluxes within $\mathcal{M}$. These higher-order terms, involving covariant derivatives $\nabla_{\nu_1}\cdots\nabla_{\nu_k}$ of a causal tensor $\mathcal{T}^{\mu\nu_1\cdots\nu_k}$, capture the complexity of nonlocal and nonlinear causal interconnections that emerge in ICE systems under the influence of Context and Emergence.
+> Causality in ICE systems manifests itself in a **polyvalent** way, extending beyond local and linear causal relations. Generalized causal conservation is expressed by an integral law relating the total causal flux ($`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$) across the boundary $\partial \mathcal{M}$ of a region $\mathcal{M}$ to an infinite set of volumetric terms \par
+> ($`\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$) representing higher-order causal fluxes within $\mathcal{M}$. These higher-order terms, involving covariant derivatives $`\nabla_{\nu_1}\cdots\nabla_{\nu_k}`$ of a causal tensor $`\mathcal{T}^{\mu\nu_1\cdots\nu_k}`$, capture the complexity of nonlocal and nonlinear causal interconnections that emerge in ICE systems under the influence of Context and Emergence.
 
 $$
 \oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu = \sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV
@@ -637,9 +655,9 @@ $$
 
 **Interpretation:** The Axiom of Polyvalent Causality (APC) extends the classical notion of causality, which is typically associated with linear and local relationships, to encompass the rich diversity of causal relationships that can arise in complex systems modeled by ECIT. APC recognizes that causality in ICE systems is not limited to simple linear chains of cause and effect, but can manifest itself in multiple ways, including non-local effects, feedbacks, and causal hierarchies.
 
-The APC formula formalizes this generalized causality by an integral equation that generalizes classical conservation laws (such as conservation of charge or energy). The left-hand side of the equation, $\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$, represents the total causal flux across the $\partial \mathcal{M}$ boundary of a $\mathcal{M}$ region. $\mathcal{J}^\mu$ is a causal current density, and the surface integral $\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu$ measures the net amount of causality flowing out of (or into) the $\mathcal{M}$ region.
+The APC formula formalizes this generalized causality by an integral equation that generalizes classical conservation laws (such as conservation of charge or energy). The left-hand side of the equation, $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$, represents the total causal flux across the $\partial \mathcal{M}$ boundary of a $\mathcal{M}$ region. $\mathcal{J}^\mu$ is a causal current density, and the surface integral $`\oint_{\partial \mathcal{M}} \mathcal{J}^\mu d\Sigma_\mu`$ measures the net amount of causality flowing out of (or into) the $\mathcal{M}$ region.
 
-The right-hand side of the equation, $\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$, represents an **infinite sum of volumetric terms** describing **higher-order causal flows** within the volume $\mathcal{M}$. $\mathcal{T}^{\mu\nu_1\cdots\nu_k}$ is a causal tensor of rank $k+1$ that encodes information about causal correlations of order $k$. The covariant derivatives $\nabla_{\nu_1}\cdots\nabla_{\nu_k}$ generalize the notion of divergence to tensors and curved spaces, and the volumetric integral $\int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV$ measures the contribution of causal flows of order $k$ to the total causal balance within $\mathcal{M}$. The infinite sum $\sum_{k=0}^\infty$ indicates that polyvalent causality can involve causal flows of all orders, from local flows (order $k=0$) to complex nonlocal correlations (orders $k>0$).
+The right-hand side of the equation, $`\sum_{k=0}^\infty (-1)^k \int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$, represents an **infinite sum of volumetric terms** describing **higher-order causal flows** within the volume $\mathcal{M}$. $`\mathcal{T}^{\mu\nu_1\cdots\nu_k}`$ is a causal tensor of rank $k+1$ that encodes information about causal correlations of order $k$. The covariant derivatives $`\nabla_{\nu_1}\cdots\nabla_{\nu_k}`$ generalize the notion of divergence to tensors and curved spaces, and the volumetric integral $`\int_{\mathcal{M}} \nabla_{\nu_1}\cdots\nabla_{\nu_k} \mathcal{T}^{\mu\nu_1\cdots\nu_k} dV`$ measures the contribution of causal flows of order $k$ to the total causal balance within $\mathcal{M}$. The infinite sum $`\sum_{k=0}^\infty`$ indicates that polyvalent causality can involve causal flows of all orders, from local flows (order $k=0$) to complex nonlocal correlations (orders $k>0$).
 
 In essence, APC states that the total causal flux across a region's boundary must equal the net balance of all causal fluxes of all orders occurring within that region. This generalized conservation law captures the multi-pronged and complex nature of causality in ICE systems.
 
@@ -667,20 +685,20 @@ $$
 **Interpretation:** The Axiom of Adaptive Self-Organization (AAS) describes the intrinsic dynamics of Invariances ($I$) in an ICE system. They are not static, immutable entities, but rather they actively evolve and self-regulate in response to internal and external conditions of the system. The equation (`eq:autoorganizacion`) formalizes this adaptive self-organization through two terms:
 
 - **Logistic Growth/Decay Term:** The first term, $\alpha \left(1 - \frac{I}{K(C)}\right)$, represents an intrinsic growth or decay dynamics of the Invariances. In the absence of the second term, this term only describes a logistic dynamics, where the Invariances tend to grow exponentially at rate $\alpha$ when $I$ is small, but this growth saturates as $I$ approaches a maximum carrying capacity $K(C)$. It is crucial to note that the carrying capacity $K(C)$ is not constant, but depends on the Context $C$. This means that the Context modulates the system's ability to sustain its Invariances. A favorable Context can increase $K(C)$ (allowing the development of more complex invariances), while an unfavorable Context can reduce $K(C)$ (limiting the growth of invariances or even inducing their decay).
-- **Emergence-Guided Adaptive Flow Term:** The second term, $- \beta \nabla_C \cdot (I \nabla_C E)$, introduces the adaptive and self-organizing component of the axiom. This term describes a flow of modification of the Invariances that is guided by the gradients of the Emergence ($\nabla_C E$) in the Context space. The gradient $\nabla_C E$ indicates the direction in the context space in which the Emergence $E$ changes most rapidly. The term $\nabla_C \cdot (I \nabla_C E)$ essentially represents a *divergence* from this adaptive flow weighted by the Invariances $I$. The negative sign "-" indicates that this flow tends to **reduce the gradients of the Emergence**. In other words, Invariances are adaptively modified to minimize abrupt variations or *tensions* in Emergence induced by Context. The parameter $\beta$ controls the strength of this adaptive flow.
+- **Emergence-Guided Adaptive Flow Term:** The second term, $`- \beta \nabla_C \cdot (I \nabla_C E)`$, introduces the adaptive and self-organizing component of the axiom. This term describes a flow of modification of the Invariances that is guided by the gradients of the Emergence ($`\nabla_C E`$) in the Context space. The gradient $`\nabla_C E`$ indicates the direction in the context space in which the Emergence $E$ changes most rapidly. The term $`\nabla_C \cdot (I \nabla_C E)`$ essentially represents a *divergence* from this adaptive flow weighted by the Invariances $I$. The negative sign "-" indicates that this flow tends to **reduce the gradients of the Emergence**. In other words, Invariances are adaptively modified to minimize abrupt variations or *tensions* in Emergence induced by Context. The parameter $\beta$ controls the strength of this adaptive flow.
 
 Taken together, the Adaptive Self-Organization Axiom (AAS) describes a dynamic process where Invariances continuously self-regulate to maintain equilibrium with the Context and minimize emerging tensions. This adaptive self-organization process enables ICE systems to adjust their internal structure (Invariances) to persist and function robustly in changing environments.
 
 **Examples:**
 
-- **Physical: Pattern formation in bacterial colonies (Patterns of *Bacillus subtilis* on agar)**: In pattern formation in bacterial colonies, such as the complex patterns observed in *Bacillus subtilis* growing on nutrient agar, the Invariances ($I$) can represent the local cell density of the colony. The Context ($C$) would be given by nutrient gradients and the concentration of waste products in the agar. The Emergence ($E$) is the macroscopic morphology of the colony, i.e. the spatial patterns the colony forms (concentric rings, branches, spirals, etc.). The AAS Axiom describes how the local cell density ($I$) is self-regulating. The term logistic growth describes bacterial growth limited by nutrient availability (carrying capacity $K(C)$ which depends on nutrient concentration). The term adaptive flow describes how bacteria move and redistribute in response to nutrient gradients and the emerging morphology of the colony. For example, if a nutrient gradient forms, bacteria will tend to move toward regions with higher nutrient concentrations (guided by $\nabla_C E$), thereby modifying the cell density distribution and the morphology of the colony as a whole.
+- **Physical: Pattern formation in bacterial colonies (Patterns of *Bacillus subtilis* on agar)**: In pattern formation in bacterial colonies, such as the complex patterns observed in *Bacillus subtilis* growing on nutrient agar, the Invariances ($I$) can represent the local cell density of the colony. The Context ($C$) would be given by nutrient gradients and the concentration of waste products in the agar. The Emergence ($E$) is the macroscopic morphology of the colony, i.e. the spatial patterns the colony forms (concentric rings, branches, spirals, etc.). The AAS Axiom describes how the local cell density ($I$) is self-regulating. The term logistic growth describes bacterial growth limited by nutrient availability (carrying capacity $K(C)$ which depends on nutrient concentration). The term adaptive flow describes how bacteria move and redistribute in response to nutrient gradients and the emerging morphology of the colony. For example, if a nutrient gradient forms, bacteria will tend to move toward regions with higher nutrient concentrations (guided by $`\nabla_C E`$), thereby modifying the cell density distribution and the morphology of the colony as a whole.
 - **Abstract: Financial Market Dynamics (Self-Organized Crises and Recoveries)**: In financial market dynamics, Invariances ($I$) might represent market liquidity (the ease with which assets can be bought or sold without significantly affecting their price). Context ($C$) would be defined by regulatory policies, interest rates, investor expectations, and other macroeconomic factors that influence the market. Emergence ($E$) might be the systemic stability of the financial market as a whole (measured, for example, by overall volatility or the risk of systemic collapse). The AAS Axiom models how liquidity ($I$) self-regulates in the market. The logistic growth/decay term can describe the intrinsic tendency of liquidity to expand (in bull markets) or contract (in bear markets), with the carrying capacity $K(C)$ depending on regulatory policies (e.g., looser regulations could increase liquidity carrying capacity). The adaptive flow term describes how liquidity is redistributed in response to changes in systemic stability. For example, if systemic stability begins to deteriorate (increasing volatility or crisis risk), market agents may reduce their liquidity (by selling assets and withdrawing capital) in an attempt to protect themselves from risk, thereby generating adaptive flows of liquidity guided by the emerging stability gradients. This adaptive self-organizing process can lead to boom-bust cycles, crises and recoveries, in financial markets.
 
 #### Axiom 7: Extended Thermodynamics (ETA)
 
 **Statement:**
 
-> The thermodynamics of ICE systems is described by an **Extended Thermodynamics**, which generalizes the first law of classical thermodynamics to explicitly incorporate the Contextual Persistence Functional $\mathcal{R}$ as a form of *relational energy* or *contextual work* that influences the entropy of the system. The change in the entropy of the system ($d\mathfrak{S}$) is related to the change in the Relational Cost Functional ($\delta\mathcal{R}$), the work done by extensive variables ($\mu d\mathcal{N}$), and a series of non-extensive terms ($\sum_{k=1}^\infty \theta_k d\Lambda_k$) that capture the contribution of emergent order parameters ($\Lambda_k$) and generalized thermodynamic forces ($\theta_k$) to the entropic dynamics of the system.
+> The thermodynamics of ICE systems is described by an **Extended Thermodynamics**, which generalizes the first law of classical thermodynamics to explicitly incorporate the Contextual Persistence Functional $\mathcal{R}$ as a form of *relational energy* or *contextual work* that influences the entropy of the system. The change in the entropy of the system ($d\mathfrak{S}$) is related to the change in the Relational Cost Functional ($\delta\mathcal{R}$), the work done by extensive variables ($\mu d\mathcal{N}$), and a series of non-extensive terms ($`\sum_{k=1}^\infty \theta_k d\Lambda_k`$) that capture the contribution of emergent order parameters ($`\Lambda_k`$) and generalized thermodynamic forces ($`\theta_k`$) to the entropic dynamics of the system.
 
 $$
 d\mathfrak{S} = \frac{\delta\mathcal{R}}{T} + \mu d\mathcal{N} - \sum_{k=1}^\infty \theta_k d\Lambda_k
@@ -692,21 +710,21 @@ $$
 
 - **Relational Energy Term ($\frac{\delta\mathcal{R}}{T}$):** The first term, $\frac{\delta\mathcal{R}}{T}$, introduces the Relational Cost Functional $\mathcal{R}$ into the thermodynamic equation as a form of Relational Energy or Contextual Work. The change in the cost functional $\delta\mathcal{R}$ represents a variation in the relational *stress* or *imbalance* in the ICE system. This term suggests that fluctuations in the Relational Cost Functional contribute to the change in entropy of the system, analogous to how heat ($\delta Q = T dS$) contributes to the entropy change in classical thermodynamics. The temperature $T$ acts here as a scaling factor relating the change in relational energy to the entropic change.
 - **Classical Extensive Term ($\mu d\mathcal{N}$):** The second term, $\mu d\mathcal{N}$, represents the classical extensive term of thermodynamics, associated with the work done by extensive variables such as the number of particles or components ($\mathcal{N}$). $\mu$ represents the chemical potential associated with the extensive variable $\mathcal{N}$. This term is analogous to the $PdV$ (pressure-volume work) term in gas thermodynamics, but here it is generalized to other extensive variables relevant to the ICE system.
-- **Higher Order Non-Extensional Terms ($\sum_{k=1}^\infty \theta_k d\Lambda_k$):** The third term, $-\sum_{k=1}^\infty \theta_k d\Lambda_k$, is an **infinite sum of non-extensional terms** that further generalizes thermodynamics to complex systems. The $\Lambda_k$ represent **emergent order parameters** that characterize the organization and emergent structure of the system (e.g., spatial patterns, temporal rates, functional hierarchies, etc.). The $\theta_k$ are **generalized thermodynamic forces** (analogous to pressure or temperature) that are conjugate to the order parameters $\Lambda_k$.
-  These non-extensive terms capture the contribution of emergence and self-organization to the thermodynamics of the system, and allow to describe systems where the entropy is not simply a function of classical extensive variables, but also depends on emergent order parameters that describe the complexity of the system's organization. The infinite sum $\sum_{k=1}^\infty$ indicates that extended thermodynamics can involve a potentially infinite number of order parameters, reflecting the richness and diversity of emergent structures that can arise in ICE systems. The negative sign "-" in this term is due to thermodynamic conventions related to the definition of work and free energy.
+- **Higher Order Non-Extensional Terms ($`\sum_{k=1}^\infty \theta_k d\Lambda_k`$):** The third term, $`-\sum_{k=1}^\infty \theta_k d\Lambda_k`$, is an **infinite sum of non-extensional terms** that further generalizes thermodynamics to complex systems. The $`\Lambda_k`$ represent **emergent order parameters** that characterize the organization and emergent structure of the system (e.g., spatial patterns, temporal rates, functional hierarchies, etc.). The $`\theta_k`$ are **generalized thermodynamic forces** (analogous to pressure or temperature) that are conjugate to the order parameters $`\Lambda_k`$.
+  These non-extensive terms capture the contribution of emergence and self-organization to the thermodynamics of the system, and allow to describe systems where the entropy is not simply a function of classical extensive variables, but also depends on emergent order parameters that describe the complexity of the system's organization. The infinite sum $`\sum_{k=1}^\infty`$ indicates that extended thermodynamics can involve a potentially infinite number of order parameters, reflecting the richness and diversity of emergent structures that can arise in ICE systems. The negative sign "-" in this term is due to thermodynamic conventions related to the definition of work and free energy.
 
-Taken together, the Extended Axiom of Thermodynamics (ETA) provides a generalized thermodynamic framework for ICE systems, which goes beyond classical thermodynamics by incorporating relational dynamics (via $\mathcal{R}$) and emergence (via the non-extensive terms $\sum_{k=1}^\infty \theta_k d\Lambda_k$). This axiom allows one to analyze the thermodynamics of complex, self-organizing systems that generate emergence, by capturing the interdependence between relational energy, classical extensive variables, and emergent order parameters in the entropic dynamics of the system.
+Taken together, the Extended Axiom of Thermodynamics (ETA) provides a generalized thermodynamic framework for ICE systems, which goes beyond classical thermodynamics by incorporating relational dynamics (via $\mathcal{R}$) and emergence (via the non-extensive terms $`\sum_{k=1}^\infty \theta_k d\Lambda_k`$). This axiom allows one to analyze the thermodynamics of complex, self-organizing systems that generate emergence, by capturing the interdependence between relational energy, classical extensive variables, and emergent order parameters in the entropic dynamics of the system.
 
 **Examples:**
 
-- **Physical: Cellular Metabolism (ATP Production Under Osmotic Stress)**: In cellular metabolism, $\mathfrak{S}$ represents the cellular entropy (related to molecular disorder and metabolic efficiency). $\mathcal{N}$ could be the number of metabolites or the glucose concentration (an extensive variable related to metabolism). $\Lambda_1$ could represent the proton gradient across the mitochondrial membrane, a fundamental emergent order parameter for ATP production (the cellular energy currency). $\theta_1$ would be the thermodynamic force conjugate to the proton gradient, related to the efficiency of oxidative phosphorylation. The ETA Axiom describes how metabolic entropy ($d\mathfrak{S}$) is affected by the Relational Cost Functional ($\delta\mathcal{R}$ - which could quantify metabolic stress or homeostatic strain), glucose consumption ($\mu d\mathcal{N}$), and the proton gradient ($-\theta_1 d\Lambda_1$). For example, under osmotic stress, the cell may adjust its metabolism to maintain homeostasis, which could involve a shift in the Relational Cost Functional, an increase in glucose consumption, and a modification of the mitochondrial proton gradient to ensure the ATP production necessary for stress adaptation. ETA provides a thermodynamic framework for analyzing these complex interrelationships in cellular metabolism.
-- **Abstract: Multi-objective genetic algorithms (Logistics route optimization)**: In multi-objective genetic algorithms, used to optimize problems with multiple competing objective functions (such as logistics route optimization by minimizing cost and delivery time simultaneously), $\mathfrak{S}$ could represent a measure of *diversity of solutions* or *robustness of optimization* in the genetic algorithm. $\mathcal{N}$ could be the number of iterations of the genetic algorithm (an extensive variable measuring the *computational effort*). $\Lambda_k$ (for $k=1, 2, \ldots$) could represent emergent order parameters related to the search strategy of the genetic algorithm, such as the weights assigned to different objective functions ($\theta_k$) or the crossover and mutation parameters of the algorithm. The ETA Axiom describes how the diversity of solutions ($d\mathfrak{S}$) is influenced by the Relational Cost Functional ($\delta\mathcal{R}$ - which could quantify the *tension* between different competing objective functions), the computational effort ($\mu d\mathcal{N}$), and the emergent order parameters of the genetic algorithm ($-\sum_{k=1}^\infty \theta_k d\Lambda_k$). For example, when optimizing logistics routes, the genetic algorithm can dynamically adjust the weights of the objective functions (cost vs. time) and the crossover/mutation parameters to efficiently explore the solution space and find an optimal set of routes that represents a good trade-off between cost and time. ETA provides a thermodynamic framework for analyzing the convergence and self-organization dynamics of multi-objective genetic algorithms.
+- **Physical: Cellular Metabolism (ATP Production Under Osmotic Stress)**: In cellular metabolism, $\mathfrak{S}$ represents the cellular entropy (related to molecular disorder and metabolic efficiency). $\mathcal{N}$ could be the number of metabolites or the glucose concentration (an extensive variable related to metabolism). $`\Lambda_1`$ could represent the proton gradient across the mitochondrial membrane, a fundamental emergent order parameter for ATP production (the cellular energy currency). $`\theta_1`$ would be the thermodynamic force conjugate to the proton gradient, related to the efficiency of oxidative phosphorylation. The ETA Axiom describes how metabolic entropy ($d\mathfrak{S}$) is affected by the Relational Cost Functional ($\delta\mathcal{R}$ - which could quantify metabolic stress or homeostatic strain), glucose consumption ($\mu d\mathcal{N}$), and the proton gradient ($`-\theta_1 d\Lambda_1`$). For example, under osmotic stress, the cell may adjust its metabolism to maintain homeostasis, which could involve a shift in the Relational Cost Functional, an increase in glucose consumption, and a modification of the mitochondrial proton gradient to ensure the ATP production necessary for stress adaptation. ETA provides a thermodynamic framework for analyzing these complex interrelationships in cellular metabolism.
+- **Abstract: Multi-objective genetic algorithms (Logistics route optimization)**: In multi-objective genetic algorithms, used to optimize problems with multiple competing objective functions (such as logistics route optimization by minimizing cost and delivery time simultaneously), $\mathfrak{S}$ could represent a measure of *diversity of solutions* or *robustness of optimization* in the genetic algorithm. $\mathcal{N}$ could be the number of iterations of the genetic algorithm (an extensive variable measuring the *computational effort*). $`\Lambda_k`$ (for $k=1, 2, \ldots$) could represent emergent order parameters related to the search strategy of the genetic algorithm, such as the weights assigned to different objective functions ($`\theta_k`$) or the crossover and mutation parameters of the algorithm. The ETA Axiom describes how the diversity of solutions ($d\mathfrak{S}$) is influenced by the Relational Cost Functional ($\delta\mathcal{R}$ - which could quantify the *tension* between different competing objective functions), the computational effort ($\mu d\mathcal{N}$), and the emergent order parameters of the genetic algorithm ($`-\sum_{k=1}^\infty \theta_k d\Lambda_k`$). For example, when optimizing logistics routes, the genetic algorithm can dynamically adjust the weights of the objective functions (cost vs. time) and the crossover/mutation parameters to efficiently explore the solution space and find an optimal set of routes that represents a good trade-off between cost and time. ETA provides a thermodynamic framework for analyzing the convergence and self-organization dynamics of multi-objective genetic algorithms.
 
 #### Axiom 8: Informational Consistency (AIC)
 
 **Enunciado:**
 
-> Informational Consistency in ICE systems is quantified by a measure ($\mathfrak{I}_\text{ICE}$) that assesses the synergistic information generated by the joint interaction of Invariances ($I$), Context ($C$), and Emergence ($E$). This measure is computed as a function of the determinants of the covariance matrices ($\Sigma_I, \Sigma_C, \Sigma_E$) associated with Invariances, Context, and Emergence, respectively. High values of Informational Consistency ($\mathfrak{I}_\text{ICE}$) indicate greater non-reducible emergence, i.e., greater information genuinely generated by the ICE interaction that cannot be explained simply by the sum of the parts (Invariances and Context) separately.
+> Informational Consistency in ICE systems is quantified by a measure ($`\mathfrak{I}_\text{ICE}`$) that assesses the synergistic information generated by the joint interaction of Invariances ($I$), Context ($C$), and Emergence ($E$). This measure is computed as a function of the determinants of the covariance matrices ($`\Sigma_I, \Sigma_C, \Sigma_E`$) associated with Invariances, Context, and Emergence, respectively. High values of Informational Consistency ($`\mathfrak{I}_\text{ICE}`$) indicate greater non-reducible emergence, i.e., greater information genuinely generated by the ICE interaction that cannot be explained simply by the sum of the parts (Invariances and Context) separately.
 
 $$
 \mathfrak{I}_\text{ICE} = \log_2 \left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}}\right)
@@ -714,18 +732,18 @@ $$
 
 \bigskip
 
-**Interpretation:** The Axiom of Informational Consistency (AIC) introduces a metric, $\mathfrak{I}_\text{ICE}$, to quantify the **synergistic information** or **informational integration** that emerges from the interaction between Invariances, Context, and Emergence in an ICE system. This measure seeks to capture the informational *novelty* or *nonreducibility* of Emergence, i.e., the extent to which the Emergence of the system generates information that was not present in either the Invariances or the Context separately, but rather genuinely arises from their joint interaction. The formula (`eq:consistencia_informacional`) is based on information theory and uses covariance matrices to quantify this informational synergy:
+**Interpretation:** The Axiom of Informational Consistency (AIC) introduces a metric, $`\mathfrak{I}_\text{ICE}`$, to quantify the **synergistic information** or **informational integration** that emerges from the interaction between Invariances, Context, and Emergence in an ICE system. This measure seeks to capture the informational *novelty* or *nonreducibility* of Emergence, i.e., the extent to which the Emergence of the system generates information that was not present in either the Invariances or the Context separately, but rather genuinely arises from their joint interaction. The formula (`eq:consistencia_informacional`) is based on information theory and uses covariance matrices to quantify this informational synergy:
 
-- **Covariance Matrices ($\Sigma_I, \Sigma_C, \Sigma_E$):** The AIC formula is based on the notion of covariance matrices associated with Invariances ($I$), Context ($C$), and Emergence ($E$). It is assumed that Invariances, Context, and Emergence can be represented as random vectors or random fields, and that their covariance matrices $\Sigma_I, \Sigma_C, \Sigma_E$ can be computed, respectively. These covariance matrices capture the structure of correlations and variances within each ICE component.
-- **Determinants of Covariance Matrices ($\det \Sigma_I, \det \Sigma_C, \det \Sigma_E, \det(\Sigma_I + \Sigma_C + \Sigma_E)$):** The AIC formula involves the determinants of these covariance matrices. The determinant of a covariance matrix ($\det \Sigma_X$) can be interpreted as a measure of the *volume* or *extent* of the state space covered by the variable $X$. In informational terms, $\det \Sigma_X$ is related to the differential entropy of the variable $X$. The determinant of the sum of covariance matrices, $\det(\Sigma_I + \Sigma_C + \Sigma_E)$, is related to the joint information of the variables $I, C, E$.
-- **Binary Logarithm ( $\log_2$ ) and Normalization:** The formula uses the binary logarithm ($\log_2$) to express the information in bits. The expression inside the logarithm, $\left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}}\right)$, is a ratio of determinants that normalizes the joint information $\det(\Sigma_I + \Sigma_C + \Sigma_E)$ with respect to the *independent information* that would be obtained if Invariances, Context, and Emergence were statistically independent (represented by $\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}$).
+- **Covariance Matrices ($`\Sigma_I, \Sigma_C, \Sigma_E`$):** The AIC formula is based on the notion of covariance matrices associated with Invariances ($I$), Context ($C$), and Emergence ($E$). It is assumed that Invariances, Context, and Emergence can be represented as random vectors or random fields, and that their covariance matrices $`\Sigma_I, \Sigma_C, \Sigma_E`$ can be computed, respectively. These covariance matrices capture the structure of correlations and variances within each ICE component.
+- **Determinants of Covariance Matrices ($`\det \Sigma_I, \det \Sigma_C, \det \Sigma_E, \det(\Sigma_I + \Sigma_C + \Sigma_E)`$):** The AIC formula involves the determinants of these covariance matrices. The determinant of a covariance matrix ($`\det \Sigma_X`$) can be interpreted as a measure of the *volume* or *extent* of the state space covered by the variable $X$. In informational terms, $`\det \Sigma_X`$ is related to the differential entropy of the variable $X$. The determinant of the sum of covariance matrices, $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$, is related to the joint information of the variables $I, C, E$.
+- **Binary Logarithm ( $`\log_2`$ ) and Normalization:** The formula uses the binary logarithm ($`\log_2`$) to express the information in bits. The expression inside the logarithm, $`\left(\frac{\det(\Sigma_I + \Sigma_C + \Sigma_E)}{\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}}\right)`$, is a ratio of determinants that normalizes the joint information $`\det(\Sigma_I + \Sigma_C + \Sigma_E)`$ with respect to the *independent information* that would be obtained if Invariances, Context, and Emergence were statistically independent (represented by $`\sqrt{\det \Sigma_I \det \Sigma_C \det \Sigma_E}`$).
 
-In essence, Informational Consistency $\mathfrak{I}_\text{ICE}$ quantifies **how much more information the joint ICE interaction contains than the simple sum of the information contained in Invariances and Context separately**. High values of $\mathfrak{I}_\text{ICE}$ indicate **high informational synergy** and **strong and genuinely non-reducible emergence**, where Emergence contributes informational novelty beyond what would be expected from the constituent parts (Invariances and Context) considered in isolation. Low values of $\mathfrak{I}_\text{ICE}$ suggest weaker or reducible emergence, where the information from Emergence can largely be explained by information already present in Invariances and Context separately.\par
+In essence, Informational Consistency $`\mathfrak{I}_\text{ICE}`$ quantifies **how much more information the joint ICE interaction contains than the simple sum of the information contained in Invariances and Context separately**. High values of $`\mathfrak{I}_\text{ICE}`$ indicate **high informational synergy** and **strong and genuinely non-reducible emergence**, where Emergence contributes informational novelty beyond what would be expected from the constituent parts (Invariances and Context) considered in isolation. Low values of $`\mathfrak{I}_\text{ICE}`$ suggest weaker or reducible emergence, where the information from Emergence can largely be explained by information already present in Invariances and Context separately.\par
 
 **Examples:**
 
-- **Physical: Superconductivity in cuprates (Transition at $T_c$)**: In high-temperature superconductivity in cuprates, the Invariances ($\Sigma_I$) could represent the short-range electronic correlations (local interactions between electrons in the crystal lattice). The Context ($\Sigma_C$) would be given by the lattice structure of the material (the arrangement of the atoms in the crystal lattice, which influences the movement of the electrons). The Emergence ($\Sigma_E$) would be the formation of Cooper pairs and the appearance of the superconducting state (characterized by resistance-free electrical conductivity). The AIC Axiom, through $\mathfrak{I}_\text{ICE}$, quantifies the informational consistency of superconductivity in cuprates. High values of $\mathfrak{I}_\text{ICE}$ in the superconducting phase would indicate that superconductivity in cuprates is a genuinely emergent property, arising from the synergistic interaction between local electron correlations and the lattice structure, and not simply reducible to the sum of the properties of the electrons and the crystal lattice separately. The transition to the critical temperature $T_c$ could be marked by a significant increase in $\mathfrak{I}_\text{ICE}$, reflecting the point where superconducting emergence becomes dominant and non-reducible.
-- **Abstract: Deep neural networks (Feature emergence in transformers)**: In deep neural networks, especially in Transformer models used in natural language processing and vision, the Invariances ($\Sigma_I$) could represent the synaptic weights of the network (the connection structure learned during training). The Context ($\Sigma_C$) would be the input data (the text or images presented to the network). The Emergence ($\Sigma_E$) would be the latent representations or the abstract *features* that the neural network learns to extract from the input data in its hidden layers (e.g., semantic representations of language, high-level visual features). The AIC Axiom, through $\mathfrak{I}_\text{ICE}$, quantifies the informational consistency in deep neural networks. High values of $\mathfrak{I}_\text{ICE}$ would indicate that the ability of deep neural networks to learn abstract representations and solve complex tasks (such as machine translation or object recognition) is a form of non-reducible emergence, arising from the synergistic interaction between the network structure (synaptic weights) and the input data, and which cannot be explained simply as a sum of the network and data properties separately. The emergence of abstract *features* in the Transformer layers, which allow the network to perform complex information processing tasks, would be associated with high values of $\mathfrak{I}_\text{ICE}$.
+- **Physical: Superconductivity in cuprates (Transition at $`T_c`$)**: In high-temperature superconductivity in cuprates, the Invariances ($`\Sigma_I`$) could represent the short-range electronic correlations (local interactions between electrons in the crystal lattice). The Context ($`\Sigma_C`$) would be given by the lattice structure of the material (the arrangement of the atoms in the crystal lattice, which influences the movement of the electrons). The Emergence ($`\Sigma_E`$) would be the formation of Cooper pairs and the appearance of the superconducting state (characterized by resistance-free electrical conductivity). The AIC Axiom, through $`\mathfrak{I}_\text{ICE}`$, quantifies the informational consistency of superconductivity in cuprates. High values of $`\mathfrak{I}_\text{ICE}`$ in the superconducting phase would indicate that superconductivity in cuprates is a genuinely emergent property, arising from the synergistic interaction between local electron correlations and the lattice structure, and not simply reducible to the sum of the properties of the electrons and the crystal lattice separately. The transition to the critical temperature $`T_c`$ could be marked by a significant increase in $`\mathfrak{I}_\text{ICE}`$, reflecting the point where superconducting emergence becomes dominant and non-reducible.
+- **Abstract: Deep neural networks (Feature emergence in transformers)**: In deep neural networks, especially in Transformer models used in natural language processing and vision, the Invariances ($`\Sigma_I`$) could represent the synaptic weights of the network (the connection structure learned during training). The Context ($`\Sigma_C`$) would be the input data (the text or images presented to the network). The Emergence ($`\Sigma_E`$) would be the latent representations or the abstract *features* that the neural network learns to extract from the input data in its hidden layers (e.g., semantic representations of language, high-level visual features). The AIC Axiom, through $`\mathfrak{I}_\text{ICE}`$, quantifies the informational consistency in deep neural networks. High values of $`\mathfrak{I}_\text{ICE}`$ would indicate that the ability of deep neural networks to learn abstract representations and solve complex tasks (such as machine translation or object recognition) is a form of non-reducible emergence, arising from the synergistic interaction between the network structure (synaptic weights) and the input data, and which cannot be explained simply as a sum of the network and data properties separately. The emergence of abstract *features* in the Transformer layers, which allow the network to perform complex information processing tasks, would be associated with high values of $`\mathfrak{I}_\text{ICE}`$.
 
 ## Central Dynamic Principle: Contextual Persistence (PCP-ECIT)
 
@@ -753,7 +771,7 @@ Where each term of the functional $\mathcal{R}(t)$ quantifies a fundamental aspe
 
 - **Contextual Rigidity** ($\alpha \left\| \frac{\delta I}{\delta C} \right\|^2$): This term measures the sensitivity of the Invariances ($I$) to changes in the Context ($C$). High rigidity indicates that the structural invariances remain relatively stable against contextual fluctuations, thus minimizing excessive structural adaptation. The parameter $\alpha$ weights the importance of rigidity in the total cost functional.
 - **Contextual Uncertainty** ($\beta S(C|I)$): This term quantifies the uncertainty or entropy of the Context ($C$) given a set of Invariances ($I$). It represents the diversity and richness of possible interactions modulated by the context. $S(C|I)$ could be interpreted as a conditional entropy, and the parameter $\beta$ modulates the weight of contextual uncertainty in the functional.
-- **Emergent Non-Reducibility** ($\gamma \int_{t_0}^t |E_{\text{obs}} - E_{\text{ICE}}|^2 dt$): This term evaluates the accumulated difference over time between the observed Emergence ($E_{\text{obs}}$) and the Emergence predicted by the ICE model ($E_{\text{ICE}}$). It quantifies the extent to which the emergent behavior of the system is not completely reducible to the invariances and context separately, reflecting the genuine novelty that emergence brings. The parameter $\gamma$ tunes the relevance of non-reducibility in minimizing the functional.
+- **Emergent Non-Reducibility** ($`\gamma \int_{t_0}^t |E_{\text{obs}} - E_{\text{ICE}}|^2 dt`$): This term evaluates the accumulated difference over time between the observed Emergence ($`E_{\text{obs}}`$) and the Emergence predicted by the ICE model ($`E_{\text{ICE}}`$). It quantifies the extent to which the emergent behavior of the system is not completely reducible to the invariances and context separately, reflecting the genuine novelty that emergence brings. The parameter $\gamma$ tunes the relevance of non-reducibility in minimizing the functional.
 
 Minimizing the functional $\mathcal{R}(t)$ over time drives the evolution of the ICE system toward states that achieve an optimal balance between these three fundamental tensions: maintaining structural rigidity, managing contextual uncertainty, and accommodating the non-reducibility of emergence. This principle of contextual persistence mirrors foundational ideas in theoretical neuroscience, such as Friston’s free-energy principle, where systems minimize prediction error (or surprisal) to maintain adaptive coherence with their environment [Friston2010]. In ECIT, however, this minimization is generalized to encompass not just neural systems, but any ICE-structured complex system.
 
@@ -767,8 +785,8 @@ $$
 
 This equation integrates several key components:
 
-- **Deterministic Drift Term** ($-\nabla_x \cdot [P \nabla_x \mathcal{R}]$): This term describes the deterministic evolution of the system driven by the minimization of the relational cost functional $\mathcal{R}$. The gradient $\nabla_x \mathcal{R}$ indicates the direction in the state space that reduces the value of $\mathcal{R}$, and the probability $P(x,t)$ *drifts* in this direction.
-- **Stochastic Diffusion Term** ($\text{Div}(Q \cdot \nabla_x P)$): This term introduces a stochastic or noise component into the evolution of the system, represented by a diffusion term. The matrix $Q$ (possibly state-dependent) controls the intensity and anisotropy of the random fluctuations. This term allows the system to explore the state space and escape from local minima of the functional $\mathcal{R}$.
+- **Deterministic Drift Term** ($`-\nabla_x \cdot [P \nabla_x \mathcal{R}]`$): This term describes the deterministic evolution of the system driven by the minimization of the relational cost functional $\mathcal{R}$. The gradient $`\nabla_x \mathcal{R}`$ indicates the direction in the state space that reduces the value of $\mathcal{R}$, and the probability $P(x,t)$ *drifts* in this direction.
+- **Stochastic Diffusion Term** ($`\text{Div}(Q \cdot \nabla_x P)`$): This term introduces a stochastic or noise component into the evolution of the system, represented by a diffusion term. The matrix $Q$ (possibly state-dependent) controls the intensity and anisotropy of the random fluctuations. This term allows the system to explore the state space and escape from local minima of the functional $\mathcal{R}$.
 - **Nonlinearity/Self-Organization Term** ($\lambda \mathcal{N}(P)$): This term, represented generically as $\lambda \mathcal{N}(P)$, incorporates nonlinear and self-organizing processes that are intrinsic to complex systems. $\mathcal{N}(P)$ could represent different types of nonlinear interactions, feedbacks, or state creation and destruction processes, and $\lambda$ is a parameter that controls the strength of these nonlinear effects.
 
 The Master Evolution Equation (Eq. `eq:ecuacion_maestra`), together with the Contextual Persistence Functional $\mathcal{R}(t)$ (Eq. `eq:R`), constitutes the core of the Central Dynamic Principle of ECIT. This formalism provides a theoretical framework for modeling the evolution of complex systems that are structured under the Invariance-Context-Emergence triad, capturing both the deterministic dynamics aimed at minimizing relational tension, and the influence of stochastic fluctuations and self-organizing processes.
@@ -782,12 +800,12 @@ The central idea of the ICE Hierarchy (Invariance-Context-Emergence) lies in the
 In ECIT, we define a **grade** ($n$) as a specific level within the organizational hierarchy. Each grade is characterized by a particular ICE system:
 
 - **ICE($n$): Grade System *n***
-  - Composed of the fundamental triad: Invariance of degree *n* ($I_n$), Context of degree *n* ($C_n$), and Emergence of degree *n* ($E_n$).
+  - Composed of the fundamental triad: Invariance of degree *n* ($`I_n`$), Context of degree *n* ($`C_n`$), and Emergence of degree *n* ($`E_n`$).
 - **ICE($n+1$): Grade System *n+1* (Higher)**
-  - Arises from the lower degree, where the **Emergence of degree *n* ($E_n$) becomes the Invariance of degree *n+1* ($I_{n+1}$)**.
-  - The Context of degree *n+1* ($C_{n+1}$) emerges from the interaction between this new Invariance of higher degree ($I_{n+1}$) and a new context that operates at a larger scale.
+  - Arises from the lower degree, where the **Emergence of degree *n* ($`E_n`$) becomes the Invariance of degree *n+1* ($`I_{n+1}`$)**.
+  - The Context of degree *n+1* ($`C_{n+1}`$) emerges from the interaction between this new Invariance of higher degree ($`I_{n+1}`$) and a new context that operates at a larger scale.
 
-Essentially, the **ICE Hierarchy** describes a recursive chain where the emergence of one level is transformed into the invariance of the next, creating a hierarchical structure of nested ICE systems. This transition between grades can be conceptualized by a **hierarchical coupling function** ($\mathcal{F}$) that connects the emergence of one level to the context of the next higher level: $\mathcal{F}: E_n \times C_{\text{macro}} \rightarrow C_{n+1}$.
+Essentially, the **ICE Hierarchy** describes a recursive chain where the emergence of one level is transformed into the invariance of the next, creating a hierarchical structure of nested ICE systems. This transition between grades can be conceptualized by a **hierarchical coupling function** ($\mathcal{F}$) that connects the emergence of one level to the context of the next higher level: $`\mathcal{F}: E_n \times C_{\text{macro}} \rightarrow C_{n+1}`$.
 
 ### 2. ICE Recursion Axiom (ICE-RA)
 
@@ -797,9 +815,9 @@ The principle of hierarchical recursion is formalized in the ICE Recursion Axiom
  \fbox{\parbox{0.95\textwidth}{
 **For every ICE($n$) system in the hierarchy, there exist:**
 
-- **A lower-degree ICE($n-1$) system** whose Emergence ($E_{n-1}$) defines the Invariance ($I_n$) of the ICE($n$) system.
-- **A higher-degree ICE($n+1$) system** where the Emergence ($E_n$) of the ICE($n$) system acts as the Invariance ($I_{n+1}$), this system being subject to a larger-scale Context ($C_{n+1}$).
-- **The transition between degrees** is typically mediated by **critical invariance breaks** that signal the move to a new level of organization (e.g., criticality condition: $\partial \mathcal{R}_n/\partial t > R_c$).
+- **A lower-degree ICE($n-1$) system** whose Emergence ($`E_{n-1}`$) defines the Invariance ($`I_n`$) of the ICE($n$) system.
+- **A higher-degree ICE($n+1$) system** where the Emergence ($`E_n`$) of the ICE($n$) system acts as the Invariance ($`I_{n+1}`$), this system being subject to a larger-scale Context ($`C_{n+1}`$).
+- **The transition between degrees** is typically mediated by **critical invariance breaks** that signal the move to a new level of organization (e.g., criticality condition: $`\partial \mathcal{R}_n/\partial t > R_c`$).
 
 }}
 
@@ -813,26 +831,26 @@ The recursion inherent in the ICE Hierarchy can be expressed mathematically thro
 
 #### 3.1. Relation between Degrees: Emergence as Higher Invariance
 
-The Invariance of an ICE system at degree ($n+1$), denoted as $I_{n+1}$, is **functionally dependent on the Emergence** of the ICE system at the lower degree ($n$), $E_n$. This relation can be formalized by a **renormalization operator** $\Psi$:
+The Invariance of an ICE system at degree ($n+1$), denoted as $`I_{n+1}`$, is **functionally dependent on the Emergence** of the ICE system at the lower degree ($n$), $`E_n`$. This relation can be formalized by a **renormalization operator** $\Psi$:
 
 $$
 I_{n+1} = \Psi(E_n)
 $$
 
-The operator $\Psi$ represents a *freezing* or *abstraction* process where the dynamic and complex properties of the Emergence $E_n$ are consolidated and *renormalized* into a more stable and larger-scale Invariance, $I_{n+1}$. This renormalization process essentially encapsulates the relevant information of the lower-level Emergence to serve as a structural basis for the higher level.
+The operator $\Psi$ represents a *freezing* or *abstraction* process where the dynamic and complex properties of the Emergence $`E_n`$ are consolidated and *renormalized* into a more stable and larger-scale Invariance, $`I_{n+1}`$. This renormalization process essentially encapsulates the relevant information of the lower-level Emergence to serve as a structural basis for the higher level.
 
 #### 3.2. Context as a Bridge between Degrees: Integration and Scale
 
-The Context of an ICE system at degree ($n+1$), $C_{n+1}$, acts as a bridge between the Emergence of the lower degree ($E_n$) and contextual factors operating at an even larger scale, represented as a **Macro Context** ($C_{\text{macro}}$). This integration can be described by a **contextual mediation operator** $\Phi$:
+The Context of an ICE system at degree ($n+1$), $`C_{n+1}`$, acts as a bridge between the Emergence of the lower degree ($`E_n`$) and contextual factors operating at an even larger scale, represented as a **Macro Context** ($`C_{\text{macro}}`$). This integration can be described by a **contextual mediation operator** $\Phi$:
 
 $$
 C_{n+1} = \Phi(E_n, C_{\text{macro}})
 $$
 
-The operator $\Phi$ represents the way the new higher-degree context ($C_{n+1}$) is modulated and configured from two main sources:
+The operator $\Phi$ represents the way the new higher-degree context ($`C_{n+1}`$) is modulated and configured from two main sources:
 
-- The influence of the Emergence of the lower level ($E_n$), which provides information about the dynamics and emergent properties of the previous level.
-- Contextual factors external to the ICE hierarchy($n$) ($C_{\text{macro}}$), which represent higher-scale or environmental conditions that influence the new context.
+- The influence of the Emergence of the lower level ($`E_n`$), which provides information about the dynamics and emergent properties of the previous level.
+- Contextual factors external to the ICE hierarchy($n$) ($`C_{\text{macro}}`$), which represent higher-scale or environmental conditions that influence the new context.
 
 Similarly, the Relational Cost Functional can also be extended to the hierarchy, although its precise formalization depends on the specific nature of the ICE hierarchy under consideration:
 
@@ -840,7 +858,7 @@ $$
 \mathcal{R}_{n+1} = f(\mathcal{R}_n, \nabla E_n)
 $$
 
-This expression suggests that the relational cost functional at a higher level ($\mathcal{R}_{n+1}$) may depend on the cost functional at the lower level ($\mathcal{R}_n$) and on the dynamic properties of the emergence at that level, such as its gradient ($\nabla E_n$), reflecting the interdependence and recursion inherent in the ICE hierarchy.
+This expression suggests that the relational cost functional at a higher level ($`\mathcal{R}_{n+1}`$) may depend on the cost functional at the lower level ($`\mathcal{R}_n`$) and on the dynamic properties of the emergence at that level, such as its gradient ($`\nabla E_n`$), reflecting the interdependence and recursion inherent in the ICE hierarchy.
 
 Finally, we can summarize the recursive relationship between ICE degrees concisely as follows:
 
@@ -860,7 +878,7 @@ This set of mathematical relationships provides a formal framework for understan
 The **zero degree** ($n=0$) represents the primordial undifferentiated state where the ICE triad exists in critical equilibrium:
 
 $$
-\text{ICE}(0) = \left\{ (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\}
+\text{ICE}(0) = \left\lbrace  (I_0, C_0, E_0) \in \mathcal{H} \,|\, \mathcal{R}(I_0,C_0,E_0) = 0 \right\rbrace 
 $$
 
 where $\mathcal{H} = L^2(\mathbb{U}) \otimes \mathfrak{g}$ is the space of potential configurations and $\mathfrak{g}$ the algebra of fundamental symmetries.
@@ -868,12 +886,12 @@ where $\mathcal{H} = L^2(\mathbb{U}) \otimes \mathfrak{g}$ is the space of poten
 **Key Features:**
 
 - Perfect balance: $\delta\mathcal{R}/\delta I = \delta\mathcal{R}/\delta C = \delta\mathcal{R}/\delta E = 0$
-- Maximum symmetry: $\mathcal{G}_0 \supset \mathcal{G}_n\ \forall n > 0$
-- Undifferentiation: $I_0 \circledast C_0 \circledast E_0$ (unitary triadic interaction)
+- Maximum symmetry: $`\mathcal{G}_0 \supset \mathcal{G}_n\ \forall n > 0`$
+- Undifferentiation: $`I_0 \circledast C_0 \circledast E_0`$ (unitary triadic interaction)
 
 ### Critical Transition: $n=0 \to n=1$
 
-The hierarchy emerges when fluctuations ($\xi_I, \xi_C, \xi_E$) break the equilibrium:
+The hierarchy emerges when fluctuations ($`\xi_I, \xi_C, \xi_E`$) break the equilibrium:
 
 $$
 \mathcal{L}\phi_k = \lambda_k\phi_k,\quad \mathcal{L} = \begin{pmatrix}
@@ -883,7 +901,7 @@ $$
 \end{pmatrix}
 $$
 
-The unstable mode ($\text{Re}(\lambda_k) > 0$) generates the first transition:
+The unstable mode ($`\text{Re}(\lambda_k) > 0`$) generates the first transition:
 
 $$
 \text{ICE}(1) = \text{Dom}(\phi_{k_{\text{max}}}) \oplus \text{Ker}(\mathcal{L}^\dagger)
@@ -894,18 +912,18 @@ $$
 The hierarchy is structured as:
 
 - **ICE($0$): Primordial state** - Unbroken symmetry, $\mathcal{R}=0$
-- **ICE($n$): Degree system $n$** - Differentiated triad $(I_n,C_n,E_n)$
-- **ICE($n+1$): Higher degree system** - $I_{n+1} = \Psi(E_n)$, $C_{n+1} = \Phi(E_n,C_{\text{macro}})$
+- **ICE($n$): Degree system $n$** - Differentiated triad $`(I_n,C_n,E_n)`$
+- **ICE($n+1$): Higher degree system** - $`I_{n+1} = \Psi(E_n)`$, $`C_{n+1} = \Phi(E_n,C_{\text{macro}})`$
 
 ### Extended ICE Recursion Axiom (ICE-RA+))
 
 \fbox{\parbox{0.95\textwidth}{
 **For every ICE($n$) system with $n \geq 1$:**
 
-- There exists ICE($n-1$) whose $E_{n-1}$ defines $I_n$
-- There exists ICE($n+1$) where $E_n$ becomes $I_{n+1}$
+- There exists ICE($n-1$) whose $`E_{n-1}`$ defines $`I_n`$
+- There exists ICE($n+1$) where $`E_n`$ becomes $`I_{n+1}`$
 - For $n=0$: $\exists!\ \text{ICE}(0)$ fundamental with no predecessor
-- Transitions mediated by invariance breakings: $\partial_t\mathcal{R}_n > \mathcal{R}_c$
+- Transitions mediated by invariance breakings: $`\partial_t\mathcal{R}_n > \mathcal{R}_c`$
 
 }}
 
@@ -918,7 +936,7 @@ $$
 #### Quantum Cosmology
 
 - ICE(0): Hartle-Hawking quantum vacuum
-- Transition: Vacuum fluctuations $\langle \xi_C \rangle \neq 0$
+- Transition: Vacuum fluctuations $`\langle \xi_C \rangle \neq 0`$
 - ICE(1): Inflationary spacetime + quantum fields
 
 #### Biogenesis
@@ -932,14 +950,19 @@ $$
 In Emergent Contextual Invariance Theory (ECIT), time is formalized as an emergent property of the $I$-$C$-$E$ interaction:
 
 - **Temporal persistence of invariances:**
+
   $$
   I(x,t_0) = I(T(x),t_1) \quad \forall t_1 \in [t_0, t_0 + \Delta t_C], \quad \Delta t_C = \frac{1}{\|\nabla_C I\|}
   $$
+
 - **Temporal context:**
+
   $$
-  C(t) = \left\langle \mathcal{M}(\tau), \{\phi_i(\tau)\} \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
+  C(t) = \left\langle \mathcal{M}(\tau), \lbrace \phi_i(\tau)\rbrace  \right\rangle, \quad \tau(t) = \int_0^t \frac{dt'}{\sqrt{1 + \|\nabla_I E(t')\|^2}}
   $$
+
 - **Historic emergence:**
+
   $$
   E(t) = \Psi\left(I(t), C(t), \int_{t_0}^t \mathcal{F}(I,C) \cdot e^{-\lambda(t-\tau)} d\tau \right)
   $$
@@ -952,13 +975,13 @@ $$
 t_{\text{ECIT}} = \bigotimes_{n=0}^\infty \tau_n, \quad \tau_n = \frac{\mathcal{R}_{n-1}}{\mathcal{R}_n} \Delta t_n
 $$
 
-where $\mathcal{R}_n$ is the persistence functional of degree $n$.
+where $`\mathcal{R}_n`$ is the persistence functional of degree $n$.
 
 ### Fundamental Consequences
 
-- **Non-existence of prior time:** $\nexists t_0 \in \mathbb{R} \,|\, t_0 < \min(\Delta t_C)$
-- **Multiple Timelines:** $\exists \tau_1, \tau_2$ such that $\frac{d\tau_1}{d\tau_2} \neq \text{cte}$
-- **Singularities:** $\lim_{\mathcal{R} \to \infty} \Delta t_C = 0$
+- **Non-existence of prior time:** $`\nexists t_0 \in \mathbb{R} \,|\, t_0 < \min(\Delta t_C)`$
+- **Multiple Timelines:** $`\exists \tau_1, \tau_2`$ such that $`\frac{d\tau_1}{d\tau_2} \neq \text{cte}`$
+- **Singularities:** $`\lim_{\mathcal{R} \to \infty} \Delta t_C = 0`$
 
 ## Potential Applications of ECIT
 
@@ -1063,7 +1086,7 @@ This approach transcends memorization, cultivating **relational intuition** that
 
 **Multi-scale causal integration:**  The fundamental architecture of ECIT, the ICE recursive hierarchy (Eq. `subsec:axioma_recursividad`), enables the modeling of diverse phenomena, from superconductivity to cognition, while maintaining an intrinsic connection with its fundamental components. This integration capability is clearly manifested in the use cases presented (Appendix A1-A2-A3), where the application of ECIT to physical, biological, and abstract phenomena is observed with remarkable robustness regardless of the dimension of the problem.
 
-**Quantitative Tools for Emergence:**  ECIT provides rigorous metrics for the design and analysis of complex systems. The persistence functional \(\mathcal{R}(t)\) (Eq.`eq:R`) and the informational consistency $\mathfrak{I}_\text{ICE}$ (Eq. `eq:consistencia_informacional`) offer precise quantitative tools for characterizing and predicting emergence in systems as varied as quantum materials and self-adaptive algorithms. These tools overcome the limitations of purely descriptive approaches, opening the door to first-principles-based complexity engineering.
+**Quantitative Tools for Emergence:**  ECIT provides rigorous metrics for the design and analysis of complex systems. The persistence functional $\mathcal{R}(t)$ (Eq.`eq:R`) and the informational consistency $`\mathfrak{I}_\text{ICE}`$ (Eq. `eq:consistencia_informacional`) offer precise quantitative tools for characterizing and predicting emergence in systems as varied as quantum materials and self-adaptive algorithms. These tools overcome the limitations of purely descriptive approaches, opening the door to first-principles-based complexity engineering.
 
 **Overcoming disciplinary barriers:**  ECIT transcends the limitations of classical frameworks by proposing a reformulation of time as a relational construct (Eq. `tECIT`) and by capturing polyvalent causality (Axiom 5 `eq:APC_formula`). This innovative view allows for bridging traditionally separate disciplines. Applications as diverse as quantum cosmology and logistics route optimization exemplify the breadth and versatility of ECIT in addressing complex problems in radically different contexts. As more research develops and empirical data is collected, it will be possible to further validate and refine these theoretical models, exploring new applications in additional fields.
 
@@ -1076,7 +1099,7 @@ $$
 G_{\mu\nu}^{\text{(ECIT)}} = \Psi\left( \nabla_{C}I_{\text{geom}}, \int \mathcal{F}(I_{\text{quantum}}, C_{\text{macro}}) d\tau \right)
 $$
 
-where the space-time metric emerges from geometric invariances ($I_{\text{geom}}$) under cosmological contexts ($C_{\text{macro}}$). The formulation $t_{\text{ECIT}}$ (Eq. `tECIT`) shows that time is not an absolute substratum but an emergent relational variable from multi-level ICE interactions. This perspective resolves the historical tension between General Relativity and Quantum Mechanics by establishing that: 1) Gravity operates as an emergent contextual constraint (not a fundamental force), 2) Space-time singularities correspond to collapses of the functional $\mathcal{R}(t)$ (Eq. `eq:R`) in contextual criticality regimes. The MRU provides the axiomatic scaffolding for this synthesis, revealing that the cosmic structure is a hierarchical network of ICE(n) $\xrightarrow{\Psi,\Phi}$ ICE(n+1) transitions where each level recursively redefines the notions of space, time and gravitation.
+where the space-time metric emerges from geometric invariances ($`I_{\text{geom}}`$) under cosmological contexts ($`C_{\text{macro}}`$). The formulation $`t_{\text{ECIT}}`$ (Eq. `tECIT`) shows that time is not an absolute substratum but an emergent relational variable from multi-level ICE interactions. This perspective resolves the historical tension between General Relativity and Quantum Mechanics by establishing that: 1) Gravity operates as an emergent contextual constraint (not a fundamental force), 2) Space-time singularities correspond to collapses of the functional $\mathcal{R}(t)$ (Eq. `eq:R`) in contextual criticality regimes. The MRU provides the axiomatic scaffolding for this synthesis, revealing that the cosmic structure is a hierarchical network of ICE(n) $\xrightarrow{\Psi,\Phi}$ ICE(n+1) transitions where each level recursively redefines the notions of space, time and gravitation.
 
 **** 
 Finally, ECIT is not limited to being an elegant theoretical framework; it is presented as an essential predictive and unifying tool for 21st century science. ECIT's ability to unify different levels of description and to quantify the emergence of complex properties makes it a promising tool to address some of the most important challenges of current and future science. These characteristics also make it indispensable as a pedagogical approach at various levels of teaching and research, but also position it as an interesting tool in the training of artificial models of deep reasoning. In essence, ECIT offers a unifying framework that overcomes the reductionism-holism dichotomy, provides rigorous predictive tools, and builds interdisciplinary bridges, consolidating itself as a scientific paradigm with great potential.
@@ -1109,19 +1132,19 @@ $$ C = \langle M_{exp}, \{ \phi_{rendijas}, \phi_{detector} \} \rangle $$
 
 Where:
 
-- \(M_{exp}\): The geometry of the experimental apparatus, including the distance between the slits \(d\), the distance to the screen, and the general layout.
-- \(\phi_{slits}(x)\): A function describing the presence of the slits. It can be modeled as two delta functions:
+- $`M_{exp}`$: The geometry of the experimental apparatus, including the distance between the slits $d$, the distance to the screen, and the general layout.
+- $`\phi_{slits}(x)`$: A function describing the presence of the slits. It can be modeled as two delta functions:
   $$ \phi_{slits}(x) = \delta(x - d/2) + \delta(x + d/2) $$
-- \(\phi_{detector}\): A binary context field indicating whether there is a detector at one of the slits (\(\phi_{detector} = 1\)) or not (\(\phi_{detector} = 0\)). This is the crucial element that modifies the context and emergence.
+- $`\phi_{detector}`$: A binary context field indicating whether there is a detector at one of the slits ($`\phi_{detector} = 1`$) or not ($`\phi_{detector} = 0`$). This is the crucial element that modifies the context and emergence.
 
 #### Emergence (E)
 
 Emergence is the observable outcome of the experiment, which depends on the context.
 
-- **No Detector (\(\phi_{detector} = 0\)):** The emergence is an interference pattern on the detection screen. The probability distribution function on the screen is:
+- **No Detector ($`\phi_{detector} = 0`$):** The emergence is an interference pattern on the detection screen. The probability distribution function on the screen is:
   $$ E_{interferencia}(x) \propto |\psi_1(x) + \psi_2(x)|^2 $$
-  Where \(\psi_1(x)\) and \(\psi_2(x)\) are the wave functions passing through each slit, respectively.
-- **With Detector (\(\phi_{detector} = 1\)):** Emergence is the absence of the interference pattern. The particles pass through a single slit and a two-band pattern is observed, as if they were classical particles. The probability distribution is:
+  Where $`\psi_1(x)`$ and $`\psi_2(x)`$ are the wave functions passing through each slit, respectively.
+- **With Detector ($`\phi_{detector} = 1`$):** Emergence is the absence of the interference pattern. The particles pass through a single slit and a two-band pattern is observed, as if they were classical particles. The probability distribution is:
   $$ E_{particulas}(x) \propto |\psi_1(x)|^2 + |\psi_2(x)|^2$$
 
 ### ECIT Analysis of Wave Function Collapse
@@ -1134,8 +1157,8 @@ $$ ICE_{cuantico} \xrightarrow{\phi_{detector} = 1} ICE_{clasico} $$
 
 Where:
 
-- **\(ICE_{quantum}\):** Phase invariance + Context (without detector) + Interference pattern.
-- **\(ICE_{classic}\):** Loss of local phase invariance (due to measurement) + Context (with detector) + Two-band pattern.
+- **$`ICE_{quantum}`$:** Phase invariance + Context (without detector) + Interference pattern.
+- **$`ICE_{classic}`$:** Loss of local phase invariance (due to measurement) + Context (with detector) + Two-band pattern.
 
 The key is that the **context** (the presence of the detector) is what forces the transition from one behavior to another.
 
@@ -1149,7 +1172,7 @@ The visibility of the interference pattern is defined as:
 
 $$ V = \frac{I_{max} - I_{min}}{I_{max} + I_{min}} $$
 
-Where \(I_{max}\) and \(I_{min}\) are the maximum and minimum intensities of the interference pattern.
+Where $`I_{max}`$ and $`I_{min}`$ are the maximum and minimum intensities of the interference pattern.
 
 The ECIT predicts that the visibility of the interference pattern will depend on the **strength of the interaction between the particle and the detector**. If the interaction is weak (the detector perturbs the system little), the visibility will be high. If the interaction is strong (the detector perturbs the system a lot), the visibility will be low or zero.
 
@@ -1175,11 +1198,11 @@ We analyze the surplus offspring strategy at two levels: the individual species 
  
 **- Reproductive Potential (R):** Represents the maximum intrinsic potential of the species to reproduce. It depends on genetic and physiological factors. It can be modeled as:
 $$ R = f(G, F) $$
-where \(G\) represents the genome (constant within the species) and \(F\) the physiological characteristics (also relatively constant).
+where $G$ represents the genome (constant within the species) and $F$ the physiological characteristics (also relatively constant).
 
 **- Basal Metabolic Rate (B):** It is the minimum energy required for maintenance.
 
-**- Physical Constraints (\(\Omega_F\)):** Limitations imposed by the laws of physics and chemistry (e.g.: maximum egg size, minimum gestation time).
+**- Physical Constraints ($`\Omega_F`$):** Limitations imposed by the laws of physics and chemistry (e.g.: maximum egg size, minimum gestation time).
     
 \bigskip
 **Context (C):**
@@ -1187,10 +1210,10 @@ where \(G\) represents the genome (constant within the species) and \(F\) the ph
 Context modulates the expression of reproductive potential.
 $$ C = \langle \rho, \pi, \varepsilon, \tau \rangle $$
 where:\par
-- \(\rho\): Population density of species A. The higher the density, the greater the competition for resources.\par
-- \(\pi\): Predation pressure. It is the probability that a young is preyed upon.\par
-- \(\varepsilon\): Resource availability.\par
-- \(\tau\): Environmental variability (e.g. climate, disease). It is modeled as a probability distribution function.\par
+- $\rho$: Population density of species A. The higher the density, the greater the competition for resources.\par
+- $\pi$: Predation pressure. It is the probability that a young is preyed upon.\par
+- $\varepsilon$: Resource availability.\par
+- $\tau$: Environmental variability (e.g. climate, disease). It is modeled as a probability distribution function.\par
     
 \bigskip
 **Emergence (E):**
@@ -1241,16 +1264,16 @@ $$ \mathcal{R}(t) \approx \alpha [1 - S(\rho, \pi, \varepsilon, \tau)] + \beta [
 
 where:
 
-- \(\alpha\) and \(\beta\) are weights reflecting the relative importance of species survival and ecosystem stability.
-- \(S\) is the survival rate of species A (a function of context).
-- \(\Xi\) is the stability of the ecosystem (also a function of context).
+- $\alpha$ and $\beta$ are weights reflecting the relative importance of species survival and ecosystem stability.
+- $S$ is the survival rate of species A (a function of context).
+- $\Xi$ is the stability of the ecosystem (also a function of context).
 
-The ECIT predicts that species A will evolve toward a reproductive strategy that minimizes \(\mathcal{R}(t)\). This means that the species will adjust its reproductive potential (R) to maximize \(S\) and \(\Xi\), subject to the constraints imposed by its physiology and environment.
+The ECIT predicts that species A will evolve toward a reproductive strategy that minimizes $\mathcal{R}(t)$. This means that the species will adjust its reproductive potential (R) to maximize $S$ and $\Xi$, subject to the constraints imposed by its physiology and environment.
 
 #### Interpretation:
 
-- If \(S\) is very low (high mortality of offspring), the first term in \(\mathcal{R}(t)\) will be high. The species will tend to increase \(R\) to compensate for the mortality.
-- If \(\Xi\) is low (the ecosystem is unstable), the second term will be high. If species A is key to stability (e.g. as a food source), then the ecosystem will *pressure* species A to maintain a high reproductive rate, even if many offspring die.
+- If $S$ is very low (high mortality of offspring), the first term in $\mathcal{R}(t)$ will be high. The species will tend to increase $R$ to compensate for the mortality.
+- If $\Xi$ is low (the ecosystem is unstable), the second term will be high. If species A is key to stability (e.g. as a food source), then the ecosystem will *pressure* species A to maintain a high reproductive rate, even if many offspring die.
 
 #### Prediction:
 
@@ -1276,21 +1299,21 @@ This appendix explores how Emergent Contextual Invariance Theory (ECIT) can be a
 
 **Invariances (I):**
 
-- **Logical Principles (\(\Lambda\)):** The rules of inference and logical consistency that must be followed.
-- **Initial Empirical Data (\(D_0\)):** The observations that motivate the theory.
-- **Mathematical Constraints (\(\Gamma\)):** The mathematical formalisms used.
+- **Logical Principles ($\Lambda$):** The rules of inference and logical consistency that must be followed.
+- **Initial Empirical Data ($`D_0`$):** The observations that motivate the theory.
+- **Mathematical Constraints ($\Gamma$):** The mathematical formalisms used.
 
 **Context (C):**
 
-- **Prior Knowledge (\(K\)):** The theories and models accepted at the time.
-- **Experimental Tools (\(H\)):** The ability to perform measurements and experiments.
-- **Scientific Paradigms (\(\Pi\)):** The prevailing beliefs and assumptions.
+- **Prior Knowledge ($K$):** The theories and models accepted at the time.
+- **Experimental Tools ($H$):** The ability to perform measurements and experiments.
+- **Scientific Paradigms ($\Pi$):** The prevailing beliefs and assumptions.
 
 **Emergence (E):**
 
-- **Theory T (\(T\)):** The set of postulates, equations, and predictions.
-- **Predictions of T (\(P_T\)):** The claims about the world that follow from the theory.
-- **Degree of Explanation (\(\Sigma\)):** How much the theory explains empirical data.
+- **Theory T ($T$):** The set of postulates, equations, and predictions.
+- **Predictions of T ($`P_T`$):** The claims about the world that follow from the theory.
+- **Degree of Explanation ($\Sigma$):** How much the theory explains empirical data.
 
 $$ \Sigma = f(T, D_0, K) $$
 
@@ -1298,21 +1321,21 @@ $$ \Sigma = f(T, D_0, K) $$
 
 **Invariances (I):**
 
-- **The Scientific Method (\(M_C\)):** The systematic process of hypothesis formulation, experiment design, data collection, and analysis.
-- **Falsifiability Criteria (\(F\)):** The ability of a theory to be refuted by empirical evidence.
-- **Occam's Razor (\(O\)):** The principle that the simplest explanation is usually the correct one.
+- **The Scientific Method ($`M_C`$):** The systematic process of hypothesis formulation, experiment design, data collection, and analysis.
+- **Falsifiability Criteria ($F$):** The ability of a theory to be refuted by empirical evidence.
+- **Occam's Razor ($O$):** The principle that the simplest explanation is usually the correct one.
 
 **Context (C):**
 
-- **New Empirical Data (\(D_N\)):** Data that was not known when the theory was formulated.
-- **New Experimental Techniques (\(H_N\)):** New ways of measuring and observing.
-- **Scientific Community (\(C_S\)):** The group of researchers who evaluate the theory.
+- **New Empirical Data ($`D_N`$):** Data that was not known when the theory was formulated.
+- **New Experimental Techniques ($`H_N`$):** New ways of measuring and observing.
+- **Scientific Community ($`C_S`$):** The group of researchers who evaluate the theory.
 
 **Emergence (E):**
 
-- **Validation or Refutation of T (\(V_T\)):** Determining whether the theory is consistent with new data.
-- **Theory Refinement (\(T'\)):** Modifying the theory to fit the new data.
-- **New Theory (\(T_{NEW}\)):** If the original theory is disproven, a new theory is sought.
+- **Validation or Refutation of T ($`V_T`$):** Determining whether the theory is consistent with new data.
+- **Theory Refinement ($T'$):** Modifying the theory to fit the new data.
+- **New Theory ($`T_{NEW}`$):** If the original theory is disproven, a new theory is sought.
 
 ### Involved Axioms
 
@@ -1332,9 +1355,9 @@ $$ \Sigma = f(T, D_0, K) $$
 
 ECIT posits that the process of theoretical evolution is driven by the need to minimize relational tension (\mathcal{R}(t)) between:
 
-1. The theory (\(T\)).
-2. Empirical data (\(D\)).
-3. Prior knowledge (\(K\)).
+1. The theory ($T$).
+2. Empirical data ($D$).
+3. Prior knowledge ($K$).
 
 The relational tension functional can be modeled as:
 
@@ -1342,15 +1365,15 @@ $$ \mathcal{R}(t) = \alpha \cdot \Delta(T, D) + \beta \cdot \Omega(T, K) + \gamm
 
 Where:
 
-- \(\alpha\), \(\beta\), and \(\gamma\) are weights that reflect the relative importance of each term.
-- \(\Delta(T, D)\) is a measure of the discrepancy between the predictions of the theory and the empirical data. The greater the discrepancy, the greater the tension.
-- \(\Omega(T, K)\) is a measure of the inconsistency between the theory and prior knowledge. The more the theory contradicts what is already known, the greater the tension.
-- \(\Xi(T,F)\) is a metric that represents whether the theory is falsifiable.
+- $\alpha$, $\beta$, and $\gamma$ are weights that reflect the relative importance of each term.
+- $\Delta(T, D)$ is a measure of the discrepancy between the predictions of the theory and the empirical data. The greater the discrepancy, the greater the tension.
+- $\Omega(T, K)$ is a measure of the inconsistency between the theory and prior knowledge. The more the theory contradicts what is already known, the greater the tension.
+- $\Xi(T,F)$ is a metric that represents whether the theory is falsifiable.
 
 #### Interpretation:
 
-- A high \(\Delta(T, D)\) (the theory does not predict the data well) generates high tension, prompting scientists to modify or reject the theory.
-- A high \(\Omega(T, K)\) (the theory strongly contradicts prior knowledge) also generates tension, but can be overcome if the theory offers a significantly better explanation.
+- A high $\Delta(T, D)$ (the theory does not predict the data well) generates high tension, prompting scientists to modify or reject the theory.
+- A high $\Omega(T, K)$ (the theory strongly contradicts prior knowledge) also generates tension, but can be overcome if the theory offers a significantly better explanation.
 - If a theory is not falsifiable, it means that the scientific community is unable to improve its understanding.
 - Reducing relational tension drives the evolution of theories, even if they start from *incorrect* ideas.
 - Reducing relational tension drives the evolution of theory and therefore the advancement of cognitive systems.
