@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-21",
+  "branch_policy": {
+    "protected_branch": "main",
+    "integration_branch": "experiments",
+    "agent_branch_prefix": "agent/",
+    "merge_strategy": "Create a merge commit"
+  },
+  "next_ids": {
+    "next_idea_id": "IDEA-023",
+    "next_experiment_num": 21,
+    "next_candidate_id": "CAND-001"
+  },
+  "completed_reference": [
+    {
+      "id": "IDEA-016",
+      "experiment": "experiments/exp14_sun_earth_moon_hub.py",
+      "chain_id": "AST",
+      "status": "merged"
+    },
+    {
+      "id": "IDEA-017",
+      "experiment": "experiments/exp15_quantum_lindblad_darwinism.py",
+      "chain_id": "QNT",
+      "status": "merged"
+    },
+    {
+      "id": "IDEA-018",
+      "experiment": "experiments/exp16_enaqt_photosynthesis_pilot.py",
+      "chain_id": "QBP",
+      "status": "merged"
+    }
+  ],
+  "queue": [
+    {
+      "id": "IDEA-019",
+      "priority": 1,
+      "track": "applied_value",
+      "title": "TEEA OOD Collapse & Epistemic Stability Benchmark for LLMs",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-019-teea-ood",
+      "target_script": "experiments/exp17_teea_ood_benchmark.py",
+      "target_chain": "TEEA",
+      "primitives_triggered": [],
+      "lean_anchors": [
+        "TEEA.lean#L99",
+        "TEEA.lean#L125",
+        "TEEA.lean#L139"
+      ],
+      "hypothesis": "Epistemic tension R_epist(t) under controlled context/substrate perturbations separates robust factual invariants from OOD hallucinations earlier and more reliably than static confidence scores.",
+      "mandatory_ablation": "Remove contextual perturbations (evaluate raw static prompt only) and verify loss of OOD discrimination.",
+      "acceptance_criteria": [
+        "Runs cleanly in --fast and full modes with fixed seed",
+        "Demonstrates statistically significant separation between invariant truths and OOD collapse cases",
+        "Passes lint_github_math.py --strict and redteam_teea.md audit"
+      ]
+    },
+    {
+      "id": "IDEA-015",
+      "priority": 2,
+      "track": "chain_bridge",
+      "title": "Immuno-Epidemiology Multi-Scale Chain (IMM)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-015-immuno-epi",
+      "target_script": "experiments/exp13_immuno_epidemiology_chain.py",
+      "target_chain": "IMM",
+      "primitives_triggered": [
+        "PRIM:CELL_MEMBRANE_METABOLISM",
+        "PRIM:FICK_DIFFUSION_AQUEOUS"
+      ],
+      "lean_anchors": [
+        "RelationalTime.lean#L42",
+        "SecondaryAxioms.lean#L52",
+        "ICEChains.lean#L47"
+      ],
+      "hypothesis": "Coupling fast within-host immune clearance (hours) to slow population epidemic waves (months) produces stiffness_ratio >= 100, activating the relational time lens tau and threshold tipping dynamics.",
+      "mandatory_ablation": "Decouple within-host viral load from population transmission beta(V) and verify disappearance of multi-scale tipping.",
+      "acceptance_criteria": [
+        "Adds audited IMM chain to knowledge/wiki_ice_graph.json linked to BIO",
+        "Passes audit_ecit_kb.py --strict with quantitative FEC and tau triggers",
+        "Passes --fast and full modes with 4-panel diagnostic PNG"
+      ]
+    },
+    {
+      "id": "IDEA-020",
+      "priority": 3,
+      "track": "frontier_break",
+      "title": "Non-Markovian Quantum Information Backflow (QNT Frontier)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-020-nonmarkovian",
+      "target_script": "experiments/exp18_nonmarkovian_backflow.py",
+      "target_chain": "QNT",
+      "primitives_triggered": [
+        "PRIM:GKSL_OPEN_QUANTUM"
+      ],
+      "frontier_family": "temporal_locality_and_memory",
+      "lean_anchors": [
+        "RelationalTime.lean#L80",
+        "InformationalConsistency.lean#L88"
+      ],
+      "hypothesis": "Strong structured-bath coupling breaks GKSL divisibility (d/dt trace distance > 0), producing temporary reversals in local decoherence while testing whether relational time monotonicity requires memory-kernel extension.",
+      "mandatory_ablation": "Take Markovian limit (flat bath / gamma(t) >= 0) and verify strict monotonic decay matching exp15.",
+      "acceptance_criteria": [
+        "Quantifies BLP non-Markovianity measure N > 0 vs Markovian control N = 0",
+        "Flags exact formal gap for lean_prover.md (memory-kernel context operator)",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes"
+      ]
+    },
+    {
+      "id": "IDEA-021",
+      "priority": 4,
+      "track": "frontier_break",
+      "title": "Anomalous Subdiffusion in Crowded Biofilms & Cytoplasm (BIO/DIC Frontier)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-021-subdiffusion",
+      "target_script": "experiments/exp19_subdiffusion_crowded_cell.py",
+      "target_chain": "BIO",
+      "primitives_triggered": [
+        "PRIM:FICK_DIFFUSION_AQUEOUS"
+      ],
+      "frontier_family": "temporal_locality_and_memory",
+      "lean_anchors": [
+        "PrimaryAxioms.lean#L90",
+        "SecondaryAxioms.lean#L71"
+      ],
+      "hypothesis": "Fractional subdiffusion (0 < alpha < 1) in crowded EPS hydrogels shifts quorum-sensing and chemotactic thresholds via temporal memory, sharing the same formal violation of temporal locality as IDEA-020.",
+      "mandatory_ablation": "Set alpha = 1.0 (standard Fickian diffusion) and verify recovery of baseline BIO-N1 / DIC-N1 thresholds.",
+      "acceptance_criteria": [
+        "Quantifies threshold shift as a function of subdiffusion exponent alpha",
+        "Explicitly compares memory-kernel signature against IDEA-020",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes"
+      ]
+    },
+    {
+      "id": "IDEA-022",
+      "priority": 5,
+      "track": "frontier_break",
+      "title": "Tidal Heating & Subsurface Ocean Habitability on Europa/Enceladus (AST+HYD Frontier)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-022-tidal-europa",
+      "target_script": "experiments/exp20_tidal_europa_habitability.py",
+      "target_chain": "AST",
+      "primitives_triggered": [
+        "PRIM:ORBITAL_GRAVITY",
+        "PRIM:H2O_MOLECULE"
+      ],
+      "frontier_family": "extreme_energy_or_phase_regime",
+      "lean_anchors": [
+        "SecondaryAxioms.lean#L123",
+        "ICEChains.lean#L31"
+      ],
+      "hypothesis": "Orbital eccentricity tidal dissipation sustains a liquid H2O ocean and chemical-gradient habitability window outside the classical solar habitable zone (AST-N0), substituting mechanical FEC forcing for SOLAR_IRRADIANCE.",
+      "mandatory_ablation": "Set orbital eccentricity e = 0 (zero tidal dissipation) and verify complete ocean freeze-out.",
+      "acceptance_criteria": [
+        "Bridges AST-N3 tidal mechanics and HYD-N1 liquid water without SOLAR_IRRADIANCE",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes",
+        "Produces 4-panel diagnostic PNG showing ice-shell thickness vs eccentricity"
+      ]
+    }
+  ]
+}

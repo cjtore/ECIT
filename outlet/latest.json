@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-21T13:52:59Z",
+  "timestamp_utc": "2026-12-21T18:01:58Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_github_math_bulletproof.zip",
-  "commit_sha": "8f3874f322aeefcbadcb19d0604a34c9f8e58b61",
-  "github_run_id": "50815399761",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50815399761",
+  "source_zip": "ecit_v3_agentic_control_plane.zip",
+  "commit_sha": "a597177ba6afc8f9d205f875cec4ea828c8c65bb",
+  "github_run_id": "50864180623",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50864180623",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -266,7 +266,7 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 44,
+    "total_md_scanned": 49,
     "total_lean_links_valid": 343,
     "broken_links_count": 0,
     "warnings_count": 0,
