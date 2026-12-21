@@ -38,7 +38,8 @@
       "priority": 1,
       "track": "applied_value",
       "title": "TEEA OOD Collapse & Epistemic Stability Benchmark for LLMs",
-      "status": "queued",
+      "status": "validated",
+      "verdict": "PASS",
       "assigned_playbook": ".agents/experiment_builder.md",
       "branch": "agent/idea-019-teea-ood",
       "target_script": "experiments/exp17_teea_ood_benchmark.py",
@@ -55,7 +56,29 @@
         "Runs cleanly in --fast and full modes with fixed seed",
         "Demonstrates statistically significant separation between invariant truths and OOD collapse cases",
         "Passes lint_github_math.py --strict and redteam_teea.md audit"
-      ]
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "calibrated_numerical_benchmark",
+        "seed": 42,
+        "auroc_teea_full": 0.9751,
+        "auroc_teea_early_step3": 0.8839,
+        "auroc_teea_base_single_sub": 0.9425,
+        "auroc_ablation_static_conf": 0.4974,
+        "auroc_ablation_static_teea": 0.4981,
+        "delta_auroc_vs_static_conf": 0.4777,
+        "cohens_d": 3.1255,
+        "mann_whitney_p_value": 3.348e-49,
+        "t20_auh_collapse_rate_invariant": 0.1313,
+        "t20_auh_collapse_rate_ood": 0.8688,
+        "t21_vertical_violation_rate": 0.0,
+        "max_simplex_conservation_err": 4.441e-16,
+        "integrator_refinement_rel_err": 0.00174,
+        "artifacts": [
+          "experiments/exp17_teea_ood_benchmark.py",
+          "experiments/exp17_teea_ood_benchmark.png",
+          "outlet/exp17_teea_ood_benchmark.json"
+        ]
+      }
     },
     {
       "id": "IDEA-015",
