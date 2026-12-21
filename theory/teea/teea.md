@@ -584,7 +584,7 @@ $$
 La evolución del funcional muestra un comportamiento crítico:
 
 $$
-\mathcal{R}_{\text{geoc}}(t) = \mathcal{R}_0 + A \exp\left(\frac{t - t_c}{\tau}\right), \quad t_c \approx 1609 \text{ (publicación de *Astronomia Nova*)}
+\mathcal{R}_{\text{geoc}}(t) = \mathcal{R}_0 + A \exp\left(\frac{t - t_c}{\tau}\right), \quad t_c \approx 1609 \text{ (publicación de }\textit{Astronomia Nova}\text{)}
 $$
 
 donde $\tau \approx 50$ años representa la escala temporal de acumulación de anomalías.

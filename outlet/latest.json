@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-20T15:41:14Z",
+  "timestamp_utc": "2026-12-21T13:16:14Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_theory_tiempo_relacional_fix_math.zip",
-  "commit_sha": "dccad002bcd57081421f310782d67ab38570fb47",
-  "github_run_id": "50645189709",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50645189709",
+  "source_zip": "ecit_v3_teea_fix_math.zip",
+  "commit_sha": "893a00e8982d747d5f94a8ad2c8f908780070d0c",
+  "github_run_id": "50808700111",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50808700111",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
