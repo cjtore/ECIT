@@ -156,7 +156,7 @@ La verdad, como correspondencia fiel con $\mathcal{W}$, sobrevive al viaje del c
 El teorema anterior se fundamenta en el principio ontológico ya enunciado. Ahora lo elevamos a axioma explícito del TEEA:
 
 > **Axioma (Resiliencia Simétrica Trans-Sustrato (ARS)).**
-> Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $``\mathcal{W}$`— es un *invariante absoluto* bajo la acción de `$`\mathcal{G}_{\text{sustrato}}``$, siempre que la representación`$\mathcal{S}$ sea fiel. Formalmente:
+> > Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $`\mathcal{W}`$— es un *invariante absoluto* bajo la acción de $`\mathcal{G}_{\text{sustrato}}`$, siempre que la representación $\mathcal{S}$ sea fiel. Formalmente:
 >
 >
 > $$
