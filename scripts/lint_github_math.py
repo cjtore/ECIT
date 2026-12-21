@@ -43,12 +43,30 @@ class Issue:
     message: str
 
 
+def _is_non_ascii(ch: str) -> bool:
+    return bool(ch) and ord(ch) > 127
+
+
+def _needs_backtick_protection(line: str, start: int, end: int, inner: str) -> bool:
+    """Return True if an inline $...$ span needs GitHub's $`...`$ wrapper."""
+    if "_" in inner or "*" in inner:
+        return True
+    before = line[start - 1] if start > 0 else " "
+    after = line[end] if end < len(line) else " "
+    # Non-ASCII punctuation like em-dash '—', en-dash '–', '«', '»', '¿', '¡'
+    # breaks GitHub's $ closing-delimiter heuristic and causes math mode to swallow prose.
+    if _is_non_ascii(before) or _is_non_ascii(after):
+        return True
+    # A digit immediately after closing $ triggers GitHub's currency heuristic.
+    if after.isdigit():
+        return True
+    return False
+
+
 def strip_code_and_math_for_raw_scan(line: str) -> str:
     """Remove $`...`$, inline `...`, and balanced $...$ spans to detect raw LaTeX leaks."""
     s = INLINE_BACKTICK_MATH_RE.sub(" ", line)
-    # Remove inline code spans `...`
     s = re.sub(r"`[^`]+`", " ", s)
-    # Remove balanced $...$ spans
     s = INLINE_DOLLAR_RE.sub(" ", s)
     return s
 
@@ -57,9 +75,15 @@ def count_unprotected_dollars(line: str) -> int:
     """Count standalone $ delimiters outside $`...`$ and `...` code spans."""
     s = INLINE_BACKTICK_MATH_RE.sub(" ", line)
     s = re.sub(r"`[^`]+`", " ", s)
-    # Exclude escaped \$ and $$
     s = s.replace(r"\$", "  ").replace("$$", "  ")
     return s.count("$")
+
+
+def _mask_code_and_backtick_math(line: str) -> str:
+    """Replace $`...`$ and `...` with spaces of equal length to preserve character offsets."""
+    masked = INLINE_BACKTICK_MATH_RE.sub(lambda m: " " * len(m.group(0)), line)
+    masked = re.sub(r"`[^`]+`", lambda m: " " * len(m.group(0)), masked)
+    return masked
 
 
 def lint_file(path: Path) -> List[Issue]:
@@ -88,7 +112,7 @@ def lint_file(path: Path) -> List[Issue]:
                 if stripped == "> $$":
                     issues.append(Issue(
                         path, idx, "WARN", "BLOCKQUOTE_DD",
-                        "Display math '$$ ' inside '>' blockquote is fragile on GitHub; prefer plain paragraph + bold header.",
+                        "Display math '$$' inside '>' blockquote is fragile on GitHub; prefer plain paragraph + bold header.",
                     ))
                 if idx > 1 and lines[idx - 2].strip() not in ("", ">"):
                     issues.append(Issue(
@@ -117,10 +141,10 @@ def lint_file(path: Path) -> List[Issue]:
                 ))
             continue
 
-        # Outside display math & code blocks: strip inline code spans before scanning
-        no_code = re.sub(r"`[^`]+`", " ", INLINE_BACKTICK_MATH_RE.sub(" ", line))
+        # Outside display math & code blocks
+        masked = _mask_code_and_backtick_math(line)
 
-        if r"\(" in no_code or r"\)" in no_code or r"\[" in no_code or r"\]" in no_code:
+        if r"\(" in masked or r"\)" in masked or r"\[" in masked or r"\]" in masked:
             issues.append(Issue(
                 path, idx, "ERROR", "LATEX_DELIM",
                 r"Unsupported GitHub delimiter '\(...\)' or '\[...\]'; use '$...$' or '$$...$$'.",
@@ -134,12 +158,28 @@ def lint_file(path: Path) -> List[Issue]:
                 f"Unbalanced inline '$' count ({n_dollars}) on line; breaks MathJax on remainder of paragraph.",
             ))
 
-        # Check >= 2 underscores across unprotected inline $...$ on the same line
-        parts = re.split(r"(`[^`]+`)", INLINE_BACKTICK_MATH_RE.sub(" ", line))
+        # Inspect each unprotected inline $...$ span
         math_underscores = 0
-        for i in range(0, len(parts), 2):
-            for m in INLINE_DOLLAR_RE.finditer(parts[i]):
-                math_underscores += m.group(1).count("_")
+        for m in INLINE_DOLLAR_RE.finditer(masked):
+            inner = m.group(1)
+            s, e = m.start(), m.end()
+            math_underscores += inner.count("_")
+
+            if inner.startswith(" ") or inner.endswith(" "):
+                issues.append(Issue(
+                    path, idx, "ERROR", "SPACE_IN_INLINE_DOLLAR",
+                    f"Leading/trailing space inside inline math '{m.group(0)}' prevents GitHub rendering.",
+                ))
+
+            before = masked[s - 1] if s > 0 else " "
+            after = masked[e] if e < len(masked) else " "
+            if _is_non_ascii(before) or _is_non_ascii(after) or after.isdigit():
+                bad_ch = before if _is_non_ascii(before) else after
+                issues.append(Issue(
+                    path, idx, "ERROR", "ADJACENT_NON_ASCII_MATH",
+                    f"Inline math '{m.group(0)}' touches '{bad_ch}', which breaks GitHub's '$' delimiter parser; wrap with $`...`$.",
+                ))
+
         if math_underscores >= 2:
             issues.append(Issue(
                 path, idx, "ERROR", "UNPROTECTED_SUBSCRIPT",
@@ -227,18 +267,32 @@ def auto_fix_file(path: Path) -> Tuple[bool, int]:
             out.append(line)
             continue
 
-        # Protect inline $...$ containing _ or * outside existing code spans
-        parts = re.split(r"(`[^`]+`)", line)
-        for idx_p in range(0, len(parts), 2):
-            def _repl_sub(m: re.Match[str]) -> str:
-                nonlocal changes
-                inner = m.group(1)
-                if "_" in inner or "*" in inner:
-                    changes += 1
-                    return f"$`{inner}`$"
-                return m.group(0)
-            parts[idx_p] = INLINE_DOLLAR_RE.sub(_repl_sub, parts[idx_p])
-        out.append("".join(parts))
+        # Protect inline $...$ outside existing $`...`$ and `...` spans
+        masked = _mask_code_and_backtick_math(line)
+        replacements: List[Tuple[int, int, str]] = []
+        for m in INLINE_DOLLAR_RE.finditer(masked):
+            s, e = m.start(), m.end()
+            inner = line[s + 1 : e - 1]
+            trimmed = inner.strip()
+            needs_bt = _needs_backtick_protection(line, s, e, trimmed)
+            if needs_bt:
+                replacements.append((s, e, f"$`{trimmed}`$"))
+                changes += 1
+            elif trimmed != inner:
+                replacements.append((s, e, f"${trimmed}$"))
+                changes += 1
+
+        if replacements:
+            rebuilt: List[str] = []
+            cursor = 0
+            for s, e, rep in replacements:
+                rebuilt.append(line[cursor:s])
+                rebuilt.append(rep)
+                cursor = e
+            rebuilt.append(line[cursor:])
+            line = "".join(rebuilt)
+
+        out.append(line)
 
     fixed = "\n".join(out) + ("\n" if orig.endswith("\n") else "")
     if fixed != orig:

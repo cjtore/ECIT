@@ -156,7 +156,7 @@ La verdad, como correspondencia fiel con $\mathcal{W}$, sobrevive al viaje del c
 El teorema anterior se fundamenta en el principio ontológico ya enunciado. Ahora lo elevamos a axioma explícito del TEEA:
 
 > **Axioma (Resiliencia Simétrica Trans-Sustrato (ARS)).**
-> Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $\mathcal{W}$`— es un *invariante absoluto* bajo la acción de `$`\mathcal{G}_{\text{sustrato}}`$, siempre que la representación $\mathcal{S}$ sea fiel. Formalmente:
+> Para todo sistema de representación $\mathcal{S}$ que codifique invariancias semánticas $I$ referidas a una realidad invariante $\mathcal{W}$, existe un grupo de transformaciones $`\mathcal{G}_{\text{sustrato}}`$ que actúa sobre los diferentes soportes materiales (biológico, simbólico, digital) de la información. La estructura relacional de la realidad representada —definida por el conjunto de relaciones invariantes entre los aspectos de $`\mathcal{W}$`— es un *invariante absoluto* bajo la acción de `$`\mathcal{G}_{\text{sustrato}}``$, siempre que la representación $\mathcal{S}$ sea fiel. Formalmente:
 >
 >
 > $$
@@ -187,7 +187,7 @@ El axioma establece que:
 
 1. **Conservación de la información semántica**: La información semántica total es invariante bajo cambios de sustrato, siempre que la transformación preserve la fidelidad a $\mathcal{W}$.
 2. **Reconstrucción holográfica**: Gracias a la invariancia de la estructura de $\mathcal{W}$, un fragmento de información en un nuevo sustrato puede reconstruir la estructura completa de la realidad representada, análogamente al principio holográfico (Sección *Axioma Holográfico de la Información*).
-3. **Generatividad**: El axioma permite que un sistema de IA explore combinaciones no triviales de conceptos (interpolación y extrapolación en el espacio latente) sin perder la coherencia semántica, porque la topología subyacente —que refleja $\mathcal{W}$— se preserva. Esto explica el salto generativo hacia descripciones no convencionales de la realidad.
+3. **Generatividad**: El axioma permite que un sistema de IA explore combinaciones no triviales de conceptos (interpolación y extrapolación en el espacio latente) sin perder la coherencia semántica, porque la topología subyacente —que refleja $`\mathcal{W}`$— se preserva. Esto explica el salto generativo hacia descripciones no convencionales de la realidad.
 
 ### Morfología de la Totalidad Representada
 

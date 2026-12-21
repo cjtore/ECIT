@@ -29,7 +29,7 @@ $$
 Para que $C(t)$ cruce el umbral $`C_{\min}`$ de una nueva emergencia dentro del nivel $n$, el contexto puede incrementarse mediante cinco mecanismos complementarios:
 
 1. **Incremento por Adición Dimensional (Masividad):** Aumento del número de componentes interactuantes $N$ o grados de libertad acoplados en $\mathcal{M}(t)$ (p. ej., número de moléculas en un fluido o sitios ocupados en una red de percolación).
-2. **Incremento por Acumulación Histórica (Memoria Temporal):** Integración del historial de acoplamientos $I$–$C$ a lo largo del tiempo relacional $\tau$:
+2. **Incremento por Acumulación Histórica (Memoria Temporal):** Integración del historial de acoplamientos $`I`$–$`C`$ a lo largo del tiempo relacional $\tau$:
 
    $$
    F(I, C_k) = \int_{t_0}^{t} \frac{\delta I}{\delta C_k} \, d\tau
@@ -64,7 +64,7 @@ Verificado formalmente en [`order_param_bounds`](../../formalization/ECIT/ICECha
 
 En lugar de postular un tercer operador primitivo fuera de $\Psi$ y $\Phi$, toda transición orden–desorden dentro de un nivel $n$ se descompone en dos mecanismos ya presentes en el núcleo de ECIT:
 
-1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $\mathcal{R}(C; \lambda)$`. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo (`$\mathcal{R}$ supera $`R_c`$).
+1. **Deformación paramétrica externa:** variar el parámetro de control $\lambda(t)$ modifica los campos $`\phi_i(t; \lambda)`$, deformando el paisaje $`\mathcal{R}(C; \lambda)$`. Esta etapa puede *inyectar* tensión y desestabilizar un mínimo previo (`$\mathcal{R}`$ supera $`R_c`$).
 2. **Relajación determinista por PCP:** dado el paisaje deformado $`\mathcal{R}_\lambda`$, el estado evoluciona por flujo de gradiente $`\dot{x} = -\nabla_x \mathcal{R}_\lambda`$ ([`pcp_dissipation_rate`](../../formalization/ECIT/PCP.lean#L35), T12). Por regla de la cadena, la evolución determinista de $\Omega$ satisface exactamente ([`order_param_pcp_evolution`](../../formalization/ECIT/ICEChains.lean#L72), T31b):
 
 $$
