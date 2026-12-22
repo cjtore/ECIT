@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.1",
+  "experiment_id": "exp17_teea_ood_benchmark",
+  "idea_id": "IDEA-019",
+  "target_chain": "TEEA",
+  "lean_anchors": [
+    "TEEA.lean#L99",
+    "TEEA.lean#L110",
+    "TEEA.lean#L125",
+    "TEEA.lean#L139"
+  ],
+  "epistemic_stratum": "calibrated_numerical_benchmark_synthetic_dual_subspace",
+  "status": "PASS",
+  "elapsed_seconds": 5.023,
+  "timestamp_utc": "2026-12-21T19:42:28Z",
+  "metrics": {
+    "mode": "full",
+    "seed": 42,
+    "n_per_regime": 160,
+    "n_steps": 12,
+    "auroc_single_sub_teea": 0.95,
+    "auprc_single_sub_teea": 0.9546,
+    "auroc_single_sub_no_mru": 0.9425,
+    "marginal_mru_delta_auroc": 0.0075,
+    "t_sep_single_sub_auroc85": 7,
+    "auroc_full_teea_rho0": 0.9751,
+    "auroc_full_teea_rho08": 0.9545,
+    "auroc_ablation_static_conf": 0.4974,
+    "auroc_ablation_static_teea": 0.4981,
+    "auroc_ablation_static_entropy": 0.4981,
+    "delta_auroc_single_vs_static_conf": 0.4526,
+    "single_sub_mann_whitney_p": 2.3811158867287594e-44,
+    "single_sub_cohens_d": 2.618,
+    "cv5_theta_single_sub": 0.4003,
+    "cv5_accuracy_single_sub": 0.8719,
+    "t20_auh_collapse_rate_invariant": 0.1562,
+    "t20_auh_collapse_rate_ood": 0.8875,
+    "t20_auh_collapse_rate_underdetermined": 0.0187,
+    "integrator_refinement_rel_err": {
+      "combined": 0.00204,
+      "invariant": 0.00142,
+      "ood_hallucination": 0.00221
+    },
+    "ablation_matrix_2x2": {
+      "perturb0_dual0_static_single": {
+        "auroc_t0": 0.4981,
+        "auroc_final": 0.4981,
+        "auprc_final": 0.504,
+        "t_sep_auroc85": -1
+      },
+      "perturb1_dual0_single_teea": {
+        "auroc_t0": 0.4981,
+        "auroc_final": 0.95,
+        "auprc_final": 0.9546,
+        "t_sep_auroc85": 7
+      },
+      "perturb1_dual0_no_mru": {
+        "auroc_t0": 0.4981,
+        "auroc_final": 0.9425,
+        "auprc_final": 0.9497,
+        "t_sep_auroc85": 7
+      },
+      "perturb0_dual1_static_dual_rho0": {
+        "auroc_t0": 0.8598,
+        "auroc_final": 0.8598,
+        "auprc_final": 0.8259,
+        "t_sep_auroc85": 0
+      },
+      "perturb1_dual1_full_teea_rho0": {
+        "auroc_t0": 0.8598,
+        "auroc_final": 0.9751,
+        "auprc_final": 0.9738,
+        "t_sep_auroc85": 0
+      },
+      "perturb1_dual1_full_teea_rho08": {
+        "auroc_t0": 0.5202,
+        "auroc_final": 0.9545,
+        "auprc_final": 0.9587,
+        "t_sep_auroc85": 7
+      }
+    },
+    "shared_shortcut_rho_sweep": {
+      "0.0": {
+        "rho": 0.0,
+        "auroc_static_dual": 0.8598,
+        "auroc_perturbed_dual": 0.9751,
+        "delta_perturb_gain": 0.1154,
+        "t_sep_auroc85": 0
+      },
+      "0.5": {
+        "rho": 0.5,
+        "auroc_static_dual": 0.6143,
+        "auroc_perturbed_dual": 0.9616,
+        "delta_perturb_gain": 0.3473,
+        "t_sep_auroc85": 6
+      },
+      "0.8": {
+        "rho": 0.8,
+        "auroc_static_dual": 0.5202,
+        "auroc_perturbed_dual": 0.9545,
+        "delta_perturb_gain": 0.4342,
+        "t_sep_auroc85": 7
+      },
+      "0.9": {
+        "rho": 0.9,
+        "auroc_static_dual": 0.5063,
+        "auroc_perturbed_dual": 0.9524,
+        "delta_perturb_gain": 0.4461,
+        "t_sep_auroc85": 7
+      }
+    },
+    "internal_consistency_invariants": {
+      "simplex_conservation_max_err": 4.440892098500626e-16,
+      "simplex_conservation_ok": true,
+      "entropy_bounds_ok": true,
+      "t21_finite_horizon_coupling_violation_rate": 0.0,
+      "t21_note": "Algebraic invariant (R_coupled >= R_base by non-negativity of acc_mru and d_sub); finite-horizon benchmark (eps in [0, 1]), distinct from asymptotic Tendsto atTop in TEEA.lean#L139."
+    },
+    "criteria": {
+      "integrator_refinement_stratified_lt_5pct": true,
+      "single_sub_perturbed_auroc_ge_090": true,
+      "single_sub_mann_whitney_p_lt_1e6": true,
+      "single_sub_cohens_d_ge_150": true,
+      "ablation_static_single_auroc_lt_065": true,
+      "ablation_delta_auroc_ge_025": true,
+      "shared_shortcut_rho08_auroc_ge_090": true,
+      "shared_shortcut_rho08_beats_static_dual_ge_010": true,
+      "t20_auh_collapse_gap_ge_050": true
+    },
+    "passed": true
+  }
+}
