@@ -92,7 +92,7 @@
       "priority": 2,
       "track": "chain_bridge",
       "title": "Immuno-Epidemiology Multi-Scale Chain (IMM)",
-      "status": "queued",
+      "status": "completed",
       "assigned_playbook": ".agents/experiment_builder.md",
       "branch": "agent/idea-015-immuno-epi",
       "target_script": "experiments/exp13_immuno_epidemiology_chain.py",

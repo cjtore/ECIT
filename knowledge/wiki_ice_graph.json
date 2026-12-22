@@ -63,6 +63,14 @@
       "experiment_id": "exp16_enaqt_photosynthesis_pilot",
       "status": "PASS",
       "doc_path": "examples/fotosintesis_cuantica_enaqt/fotosintesis_cuantica_enaqt.md"
+    },
+    {
+      "chain_id": "IMM",
+      "title": "Inmuno-Epidemiología Multi-Escala (Hospedador ↔ Población)",
+      "idea_id": "IDEA-015",
+      "experiment_id": "exp13_immuno_epidemiology_chain",
+      "status": "PASS",
+      "doc_path": "examples/inmuno_epidemiologia/inmuno_epidemiologia.md"
     }
   ],
   "nodes": [
@@ -987,6 +995,119 @@
       "lean_refs": [
         "ICEChains.lean#L47",
         "InformationalConsistency.lean#L88"
+      ]
+    },
+    {
+      "id": "IMM-N0",
+      "chain_id": "IMM",
+      "tier": "verified_pass",
+      "name": "Dinámica Viral e Inmunidad Innata Intra-Hospedador",
+      "invariance": "Aclaramiento viral en hospedador aislado (I=0: V(10d) = 0.00409) bajo dinámica logística AAS",
+      "c_min_refs": [
+        {
+          "target": "BIO-N0",
+          "role": "prerequisite",
+          "threshold": "Patógeno microbiano / carga inicial"
+        },
+        {
+          "target": "PRIM:CELL_MEMBRANE_METABOLISM",
+          "role": "prerequisite"
+        }
+      ],
+      "emergence": "Estabilidad homeostática de baja viremia sin biestabilidad aislada",
+      "scale_m": 1e-05,
+      "timescale_s": 10800.0,
+      "lenses": {
+        "fec": {
+          "active": false,
+          "potential_or_field": "",
+          "rationale": "Cinética local bien mezclada de carga viral V(t) y efectores inmunes M(t)."
+        },
+        "relational_time": {
+          "active": false,
+          "stiffness_ratio": 6.0,
+          "rationale": "Escala rápida intra-hospedador única (~3 h)."
+        }
+      },
+      "lean_refs": [
+        "SecondaryAxioms.lean#L52",
+        "Triad.lean#L94"
+      ]
+    },
+    {
+      "id": "IMM-N1",
+      "chain_id": "IMM",
+      "tier": "verified_pass",
+      "name": "Escape Inmune y Umbral de Excreción Viral β(V)",
+      "invariance": "Conmutador cooperativo Hill f(V) acoplando viremia (horas) con transmisión poblacional",
+      "c_min_refs": [
+        {
+          "target": "IMM-N0",
+          "role": "prerequisite"
+        },
+        {
+          "target": "PRIM:FICK_DIFFUSION_AQUEOUS",
+          "role": "forcing",
+          "threshold": "Difusión mucosal/aerosol de inóculo viral"
+        },
+        {
+          "target": "IMM-N2",
+          "role": "feedback",
+          "threshold": "Re-exposición poblacional φ_env·I > u_crit"
+        }
+      ],
+      "emergence": "Transición rápida de escape viral (V → 4.60) con dilatación temporal relacional (dτ/dt_min = 0.386)",
+      "scale_m": 0.001,
+      "timescale_s": 86400.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo de concentración mucosal/aerosol de inóculo viral y efectores inmunes",
+          "rationale": "El gradiente de inóculo ambiental y la saturación inmune definen el umbral de escape."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 1440.0,
+          "rationale": "Acopla replicación/aclaramiento viral rápido (3 h) con pérdida de inmunidad poblacional (180 d); razón jacobiana = 116.5."
+        }
+      },
+      "lean_refs": [
+        "RelationalTime.lean#L42",
+        "SecondaryAxioms.lean#L52",
+        "ICEChains.lean#L47"
+      ]
+    },
+    {
+      "id": "IMM-N2",
+      "chain_id": "IMM",
+      "tier": "verified_pass",
+      "name": "Onda Epidémica SIRS e Histéresis Multi-Escala",
+      "invariance": "Conservación exacta S+I+R=1 (error 3.4e-12) e histéresis emergente ΔI=0.0655 (ablación ΔI=2e-6)",
+      "c_min_refs": [
+        {
+          "target": "IMM-N1",
+          "role": "prerequisite",
+          "threshold": "β(V) > γ_pop (R_0 > 1)"
+        }
+      ],
+      "emergence": "Biestabilidad e histéresis epidémica multi-escala ausente en ambos subsistemas aislados",
+      "scale_m": 10000.0,
+      "timescale_s": 15552000.0,
+      "lenses": {
+        "fec": {
+          "active": true,
+          "potential_or_field": "Campo de fuerza de infección poblacional λ(t) = β(V)·I(t)",
+          "rationale": "La fuerza de infección acoplada sostiene el atractor endémico en escala macroscópica."
+        },
+        "relational_time": {
+          "active": true,
+          "stiffness_ratio": 1440.0,
+          "rationale": "Ondas epidémicas y pérdida de inmunidad en meses (180 d) acopladas a transientes inmunes de horas (3 h)."
+        }
+      },
+      "lean_refs": [
+        "RelationalTime.lean#L42",
+        "ICEChains.lean#L47"
       ]
     }
   ]
