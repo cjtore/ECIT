@@ -88,7 +88,7 @@ theorem blpMeasure_pos_of_exists_pos {σ : ℝ → ℝ} {T : ℝ}
     0 < blpMeasure σ T := by
   unfold blpMeasure
   have hcont_bf : ContinuousOn (backflowRate σ) (Set.Icc 0 T) :=
-    continuousOn_const.max hcont
+    (continuous_const.max continuous_id).comp_continuousOn hcont
   rcases hpos with ⟨t₀, ht₀_mem, ht₀_pos⟩
   exact intervalIntegral.integral_pos hT hcont_bf
     (fun t _ => le_max_left 0 (σ t))
