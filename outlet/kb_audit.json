@@ -1,16 +1,16 @@
 {
   "status": "PASS",
   "summary": {
-    "chains_count": 7,
-    "nodes_count": 25,
+    "chains_count": 8,
+    "nodes_count": 28,
     "primitives_count": 7,
-    "cross_chain_edges_count": 19,
+    "cross_chain_edges_count": 20,
     "feedback_edges_count": 3,
     "scale_min_m": 1e-11,
     "scale_max_m": 149600000000.0,
     "scale_orders_of_magnitude": 22.17,
-    "fec_active_count": 18,
-    "relational_time_active_count": 10,
+    "fec_active_count": 20,
+    "relational_time_active_count": 12,
     "errors_count": 0,
     "warnings_count": 0
   },
@@ -30,6 +30,15 @@
         "BIO",
         "DIC",
         "FOR"
+      ]
+    },
+    {
+      "node_id": "BIO-N0",
+      "name": "Población Bacteriana y Autoinductor AHL",
+      "in_degree": 3,
+      "external_consumer_chains": [
+        "DIC",
+        "IMM"
       ]
     },
     {
@@ -68,14 +77,6 @@
       ]
     },
     {
-      "node_id": "BIO-N0",
-      "name": "Población Bacteriana y Autoinductor AHL",
-      "in_degree": 2,
-      "external_consumer_chains": [
-        "DIC"
-      ]
-    },
-    {
       "node_id": "FOR-N3",
       "name": "Dosel Forestal Biestable F(t) (AAS)",
       "in_degree": 2,
@@ -102,7 +103,9 @@
     "DIC-N2",
     "QBP-N0",
     "QBP-N1",
-    "QBP-N2"
+    "QBP-N2",
+    "IMM-N1",
+    "IMM-N2"
   ],
   "relational_time_active_nodes": [
     "QNT-N1",
@@ -114,7 +117,9 @@
     "BIO-N2",
     "DIC-N2",
     "QBP-N1",
-    "QBP-N2"
+    "QBP-N2",
+    "IMM-N1",
+    "IMM-N2"
   ],
   "cross_chain_edges": [
     "QNT-N3 --(prerequisite)--> HYD-N0",
@@ -135,7 +140,8 @@
     "HYD-N2 --(prerequisite)--> DIC-N1",
     "AST-N1 --(forcing)--> QBP-N0",
     "QNT-N1 --(prerequisite)--> QBP-N0",
-    "QNT-N1 --(forcing)--> QBP-N1"
+    "QNT-N1 --(forcing)--> QBP-N1",
+    "BIO-N0 --(prerequisite)--> IMM-N0"
   ],
   "feedback_edges": [
     "FOR-N3 --(feedback)--> HYD-N2",
@@ -143,11 +149,11 @@
     "FOR-N4 --(feedback)--> HYD-N5"
   ],
   "primitive_usage": {
+    "PRIM:CELL_MEMBRANE_METABOLISM": 4,
     "PRIM:GKSL_OPEN_QUANTUM": 4,
     "PRIM:ORBITAL_GRAVITY": 4,
-    "PRIM:CELL_MEMBRANE_METABOLISM": 3,
+    "PRIM:FICK_DIFFUSION_AQUEOUS": 3,
     "PRIM:CO2_O2_PHOTOSYNTHESIS": 2,
-    "PRIM:FICK_DIFFUSION_AQUEOUS": 2,
     "PRIM:H2O_MOLECULE": 2,
     "PRIM:SOLAR_IRRADIANCE": 2
   },
