@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-21",
+  "branch_policy": {
+    "protected_branch": "main",
+    "integration_branch": "experiments",
+    "agent_branch_prefix": "agent/",
+    "merge_strategy": "Create a merge commit"
+  },
+  "next_ids": {
+    "next_idea_id": "IDEA-023",
+    "next_experiment_num": 21,
+    "next_candidate_id": "CAND-001"
+  },
+  "completed_reference": [
+    {
+      "id": "IDEA-016",
+      "experiment": "experiments/exp14_sun_earth_moon_hub.py",
+      "chain_id": "AST",
+      "status": "merged"
+    },
+    {
+      "id": "IDEA-017",
+      "experiment": "experiments/exp15_quantum_lindblad_darwinism.py",
+      "chain_id": "QNT",
+      "status": "merged"
+    },
+    {
+      "id": "IDEA-018",
+      "experiment": "experiments/exp16_enaqt_photosynthesis_pilot.py",
+      "chain_id": "QBP",
+      "status": "merged"
+    }
+  ],
+  "queue": [
+    {
+      "id": "IDEA-019",
+      "priority": 1,
+      "track": "applied_value",
+      "title": "TEEA OOD Collapse & Epistemic Stability Benchmark for LLMs",
+      "status": "in_review",
+      "verdict": "PASS",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-019-teea-ood",
+      "target_script": "experiments/exp17_teea_ood_benchmark.py",
+      "target_chain": "TEEA",
+      "primitives_triggered": [],
+      "lean_anchors": [
+        "TEEA.lean#L99",
+        "TEEA.lean#L110",
+        "TEEA.lean#L125",
+        "TEEA.lean#L139"
+      ],
+      "hypothesis": "Epistemic tension R_epist(t) under controlled context/substrate perturbations separates robust factual invariants from OOD hallucinations earlier and more reliably than static confidence scores.",
+      "mandatory_ablation": "Remove contextual perturbations (evaluate raw static prompt only) and verify loss of OOD discrimination.",
+      "acceptance_criteria": [
+        "Runs cleanly in --fast and full modes with fixed seed",
+        "Demonstrates statistically significant separation between invariant truths and OOD collapse cases",
+        "Passes lint_github_math.py --strict and redteam_teea.md audit"
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "calibrated_numerical_benchmark_synthetic_dual_subspace",
+        "seed": 42,
+        "auroc_single_sub_teea": 0.95,
+        "auroc_single_sub_no_mru": 0.9425,
+        "marginal_mru_delta_auroc": 0.0075,
+        "t_sep_single_sub_auroc85": 7,
+        "auroc_full_teea_rho0": 0.9751,
+        "auroc_full_teea_rho08": 0.9545,
+        "auroc_static_dual_rho0": 0.8598,
+        "auroc_static_dual_rho08": 0.5202,
+        "auroc_static_dual_rho09": 0.5063,
+        "auroc_full_teea_rho09": 0.9524,
+        "auroc_ablation_static_conf": 0.4974,
+        "auroc_ablation_static_teea": 0.4981,
+        "delta_auroc_single_vs_static_conf": 0.4526,
+        "single_sub_cohens_d": 2.618,
+        "single_sub_mann_whitney_p": 2.381e-44,
+        "t20_auh_collapse_rate_invariant": 0.1563,
+        "t20_auh_collapse_rate_ood": 0.8875,
+        "integrator_refinement_rel_err_combined": 0.00204,
+        "max_simplex_conservation_err": 4.441e-16,
+        "artifacts": [
+          "experiments/exp17_teea_ood_benchmark.py",
+          "experiments/exp17_teea_ood_benchmark.png",
+          "outlet/exp17_teea_ood_benchmark.json"
+        ]
+      }
+    },
+    {
+      "id": "IDEA-015",
+      "priority": 2,
+      "track": "chain_bridge",
+      "title": "Immuno-Epidemiology Multi-Scale Chain (IMM)",
+      "status": "completed",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-015-immuno-epi",
+      "target_script": "experiments/exp13_immuno_epidemiology_chain.py",
+      "target_chain": "IMM",
+      "primitives_triggered": [
+        "PRIM:CELL_MEMBRANE_METABOLISM",
+        "PRIM:FICK_DIFFUSION_AQUEOUS"
+      ],
+      "lean_anchors": [
+        "RelationalTime.lean#L42",
+        "SecondaryAxioms.lean#L52",
+        "ICEChains.lean#L47"
+      ],
+      "hypothesis": "Coupling fast within-host immune clearance (hours) to slow population epidemic waves (months) produces stiffness_ratio >= 100, activating the relational time lens tau and threshold tipping dynamics.",
+      "mandatory_ablation": "Decouple within-host viral load from population transmission beta(V) and verify disappearance of multi-scale tipping.",
+      "acceptance_criteria": [
+        "Adds audited IMM chain to knowledge/wiki_ice_graph.json linked to BIO",
+        "Passes audit_ecit_kb.py --strict with quantitative FEC and tau triggers",
+        "Passes --fast and full modes with 4-panel diagnostic PNG"
+      ]
+    },
+    {
+      "id": "IDEA-020",
+      "priority": 3,
+      "track": "frontier_break",
+      "title": "Non-Markovian Quantum Information Backflow (QNT Frontier)",
+      "status": "pass_candidate",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-020-nonmarkovian",
+      "target_script": "experiments/exp18_nonmarkovian_backflow.py",
+      "target_chain": "QNT",
+      "primitives_triggered": [
+        "PRIM:GKSL_OPEN_QUANTUM"
+      ],
+      "frontier_family": "temporal_locality_and_memory",
+      "lean_anchors": [
+        "RelationalTime.lean#L80",
+        "InformationalConsistency.lean#L88"
+      ],
+      "hypothesis": "Strong structured-bath coupling breaks GKSL divisibility (d/dt trace distance > 0), producing temporary reversals in local decoherence while testing whether relational time monotonicity requires memory-kernel extension.",
+      "mandatory_ablation": "Take Markovian limit (flat bath / gamma(t) >= 0) and verify strict monotonic decay matching exp15.",
+      "acceptance_criteria": [
+        "Quantifies BLP non-Markovianity measure N > 0 vs Markovian control N = 0",
+        "Flags exact formal gap for lean_prover.md (memory-kernel context operator)",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes"
+      ],
+      "results": {
+        "verdict": "PASS",
+        "seed": 42,
+        "figure": "experiments/exp18_nonmarkovian_backflow.png",
+        "blp_nonmarkovian_full": 1.188237,
+        "blp_nonmarkovian_fast": 1.18213,
+        "blp_mc_max_64_pairs": 1.186553,
+        "backflow_episodes": 3,
+        "negative_gamma_fraction": 0.446,
+        "blp_markovian_ablation": 0.0,
+        "blp_weak_coupling_ablation": 0.0,
+        "phase_boundary_max_blp_below_0p5": 0.0,
+        "pseudomode_vs_exact_max_err_full": 1.38e-10,
+        "max_trace_err_full": 8.88e-16,
+        "max_hermiticity_err_full": 0.0,
+        "min_eigenvalue_full": 0.0,
+        "dt_convergence_max_d_err_full": 2.26e-11,
+        "relational_time_tau_final_nm": 11.4899,
+        "relational_time_min_dtau_nm": 0.00635,
+        "aic_bits_full": 2.8024
+      },
+      "formal_gap_for_lean_prover": {
+        "target_playbook": ".agents/lean_prover.md",
+        "verified_anchors": [
+          "formalization/ECIT/RelationalTime.lean#L80 (relationalTime_strictMono)",
+          "formalization/ECIT/InformationalConsistency.lean#L88 (aic_lower_bound_log2_three)"
+        ],
+        "gap_summary": "Current Lean 4 formalization assumes a temporally local (memoryless) context operator, under which RelationalTime.lean#L80 proves strict monotonicity of tau(t). Under strong structured-bath coupling (gamma_0/lambda > 0.5), GKSL CP-divisibility breaks (gamma(t) < 0, dD/dt > 0, dC_rel/dt > 0, BLP N = 1.188 > 0) while dilated relational time tau(t) remains strictly monotonic. Required Lean 4 extension: define a Nakajima-Zwanzig memory-kernel context operator C_mem[rho](t) = int_0^t K(t-s) D(rho(s)) ds and prove a separation theorem distinguishing composite monotonic relational time tau_{S+E}(t) from reduced non-monotonic local information flow sigma_S(t) = dD/dt."
+      }
+    },
+    {
+      "id": "IDEA-021",
+      "priority": 4,
+      "track": "frontier_break",
+      "title": "Anomalous Subdiffusion in Crowded Biofilms & Cytoplasm (BIO/DIC Frontier)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-021-subdiffusion",
+      "target_script": "experiments/exp19_subdiffusion_crowded_cell.py",
+      "target_chain": "BIO",
+      "primitives_triggered": [
+        "PRIM:FICK_DIFFUSION_AQUEOUS"
+      ],
+      "frontier_family": "temporal_locality_and_memory",
+      "lean_anchors": [
+        "PrimaryAxioms.lean#L90",
+        "SecondaryAxioms.lean#L71"
+      ],
+      "hypothesis": "Fractional subdiffusion (0 < alpha < 1) in crowded EPS hydrogels shifts quorum-sensing and chemotactic thresholds via temporal memory, sharing the same formal violation of temporal locality as IDEA-020.",
+      "mandatory_ablation": "Set alpha = 1.0 (standard Fickian diffusion) and verify recovery of baseline BIO-N1 / DIC-N1 thresholds.",
+      "acceptance_criteria": [
+        "Quantifies threshold shift as a function of subdiffusion exponent alpha",
+        "Explicitly compares memory-kernel signature against IDEA-020",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes"
+      ]
+    },
+    {
+      "id": "IDEA-022",
+      "priority": 5,
+      "track": "frontier_break",
+      "title": "Tidal Heating & Subsurface Ocean Habitability on Europa/Enceladus (AST+HYD Frontier)",
+      "status": "queued",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-022-tidal-europa",
+      "target_script": "experiments/exp20_tidal_europa_habitability.py",
+      "target_chain": "AST",
+      "primitives_triggered": [
+        "PRIM:ORBITAL_GRAVITY",
+        "PRIM:H2O_MOLECULE"
+      ],
+      "frontier_family": "extreme_energy_or_phase_regime",
+      "lean_anchors": [
+        "SecondaryAxioms.lean#L123",
+        "ICEChains.lean#L31"
+      ],
+      "hypothesis": "Orbital eccentricity tidal dissipation sustains a liquid H2O ocean and chemical-gradient habitability window outside the classical solar habitable zone (AST-N0), substituting mechanical FEC forcing for SOLAR_IRRADIANCE.",
+      "mandatory_ablation": "Set orbital eccentricity e = 0 (zero tidal dissipation) and verify complete ocean freeze-out.",
+      "acceptance_criteria": [
+        "Bridges AST-N3 tidal mechanics and HYD-N1 liquid water without SOLAR_IRRADIANCE",
+        "Passes audit_ecit_kb.py --strict and --fast/full modes",
+        "Produces 4-panel diagnostic PNG showing ice-shell thickness vs eccentricity"
+      ]
+    }
+  ]
+}

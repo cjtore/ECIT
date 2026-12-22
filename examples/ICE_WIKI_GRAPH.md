@@ -10,7 +10,7 @@ license: "CC BY 4.0"
 
 La **Wiki ICE** articula las cadenas verificadas de ECIT en un **entramado relacional unificado de 22 órdenes de magnitud espaciales**, desde la **decoherencia cuántica y el Darwinismo Cuántico (`QNT`, $10^{-11}\,\text{m}$)** hasta la mecánica orbital del sistema **Sol–Tierra–Luna (`AST`, $10^{11}\,\text{m}$)**, convergiendo sobre la química del agua (**`HYD`**) y tres dominios de vida terrestre (**Bosque–Clima `FOR`**, **Biofilmes `BIO`** y **Agregación Multicelular `DIC`**). Cada arista del grafo declara un cruce verificable donde una emergencia de una cadena actúa como **contexto mínimo habilitador ($`C_{\min}`$)** o forzamiento periódico de otra.
 
-## Mapa Maestro de Cruces Activos (7 Cadenas en `PASS`)
+## Mapa Maestro de Cruces Activos (8 Cadenas en `PASS`)
 
 ```mermaid
 flowchart TB
@@ -67,6 +67,14 @@ flowchart TB
     DIC0 --> DIC1 --> DIC2
   end
 
+  subgraph IMM["Cadena IMM · Inmuno-Epidemiología (IDEA-015, 10⁻⁵–10⁴ m)"]
+    IMM0["IMM-N0: Dinámica viral e inmunidad innata (3 h)"]
+    IMM1["IMM-N1: Escape inmune y β(V) (stiffness=1440)"]
+    IMM2["IMM-N2: Onda SIRS e histéresis multi-escala (180 d)"]
+    IMM0 --> IMM1 --> IMM2
+    IMM2 -- "Re-exposición φ_env·I" --> IMM1
+  end
+
   QNT1 -- "Dinámica abierta GKSL" --> QBP0
   AST1 -- "Fotones PAR" --> QBP0
   QBP2 -- "Captura ENAQT (η=0.87)" --> FOR1
@@ -88,6 +96,7 @@ flowchart TB
 
   HYD2 -- "C_min^hyd (difusión cAMP)" --> DIC1
   BIO0 -- "C_min^starv (presa<0.25)" --> DIC0
+  BIO0 -- "Carga patógena inicial" --> IMM0
 ```
 
 ## Registro de Cadenas Verificadas
@@ -101,6 +110,7 @@ flowchart TB
 | **FOR (`N0`–`N4`)** | [`bosque_ciclo_hidrologico.md`](bosque_ciclo_hidrologico/bosque_ciclo_hidrologico.md) | [`exp12_photosynthesis_forest_tipping.py`](../experiments/physics_batch/exp12_photosynthesis_forest_tipping.py) | `AST-N1/N2`, `HYD-N2` ($\theta > 0.22$), `HYD-N1` | `FOR-N4` $\to$ `HYD-N5` (reciclaje), `FOR-N3` $\to$ `HYD-N2` (sombreado) | `PASS` |
 | **BIO (`N0`–`N4`)** | [`biofilm_quorum_sensing.md`](biofilm_quorum_sensing/biofilm_quorum_sensing.md) | [`exp10_quorum_biofilm_chain.py`](../experiments/physics_batch/exp10_quorum_biofilm_chain.py) | `HYD-N1/N2` ($\theta > 0.16$), mareas (`AST-N3`) | `BIO-N2` $\to$ `HYD-N2` (retención EPS), `BIO-N0` $\to$ `DIC-N0` (presa) | `PASS` |
 | **DIC (`N0`–`N4`)** | [`dictyostelium_agregacion.md`](dictyostelium_agregacion/dictyostelium_agregacion.md) | [`exp11_dictyostelium_multiscale.py`](../experiments/physics_batch/exp11_dictyostelium_multiscale.py) | `HYD-N2` ($\theta > 0.16$) + `BIO-N0` (presa $< 0.25$) | Agregación Keller–Segel y esporulación (`DIC-N4`) | `PASS` |
+| **IMM (`N0`–`N2`)** | [`inmuno_epidemiologia.md`](inmuno_epidemiologia/inmuno_epidemiologia.md) | [`exp13_immuno_epidemiology_chain.py`](../experiments/exp13_immuno_epidemiology_chain.py) | `BIO-N0`, `PRIM:CELL_MEMBRANE_METABOLISM`, `PRIM:FICK_DIFFUSION_AQUEOUS` | Escape viral $\beta(V)$, tiempo relacional $\tau$ (`stiffness=1440`) e histéresis SIRS ($`\Delta I = 0.0655`$) | `PASS` |
 
 ## Trazabilidad Teórica Común
 
@@ -109,4 +119,4 @@ Todas las cadenas del grafo comparten la misma base formal verificada en Lean 4:
 ## Próximos Frentes Planificados
 
 - **Protocolo TEEA (`docs/`):** Formalización del bucle epistémico de destilación ontológica asistida por espacio latente (Humano + LLM + Lean 4 + falsación numérica).
-- **IMM (`IDEA-015`):** Inmuno-epidemiología acoplada hospedador $\leftrightarrow$ población (`exp13_immuno_epidemiology_chain.py`).
+- **Fronteras abiertas (`IDEA-019`–`IDEA-022`):** Benchmark OOD de TEEA, backflow cuántico no-markoviano (`QNT`), subdifusión anómala (`BIO`/`DIC`) y calentamiento por marea en Europa/Encélado (`AST`+`HYD`).
