@@ -22,7 +22,9 @@ Falsification criteria (non-circular):
      aggregation (contrast <= 1.25, spores = 0).
   3. Well-fed control (food > C_min^starv, BIO-N0 abundant) must keep amoebae
      solitary without premature aggregation (contrast <= 1.25).
-  4. Empirical AIC over (aggregation contrast, cAMP, spore fraction) >= log2(3).
+  4. Non-tautological triadic AIC (rank-normal total correlation over
+     (contrast, cAMP, spore fraction) with circular-shift null) must detect
+     genuine triadic coupling (triadic_coupled=True, excess_bits > 0).
 """
 
 from __future__ import annotations
@@ -36,9 +38,12 @@ from typing import Any, Dict
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+EXPERIMENTS_DIR = THIS_DIR.parent
+for _p in (THIS_DIR, EXPERIMENTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from ecit_metrics import compute_triadic_aic_bits
 from runner_base import run_standardized_experiment
 
 
@@ -155,14 +160,6 @@ def simulate_dictyostelium(
     }
 
 
-def compute_aic_bits_1d(i_series: np.ndarray, c_series: np.ndarray, e_series: np.ndarray) -> float:
-    """Empirical 1D Axiom 8 (AIC, T39) informational consistency in bits."""
-    vi = float(np.var(i_series)) + 1e-12
-    vc = float(np.var(c_series)) + 1e-12
-    ve = float(np.var(e_series)) + 1e-12
-    return math.log2((vi + vc + ve) / ((vi * vc * ve) ** (1.0 / 3.0)))
-
-
 def save_figure(
     out_path: Path,
     coupled: Dict[str, Any],
@@ -253,8 +250,9 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     spores_dry = float(dry_run["spore_frac"][-1])
     spores_fed = float(fed_run["spore_frac"][-1])
 
-    aic_bits = compute_aic_bits_1d(coupled["contrast"], coupled["camp_mean"], coupled["spore_frac"])
-    log2_3 = math.log2(3.0)
+    aic = compute_triadic_aic_bits(
+        coupled["contrast"], coupled["camp_mean"], coupled["spore_frac"], n_surrogates=200, seed=seed
+    )
 
     fig_path = out_dir / "figures" / "exp11_dictyostelium_multiscale.png"
     save_figure(fig_path, coupled, ablated, dry_run, fed_run)
@@ -262,7 +260,7 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     ablation_ok = (spores_coupled - spores_ablated > 0.40) and (contrast_coupled > 2.5)
     dry_gate_ok = (contrast_dry <= 1.25) and (spores_dry == 0.0)
     fed_control_ok = (contrast_fed <= 1.25) and (spores_fed == 0.0)
-    aic_ok = aic_bits >= log2_3 - 1e-9
+    aic_ok = bool(aic["triadic_coupled"] and aic["excess_bits"] > 0.0)
 
     passed = ablation_ok and dry_gate_ok and fed_control_ok and aic_ok
     status = "PASS" if passed else "FALSIFIED"
@@ -278,8 +276,12 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         "spores_ablated": round(spores_ablated, 4),
         "spores_dry_control": round(spores_dry, 4),
         "ablation_delta_spores": round(spores_coupled - spores_ablated, 4),
-        "aic_info_consistency_bits": round(aic_bits, 4),
-        "aic_t39_lower_bound_bits": round(log2_3, 4),
+        "aic_bits": round(aic["aic_bits"], 4),
+        "aic_null_p95_bits": round(aic["null_p95_bits"], 4),
+        "aic_excess_bits": round(aic["excess_bits"], 4),
+        "aic_p_value": round(aic["p_value"], 4),
+        "aic_min_pair_corr": round(aic["min_pair_corr"], 4),
+        "aic_triadic_coupled": aic["triadic_coupled"],
         "ablation_ok": ablation_ok,
         "dry_gate_ok": dry_gate_ok,
         "fed_control_ok": fed_control_ok,
@@ -291,7 +293,9 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         f"vs ablado={metrics['contrast_ablated']:.2f}; esporas ΔS={metrics['ablation_delta_spores']:.3f} "
         f"(acoplado={metrics['spores_coupled']:.2f} vs ablado={metrics['spores_ablated']:.2f}); "
         f"controles seco={metrics['contrast_dry_control']:.2f} y alimentado={metrics['contrast_well_fed']:.2f}; "
-        f"AIC={metrics['aic_info_consistency_bits']:.3f} bits ≥ {metrics['aic_t39_lower_bound_bits']:.3f}."
+        f"AIC triádico={metrics['aic_bits']:.3f} bits (nulo p95={metrics['aic_null_p95_bits']:.3f}, "
+        f"excess={metrics['aic_excess_bits']:.3f}, p={metrics['aic_p_value']:.4f}, "
+        f"triadic={metrics['aic_triadic_coupled']})."
     )
 
     return {
@@ -324,7 +328,8 @@ def main() -> None:
         ),
         falsification_criterion=(
             "FALSIFIED si la ablación reduce esporas en <= 0.40 o contraste <= 2.5, si el control seco "
-            "o bien alimentado agrega (contraste > 1.25 o esporas > 0), o si I_ICE < log2(3)."
+            "o bien alimentado agrega (contraste > 1.25 o esporas > 0), o si el AIC triádico "
+            "adimensional no supera el nulo circular (triadic_coupled=False o excess_bits<=0)."
         ),
         fn=lambda: run_experiment(fast=args.fast, seed=args.seed, out_dir=args.out_dir),
         out_dir=args.out_dir,

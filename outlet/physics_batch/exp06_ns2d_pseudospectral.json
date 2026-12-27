@@ -49,7 +49,7 @@
         "t_half_high": 0.18,
         "Z_low_retention": 0.786,
         "Z_high_retention": 0.7254,
-        "elapsed_seconds": 0.23
+        "elapsed_seconds": 0.24
       },
       "5e-04": {
         "nu": 0.0005,
@@ -105,7 +105,7 @@
   "failure_mode": "Fallo NS2D: t23_bounds=True, energy_stable=True, monotonic_dtau_vs_diss=True (rhos=[-1.0, -0.99994, -1.0]), coarse_beats_fine=False (gaps=[0.4708, 0.4695, 0.4686]).",
   "seed": 42,
   "agent_source": "antigravity",
-  "timestamp_utc": "2026-12-18T11:36:04Z",
-  "elapsed_seconds": 2.115,
+  "timestamp_utc": "2026-12-27T14:36:13Z",
+  "elapsed_seconds": 1.887,
   "traceback": ""
 }

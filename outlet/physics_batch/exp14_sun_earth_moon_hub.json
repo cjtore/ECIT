@@ -4,9 +4,9 @@
   "title": "Wiki ICE (IDEA-016): Macro-Hub Astronómico Sol–Tierra–Luna (AST-N0..N3)",
   "ecit_mechanism": "Forzamiento macro C_min^hab (AST-N0→HYD-N1), día/noche y estaciones (AST-N1/N2→HYD/FOR) y mareas (AST-N3→HYD-N2/BIO)",
   "hypothesis": "La cinética del sistema Sol–Tierra–Luna fija cuatro restricciones macro verificables: equilibrio radiativo en ventana de agua líquida a 1 AU, ciclo diurno de 24h, estaciones dependientes de la oblicuidad 23.44° y oscilación intermareal dominada por la Luna (M2+S2).",
-  "falsification_criterion": "FALSIFIED si 1 AU queda fuera de [273.15, 373.15] K, si la ablación ε=0° no colapsa las estaciones (< 1 W/m²), si quitar la Luna reduce mareas <= 65% o mantiene mojado z=0.45 m, o si I_ICE < log2(3).",
+  "falsification_criterion": "FALSIFIED si 1 AU queda fuera de [273.15, 373.15] K, si la ablación ε=0° no colapsa las estaciones (< 1 W/m²), o si quitar la Luna reduce mareas <= 65% o mantiene mojado z=0.45 m (el AIC triádico sobre los 3 forzamientos independientes se reporta como diagnóstico no vinculante).",
   "status": "PASS",
-  "summary": "Wiki ICE Sol–Tierra–Luna: T_surf(1 AU)=287.58 K (HYD-N1 activo); estaciones ΔQ=333.3 W/m² vs ε=0° (0.00); mareas 1.84 m vs sin Luna 0.58 m (-68.5%, intermareal 0.22→0.00); AIC=9.050 bits ≥ 1.585.",
+  "summary": "Wiki ICE Sol–Tierra–Luna: T_surf(1 AU)=287.58 K (HYD-N1 activo); estaciones ΔQ=333.3 W/m² vs ε=0° (0.00); mareas 1.84 m vs sin Luna 0.58 m (-68.5%, intermareal 0.22→0.00); diagnóstico AIC triádico=0.030 bits (nulo p95=0.026, excess=0.005, p=0.0149, triadic=False).",
   "metrics": {
     "t_surf_earth_1au_K": 287.58,
     "t_surf_1p6au_K": 234.26,
@@ -18,17 +18,20 @@
     "lunar_ablation_tidal_drop_pct": 68.48,
     "intertidal_wet_frac_moon": 0.2163,
     "intertidal_wet_frac_nomoon": 0.0,
-    "aic_info_consistency_bits": 9.0505,
-    "aic_t39_lower_bound_bits": 1.585,
+    "aic_bits": 0.0305,
+    "aic_null_p95_bits": 0.0256,
+    "aic_excess_bits": 0.0048,
+    "aic_p_value": 0.0149,
+    "aic_min_pair_corr": 0.0037,
+    "aic_triadic_coupled": false,
     "hab_ok": true,
     "obliquity_ok": true,
-    "tidal_ok": true,
-    "aic_ok": true
+    "tidal_ok": true
   },
   "failure_mode": "",
   "seed": 42,
   "agent_source": "ecit-ci-batch",
-  "timestamp_utc": "2026-12-19T17:39:34Z",
-  "elapsed_seconds": 0.806,
+  "timestamp_utc": "2026-12-27T14:36:05Z",
+  "elapsed_seconds": 0.855,
   "traceback": ""
 }

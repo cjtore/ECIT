@@ -29,12 +29,12 @@
     },
     {
       "mechanism_id": "AX:AIC",
-      "status": "REFINED",
-      "evidence": "Aunque AIC=2.3081 bits >= log2(3)=1.5850 pasa el gate, el estimador 1D por cociente de varianzas de (B, A, M) satisface >= log2(3) de forma tautológica por desigualdad AM-GM para cualesquiera tres varianzas positivas, por lo que no discrimina entre trayectoria acoplada y ablada sin normalización o contraste diferencial."
+      "status": "VALIDATED",
+      "evidence": "Con el estimador adimensional no-tautológico de correlación total triádica de rangos normales + nulo circular (200 surrogados, seed=42) sobre (B, A, M), la trayectoria acoplada obtiene aic_bits=3.6468 vs null_p95=0.7434 (excess_bits=2.9034, p=0.0050, min_pair_corr=0.7239, triadic_coupled=True; coherente en --fast con excess=2.826 bits), validando acoplamiento triádico genuino libre de escala."
     }
   ],
   "deep_thinking_reflection": {
-    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002), pero la auditoría expuso que el proxy 1D de AIC es tautológico por AM-GM.",
+    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002); reemplazar el proxy AM-GM por correlación total triádica de rangos normales + nulo circular confirmó acoplamiento triádico genuino (excess=2.9034 bits, p=0.0050).",
     "dominant_R_collapse": "El colapso en ablación lo gobernó la pérdida conjunta del blindaje EPS contra antibiótico y de la retención hídrica (θ_min cayó de 0.1622 a 0.1366, cruzando C_min^hyd=0.16); la secreción basal de AHL sin amplificación cooperativa quedó ociosa para sostener M(t).",
     "falsifying_boundary": "Subdifusión fraccional fuerte (α < 0.6 en hidrogel EPS denso, estudiada en exp19) que desplace el umbral de quórum S_crit por encima de la densidad celular alcanzable, o lavado convectivo rápido que reduzca A_eff < A_crit."
   }

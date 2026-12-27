@@ -45,7 +45,7 @@ graph LR
     exp10_quorum_biofilm_chain -->|VALIDATED| CH_CYCLICITY
     exp10_quorum_biofilm_chain -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp10_quorum_biofilm_chain -->|VALIDATED| CH_PERSPECTIVE_NETWORK
-    exp10_quorum_biofilm_chain -.->|REFINED| AX_AIC
+    exp10_quorum_biofilm_chain -->|VALIDATED| AX_AIC
     exp11_dictyostelium_multiscale -->|VALIDATED| AX_APC
     exp11_dictyostelium_multiscale -->|VALIDATED| CH_PERSPECTIVE_NETWORK
     exp11_dictyostelium_multiscale -->|VALIDATED| CH_SUBSUMPTION
@@ -92,7 +92,7 @@ graph LR
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 2 | 3 | 1 | AST, BIO, DIC, FOR, QBP, QNT |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 3 | 2 | 1 | AST, BIO, DIC, FOR, QBP, QNT |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 2 | 0 | BIO, DIC, QBP |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 2 | 1 | 0 | BIO, FOR, IMM |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
@@ -120,7 +120,7 @@ graph LR
 - **Falsifying boundary:** Sequía multianual que agote el reservorio N6 (reservoir <= 5 mm) impidiendo el riego, o calentamiento extremo que reduzca la nieve N3 a cero y desfase la recarga de primavera respecto de la demanda estival.
 
 ### `IDEA-012` — Wiki ICE (IDEA-012): Quorum Sensing y Biofilmes ↔ Película Hídrica
-- **Unpredicted mechanism:** Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002), pero la auditoría expuso que el proxy 1D de AIC es tautológico por AM-GM.
+- **Unpredicted mechanism:** Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002); reemplazar el proxy AM-GM por correlación total triádica de rangos normales + nulo circular confirmó acoplamiento triádico genuino (excess=2.9034 bits, p=0.0050).
 - **Dominant R(t) collapse driver:** El colapso en ablación lo gobernó la pérdida conjunta del blindaje EPS contra antibiótico y de la retención hídrica (θ_min cayó de 0.1622 a 0.1366, cruzando C_min^hyd=0.16); la secreción basal de AHL sin amplificación cooperativa quedó ociosa para sostener M(t).
 - **Falsifying boundary:** Subdifusión fraccional fuerte (α < 0.6 en hidrogel EPS denso, estudiada en exp19) que desplace el umbral de quórum S_crit por encima de la densidad celular alcanzable, o lavado convectivo rápido que reduzca A_eff < A_crit.
 

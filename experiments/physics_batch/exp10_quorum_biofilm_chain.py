@@ -22,7 +22,9 @@ Falsification criteria (non-circular):
      formation (M_dry < 0.05).
   3. Carrying-capacity sweep must exhibit a sharp cooperative quorum jump in
      EPS matrix M* (> 0.40).
-  4. Empirical AIC informational consistency over (B, A, M) must satisfy T39 (>= log2(3)).
+  4. Non-tautological triadic AIC (rank-normal total correlation over (B, A, M)
+     with circular-shift null) must detect genuine triadic coupling
+     (triadic_coupled=True, excess_bits > 0).
 """
 
 from __future__ import annotations
@@ -36,9 +38,12 @@ from typing import Any, Dict, Tuple
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+EXPERIMENTS_DIR = THIS_DIR.parent
+for _p in (THIS_DIR, EXPERIMENTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from ecit_metrics import compute_triadic_aic_bits
 from runner_base import run_standardized_experiment
 
 
@@ -158,14 +163,6 @@ def simulate_biofilm(
         th = min(THETA_SAT, max(0.05, th + dt * dth2))
 
     return {"t_hr": t_hr, "B": b_arr, "A": a_arr, "M": m_arr, "theta": th_arr, "QS": qs_arr}
-
-
-def compute_aic_bits_1d(i_series: np.ndarray, c_series: np.ndarray, e_series: np.ndarray) -> float:
-    """Empirical 1D Axiom 8 (AIC, T39) informational consistency in bits."""
-    vi = float(np.var(i_series)) + 1e-12
-    vc = float(np.var(c_series)) + 1e-12
-    ve = float(np.var(e_series)) + 1e-12
-    return math.log2((vi + vc + ve) / ((vi * vc * ve) ** (1.0 / 3.0)))
 
 
 def run_density_sweep(n_points: int, hours: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -291,8 +288,7 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     theta_min_ablated = float(np.min(ablated["theta"]))
     quorum_jump_m = float(np.max(m_star) - np.min(m_star))
 
-    aic_bits = compute_aic_bits_1d(coupled["B"], coupled["A"], coupled["M"])
-    log2_3 = math.log2(3.0)
+    aic = compute_triadic_aic_bits(coupled["B"], coupled["A"], coupled["M"], n_surrogates=200, seed=seed)
 
     fig_path = out_dir / "figures" / "exp10_quorum_biofilm_chain.png"
     save_figure(fig_path, coupled, ablated, dry_run, k_grid, m_star, stress)
@@ -300,7 +296,7 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     ablation_ok = ablation_delta_b > 0.35
     dry_gate_ok = m_dry_end < 0.05
     quorum_jump_ok = quorum_jump_m > 0.40
-    aic_ok = aic_bits >= log2_3 - 1e-9
+    aic_ok = bool(aic["triadic_coupled"] and aic["excess_bits"] > 0.0)
 
     passed = ablation_ok and dry_gate_ok and quorum_jump_ok and aic_ok
     status = "PASS" if passed else "FALSIFIED"
@@ -315,8 +311,12 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         "theta_min_coupled": round(theta_min_coupled, 4),
         "theta_min_ablated": round(theta_min_ablated, 4),
         "quorum_jump_M": round(quorum_jump_m, 4),
-        "aic_info_consistency_bits": round(aic_bits, 4),
-        "aic_t39_lower_bound_bits": round(log2_3, 4),
+        "aic_bits": round(aic["aic_bits"], 4),
+        "aic_null_p95_bits": round(aic["null_p95_bits"], 4),
+        "aic_excess_bits": round(aic["excess_bits"], 4),
+        "aic_p_value": round(aic["p_value"], 4),
+        "aic_min_pair_corr": round(aic["min_pair_corr"], 4),
+        "aic_triadic_coupled": aic["triadic_coupled"],
         "ablation_ok": ablation_ok,
         "dry_gate_ok": dry_gate_ok,
         "quorum_jump_ok": quorum_jump_ok,
@@ -329,7 +329,9 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         f"compuerta seca C_min^hyd M_dry={metrics['m_eps_dry_control']:.4f}; "
         f"salto cooperativo ΔM*={metrics['quorum_jump_M']:.3f}; "
         f"retención hídrica θ_min={metrics['theta_min_coupled']:.3f} vs {metrics['theta_min_ablated']:.3f}; "
-        f"AIC={metrics['aic_info_consistency_bits']:.3f} bits ≥ {metrics['aic_t39_lower_bound_bits']:.3f}."
+        f"AIC triádico={metrics['aic_bits']:.3f} bits (nulo p95={metrics['aic_null_p95_bits']:.3f}, "
+        f"excess={metrics['aic_excess_bits']:.3f}, p={metrics['aic_p_value']:.4f}, "
+        f"triadic={metrics['aic_triadic_coupled']})."
     )
 
     return {
@@ -362,7 +364,8 @@ def main() -> None:
         ),
         falsification_criterion=(
             "FALSIFIED si la ablación de QS/EPS reduce B en <= 0.35, si el control seco (θ<=0.16) "
-            "produce M >= 0.05, si el salto cooperativo ΔM* es <= 0.40, o si I_ICE < log2(3)."
+            "produce M >= 0.05, si el salto cooperativo ΔM* es <= 0.40, o si el AIC triádico "
+            "adimensional no supera el nulo circular (triadic_coupled=False o excess_bits<=0)."
         ),
         fn=lambda: run_experiment(fast=args.fast, seed=args.seed, out_dir=args.out_dir),
         out_dir=args.out_dir,
