@@ -1,0 +1,85 @@
+{
+  "experiment": "exp20_tidal_europa_habitability",
+  "idea_id": "IDEA-022",
+  "mode": "full",
+  "seed": 42,
+  "elapsed_s": 5.0089,
+  "passed": true,
+  "status": "PASS",
+  "lean_anchors": [
+    "formalization/ECIT/SecondaryAxioms.lean#L123 (eta_relational_energy_identity)",
+    "formalization/ECIT/ICEChains.lean#L31 (chain_length_bound)"
+  ],
+  "europa": {
+    "d_au": 5.204,
+    "t_surf_solar_k": 94.94,
+    "e_nominal": 0.0094,
+    "h_ice_final_km": 11.092,
+    "h_ocean_final_km": 88.908,
+    "q_tidal_mw_m2": 48.948,
+    "q_rad_mw_m2": 7.5,
+    "q_out_mw_m2": 56.448,
+    "tidal_power_gw": 1498.43,
+    "nusselt_final": 1.056,
+    "habitability_index": 0.6302,
+    "q_seafloor_mw_m2": 19.737,
+    "habitability_e_window": [
+      0.00741,
+      0.02577
+    ],
+    "ablation_e0_h_ice_km": 100.0,
+    "ablation_e0_h_ocean_km": 0.0,
+    "ablation_e0_freeze_time_myr": 22.5,
+    "stiffness_ratio": 1768000000.0,
+    "mc_h_ocean_mean_km": 88.988,
+    "mc_h_ocean_std_km": 0.985,
+    "mc_h_ice_mean_km": 11.012
+  },
+  "enceladus": {
+    "d_au": 9.537,
+    "t_surf_solar_k": 61.09,
+    "e_nominal": 0.0047,
+    "h_ice_final_km": 25.256,
+    "h_ocean_final_km": 34.744,
+    "q_tidal_mw_m2": 35.649,
+    "q_rad_mw_m2": 0.4,
+    "q_out_mw_m2": 36.049,
+    "tidal_power_gw": 28.47,
+    "nusselt_final": 1.073,
+    "habitability_index": 0.4323,
+    "q_seafloor_mw_m2": 23.572,
+    "habitability_e_window": [
+      0.00428,
+      0.01775
+    ],
+    "ablation_e0_h_ice_km": 60.0,
+    "ablation_e0_h_ocean_km": 0.0,
+    "ablation_e0_freeze_time_myr": 5.62,
+    "stiffness_ratio": 4303000000.0
+  },
+  "numerics": {
+    "n_steps": 1600,
+    "max_h2o_conservation_err_m": 0.0,
+    "europa_energy_balance_rel_residual": 4.6640783727836235e-09,
+    "enceladus_energy_balance_rel_residual": 2.3888960091139693e-09,
+    "europa_steady_flux_residual_mw_m2": 1.1102230246251565e-13,
+    "rk4_dt_vs_dt2_max_err_m": 4.199964678264223e-06,
+    "rk4_dt_vs_dt2_rel_err": 4.199964678264223e-11,
+    "eta_identity_max_residual": 1.734723475976807e-18,
+    "ice_chain_depth_n": 2,
+    "ice_chain_length_bound": 5.026
+  },
+  "criteria": {
+    "outside_solar_hz_both": true,
+    "europa_sustains_liquid_ocean": true,
+    "enceladus_sustains_liquid_ocean": true,
+    "ablation_e0_europa_freezes_completely": true,
+    "ablation_e0_enceladus_freezes_completely": true,
+    "h2o_layer_conservation": true,
+    "thermal_energy_balance_conserved": true,
+    "rk4_dt_refinement_converged": true,
+    "relational_time_stiffness_ge_100": true,
+    "mc_robustness_100pct_liquid": true,
+    "eta_identity_exact": true
+  }
+}
