@@ -25,7 +25,7 @@
     {
       "mechanism_id": "AX:AIC",
       "status": "DISMISSED",
-      "evidence": "El valor AIC=9.0505 bits sobre (insolación diurna [W/m²], insolación estacional [W/m²], altura de marea [m]) es un artefacto de incompatibilidad de unidades SI (varianzas ~10^5 vs ~0.2) y de la tautología AM-GM (>= log2(3)) sobre tres forzamientos cinemáticos independientes sin acoplamiento dinámico mutuo."
+      "evidence": "Al reemplazar el proxy AM-GM (que daba un artefacto de 9.0505 bits por incompatibilidad de unidades SI W/m² vs m) por el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (insolación diurna, insolación estacional, marea), la señal colapsa a aic_bits=0.0305 vs null_p95=0.0256 (excess_bits=0.0048, p=0.0149, min_pair_corr=0.0037, triadic_coupled=False), confirmando honestamente que los tres forzamientos astronómicos son independientes y carecen de acoplamiento triádico interno mientras el hub mantiene PASS en sus criterios físicos."
     }
   ],
   "deep_thinking_reflection": {

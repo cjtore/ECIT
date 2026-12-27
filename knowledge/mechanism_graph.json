@@ -29,7 +29,7 @@
       "epistemic_level": "calibrated_simulation",
       "dominant_R_term": "cooperative_quorum_and_hydrogel_retention",
       "deep_thinking_reflection": {
-        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002), pero la auditoría expuso que el proxy 1D de AIC es tautológico por AM-GM.",
+        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002); reemplazar el proxy AM-GM por correlación total triádica de rangos normales + nulo circular confirmó acoplamiento triádico genuino (excess=2.9034 bits, p=0.0050).",
         "dominant_R_collapse": "El colapso en ablación lo gobernó la pérdida conjunta del blindaje EPS contra antibiótico y de la retención hídrica (θ_min cayó de 0.1622 a 0.1366, cruzando C_min^hyd=0.16); la secreción basal de AHL sin amplificación cooperativa quedó ociosa para sostener M(t).",
         "falsifying_boundary": "Subdifusión fraccional fuerte (α < 0.6 en hidrogel EPS denso, estudiada en exp19) que desplace el umbral de quórum S_crit por encima de la densidad celular alcanzable, o lavado convectivo rápido que reduzca A_eff < A_crit."
       }
@@ -198,8 +198,8 @@
         "QBP",
         "QNT"
       ],
-      "VALIDATED": 2,
-      "REFINED": 3,
+      "VALIDATED": 3,
+      "REFINED": 2,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
@@ -541,8 +541,8 @@
       "chain_id": "BIO",
       "mechanism_id": "AX:AIC",
       "mechanism_layer": "secondary_axiom",
-      "status": "REFINED",
-      "evidence": "Aunque AIC=2.3081 bits >= log2(3)=1.5850 pasa el gate, el estimador 1D por cociente de varianzas de (B, A, M) satisface >= log2(3) de forma tautológica por desigualdad AM-GM para cualesquiera tres varianzas positivas, por lo que no discrimina entre trayectoria acoplada y ablada sin normalización o contraste diferencial."
+      "status": "VALIDATED",
+      "evidence": "Con el estimador adimensional no-tautológico de correlación total triádica de rangos normales + nulo circular (200 surrogados, seed=42) sobre (B, A, M), la trayectoria acoplada obtiene aic_bits=3.6468 vs null_p95=0.7434 (excess_bits=2.9034, p=0.0050, min_pair_corr=0.7239, triadic_coupled=True; coherente en --fast con excess=2.826 bits), validando acoplamiento triádico genuino libre de escala."
     },
     {
       "experiment_id": "exp11_dictyostelium_multiscale",
@@ -587,7 +587,7 @@
       "mechanism_id": "AX:AIC",
       "mechanism_layer": "secondary_axiom",
       "status": "REFINED",
-      "evidence": "AIC=2.8620 bits >= log2(3)=1.5850 pasa el criterio, pero el estimador 1D por cociente de varianzas de (contrast, camp_mean, spore_frac) cumple >= log2(3) idénticamente por AM-GM y depende de la escala de unidades heterogéneas."
+      "evidence": "Con el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (contrast, camp_mean, spore_frac), el modo completo (64 celdas, 1800 pasos) supera el nulo (aic_bits=1.0937 vs null_p95=1.0261, excess_bits=0.0676, p=0.0398, min_pair_corr=0.7235, triadic_coupled=True), pero el margen es estrecho y en --fast (48 celdas, 1600 pasos) cae a excess=0.0000 y triadic_coupled=False debido a que las trayectorias tipo escalón monótono inflan la autocorrelación del nulo circular."
     },
     {
       "experiment_id": "exp11_dictyostelium_multiscale",
@@ -641,7 +641,7 @@
       "mechanism_id": "AX:AIC",
       "mechanism_layer": "secondary_axiom",
       "status": "REFINED",
-      "evidence": "AIC=4.1453 bits >= log2(3)=1.5850 pasa el gate, pero la fórmula 1D de cociente de varianzas sobre (F, θ, P_rec) satisface >= log2(3) tautológicamente por AM-GM y mezcla magnitudes adimensionales con mm/día."
+      "evidence": "Con el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (F, θ, P_rec), la correlación total global supera el nulo (aic_bits=1.4193 vs null_p95=1.2295, excess_bits=0.1898, p=0.0100) y el par θ–P_rec es significativo (r_ce=0.9138 > 0.8595), pero la variable lenta de dosel F frente al reciclaje estacional rápido P_rec no supera su nulo circular a retardo cero (|r_ie|=0.3546 < 0.6870, triadic_coupled=False), dejando el gate AIC del script en FALSIFIED y revelando la sensibilidad del estimador sin desfase ante separación de escalas temporales."
     },
     {
       "experiment_id": "exp13_immuno_epidemiology_chain",
@@ -722,7 +722,7 @@
       "mechanism_id": "AX:AIC",
       "mechanism_layer": "secondary_axiom",
       "status": "DISMISSED",
-      "evidence": "El valor AIC=9.0505 bits sobre (insolación diurna [W/m²], insolación estacional [W/m²], altura de marea [m]) es un artefacto de incompatibilidad de unidades SI (varianzas ~10^5 vs ~0.2) y de la tautología AM-GM (>= log2(3)) sobre tres forzamientos cinemáticos independientes sin acoplamiento dinámico mutuo."
+      "evidence": "Al reemplazar el proxy AM-GM (que daba un artefacto de 9.0505 bits por incompatibilidad de unidades SI W/m² vs m) por el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (insolación diurna, insolación estacional, marea), la señal colapsa a aic_bits=0.0305 vs null_p95=0.0256 (excess_bits=0.0048, p=0.0149, min_pair_corr=0.0037, triadic_coupled=False), confirmando honestamente que los tres forzamientos astronómicos son independientes y carecen de acoplamiento triádico interno mientras el hub mantiene PASS en sus criterios físicos."
     },
     {
       "experiment_id": "exp15_quantum_lindblad_darwinism",
@@ -943,8 +943,8 @@
         "QBP",
         "QNT"
       ],
-      "VALIDATED": 2,
-      "REFINED": 3,
+      "VALIDATED": 3,
+      "REFINED": 2,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
