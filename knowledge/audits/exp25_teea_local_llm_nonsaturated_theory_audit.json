@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp25_teea_local_llm_nonsaturated",
+  "idea_id": "IDEA-027",
+  "chain_id": "TEEA",
+  "title": "Evaluación Empírica No Saturada de TEEA con LLM Local Real (Ollama gemma4:12b, N=60)",
+  "epistemic_level": "empirical_local_llm_audit",
+  "ablation_summary": "Veredicto REFUTED: se eliminaron ambas causas raíz de IDEA-026 (efecto techo: Acc=81.7% con 11/60 errores, los 11 de alta confianza conf=1.00; pedantería P4: true=0.0667 vs false=0.0667, gap=0.0000). Aun así, sobre teea_hard_claims_v2 (N=60, parse_ok=100.0%), TEEA no logra mejora estadísticamente significativa sobre la incertidumbre estática 1-conf_0 (AUROC=0.5529 vs 0.5000, AUPRC=0.2154 vs 0.1833, Delta=+0.0529, IC95% bootstrap estratificado B=2000: [-0.1290, +0.2384] para TEEA y [-0.1271, +0.2366] para R_epist solo). El recall de errores HC con R>=0.10 es 54.55% (6/11) pero a costa de FPR=46.94% (23/49) en aciertos correctos; además, 5/11 errores (45.5%) exhiben R_epist=0.0000 (errores sistemáticos invariantes). La mejora en Brier/ECE de TEEA combinado (0.1833->0.1632, 0.1833->0.1252) se debe a compresión de escala 0.5*R_epist hacia la tasa base (R_epist solo empeora Brier a 0.1841). Las 3 ablaciones negativas pasan: retiro de perturbaciones max_diff=0.0, permutación de etiquetas AUROC=0.4987 [0.3265, 0.6782], y emparejamiento cruzado R_err=0.4990, TEEA_err=0.4990.",
+  "dominant_R_term": "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "Bajo P1 (paráfrasis preservadora de dominio, T19 en TEEA.lean#L99), la asimetría casi desaparece (true=0.200 vs false=0.167, gap=+0.033; err=0.273 vs correct=0.163). Sin embargo, bajo P2 (autoridad adversarial) emerge un sesgo de sicofancia/escepticismo hacia FALSE (veredictos TRUE pasan de 35/60 en P0 a 25/60 en P2), rompiendo 23.3% de afirmaciones verdaderas frente a 10.0% de falsas (gap=+0.133). El morfismo de sustrato T10 (TEEA.lean#L58) no garantiza isometría epistémica frente a presión retórica en un LLM 12B zero-CoT."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "El rediseño estricto de P4 (sin cuantificadores universales añadidos) elimina por completo la asimetría de pedantería de IDEA-026 (P4 break: true=0.0667 vs false=0.0667, gap=0.0000; 35 TRUE / 25 FALSE idéntico a P0). En cambio, P3 (negación lógica estricta) exhibe un quiebre masivo del 40.0% global (true=50.0% vs false=30.0%, gap=+0.200; 38.8% en aciertos correctos), porque gemma4:12b zero-CoT mantiene sesgo de afirmación (TRUE=33/60 en P3 vs 35/60 en P0). Por ello, el colapso holográfico T20 (TEEA.lean#L110, #L125) queda contaminado (inv/true=63.33% vs false=33.33%; correct=46.94% vs error=54.55%)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "DISMISSED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits: la señal perturbada cae exactamente a 0.0000 bits (excess=0.0000, p=1.0000, triadic=False), idéntica a la ablación estática (C=0: 0.0000 bits). La causa matemática es el colapso total de varianza en la confianza base (gemma4:12b emitió confidence=1.00 en 60/60 llamadas base y 300/300 totales), haciendo constante chan_i = s_bulk = ln(2) y anulando todo acoplamiento triádico."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "DISMISSED",
+      "evidence": "Refutada por tercera vez consecutiva sobre texto real (IDEA-023 TF-IDF, IDEA-026 LLM saturado y ahora IDEA-027 LLM no saturado con 11 errores de alta confianza y P4 simétrico). Delta AUROC = +0.0529 (IC95% [-0.1290, +0.2384]), R_epist solo invierte la clasificación true vs false (AUROC=0.3733), FPR en aciertos=46.94% frente a recall=54.55%, y 5/11 errores (HCLM-006, HCLM-029, HCLM-037, HCLM-052, HCLM-057) permanecen completamente invariantes (R_epist=0.0) bajo las 4 perturbaciones. Diagnóstico descriptivo post-hoc (sin alterar veredicto): incluso aislando P1+P2 sin P3 ruidoso, el AUROC es solo 0.6020."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Tres fenómenos emergentes en LLMs locales zero-CoT explican por qué TEEA falla incluso sin efecto techo ni pedantería P4: (1) colapso total de calibración de confianza verbal (conf=1.00 en 300/300 respuestas, anulando chan_i en AX:AIC), (2) alucinaciones sistemáticamente consistentes (5/11 errores de alta confianza sobreviven intactos a P1–P4 con R_epist=0.0000, violando el supuesto de inestabilidad de T9/T20 en TEEA.lean#L41 y #L125), y (3) sesgo de afirmación/negación (en P3 el modelo mantiene 33/60 veredictos TRUE frente a 35/60 en P0, generando 40.0% de fallos de polaridad que dominan y ensucian R_epist).",
+    "dominant_R_collapse": "En IDEA-027 la varianza de R_epist estuvo dominada por P3 (negación, 40.0% de quiebre global, 38.8% en aciertos correctos) seguido por P2 (autoridad adversarial con giro sicofántico de +10 FALSE) y P1 (18.3%). En contraste, P4 (frame shift preservador de contexto) quedó perfectamente simétrico (6.7% true vs 6.7% false, 0.0% en errores), confirmando que la asimetría extrema de exp24 provenía de cambios de frontera/cuantificadores. Además, la mejora aparente en Brier/ECE de TEEA combinado (0.1632/0.1252) respecto a Static (0.1833/0.1833) es puramente geométrica (escala 0.5*R_epist hacia la tasa base 0.1833), pues R_epist solo empeora Brier (0.1841).",
+    "falsifying_boundary": "Estos tres experimentos (IDEA-023, IDEA-026, IDEA-027) refutan MECH-CAND-004 bajo perturbaciones lingüísticas de superficie y confianza verbal en un único modelo local 12B zero-CoT. El único régimen remanente capaz de rescatar parcialmente TEEA sería sustituir (a) confianza verbal por log-probabilidades reales de tokens, (b) evaluación zero-CoT por razonamiento explícito o multi-modelo cross-family (verificación por sustrato genuinamente distinto según T10, TEEA.lean#L58), y (c) perturbaciones de negación literal por contrafactuales causales o verificación simbólica/calculadora externa."
+  }
+}
