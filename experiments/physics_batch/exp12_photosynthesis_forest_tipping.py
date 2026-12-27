@@ -25,7 +25,8 @@ Falsification criteria (non-circular):
   2. External rainfall down/up sweep must exhibit genuine hysteresis
      (max |F_down - F_up| > 0.25) between forest and savanna attractors.
   3. Transient drought pushing theta < theta_germ must shut off seed activation
-     strictly (G = 0) and coupled AIC synergy I_ICE must satisfy T39 (>= log2(3)).
+     strictly (G = 0) and non-tautological triadic AIC over (F, theta, P_rec)
+     must detect genuine triadic coupling (triadic_coupled=True, excess_bits > 0).
 """
 
 from __future__ import annotations
@@ -39,9 +40,12 @@ from typing import Any, Dict, Tuple
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+EXPERIMENTS_DIR = THIS_DIR.parent
+for _p in (THIS_DIR, EXPERIMENTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from ecit_metrics import compute_triadic_aic_bits
 from runner_base import run_standardized_experiment
 
 
@@ -144,14 +148,6 @@ def simulate_coupled_trajectory(
         "P_rec": p_rec_arr,
         "R": r_tension,
     }
-
-
-def compute_aic_bits_1d(i_series: np.ndarray, c_series: np.ndarray, e_series: np.ndarray) -> float:
-    """Empirical 1D Axiom 8 (AIC, T39) informational consistency in bits."""
-    vi = float(np.var(i_series)) + 1e-12
-    vc = float(np.var(c_series)) + 1e-12
-    ve = float(np.var(e_series)) + 1e-12
-    return math.log2((vi + vc + ve) / ((vi * vc * ve) ** (1.0 / 3.0)))
 
 
 def run_hysteresis_sweep(n_points: int, relax_days: int) -> Dict[str, np.ndarray]:
@@ -298,9 +294,8 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     max_germ_below_cmin = float(np.max(shock["G"][below_cmin])) if cmin_violated_days > 0 else -1.0
     f_post_shock = float(np.mean(shock["F"][-365:]))
 
-    # Empirical AIC (Axiom 8, T39) informational consistency on coupled trajectory
-    aic_bits = compute_aic_bits_1d(coupled["F"], coupled["theta"], coupled["P_rec"])
-    log2_3 = math.log2(3.0)
+    # Non-tautological triadic AIC (AX:AIC) on coupled trajectory
+    aic = compute_triadic_aic_bits(coupled["F"], coupled["theta"], coupled["P_rec"], n_surrogates=200, seed=seed)
 
     # Save 4-panel figure
     fig_path = out_dir / "figures" / "exp12_photosynthesis_forest_tipping.png"
@@ -310,7 +305,7 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     ablation_ok = ablation_delta > 0.30
     hysteresis_ok = hyst_gap > 0.25
     cmin_gate_ok = (cmin_violated_days > 100) and (max_germ_below_cmin == 0.0)
-    aic_ok = aic_bits >= log2_3 - 1e-9
+    aic_ok = bool(aic["triadic_coupled"] and aic["excess_bits"] > 0.0)
 
     passed = ablation_ok and hysteresis_ok and cmin_gate_ok and aic_ok
     status = "PASS" if passed else "FALSIFIED"
@@ -327,8 +322,12 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         "drought_cmin_violated_days": cmin_violated_days,
         "max_germination_below_cmin": round(max_germ_below_cmin, 6),
         "f_post_drought_shock": round(f_post_shock, 4),
-        "aic_info_consistency_bits": round(aic_bits, 4),
-        "aic_t39_lower_bound_bits": round(log2_3, 4),
+        "aic_bits": round(aic["aic_bits"], 4),
+        "aic_null_p95_bits": round(aic["null_p95_bits"], 4),
+        "aic_excess_bits": round(aic["excess_bits"], 4),
+        "aic_p_value": round(aic["p_value"], 4),
+        "aic_min_pair_corr": round(aic["min_pair_corr"], 4),
+        "aic_triadic_coupled": aic["triadic_coupled"],
         "ablation_ok": ablation_ok,
         "hysteresis_ok": hysteresis_ok,
         "cmin_gate_ok": cmin_gate_ok,
@@ -340,7 +339,9 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         f"(acoplado={metrics['f_coupled_end']:.2f} vs ablado={metrics['f_ablated_end']:.2f}); "
         f"histéresis max ΔF={metrics['hysteresis_max_gap_F']:.3f} en P_ext∈{metrics['bistable_P_ext_window_mm_day']}; "
         f"apagado estricto C_min^germ ({cmin_violated_days}d, G_max={max_germ_below_cmin:.1f}); "
-        f"AIC={metrics['aic_info_consistency_bits']:.3f} bits ≥ {metrics['aic_t39_lower_bound_bits']:.3f}."
+        f"AIC triádico={metrics['aic_bits']:.3f} bits (nulo p95={metrics['aic_null_p95_bits']:.3f}, "
+        f"excess={metrics['aic_excess_bits']:.3f}, p={metrics['aic_p_value']:.4f}, "
+        f"triadic={metrics['aic_triadic_coupled']})."
     )
 
     return {
@@ -373,7 +374,8 @@ def main() -> None:
         ),
         falsification_criterion=(
             "FALSIFIED si la ablación del reciclaje reduce F en <= 0.30, si la brecha de histéresis "
-            "es <= 0.25, si hay germinación > 0 bajo θ <= C_min^germ, o si I_ICE < log2(3)."
+            "es <= 0.25, si hay germinación > 0 bajo θ <= C_min^germ, o si el AIC triádico "
+            "adimensional no supera el nulo circular (triadic_coupled=False o excess_bits<=0)."
         ),
         fn=lambda: run_experiment(fast=args.fast, seed=args.seed, out_dir=args.out_dir),
         out_dir=args.out_dir,

@@ -24,7 +24,10 @@ Falsification criteria (non-circular):
      > 250 W/m^2 at |lat| = 38 deg, collapsing to < 1.0 W/m^2 when obliquity = 0.
   3. Lunar ablation (A_M2 = 0) must cut peak tidal range by > 65% and drop
      intertidal wetting at z = 0.45 m strictly to 0.0.
-  4. Empirical AIC over (diurnal PAR, seasonal insolation, tidal height) >= log2(3).
+  4. Diagnostic triadic AIC (rank-normal total correlation with circular-shift
+     null) is reported honestly over the 3 independent astronomical forcing
+     channels (diurnal PAR, seasonal insolation, tidal height) without forcing
+     PASS on AX:AIC when no internal triadic coupling exists.
 """
 
 from __future__ import annotations
@@ -33,14 +36,17 @@ import argparse
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Tuple
 
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+EXPERIMENTS_DIR = THIS_DIR.parent
+for _p in (THIS_DIR, EXPERIMENTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from ecit_metrics import compute_triadic_aic_bits
 from runner_base import run_standardized_experiment
 
 
@@ -93,14 +99,6 @@ def tidal_height_m(t_hours: np.ndarray, include_moon: bool = True) -> np.ndarray
     """AST-N3 harmonic M2 (lunar) + S2 (solar) tidal elevation in meters."""
     a_m2 = A_M2_M if include_moon else 0.0
     return a_m2 * np.cos(2.0 * math.pi * t_hours / T_M2_HR) + A_S2_M * np.cos(2.0 * math.pi * t_hours / T_S2_HR)
-
-
-def compute_aic_bits_1d(i_series: np.ndarray, c_series: np.ndarray, e_series: np.ndarray) -> float:
-    """Empirical 1D Axiom 8 (AIC, T39) informational consistency in bits."""
-    vi = float(np.var(i_series)) + 1e-12
-    vc = float(np.var(c_series)) + 1e-12
-    ve = float(np.var(e_series)) + 1e-12
-    return math.log2((vi + vc + ve) / ((vi * vc * ve) ** (1.0 / 3.0)))
 
 
 def save_figure(
@@ -219,11 +217,10 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     wet_frac_moon = float(np.mean(tide_moon >= Z_INTERTIDAL_M))
     wet_frac_nomoon = float(np.mean(tide_nomoon >= Z_INTERTIDAL_M))
 
-    # 4. Empirical AIC (T39) over the 3 astronomical forcing channels (aligned to 30 days)
+    # 4. Non-tautological triadic AIC diagnostic over the 3 independent astronomical forcing channels
     insol_30d, _ = solar_insolation_series(t_tide_hr, LAT_REF_DEG, OBLIQUITY_DEG)
     seas_30d = np.repeat(daily_real[:30], int(24.0 / 0.25))
-    aic_bits = compute_aic_bits_1d(insol_30d, seas_30d, tide_moon)
-    log2_3 = math.log2(3.0)
+    aic = compute_triadic_aic_bits(insol_30d, seas_30d, tide_moon, n_surrogates=200, seed=seed)
 
     fig_path = out_dir / "figures" / "exp14_sun_earth_moon_hub.png"
     save_figure(
@@ -244,9 +241,10 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
     hab_ok = (T_FREEZE_K < t_earth < T_BOIL_K) and (t_mars_like < T_FREEZE_K) and (t_venus_like > T_BOIL_K)
     obliquity_ok = (seasonal_swing_real > 250.0) and (seasonal_swing_zero < 1.0)
     tidal_ok = (range_moon > 1.70) and (tidal_drop_pct > 65.0) and (wet_frac_moon > 0.10) and (wet_frac_nomoon == 0.0)
-    aic_ok = aic_bits >= log2_3 - 1e-9
 
-    passed = hab_ok and obliquity_ok and tidal_ok and aic_ok
+    # Astronomical macro-hub PASS is evaluated on its 3 physical boundary criteria;
+    # AX:AIC is reported honestly as a non-tautological diagnostic without forcing PASS.
+    passed = hab_ok and obliquity_ok and tidal_ok
     status = "PASS" if passed else "FALSIFIED"
 
     metrics = {
@@ -260,12 +258,15 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         "lunar_ablation_tidal_drop_pct": round(tidal_drop_pct, 2),
         "intertidal_wet_frac_moon": round(wet_frac_moon, 4),
         "intertidal_wet_frac_nomoon": round(wet_frac_nomoon, 4),
-        "aic_info_consistency_bits": round(aic_bits, 4),
-        "aic_t39_lower_bound_bits": round(log2_3, 4),
+        "aic_bits": round(aic["aic_bits"], 4),
+        "aic_null_p95_bits": round(aic["null_p95_bits"], 4),
+        "aic_excess_bits": round(aic["excess_bits"], 4),
+        "aic_p_value": round(aic["p_value"], 4),
+        "aic_min_pair_corr": round(aic["min_pair_corr"], 4),
+        "aic_triadic_coupled": aic["triadic_coupled"],
         "hab_ok": hab_ok,
         "obliquity_ok": obliquity_ok,
         "tidal_ok": tidal_ok,
-        "aic_ok": aic_ok,
     }
 
     summary = (
@@ -273,7 +274,9 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         f"estaciones ΔQ={metrics['seasonal_insol_swing_real_Wm2']:.1f} W/m² vs ε=0° ({metrics['seasonal_insol_swing_zero_tilt_Wm2']:.2f}); "
         f"mareas {metrics['tidal_range_earth_moon_m']:.2f} m vs sin Luna {metrics['tidal_range_no_moon_m']:.2f} m "
         f"(-{metrics['lunar_ablation_tidal_drop_pct']:.1f}%, intermareal {metrics['intertidal_wet_frac_moon']:.2f}→0.00); "
-        f"AIC={metrics['aic_info_consistency_bits']:.3f} bits ≥ {metrics['aic_t39_lower_bound_bits']:.3f}."
+        f"diagnóstico AIC triádico={metrics['aic_bits']:.3f} bits (nulo p95={metrics['aic_null_p95_bits']:.3f}, "
+        f"excess={metrics['aic_excess_bits']:.3f}, p={metrics['aic_p_value']:.4f}, "
+        f"triadic={metrics['aic_triadic_coupled']})."
     )
 
     return {
@@ -281,7 +284,7 @@ def run_experiment(fast: bool, seed: int, out_dir: Path) -> Dict[str, Any]:
         "summary": summary,
         "metrics": metrics,
         "failure_mode": "" if passed else (
-            f"hab={hab_ok}, obliquity={obliquity_ok}, tidal={tidal_ok}, aic={aic_ok}"
+            f"hab={hab_ok}, obliquity={obliquity_ok}, tidal={tidal_ok}"
         ),
     }
 
@@ -305,8 +308,8 @@ def main() -> None:
         ),
         falsification_criterion=(
             "FALSIFIED si 1 AU queda fuera de [273.15, 373.15] K, si la ablación ε=0° no colapsa las "
-            "estaciones (< 1 W/m²), si quitar la Luna reduce mareas <= 65% o mantiene mojado z=0.45 m, "
-            "o si I_ICE < log2(3)."
+            "estaciones (< 1 W/m²), o si quitar la Luna reduce mareas <= 65% o mantiene mojado z=0.45 m "
+            "(el AIC triádico sobre los 3 forzamientos independientes se reporta como diagnóstico no vinculante)."
         ),
         fn=lambda: run_experiment(fast=args.fast, seed=args.seed, out_dir=args.out_dir),
         out_dir=args.out_dir,

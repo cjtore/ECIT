@@ -30,7 +30,7 @@
     {
       "mechanism_id": "AX:AIC",
       "status": "REFINED",
-      "evidence": "AIC=4.1453 bits >= log2(3)=1.5850 pasa el gate, pero la fórmula 1D de cociente de varianzas sobre (F, θ, P_rec) satisface >= log2(3) tautológicamente por AM-GM y mezcla magnitudes adimensionales con mm/día."
+      "evidence": "Con el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (F, θ, P_rec), la correlación total global supera el nulo (aic_bits=1.4193 vs null_p95=1.2295, excess_bits=0.1898, p=0.0100) y el par θ–P_rec es significativo (r_ce=0.9138 > 0.8595), pero la variable lenta de dosel F frente al reciclaje estacional rápido P_rec no supera su nulo circular a retardo cero (|r_ie|=0.3546 < 0.6870, triadic_coupled=False), dejando el gate AIC del script en FALSIFIED y revelando la sensibilidad del estimador sin desfase ante separación de escalas temporales."
     }
   ],
   "deep_thinking_reflection": {

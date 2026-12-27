@@ -30,7 +30,7 @@
     {
       "mechanism_id": "AX:AIC",
       "status": "REFINED",
-      "evidence": "AIC=2.8620 bits >= log2(3)=1.5850 pasa el criterio, pero el estimador 1D por cociente de varianzas de (contrast, camp_mean, spore_frac) cumple >= log2(3) idénticamente por AM-GM y depende de la escala de unidades heterogéneas."
+      "evidence": "Con el estimador adimensional triádico de rangos normales + nulo circular (200 surrogados, seed=42) sobre (contrast, camp_mean, spore_frac), el modo completo (64 celdas, 1800 pasos) supera el nulo (aic_bits=1.0937 vs null_p95=1.0261, excess_bits=0.0676, p=0.0398, min_pair_corr=0.7235, triadic_coupled=True), pero el margen es estrecho y en --fast (48 celdas, 1600 pasos) cae a excess=0.0000 y triadic_coupled=False debido a que las trayectorias tipo escalón monótono inflan la autocorrelación del nulo circular."
     },
     {
       "mechanism_id": "MECH-CAND-005",
