@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp21_teea_real_corpus_audit",
+  "idea_id": "IDEA-023",
+  "chain_id": "TEEA",
+  "title": "Auditoría Empírica Offline de TEEA sobre Corpus de Afirmaciones Reales (N=48)",
+  "epistemic_level": "empirical_offline_text_audit",
+  "ablation_summary": "Veredicto REFUTED: sobre un sustrato léxico TF-IDF+polaridad sin atajos neuronales sobreconfiados, la ablación estática sin perturbaciones (Static R AUROC=0.9983, Static Uncert S1 AUROC=0.9184) supera a todas las variantes perturbadas de TEEA (Pure Instability AUROC=0.1267, delta=-0.8716; Stance Perturb S1 AUROC=0.8715, delta=-0.0469; Stance+Pert Dual AUROC=0.7517, delta=-0.1667, IC95% [-0.3242, -0.0342]). La brecha T20 AUH se invierte (inv=1.0000 vs myth=0.0417, gap=-0.9583).",
+  "dominant_R_term": "lexical_synonym_shift_and_flat_entropy_artifact",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "TEEA.lean#L58 y #L99 requieren isometría fiel de sustrato y gauge cultural; en representaciones léxicas TF-IDF, las paráfrasis con sinónimos rompen la isometría superficial e inflan artificialmente D_JS sobre invariancias verdaderas."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico T20 (TEEA.lean#L110, #L125) se invirtió (colapso inv=1.0000 vs myth=0.0417, gap=-0.9583) porque los mitos con alta entropía inicial tienen S_bulk pequeño y nunca violan I_b >= S_bulk - beta*F_ood; T20 exige precondición de sobreconfianza inicial equiparada."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits: la ablación estática (C=0) colapsa a 0.0000 bits; Pure Instability no supera el nulo (0.2083 bits, excess=0.0000, p=0.1794, triadic=False); Stance+Pert Dual apenas roza significancia (0.2257 bits, excess=0.0052, p=0.0498, triadic=True)."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "DISMISSED",
+      "evidence": "Refutada su generalización incondicional fuera del régimen de alucinaciones sobreconfiadas con atajos correlacionados (exp17): en texto real con recuperación léxica TF-IDF, las perturbaciones contextuales empeoran sistemáticamente la discriminación frente al baseline estático (delta AUROC entre -0.0469 y -0.8716)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Invariancia vacua de distribuciones planas (flat-distribution vacuous invariance): cuando una afirmación falsa genera inicialmente una distribución de postura cercana a la uniforme (alta entropía), cualquier perturbación mantiene la distribución plana y produce D_JS ≈ 0, engañando a la rigidez pura de TEEA para clasificar mitos inciertos como más estables que verdades confiadas.",
+    "dominant_R_collapse": "En la ablación estática (t=0), la entropía predictiva base H(p_0) concentró casi toda la señal discriminativa (AUROC=0.9983), mientras que al activar perturbaciones, el término de rigidez léxica ||delta I / delta C||^2 y el acumulador MRU introdujeron ruido por desajuste de vocabulario en sinónimos y dominaron el colapso invertido de R_instab (AUROC=0.1267).",
+    "falsifying_boundary": "Este resultado negativo depende de la representación léxica TF-IDF sin semántica densa ni sobreconfianza neuronal calibrada; evaluar el mismo corpus teea_real_claims.json sobre pesos reales de LLMs (o embeddings densos con alucinaciones de baja entropía inicial equiparada) constituye la frontera que podría restaurar la ventaja de MECH-CAND-004."
+  }
+}

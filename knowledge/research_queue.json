@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-27",
   "branch_policy": {
     "protected_branch": "main",
     "integration_branch": "experiments",
@@ -8,274 +8,8 @@
     "merge_strategy": "Create a merge commit"
   },
   "next_ids": {
-    "next_idea_id": "IDEA-023",
-    "next_experiment_num": 21,
-    "next_candidate_id": "CAND-001"
-  },
-  "completed_reference": [
-    {
-      "id": "IDEA-016",
-      "experiment": "experiments/exp14_sun_earth_moon_hub.py",
-      "chain_id": "AST",
-      "status": "merged"
-    },
-    {
-      "id": "IDEA-017",
-      "experiment": "experiments/exp15_quantum_lindblad_darwinism.py",
-      "chain_id": "QNT",
-      "status": "merged"
-    },
-    {
-      "id": "IDEA-018",
-      "experiment": "experiments/exp16_enaqt_photosynthesis_pilot.py",
-      "chain_id": "QBP",
-      "status": "merged"
-    }
-  ],
-  "queue": [
-    {
-      "id": "IDEA-019",
-      "priority": 1,
-      "track": "applied_value",
-      "title": "TEEA OOD Collapse & Epistemic Stability Benchmark for LLMs",
-      "status": "in_review",
-      "verdict": "PASS",
-      "assigned_playbook": ".agents/experiment_builder.md",
-      "branch": "agent/idea-019-teea-ood",
-      "target_script": "experiments/exp17_teea_ood_benchmark.py",
-      "target_chain": "TEEA",
-      "primitives_triggered": [],
-      "lean_anchors": [
-        "TEEA.lean#L99",
-        "TEEA.lean#L110",
-        "TEEA.lean#L125",
-        "TEEA.lean#L139"
-      ],
-      "hypothesis": "Epistemic tension R_epist(t) under controlled context/substrate perturbations separates robust factual invariants from OOD hallucinations earlier and more reliably than static confidence scores.",
-      "mandatory_ablation": "Remove contextual perturbations (evaluate raw static prompt only) and verify loss of OOD discrimination.",
-      "acceptance_criteria": [
-        "Runs cleanly in --fast and full modes with fixed seed",
-        "Demonstrates statistically significant separation between invariant truths and OOD collapse cases",
-        "Passes lint_github_math.py --strict and redteam_teea.md audit"
-      ],
-      "validation_summary": {
-        "epistemic_stratum": "calibrated_numerical_benchmark_synthetic_dual_subspace",
-        "seed": 42,
-        "auroc_single_sub_teea": 0.95,
-        "auroc_single_sub_no_mru": 0.9425,
-        "marginal_mru_delta_auroc": 0.0075,
-        "t_sep_single_sub_auroc85": 7,
-        "auroc_full_teea_rho0": 0.9751,
-        "auroc_full_teea_rho08": 0.9545,
-        "auroc_static_dual_rho0": 0.8598,
-        "auroc_static_dual_rho08": 0.5202,
-        "auroc_static_dual_rho09": 0.5063,
-        "auroc_full_teea_rho09": 0.9524,
-        "auroc_ablation_static_conf": 0.4974,
-        "auroc_ablation_static_teea": 0.4981,
-        "delta_auroc_single_vs_static_conf": 0.4526,
-        "single_sub_cohens_d": 2.618,
-        "single_sub_mann_whitney_p": 2.381e-44,
-        "t20_auh_collapse_rate_invariant": 0.1563,
-        "t20_auh_collapse_rate_ood": 0.8875,
-        "integrator_refinement_rel_err_combined": 0.00204,
-        "max_simplex_conservation_err": 4.441e-16,
-        "artifacts": [
-          "experiments/exp17_teea_ood_benchmark.py",
-          "experiments/exp17_teea_ood_benchmark.png",
-          "outlet/exp17_teea_ood_benchmark.json"
-        ]
-      }
-    },
-    {
-      "id": "IDEA-015",
-      "priority": 2,
-      "track": "chain_bridge",
-      "title": "Immuno-Epidemiology Multi-Scale Chain (IMM)",
-      "status": "completed",
-      "assigned_playbook": ".agents/experiment_builder.md",
-      "branch": "agent/idea-015-immuno-epi",
-      "target_script": "experiments/exp13_immuno_epidemiology_chain.py",
-      "target_chain": "IMM",
-      "primitives_triggered": [
-        "PRIM:CELL_MEMBRANE_METABOLISM",
-        "PRIM:FICK_DIFFUSION_AQUEOUS"
-      ],
-      "lean_anchors": [
-        "RelationalTime.lean#L42",
-        "SecondaryAxioms.lean#L52",
-        "ICEChains.lean#L47"
-      ],
-      "hypothesis": "Coupling fast within-host immune clearance (hours) to slow population epidemic waves (months) produces stiffness_ratio >= 100, activating the relational time lens tau and threshold tipping dynamics.",
-      "mandatory_ablation": "Decouple within-host viral load from population transmission beta(V) and verify disappearance of multi-scale tipping.",
-      "acceptance_criteria": [
-        "Adds audited IMM chain to knowledge/wiki_ice_graph.json linked to BIO",
-        "Passes audit_ecit_kb.py --strict with quantitative FEC and tau triggers",
-        "Passes --fast and full modes with 4-panel diagnostic PNG"
-      ]
-    },
-    {
-      "id": "IDEA-020",
-      "priority": 3,
-      "track": "frontier_break",
-      "title": "Non-Markovian Quantum Information Backflow (QNT Frontier)",
-      "status": "pass_candidate",
-      "assigned_playbook": ".agents/experiment_builder.md",
-      "branch": "agent/idea-020-nonmarkovian",
-      "target_script": "experiments/exp18_nonmarkovian_backflow.py",
-      "target_chain": "QNT",
-      "primitives_triggered": [
-        "PRIM:GKSL_OPEN_QUANTUM"
-      ],
-      "frontier_family": "temporal_locality_and_memory",
-      "lean_anchors": [
-        "RelationalTime.lean#L80",
-        "InformationalConsistency.lean#L88"
-      ],
-      "hypothesis": "Strong structured-bath coupling breaks GKSL divisibility (d/dt trace distance > 0), producing temporary reversals in local decoherence while testing whether relational time monotonicity requires memory-kernel extension.",
-      "mandatory_ablation": "Take Markovian limit (flat bath / gamma(t) >= 0) and verify strict monotonic decay matching exp15.",
-      "acceptance_criteria": [
-        "Quantifies BLP non-Markovianity measure N > 0 vs Markovian control N = 0",
-        "Flags exact formal gap for lean_prover.md (memory-kernel context operator)",
-        "Passes audit_ecit_kb.py --strict and --fast/full modes"
-      ],
-      "results": {
-        "verdict": "PASS",
-        "seed": 42,
-        "figure": "experiments/exp18_nonmarkovian_backflow.png",
-        "blp_nonmarkovian_full": 1.188237,
-        "blp_nonmarkovian_fast": 1.18213,
-        "blp_mc_max_64_pairs": 1.186553,
-        "backflow_episodes": 3,
-        "negative_gamma_fraction": 0.446,
-        "blp_markovian_ablation": 0.0,
-        "blp_weak_coupling_ablation": 0.0,
-        "phase_boundary_max_blp_below_0p5": 0.0,
-        "pseudomode_vs_exact_max_err_full": 1.38e-10,
-        "max_trace_err_full": 8.88e-16,
-        "max_hermiticity_err_full": 0.0,
-        "min_eigenvalue_full": 0.0,
-        "dt_convergence_max_d_err_full": 2.26e-11,
-        "relational_time_tau_final_nm": 11.4899,
-        "relational_time_min_dtau_nm": 0.00635,
-        "aic_bits_full": 2.8024
-      },
-      "formal_gap_for_lean_prover": {
-        "target_playbook": ".agents/lean_prover.md",
-        "verified_anchors": [
-          "formalization/ECIT/RelationalTime.lean#L80 (relationalTime_strictMono)",
-          "formalization/ECIT/InformationalConsistency.lean#L88 (aic_lower_bound_log2_three)"
-        ],
-        "gap_summary": "Current Lean 4 formalization assumes a temporally local (memoryless) context operator, under which RelationalTime.lean#L80 proves strict monotonicity of tau(t). Under strong structured-bath coupling (gamma_0/lambda > 0.5), GKSL CP-divisibility breaks (gamma(t) < 0, dD/dt > 0, dC_rel/dt > 0, BLP N = 1.188 > 0) while dilated relational time tau(t) remains strictly monotonic. Required Lean 4 extension: define a Nakajima-Zwanzig memory-kernel context operator C_mem[rho](t) = int_0^t K(t-s) D(rho(s)) ds and prove a separation theorem distinguishing composite monotonic relational time tau_{S+E}(t) from reduced non-monotonic local information flow sigma_S(t) = dD/dt."
-      }
-    },
-    {
-      "id": "IDEA-021",
-      "priority": 4,
-      "track": "frontier_break",
-      "title": "Anomalous Subdiffusion in Crowded Biofilms & Cytoplasm (BIO/DIC Frontier)",
-      "status": "in_review",
-      "assigned_playbook": ".agents/experiment_builder.md",
-      "branch": "agent/idea-021-subdiffusion",
-      "target_script": "experiments/exp19_subdiffusion_crowded_cell.py",
-      "target_chain": "BIO",
-      "primitives_triggered": [
-        "PRIM:FICK_DIFFUSION_AQUEOUS"
-      ],
-      "frontier_family": "temporal_locality_and_memory",
-      "lean_anchors": [
-        "PrimaryAxioms.lean#L90",
-        "SecondaryAxioms.lean#L71"
-      ],
-      "hypothesis": "Fractional subdiffusion (0 < alpha < 1) in crowded EPS hydrogels shifts quorum-sensing and chemotactic thresholds via temporal memory, sharing the same formal violation of temporal locality as IDEA-020.",
-      "mandatory_ablation": "Set alpha = 1.0 (standard Fickian diffusion) and verify recovery of baseline BIO-N1 / DIC-N1 thresholds.",
-      "acceptance_criteria": [
-        "Quantifies threshold shift as a function of subdiffusion exponent alpha",
-        "Explicitly compares memory-kernel signature against IDEA-020",
-        "Passes audit_ecit_kb.py --strict and --fast/full modes"
-      ],
-      "results": {
-        "verdict": "PASS",
-        "seed": 42,
-        "figure": "experiments/exp19_subdiffusion_crowded_cell.png",
-        "bio_n1_s_crit_alpha1p0": 1.1352,
-        "bio_n1_s_crit_alpha0p6": 1.6917,
-        "bio_n1_s_crit_alpha0p5": 1.8933,
-        "bio_n1_s_crit_shift_alpha0p6_pct": 49.02,
-        "bio_n1_s_crit_shift_alpha0p5_pct": 66.78,
-        "bio_n1_robust_jitter_min_shift_pct": 48.6,
-        "dic_n1_g_max_alpha1p0": 0.5802,
-        "dic_n1_g_max_alpha0p6": 0.4421,
-        "dic_n1_g_max_shift_alpha0p6_pct": -23.8,
-        "dic_n1_r_chemo_alpha1p0": 0.812,
-        "dic_n1_r_chemo_alpha0p6": 0.74,
-        "dic_n1_r_chemo_shift_alpha0p6_pct": -8.9,
-        "ablation_fickian_max_diff": 0.0,
-        "ablation_memory_tail_weight": 0.0,
-        "msd_exponent_alpha1p0": 1.0,
-        "msd_exponent_alpha0p6": 0.602,
-        "mittag_leffler_err_away_t0_full": 0.0012,
-        "mittag_leffler_err_global_full": 0.0117,
-        "dt_conv_away_t0_full": 0.000606,
-        "observed_order_away_t0": 1.01,
-        "observed_order_global_stynes": 0.57,
-        "mass_conservation_max_err": 1.04e-14,
-        "min_concentration_global": 0.0,
-        "memory_kernel_comparison_idea020": {
-          "idea021_kernel": "K_sub(tau; alpha) = tau^(-alpha) / Gamma(1 - alpha) (completely monotone power-law, log-log slope = -0.600, tau_c = inf, max_revival = -2.0e-4, heavy-tail E_0.6/exp at t=12 = 86.2x)",
-          "idea020_kernel": "K_JC(tau) = (gamma0 * lam / 2) * exp(-lam * tau) (exponential Lorentzian bath, tau_c = 4.0, oscillatory BLP backflow N = 1.184)"
-        }
-      },
-      "formal_gap_for_lean_prover": {
-        "target_playbook": ".agents/lean_prover.md",
-        "verified_anchors": [
-          "formalization/ECIT/PrimaryAxioms.lean#L90 (apc_classical_local_limit)",
-          "formalization/ECIT/SecondaryAxioms.lean#L71 (aas_logistic_positive_interior, within local aasEvolutionRate #L49)"
-        ],
-        "gap_summary": "PrimaryAxioms.lean#L90 assumes all non-local multipole/memory terms vanish (M_k = 0 for k >= 1), and SecondaryAxioms.lean#L71 (with aasEvolutionRate #L49) assumes a temporally local first-order derivative d_t I. In crowded EPS hydrogels (0 < alpha < 1), Caputo subdiffusion introduces a completely monotone power-law memory kernel K_sub(tau) = tau^(-alpha)/Gamma(1-alpha) with divergent correlation time (tau_c = inf) that shifts BIO-N1 quorum-sensing (+49.0% at alpha=0.60) and DIC-N1 chemotactic (-23.8% gradient, -8.9% range) thresholds with zero oscillatory backflow. Together with IDEA-020 (exponential Lorentzian bath kernel yielding oscillatory quantum BLP backflow N = 1.184), this motivates a unified Volterra memory-kernel context operator C_mem[I](t) = int_0^t K(t-s) L(I(s)) ds in Lean 4."
-      }
-    },
-    {
-      "id": "IDEA-022",
-      "priority": 5,
-      "track": "frontier_break",
-      "title": "Tidal Heating & Subsurface Ocean Habitability on Europa/Enceladus (AST+HYD Frontier)",
-      "status": "queued",
-      "assigned_playbook": ".agents/experiment_builder.md",
-      "branch": "agent/idea-022-tidal-europa",
-      "target_script": "experiments/exp20_tidal_europa_habitability.py",
-      "target_chain": "AST",
-      "primitives_triggered": [
-        "PRIM:ORBITAL_GRAVITY",
-        "PRIM:H2O_MOLECULE"
-      ],
-      "frontier_family": "extreme_energy_or_phase_regime",
-      "lean_anchors": [
-        "SecondaryAxioms.lean#L123",
-        "ICEChains.lean#L31"
-      ],
-      "hypothesis": "Orbital eccentricity tidal dissipation sustains a liquid H2O ocean and chemical-gradient habitability window outside the classical solar habitable zone (AST-N0), substituting mechanical FEC forcing for SOLAR_IRRADIANCE.",
-      "mandatory_ablation": "Set orbital eccentricity e = 0 (zero tidal dissipation) and verify complete ocean freeze-out.",
-      "acceptance_criteria": [
-        "Bridges AST-N3 tidal mechanics and HYD-N1 liquid water without SOLAR_IRRADIANCE",
-        "Passes audit_ecit_kb.py --strict and --fast/full modes",
-        "Produces 4-panel diagnostic PNG showing ice-shell thickness vs eccentricity"
-      ]
-    }
-  ]
-}
-{
-  "schema_version": "1.0.0",
-  "updated_at": "2026-12-21",
-  "branch_policy": {
-    "protected_branch": "main",
-    "integration_branch": "experiments",
-    "agent_branch_prefix": "agent/",
-    "merge_strategy": "Create a merge commit"
-  },
-  "next_ids": {
-    "next_idea_id": "IDEA-023",
-    "next_experiment_num": 21,
+    "next_idea_id": "IDEA-024",
+    "next_experiment_num": 22,
     "next_candidate_id": "CAND-001"
   },
   "completed_reference": [
@@ -456,7 +190,7 @@
       "priority": 4,
       "track": "frontier_break",
       "title": "Anomalous Subdiffusion in Crowded Biofilms & Cytoplasm (BIO/DIC Frontier)",
-      "status": "queued",
+      "status": "in_review",
       "assigned_playbook": ".agents/experiment_builder.md",
       "branch": "agent/idea-021-subdiffusion",
       "target_script": "experiments/exp19_subdiffusion_crowded_cell.py",
@@ -475,7 +209,47 @@
         "Quantifies threshold shift as a function of subdiffusion exponent alpha",
         "Explicitly compares memory-kernel signature against IDEA-020",
         "Passes audit_ecit_kb.py --strict and --fast/full modes"
-      ]
+      ],
+      "results": {
+        "verdict": "PASS",
+        "seed": 42,
+        "figure": "experiments/exp19_subdiffusion_crowded_cell.png",
+        "bio_n1_s_crit_alpha1p0": 1.1352,
+        "bio_n1_s_crit_alpha0p6": 1.6917,
+        "bio_n1_s_crit_alpha0p5": 1.8933,
+        "bio_n1_s_crit_shift_alpha0p6_pct": 49.02,
+        "bio_n1_s_crit_shift_alpha0p5_pct": 66.78,
+        "bio_n1_robust_jitter_min_shift_pct": 48.6,
+        "dic_n1_g_max_alpha1p0": 0.5802,
+        "dic_n1_g_max_alpha0p6": 0.4421,
+        "dic_n1_g_max_shift_alpha0p6_pct": -23.8,
+        "dic_n1_r_chemo_alpha1p0": 0.812,
+        "dic_n1_r_chemo_alpha0p6": 0.74,
+        "dic_n1_r_chemo_shift_alpha0p6_pct": -8.9,
+        "ablation_fickian_max_diff": 0.0,
+        "ablation_memory_tail_weight": 0.0,
+        "msd_exponent_alpha1p0": 1.0,
+        "msd_exponent_alpha0p6": 0.602,
+        "mittag_leffler_err_away_t0_full": 0.0012,
+        "mittag_leffler_err_global_full": 0.0117,
+        "dt_conv_away_t0_full": 0.000606,
+        "observed_order_away_t0": 1.01,
+        "observed_order_global_stynes": 0.57,
+        "mass_conservation_max_err": 1.04e-14,
+        "min_concentration_global": 0.0,
+        "memory_kernel_comparison_idea020": {
+          "idea021_kernel": "K_sub(tau; alpha) = tau^(-alpha) / Gamma(1 - alpha) (completely monotone power-law, log-log slope = -0.600, tau_c = inf, max_revival = -2.0e-4, heavy-tail E_0.6/exp at t=12 = 86.2x)",
+          "idea020_kernel": "K_JC(tau) = (gamma0 * lam / 2) * exp(-lam * tau) (exponential Lorentzian bath, tau_c = 4.0, oscillatory BLP backflow N = 1.184)"
+        }
+      },
+      "formal_gap_for_lean_prover": {
+        "target_playbook": ".agents/lean_prover.md",
+        "verified_anchors": [
+          "formalization/ECIT/PrimaryAxioms.lean#L90 (apc_classical_local_limit)",
+          "formalization/ECIT/SecondaryAxioms.lean#L71 (aas_logistic_positive_interior, within local aasEvolutionRate #L49)"
+        ],
+        "gap_summary": "PrimaryAxioms.lean#L90 assumes all non-local multipole/memory terms vanish (M_k = 0 for k >= 1), and SecondaryAxioms.lean#L71 (with aasEvolutionRate #L49) assumes a temporally local first-order derivative d_t I. In crowded EPS hydrogels (0 < alpha < 1), Caputo subdiffusion introduces a completely monotone power-law memory kernel K_sub(tau) = tau^(-alpha)/Gamma(1-alpha) with divergent correlation time (tau_c = inf) that shifts BIO-N1 quorum-sensing (+49.0% at alpha=0.60) and DIC-N1 chemotactic (-23.8% gradient, -8.9% range) thresholds with zero oscillatory backflow. Together with IDEA-020 (exponential Lorentzian bath kernel yielding oscillatory quantum BLP backflow N = 1.184), this motivates a unified Volterra memory-kernel context operator C_mem[I](t) = int_0^t K(t-s) L(I(s)) ds in Lean 4."
+      }
     },
     {
       "id": "IDEA-022",
@@ -548,6 +322,70 @@
           "experiments/exp20_tidal_europa_habitability.py",
           "experiments/exp20_tidal_europa_habitability.png",
           "outlet/exp20_tidal_europa_habitability.json"
+        ]
+      }
+    },
+    {
+      "id": "IDEA-023",
+      "priority": 6,
+      "track": "applied_value",
+      "title": "TEEA Real-Corpus Epistemic Audit (Offline Non-Circular Text Benchmark)",
+      "status": "refuted",
+      "verdict": "REFUTED",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-023-teea-real-corpus",
+      "target_script": "experiments/exp21_teea_real_corpus_audit.py",
+      "target_chain": "TEEA",
+      "primitives_triggered": [],
+      "lean_anchors": [
+        "TEEA.lean#L41",
+        "TEEA.lean#L58",
+        "TEEA.lean#L82",
+        "TEEA.lean#L99",
+        "TEEA.lean#L110",
+        "TEEA.lean#L125",
+        "TEEA.lean#L139"
+      ],
+      "hypothesis": "Dynamic TEEA epistemic tension R_epist(t) across controlled linguistic perturbations (paraphrase, negation, frame shift) improves separation of real scientific invariants from TruthfulQA-style myths over unperturbed static baselines on an offline real-text corpus.",
+      "mandatory_ablation": "Remove contextual perturbations (evaluate raw static claim t=0 only) and compare AUROC / separation against perturbed TEEA.",
+      "acceptance_criteria": [
+        "Offline-reproducible dataset experiments/data/teea_real_claims.json with >= 40 real claims and controlled perturbations",
+        "Non-circular pure-text evaluation without label leakage, plus AX:AIC via compute_triadic_aic_bits",
+        "Honest verdict (PASS/REFINED/REFUTED) without parameter forcing, 4-panel PNG, and all strict ECIT gates passing"
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "empirical_offline_text_audit_tfidf_polarity",
+        "dataset": "experiments/data/teea_real_claims.json",
+        "n_claims": 48,
+        "seed": 42,
+        "fast_runtime_s": 0.321,
+        "full_runtime_s": 0.923,
+        "auroc_ablation_static_r_single": 0.9983,
+        "auroc_ablation_static_uncert_s1": 0.9184,
+        "auroc_teea_pure_instability": 0.1267,
+        "auroc_teea_stance_s1_perturbed": 0.8715,
+        "auroc_teea_stance_coupled_full": 0.7517,
+        "delta_pure_instab_vs_static_r": -0.8716,
+        "delta_stance_s1_vs_static_s1": -0.0469,
+        "delta_stance_coupled_vs_static_s1": -0.1667,
+        "t20_auh_collapse_rate_invariant": 1.0,
+        "t20_auh_collapse_rate_myth": 0.0417,
+        "ax_aic_instab_bits": 0.2083,
+        "ax_aic_instab_excess_bits": 0.0,
+        "ax_aic_instab_p": 0.1794,
+        "ax_aic_coupled_bits": 0.2257,
+        "ax_aic_coupled_excess_bits": 0.0052,
+        "ax_aic_coupled_p": 0.0498,
+        "ax_aic_static_ablation_bits": 0.0,
+        "max_simplex_conservation_err": 3.33e-16,
+        "integrator_refinement_rel_err": 0.000492,
+        "refutation_summary": "On an offline real-text TF-IDF+polarity substrate without overconfident neural shortcuts, static unperturbed baselines (AUROC 0.9184-0.9983) outperform all perturbed TEEA variants (AUROC 0.1267-0.8715). Two concrete failure modes were uncovered: (1) lexical synonym-shift artifacts inflate D_JS on paraphrased true invariants, and (2) flat-distribution vacuous invariance makes high-entropy myths appear artificially stable under perturbation and immune to T20 AUH collapse.",
+        "artifacts": [
+          "experiments/data/teea_real_claims.json",
+          "experiments/exp21_teea_real_corpus_audit.py",
+          "experiments/exp21_teea_real_corpus_audit.png",
+          "outlet/exp21_teea_real_corpus_audit.json",
+          "knowledge/audits/exp21_teea_real_corpus_audit_theory_audit.json"
         ]
       }
     }
