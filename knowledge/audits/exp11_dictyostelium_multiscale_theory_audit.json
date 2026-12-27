@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp11_dictyostelium_multiscale",
+  "idea_id": "IDEA-013",
+  "chain_id": "DIC",
+  "title": "Wiki ICE (IDEA-013): Agregación Multicelular en Dictyostelium ↔ Agua y Presa Bacteriana",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "PDE 1D Keller–Segel (64 celdas, 1800 pasos, seed=42): contraste espacial acoplado 5.8161 y esporas 0.9286 vs ablación sin quimiotaxis (χ=0) con contraste 1.0371 y esporas 0.0000 (ΔS=0.9286); control seco (θ=0.14 <= 0.16) da contraste 1.0427 y esporas 0.0000; control bien alimentado (BIO-N0 abundante) da contraste 1.0371 y esporas 0.0000.",
+  "dominant_R_term": "chemotactic_gradient_and_dual_cmin_gate",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:APC",
+      "status": "VALIDATED",
+      "evidence": "El flujo quimiotáctico Keller–Segel impulsado por ∇cAMP (lente FEC) rompe la simetría espacial elevando el contraste de 1.04 a 5.8161; anular χ=0 colapsa el contraste a 1.0371 y las esporas a 0.0."
+    },
+    {
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "status": "VALIDATED",
+      "evidence": "Nodo hub con in-degree=2 que acopla simultáneamente dos cadenas independientes: película hídrica HYD-N2 (θ > 0.16) y agotamiento de presa bacteriana BIO-N0 (food < 0.25)."
+    },
+    {
+      "mechanism_id": "CH:SUBSUMPTION",
+      "status": "VALIDATED",
+      "evidence": "Amebas solitarias (DIC-N0) y relevo cAMP (DIC-N1) se subsumen en un agregado multicelular denso (ρ >= 1.8) que actúa como invariancia para la diferenciación en esporas (DIC-N4, 92.86% de la masa)."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Retirar cualquiera de las dos condiciones contextuales suprime por completo el cuerpo fructífero (esporas=0.0 tanto en control seco como en control bien alimentado y en ablación χ=0)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "AIC=2.8620 bits >= log2(3)=1.5850 pasa el criterio, pero el estimador 1D por cociente de varianzas de (contrast, camp_mean, spore_frac) cumple >= log2(3) idénticamente por AM-GM y depende de la escala de unidades heterogéneas."
+    },
+    {
+      "mechanism_id": "MECH-CAND-005",
+      "status": "NEW_MECHANISM",
+      "evidence": "Compuerta conjuntiva mixta (presencia + carencia): la emergencia multicelular requiere que un contexto caiga POR DEBAJO de su umbral (BIO-N0 < 0.25, inanición) condicionado a que otro permanezca POR ENCIMA (HYD-N2 > 0.16), invirtiendo el signo habitual de C_min."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Compuerta C_min invertida por carencia de recurso acoplada en conjunción con una compuerta habilitadora de presencia (MECH-CAND-005): retirar BIO-N0 dispara la emergencia multicelular, mientras que retirar HYD-N2 la destruye.",
+    "dominant_R_collapse": "El colapso en la ablación lo gobernó el acoplamiento quimiotáctico χ·starv·∇cAMP; la difusión aleatoria de amebas (D_rho) y el ruido inicial de densidad quedaron completamente ociosos para nuclear agregados sin quimiotaxis (contraste 1.0371).",
+    "falsifying_boundary": "Sobrepoblación de fosfodiesterasa (GAMMA_CAMP alto) o subdifusión extracelular extrema (exp19) que atenúe ∇cAMP antes de formar ondas de relevo, o heterogeneidad espacial de nutrientes que impida cruzar C_min^starv de forma coherente."
+  }
+}
