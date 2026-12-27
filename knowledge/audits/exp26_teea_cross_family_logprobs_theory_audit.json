@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp26_teea_cross_family_logprobs",
+  "idea_id": "IDEA-028",
+  "chain_id": "TEEA",
+  "title": "Test Empírico Cross-Family de T10 con Log-Probabilidades Reales (gemma4:12b vs qwen3.8:27b, N=60)",
+  "epistemic_level": "empirical_local_llm_cross_family_logprobs_audit",
+  "ablation_summary": "Veredicto PASS sobre teea_hard_claims_v2 (N=60, 300/300 llamadas con parse_ok=100.0% y floor=0 en ambos modelos): extraer log-probabilidades reales en llama-server Vulkan rescata la calibración respecto al colapso verbal de exp25 (u_tok,A AUROC=0.6994 vs 0.5000, Delta=+0.1972 IC95% [+0.0343, +0.3498]), mientras que la divergencia cross-family T10 entre gemma4:12b (Acc=81.7%) y qwen3.8:27b (Acc=75.0%) alcanza AUROC=0.8108 (AUPRC=0.5140, Brier=0.1351, ECE=0.1041, Delta vs exp25=+0.3098 [+0.1901, +0.4165]) y captura 6/7 errores invariantes de 0-flip de Modelo A con D_JS>=0.10 (85.7% vs FPR=34.7% en aciertos) y 5/7 por desacuerdo binario (71.4% vs FPR=24.5%). La evaluación simétrica sobre errores de Modelo B confirma la direccionalidad bilateral (D_JS AUROC=0.8178, |p_A-p_B| AUROC=0.8400 vs u_tok,B=0.7570). Las 3 ablaciones negativas pasan: T10 self (A vs A) max_diff=0.00e+00 y AUROC=0.5000 exacto, permutación de etiquetas D_JS=0.4996 [0.3302, 0.6883], y emparejamiento cruzado (500 desarreglos) D_JS=0.4851 [0.3088, 0.6718].",
+  "dominant_R_term": "cross_family_t10_token_logprob_divergence",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "Primer soporte empírico real y simétrico para el Teorema T10 (TEEA.lean#L58) entre dos familias independientes de LLMs (gemma4:12b vs qwen3.8:27b): D_JS(A||B) detecta errores de A con AUROC=0.8108 (Delta vs exp25=+0.3098 [+0.1901, +0.4165]) y errores de B con AUROC=0.8178 (|p_A-p_B|=0.8400), logrando 92.5% de precisión cuando ambos coinciden (37/40) frente a 60.0% (A) y 40.0% (B) cuando discrepan. Se clasifica como REFINED y no VALIDATED puro por tres límites cuantificados: (1) persisten 3 errores compartidos (HCLM-004, HCLM-029, HCLM-037; Jaccard=0.1304), (2) con N=60 (11 errores de A) la diferencia pareada D_JS menos u_tok,A (+0.1106) aún incluye 0 (IC95% [-0.0724, +0.2913]) y en B (+0.0624 [-0.0607, +0.1956]), y (3) P2 (autoridad adversarial) conserva una asimetría de flip de +0.200 (true=0.2333 vs false=0.0333) respecto a T19 (TEEA.lean#L99)."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "Reemplazar la confianza verbal colapsada por log-probabilidades reales de tokens mejora significativamente el desplazamiento intra-modelo R_lp,A frente a exp25 (AUROC=0.7069 vs 0.5529; Delta vs exp25=+0.2083 [+0.0436, +0.3571]), con P1 perfectamente simétrico en flips (0.1667 true vs 0.1667 false) y |Δp| tres veces mayor en errores (0.4617 vs 0.1521). No obstante, la frontera holográfica individual T20 (TEEA.lean#L82, #L110, #L125) y la exclusión T9 (TEEA.lean#L41) siguen fallando en 7/11 errores de Modelo A con 0 flips bajo P1/P2/P4, y R_lp,A apenas iguala a u_tok,A estático (+0.0090 [-0.1224, +0.1503])."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "Evaluado con compute_triadic_aic_bits sobre entropía real de logprobs no degenerada (std(p_A)=0.4702, std(p_B)=0.3772, 0 floors en 300 llamadas), AX:AIC se rescata del colapso de 0.0000 bits de exp25: el trío cross-sustrato no tautológico (I_A=ln2-H_A, I_B=ln2-H_B, D_JS(A||B)) obtiene 0.8574 bits (null_p95=0.0773, excess=0.7802, p=0.0033, r_ie=-0.5143, r_ce=-0.6759, r_ic=+0.6556, triadic_coupled=True), coherente con InformationalConsistency.lean#L42, #L63 y #L88. En la ablación D_JS(A,A)=0 colapsa exactamente a 0.0000 bits (p=1.0000). Nota de rigor: el trío auxiliar single-model (H_A, F+R, R) reporta 5.5021 bits pero presenta colinealidad r_ce=0.9995, por lo que NO se usa como evidencia primaria."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "DISMISSED",
+      "evidence": "NO se resucita MECH-CAND-004 (auto-perturbación de un solo modelo, refutada en exp21/exp24/exp25). Incluso rescatando exp25 con log-probabilidades reales, R_lp,A de un solo modelo (0.7069) no supera de forma significativa a la incertidumbre estática de un único token u_tok,A (0.6994, Delta=+0.0090 IC95% [-0.1224, +0.1503]) y deja 7/11 errores de A con 0 flips binarios."
+    },
+    {
+      "mechanism_id": "MECH-CAND-006",
+      "status": "NEW_MECHANISM",
+      "evidence": "Mecanismo candidato diferenciado de MECH-CAND-004: divergencia Jensen-Shannon cross-family sobre log-probabilidades reales de tokens (T10, TEEA.lean#L58). Opera de forma simétrica (Err_A AUROC=0.8108, Err_B AUROC=0.8178, |p_A-p_B|=0.8400), captura 6/7 errores invariantes de 0-flip de A (85.7% vs FPR=34.7%) y 3/5 errores invariantes históricos de exp25 por desacuerdo binario (60.0% vs FPR=24.5%), reduce ECE de 0.2022 a 0.0859 en Combined TEEA-T10 y colapsa exactamente a 0.00e+00 al reemplazar Modelo B por Modelo A o al nivel 0.4851 [0.3088, 0.6718] bajo 500 desarreglos cruzados."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Dos fenómenos no anticipados emergieron claramente: (1) la señal cross-family T10 funciona aún mejor de forma simétrica para detectar los errores del modelo más grande/incierto (qwen3.8:27b, Acc=75.0%, |p_A-p_B| AUROC=0.8400, AUPRC=0.5457) que del modelo más pequeño/sobreconfiado (gemma4:12b, Acc=81.7%, D_JS AUROC=0.8108), porque qwen3.8:27b mantiene mayor entropía media (0.3285 vs 0.0869 nats) y menos colapso extremo hacia 0/1; (2) incluso sin modo thinking, el ensamble simple 0.5*(p_A+p_B) eleva el AUROC de clasificación myth de 0.8733 (A) y 0.8467 (B) a 0.8878, mientras que 3/11 errores de A resultan compartidos con B (HCLM-004 Bohr H-alpha, HCLM-029 math_stats, HCLM-037 CS), revelando puntos ciegos correlacionados entre familias de entrenamiento.",
+    "dominant_R_collapse": "En la ablación de independencia de observador (reemplazar Modelo B por Modelo A en _compute_t10_scores), D_JS(A,A) y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits), demostrando que el salto por encima de u_tok,A (0.6994 -> 0.8108) depende enteramente de la heterogeneidad inter-sustrato. En la ablación de 500 desarreglos cruzados π(i)!=i, la señal colapsa a 0.4851 [0.3088, 0.6718], descartando que el efecto provenga de diferencias marginales de entropía entre ambos modelos.",
+    "falsifying_boundary": "Este hallazgo se vería refutado o acotado en tres escenarios concretos: (1) aumento de tamaño muestral (N >= 200) donde el IC 95% de Delta(D_JS - u_tok,A) deberá excluir 0 para confirmar superioridad estricta sobre la calibración de logprobs de un solo modelo; (2) corpora con errores mayoritariamente compartidos (Jaccard de errores >= 0.50, p. ej. sesgos de preentrenamiento comunes o errores aritméticos sistemáticos donde ambas familias coinciden con alta confianza); y (3) evaluación bajo razonamiento explícito (CoT) o modelos destilados de la misma familia (donde se pierde la independencia de sustrato requerida por T10)."
+  }
+}

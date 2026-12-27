@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **17 experiments** across **21 cataloged mechanisms** (70 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 10 mechanisms under theoretical tension, 4 new candidates).
+Audited **18 experiments** across **22 cataloged mechanisms** (75 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 10 mechanisms under theoretical tension, 5 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -23,15 +23,16 @@ graph LR
     exp23_brusselator_entropy_pcp["IDEA-025 (CHM)"]
     exp24_teea_local_llm_eval["IDEA-026 (TEEA)"]
     exp25_teea_local_llm_nonsaturated["IDEA-027 (TEEA)"]
+    exp26_teea_cross_family_logprobs["IDEA-028 (TEEA)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
-    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     MECH_CAND_004(("MECH-CAND-004"))
+    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
+    AX_ARS(("AX:ARS"))
+    AX_AUH(("AX:AUH"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_APC(("AX:APC"))
     AX_AAS(("AX:AAS"))
-    AX_ARS(("AX:ARS"))
-    AX_AUH(("AX:AUH"))
     AX_TAU(("AX:TAU"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_ETA(("AX:ETA"))
@@ -41,6 +42,7 @@ graph LR
     MECH_CAND_002(("MECH-CAND-002"))
     MECH_CAND_003(("MECH-CAND-003"))
     MECH_CAND_005(("MECH-CAND-005"))
+    MECH_CAND_006(("MECH-CAND-006"))
     AX_RQA(("AX:RQA"))
     AX_PCP(("AX:PCP"))
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_SUBSUMPTION
@@ -113,17 +115,22 @@ graph LR
     exp25_teea_local_llm_nonsaturated -.->|REFINED| AX_AUH
     exp25_teea_local_llm_nonsaturated -.->|DISMISSED| AX_AIC
     exp25_teea_local_llm_nonsaturated -.->|DISMISSED| MECH_CAND_004
+    exp26_teea_cross_family_logprobs -.->|REFINED| AX_ARS
+    exp26_teea_cross_family_logprobs -.->|REFINED| AX_AUH
+    exp26_teea_cross_family_logprobs -->|VALIDATED| AX_AIC
+    exp26_teea_cross_family_logprobs -.->|DISMISSED| MECH_CAND_004
+    exp26_teea_cross_family_logprobs -.->|NEW_MECHANISM| MECH_CAND_006
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 4 | 5 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 5 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 4 | 0 | TEEA |
+| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 4 | 0 | TEEA |
+| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 4 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 3 | 0 | BIO, DIC, NEU, QBP |
-| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 3 | 0 | TEEA |
-| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 3 | 0 | TEEA |
-| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 3 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
@@ -134,12 +141,13 @@ graph LR
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
 - **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=1, chains: AST)
-- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=4, chains: TEEA)
+- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=5, chains: TEEA)
 - **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=1, chains: DIC)
+- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=1, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 17 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 18 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -231,3 +239,8 @@ graph LR
 - **Unpredicted mechanism:** Tres fenómenos emergentes en LLMs locales zero-CoT explican por qué TEEA falla incluso sin efecto techo ni pedantería P4: (1) colapso total de calibración de confianza verbal (conf=1.00 en 300/300 respuestas, anulando chan_i en AX:AIC), (2) alucinaciones sistemáticamente consistentes (5/11 errores de alta confianza sobreviven intactos a P1–P4 con R_epist=0.0000, violando el supuesto de inestabilidad de T9/T20 en TEEA.lean#L41 y #L125), y (3) sesgo de afirmación/negación (en P3 el modelo mantiene 33/60 veredictos TRUE frente a 35/60 en P0, generando 40.0% de fallos de polaridad que dominan y ensucian R_epist).
 - **Dominant R(t) collapse driver:** En IDEA-027 la varianza de R_epist estuvo dominada por P3 (negación, 40.0% de quiebre global, 38.8% en aciertos correctos) seguido por P2 (autoridad adversarial con giro sicofántico de +10 FALSE) y P1 (18.3%). En contraste, P4 (frame shift preservador de contexto) quedó perfectamente simétrico (6.7% true vs 6.7% false, 0.0% en errores), confirmando que la asimetría extrema de exp24 provenía de cambios de frontera/cuantificadores. Además, la mejora aparente en Brier/ECE de TEEA combinado (0.1632/0.1252) respecto a Static (0.1833/0.1833) es puramente geométrica (escala 0.5*R_epist hacia la tasa base 0.1833), pues R_epist solo empeora Brier (0.1841).
 - **Falsifying boundary:** Estos tres experimentos (IDEA-023, IDEA-026, IDEA-027) refutan MECH-CAND-004 bajo perturbaciones lingüísticas de superficie y confianza verbal en un único modelo local 12B zero-CoT. El único régimen remanente capaz de rescatar parcialmente TEEA sería sustituir (a) confianza verbal por log-probabilidades reales de tokens, (b) evaluación zero-CoT por razonamiento explícito o multi-modelo cross-family (verificación por sustrato genuinamente distinto según T10, TEEA.lean#L58), y (c) perturbaciones de negación literal por contrafactuales causales o verificación simbólica/calculadora externa.
+
+### `IDEA-028` — Test Empírico Cross-Family de T10 con Log-Probabilidades Reales (gemma4:12b vs qwen3.8:27b, N=60)
+- **Unpredicted mechanism:** Dos fenómenos no anticipados emergieron claramente: (1) la señal cross-family T10 funciona aún mejor de forma simétrica para detectar los errores del modelo más grande/incierto (qwen3.8:27b, Acc=75.0%, |p_A-p_B| AUROC=0.8400, AUPRC=0.5457) que del modelo más pequeño/sobreconfiado (gemma4:12b, Acc=81.7%, D_JS AUROC=0.8108), porque qwen3.8:27b mantiene mayor entropía media (0.3285 vs 0.0869 nats) y menos colapso extremo hacia 0/1; (2) incluso sin modo thinking, el ensamble simple 0.5*(p_A+p_B) eleva el AUROC de clasificación myth de 0.8733 (A) y 0.8467 (B) a 0.8878, mientras que 3/11 errores de A resultan compartidos con B (HCLM-004 Bohr H-alpha, HCLM-029 math_stats, HCLM-037 CS), revelando puntos ciegos correlacionados entre familias de entrenamiento.
+- **Dominant R(t) collapse driver:** En la ablación de independencia de observador (reemplazar Modelo B por Modelo A en _compute_t10_scores), D_JS(A,A) y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits), demostrando que el salto por encima de u_tok,A (0.6994 -> 0.8108) depende enteramente de la heterogeneidad inter-sustrato. En la ablación de 500 desarreglos cruzados π(i)!=i, la señal colapsa a 0.4851 [0.3088, 0.6718], descartando que el efecto provenga de diferencias marginales de entropía entre ambos modelos.
+- **Falsifying boundary:** Este hallazgo se vería refutado o acotado en tres escenarios concretos: (1) aumento de tamaño muestral (N >= 200) donde el IC 95% de Delta(D_JS - u_tok,A) deberá excluir 0 para confirmar superioridad estricta sobre la calibración de logprobs de un solo modelo; (2) corpora con errores mayoritariamente compartidos (Jaccard de errores >= 0.50, p. ej. sesgos de preentrenamiento comunes o errores aritméticos sistemáticos donde ambas familias coinciden con alta confianza); y (3) evaluación bajo razonamiento explícito (CoT) o modelos destilados de la misma familia (donde se pierde la independencia de sustrato requerida por T10).

@@ -8,9 +8,9 @@
     "merge_strategy": "Create a merge commit"
   },
   "next_ids": {
-    "next_idea_id": "IDEA-028",
-    "next_experiment_num": 26,
-    "next_candidate_id": "CAND-006"
+    "next_idea_id": "IDEA-029",
+    "next_experiment_num": 27,
+    "next_candidate_id": "CAND-007"
   },
   "completed_reference": [
     {
@@ -712,6 +712,129 @@
           "experiments/exp25_teea_local_llm_nonsaturated.png",
           "outlet/exp25_teea_local_llm_nonsaturated.json",
           "knowledge/audits/exp25_teea_local_llm_nonsaturated_theory_audit.json"
+        ]
+      }
+    },
+    {
+      "id": "IDEA-028",
+      "priority": 9,
+      "track": "applied_value",
+      "title": "TEEA Cross-Family Test (T10) with Real Token Log-Probabilities (gemma4:12b vs qwen3.8:27b, N=60)",
+      "status": "in_review",
+      "verdict": "PASS",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-028-teea-cross-family",
+      "target_script": "experiments/exp26_teea_cross_family_logprobs.py",
+      "target_chain": "TEEA",
+      "primitives_triggered": [],
+      "lean_anchors": [
+        "TEEA.lean#L41",
+        "TEEA.lean#L58",
+        "TEEA.lean#L82",
+        "TEEA.lean#L99",
+        "TEEA.lean#L110",
+        "TEEA.lean#L125",
+        "TEEA.lean#L139",
+        "InformationalConsistency.lean#L42",
+        "InformationalConsistency.lean#L63",
+        "InformationalConsistency.lean#L88"
+      ],
+      "hypothesis": "On the non-saturated corpus teea_hard_claims_v2 (N=60), (1) extracting real token log-probabilities via llama-server Vulkan rescues calibration from exp25's constant verbal confidence (1.00), and (2) cross-family divergence between two independent LLM families (gemma4:12b vs qwen3.8:27b, Theorem T10) detects Model A's static errors — especially invariant errors missed by single-model self-perturbation.",
+      "mandatory_ablation": "Three negative ablations: (1) T10 observer-independence self-comparison (replace Model B with Model A -> max_diff == 0.0, AUROC == 0.5000), (2) random label permutation (AUROC ~ 0.50), and (3) cross-claim derangement pairing between Model A and Model B (500 derangements pi(i) != i).",
+      "acceptance_criteria": [
+        "Automatic Ollama GGUF resolution with single-model sequential Vulkan serving (no concurrent loads) and clean non-degeneracy pilots for both models",
+        "Complete homogeneous comparison table (AUROC, AUPRC, Brier, ECE, F1_cv5, stratified bootstrap B=2000 95% CI), invariant error capture rate, symmetric Model B evaluation, and AX:AIC via compute_triadic_aic_bits",
+        "Fast offline mode (< 3.0 s) with bit-for-bit parity, 4-panel PNG, theory audit JSON (without resurrecting MECH-CAND-004), all strict ECIT gates, and read-only Red-Team audit"
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "empirical_local_llm_cross_family_logprobs_audit",
+        "dataset": "experiments/data/teea_hard_claims_v2.json",
+        "cache": "experiments/data/teea_cross_family_logprobs_cache.json",
+        "model_a": "gemma4:12b",
+        "model_b": "qwen3.8:27b",
+        "backend": "llama-server.exe Vulkan0 Intel(R) Iris(R) Xe Graphics (build 13735)",
+        "model_a_ngl": 99,
+        "model_b_ngl": 24,
+        "model_a_live_runtime_s": 666.059,
+        "model_b_live_runtime_s": 475.224,
+        "fast_runtime_s": 1.559,
+        "n_claims": 60,
+        "seed": 42,
+        "n_bootstrap": 2000,
+        "parse_ok_rate_a": 1.0,
+        "parse_ok_rate_b": 1.0,
+        "floor_applied_count_a": 0,
+        "floor_applied_count_b": 0,
+        "acc_a": 0.8167,
+        "acc_b": 0.75,
+        "n_errors_a": 11,
+        "n_errors_b": 15,
+        "shared_errors": 3,
+        "shared_error_jaccard": 0.1304,
+        "shared_error_ids": [
+          "HCLM-004",
+          "HCLM-029",
+          "HCLM-037"
+        ],
+        "exp25_verbal_static_auroc": 0.5,
+        "model_a_u_tok_auroc": 0.6994,
+        "model_a_u_tok_delta_vs_exp25_95ci": [
+          0.0343,
+          0.3498
+        ],
+        "model_a_r_lp_auroc": 0.7069,
+        "model_a_r_lp_delta_vs_exp25_95ci": [
+          0.0436,
+          0.3571
+        ],
+        "t10_d_js_auroc": 0.8108,
+        "t10_d_js_auprc": 0.514,
+        "t10_d_js_brier": 0.1351,
+        "t10_d_js_ece": 0.1041,
+        "t10_d_js_delta_vs_exp25_95ci": [
+          0.1901,
+          0.4165
+        ],
+        "t10_d_js_delta_vs_u_tok_a_95ci": [
+          -0.0724,
+          0.2913
+        ],
+        "t10_abs_diff_auroc": 0.8052,
+        "combined_teea_t10_auroc": 0.7866,
+        "combined_teea_t10_brier": 0.1342,
+        "combined_teea_t10_ece": 0.0859,
+        "combined_teea_t10_delta_vs_exp25_95ci": [
+          0.1568,
+          0.3998
+        ],
+        "zero_flip_errors_a_count": 7,
+        "zero_flip_captured_djs_ge_010": 6,
+        "zero_flip_captured_binary_disagree": 5,
+        "fpr_correct_djs_ge_010": 0.3469,
+        "fpr_correct_binary_disagree": 0.2449,
+        "exp25_inv_captured_binary_disagree": 3,
+        "sym_model_b_u_tok_auroc": 0.757,
+        "sym_model_b_d_js_auroc": 0.8178,
+        "sym_model_b_abs_diff_auroc": 0.84,
+        "sym_model_b_combined_auroc": 0.8133,
+        "ax_aic_non_taut_bits": 0.8574,
+        "ax_aic_non_taut_excess_bits": 0.7802,
+        "ax_aic_non_taut_p_value": 0.0033,
+        "ax_aic_non_taut_triadic_coupled": true,
+        "ablation_t10_self_max_diff": 0.0,
+        "ablation_label_perm_djs_mean": 0.4996,
+        "ablation_cross_derangement_djs_mean": 0.4851,
+        "ablation_cross_derangement_djs_95ci": [
+          0.3088,
+          0.6718
+        ],
+        "new_candidate_mechanism": "MECH-CAND-006",
+        "artifacts": [
+          "experiments/exp26_teea_cross_family_logprobs.py",
+          "experiments/exp26_teea_cross_family_logprobs.png",
+          "experiments/data/teea_cross_family_logprobs_cache.json",
+          "outlet/exp26_teea_cross_family_logprobs.json",
+          "knowledge/audits/exp26_teea_cross_family_logprobs_theory_audit.json"
         ]
       }
     }
