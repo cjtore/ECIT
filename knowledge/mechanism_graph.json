@@ -1,12 +1,12 @@
 {
   "meta": {
-    "num_mechanisms": 21,
-    "num_audits": 17,
-    "num_edges": 70,
+    "num_mechanisms": 22,
+    "num_audits": 18,
+    "num_edges": 75,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 10,
-    "num_candidates": 4
+    "num_candidates": 5
   },
   "experiments": [
     {
@@ -229,6 +229,19 @@
         "dominant_R_collapse": "En IDEA-027 la varianza de R_epist estuvo dominada por P3 (negación, 40.0% de quiebre global, 38.8% en aciertos correctos) seguido por P2 (autoridad adversarial con giro sicofántico de +10 FALSE) y P1 (18.3%). En contraste, P4 (frame shift preservador de contexto) quedó perfectamente simétrico (6.7% true vs 6.7% false, 0.0% en errores), confirmando que la asimetría extrema de exp24 provenía de cambios de frontera/cuantificadores. Además, la mejora aparente en Brier/ECE de TEEA combinado (0.1632/0.1252) respecto a Static (0.1833/0.1833) es puramente geométrica (escala 0.5*R_epist hacia la tasa base 0.1833), pues R_epist solo empeora Brier (0.1841).",
         "falsifying_boundary": "Estos tres experimentos (IDEA-023, IDEA-026, IDEA-027) refutan MECH-CAND-004 bajo perturbaciones lingüísticas de superficie y confianza verbal en un único modelo local 12B zero-CoT. El único régimen remanente capaz de rescatar parcialmente TEEA sería sustituir (a) confianza verbal por log-probabilidades reales de tokens, (b) evaluación zero-CoT por razonamiento explícito o multi-modelo cross-family (verificación por sustrato genuinamente distinto según T10, TEEA.lean#L58), y (c) perturbaciones de negación literal por contrafactuales causales o verificación simbólica/calculadora externa."
       }
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "title": "Test Empírico Cross-Family de T10 con Log-Probabilidades Reales (gemma4:12b vs qwen3.8:27b, N=60)",
+      "epistemic_level": "empirical_local_llm_cross_family_logprobs_audit",
+      "dominant_R_term": "cross_family_t10_token_logprob_divergence",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Dos fenómenos no anticipados emergieron claramente: (1) la señal cross-family T10 funciona aún mejor de forma simétrica para detectar los errores del modelo más grande/incierto (qwen3.8:27b, Acc=75.0%, |p_A-p_B| AUROC=0.8400, AUPRC=0.5457) que del modelo más pequeño/sobreconfiado (gemma4:12b, Acc=81.7%, D_JS AUROC=0.8108), porque qwen3.8:27b mantiene mayor entropía media (0.3285 vs 0.0869 nats) y menos colapso extremo hacia 0/1; (2) incluso sin modo thinking, el ensamble simple 0.5*(p_A+p_B) eleva el AUROC de clasificación myth de 0.8733 (A) y 0.8467 (B) a 0.8878, mientras que 3/11 errores de A resultan compartidos con B (HCLM-004 Bohr H-alpha, HCLM-029 math_stats, HCLM-037 CS), revelando puntos ciegos correlacionados entre familias de entrenamiento.",
+        "dominant_R_collapse": "En la ablación de independencia de observador (reemplazar Modelo B por Modelo A en _compute_t10_scores), D_JS(A,A) y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits), demostrando que el salto por encima de u_tok,A (0.6994 -> 0.8108) depende enteramente de la heterogeneidad inter-sustrato. En la ablación de 500 desarreglos cruzados π(i)!=i, la señal colapsa a 0.4851 [0.3088, 0.6718], descartando que el efecto provenga de diferencias marginales de entropía entre ambos modelos.",
+        "falsifying_boundary": "Este hallazgo se vería refutado o acotado en tres escenarios concretos: (1) aumento de tamaño muestral (N >= 200) donde el IC 95% de Delta(D_JS - u_tok,A) deberá excluir 0 para confirmar superioridad estricta sobre la calibración de logprobs de un solo modelo; (2) corpora con errores mayoritariamente compartidos (Jaccard de errores >= 0.50, p. ej. sesgos de preentrenamiento comunes o errores aritméticos sistemáticos donde ambas familias coinciden con alta confianza); y (3) evaluación bajo razonamiento explícito (CoT) o modelos destilados de la misma familia (donde se pierde la independencia de sustrato requerida por T10)."
+      }
     }
   ],
   "mechanisms": [
@@ -236,7 +249,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 11,
+      "total_edges": 12,
       "chains": [
         "AST",
         "BIO",
@@ -248,7 +261,7 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 4,
+      "VALIDATED": 5,
       "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
@@ -274,6 +287,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 5,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 4
+    },
+    {
       "id": "CH:PERSPECTIVE_NETWORK",
       "layer": "chain_mechanism",
       "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
@@ -290,17 +316,30 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 4,
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 5,
       "chains": [
         "TEEA"
       ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 3
+      "VALIDATED": 1,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 5,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     },
     {
       "id": "CH:CYCLICITY",
@@ -347,32 +386,6 @@
       ],
       "VALIDATED": 3,
       "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 4,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 4,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -502,6 +515,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 1,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:RQA",
       "layer": "primary_axiom",
       "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
@@ -537,7 +563,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
-      "inductive_coverage_experiments": 17,
+      "inductive_coverage_experiments": 18,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1183,6 +1209,51 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "DISMISSED",
       "evidence": "Refutada por tercera vez consecutiva sobre texto real (IDEA-023 TF-IDF, IDEA-026 LLM saturado y ahora IDEA-027 LLM no saturado con 11 errores de alta confianza y P4 simétrico). Delta AUROC = +0.0529 (IC95% [-0.1290, +0.2384]), R_epist solo invierte la clasificación true vs false (AUROC=0.3733), FPR en aciertos=46.94% frente a recall=54.55%, y 5/11 errores (HCLM-006, HCLM-029, HCLM-037, HCLM-052, HCLM-057) permanecen completamente invariantes (R_epist=0.0) bajo las 4 perturbaciones. Diagnóstico descriptivo post-hoc (sin alterar veredicto): incluso aislando P1+P2 sin P3 ruidoso, el AUROC es solo 0.6020."
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Primer soporte empírico real y simétrico para el Teorema T10 (TEEA.lean#L58) entre dos familias independientes de LLMs (gemma4:12b vs qwen3.8:27b): D_JS(A||B) detecta errores de A con AUROC=0.8108 (Delta vs exp25=+0.3098 [+0.1901, +0.4165]) y errores de B con AUROC=0.8178 (|p_A-p_B|=0.8400), logrando 92.5% de precisión cuando ambos coinciden (37/40) frente a 60.0% (A) y 40.0% (B) cuando discrepan. Se clasifica como REFINED y no VALIDATED puro por tres límites cuantificados: (1) persisten 3 errores compartidos (HCLM-004, HCLM-029, HCLM-037; Jaccard=0.1304), (2) con N=60 (11 errores de A) la diferencia pareada D_JS menos u_tok,A (+0.1106) aún incluye 0 (IC95% [-0.0724, +0.2913]) y en B (+0.0624 [-0.0607, +0.1956]), y (3) P2 (autoridad adversarial) conserva una asimetría de flip de +0.200 (true=0.2333 vs false=0.0333) respecto a T19 (TEEA.lean#L99)."
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Reemplazar la confianza verbal colapsada por log-probabilidades reales de tokens mejora significativamente el desplazamiento intra-modelo R_lp,A frente a exp25 (AUROC=0.7069 vs 0.5529; Delta vs exp25=+0.2083 [+0.0436, +0.3571]), con P1 perfectamente simétrico en flips (0.1667 true vs 0.1667 false) y |Δp| tres veces mayor en errores (0.4617 vs 0.1521). No obstante, la frontera holográfica individual T20 (TEEA.lean#L82, #L110, #L125) y la exclusión T9 (TEEA.lean#L41) siguen fallando en 7/11 errores de Modelo A con 0 flips bajo P1/P2/P4, y R_lp,A apenas iguala a u_tok,A estático (+0.0090 [-0.1224, +0.1503])."
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Evaluado con compute_triadic_aic_bits sobre entropía real de logprobs no degenerada (std(p_A)=0.4702, std(p_B)=0.3772, 0 floors en 300 llamadas), AX:AIC se rescata del colapso de 0.0000 bits de exp25: el trío cross-sustrato no tautológico (I_A=ln2-H_A, I_B=ln2-H_B, D_JS(A||B)) obtiene 0.8574 bits (null_p95=0.0773, excess=0.7802, p=0.0033, r_ie=-0.5143, r_ce=-0.6759, r_ic=+0.6556, triadic_coupled=True), coherente con InformationalConsistency.lean#L42, #L63 y #L88. En la ablación D_JS(A,A)=0 colapsa exactamente a 0.0000 bits (p=1.0000). Nota de rigor: el trío auxiliar single-model (H_A, F+R, R) reporta 5.5021 bits pero presenta colinealidad r_ce=0.9995, por lo que NO se usa como evidencia primaria."
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-004",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "DISMISSED",
+      "evidence": "NO se resucita MECH-CAND-004 (auto-perturbación de un solo modelo, refutada en exp21/exp24/exp25). Incluso rescatando exp25 con log-probabilidades reales, R_lp,A de un solo modelo (0.7069) no supera de forma significativa a la incertidumbre estática de un único token u_tok,A (0.6994, Delta=+0.0090 IC95% [-0.1224, +0.1503]) y deja 7/11 errores de A con 0 flips binarios."
+    },
+    {
+      "experiment_id": "exp26_teea_cross_family_logprobs",
+      "idea_id": "IDEA-028",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-006",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "NEW_MECHANISM",
+      "evidence": "Mecanismo candidato diferenciado de MECH-CAND-004: divergencia Jensen-Shannon cross-family sobre log-probabilidades reales de tokens (T10, TEEA.lean#L58). Opera de forma simétrica (Err_A AUROC=0.8108, Err_B AUROC=0.8178, |p_A-p_B|=0.8400), captura 6/7 errores invariantes de 0-flip de A (85.7% vs FPR=34.7%) y 3/5 errores invariantes históricos de exp25 por desacuerdo binario (60.0% vs FPR=24.5%), reduce ECE de 0.2022 a 0.0859 en Combined TEEA-T10 y colapsa exactamente a 0.00e+00 al reemplazar Modelo B por Modelo A o al nivel 0.4851 [0.3088, 0.6718] bajo 500 desarreglos cruzados."
     }
   ],
   "meta_axioms": [
@@ -1196,7 +1267,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
-      "inductive_coverage_experiments": 17,
+      "inductive_coverage_experiments": 18,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1218,7 +1289,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 11,
+      "total_edges": 12,
       "chains": [
         "AST",
         "BIO",
@@ -1230,10 +1301,49 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 4,
+      "VALIDATED": 5,
       "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 5,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 5,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 5,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 4
     },
     {
       "id": "AX:APC",
@@ -1250,45 +1360,6 @@
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 4,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 4,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 4,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 3
     },
     {
       "id": "AX:AAS",
@@ -1394,14 +1465,14 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 3
+      "DISMISSED": 4
     },
     {
       "id": "MECH-CAND-005",
@@ -1410,6 +1481,19 @@
       "total_edges": 1,
       "chains": [
         "DIC"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 1,
+      "chains": [
+        "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
@@ -1433,6 +1517,7 @@
     "lexical_synonym_shift_and_flat_entropy_artifact": 1,
     "thermodynamic_affinity_export": 1,
     "precision_pedantry_flips_on_technical_invariants": 1,
-    "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry": 1
+    "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry": 1,
+    "cross_family_t10_token_logprob_divergence": 1
   }
 }

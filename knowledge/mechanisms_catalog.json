@@ -239,6 +239,16 @@
       "source_doc": "experiments/physics_batch/exp11_dictyostelium_multiscale.py",
       "lean_refs": [],
       "description": "Emergencia de orden superior disparada cuando un recurso contextual cae por debajo de un umbral de escasez (BIO-N0 < C_min^starv) condicionada a que un segundo contexto habilitador permanezca por encima de su umbral (HYD-N2 > C_min^hyd)."
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "source_doc": "experiments/exp26_teea_cross_family_logprobs.py",
+      "lean_refs": [
+        "TEEA.lean#L58"
+      ],
+      "description": "Detección simétrica de errores estáticos e invariantes mediante la divergencia Jensen-Shannon D_JS(p_A || p_B) sobre log-probabilidades reales de tokens entre dos familias independientes de LLMs (gemma4:12b vs qwen3.8:27b), claramente diferenciada de la auto-perturbación de un solo modelo (MECH-CAND-004, refutada)."
     }
   ]
 }
