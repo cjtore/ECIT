@@ -23,9 +23,9 @@
       "evidence": "El acoplamiento al entorno no es monótono: existe una ventana óptima C_min < gamma < C_max."
     },
     {
-      "mechanism_id": "MECH-CAND-001",
-      "status": "NEW_MECHANISM",
-      "evidence": "El ruido intermedio rompe el estado oscuro interferencial elevando eficiencia en +40.7 pp."
+      "mechanism_id": "AX:NAF",
+      "status": "VALIDATED",
+      "evidence": "Promovido desde MECH-CAND-001 a AX:NAF (Capa 16, NoiseAssistedFacilitation.lean): el ruido intermedio rompe el estado oscuro interferencial elevando la eficiencia en +40.7 pp con óptimo único antes del colapso de Zeno, mientras la topología lineal 1D sin estado oscuro exhibe degradación monótona."
     }
   ],
   "deep_thinking_reflection": {
