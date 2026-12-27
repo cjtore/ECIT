@@ -13,8 +13,9 @@ import ECIT.StochasticSpectralBounds
 import ECIT.PrimaryAxioms
 import ECIT.SecondaryAxioms
 import ECIT.InformationalConsistency
+import ECIT.NonMarkovianMemory
 
-/-! # ECIT — Auditoría de Axiomas (T1–T39): solo axiomas estándar, sin `sorryAx`. -/
+/-! # ECIT — Auditoría de Axiomas (T1–T43): solo axiomas estándar, sin `sorryAx`. -/
 
 #print axioms ECIT.relationalTime_strictMono
 #print axioms ECIT.relationalTime_bounds
@@ -77,3 +78,16 @@ import ECIT.InformationalConsistency
 #print axioms ECIT.aic_scale_invariant
 #print axioms ECIT.aic_lower_bound_log2_three
 #print axioms ECIT.aic_scalar_strictly_positive
+#print axioms ECIT.blpMeasure_nonneg
+#print axioms ECIT.blpMeasure_eq_zero_of_nonpos
+#print axioms ECIT.blpMeasure_pos_of_exists_pos
+#print axioms ECIT.blpMeasure_eq_zero_iff
+#print axioms ECIT.nz_nonneg_kernel_integral_nonneg
+#print axioms ECIT.markovian_limit_monotone_and_zero_blp
+#print axioms ECIT.markovian_gksl_limit_zero_blp
+#print axioms ECIT.sign_changing_kernel_neg_integral
+#print axioms ECIT.local_backflow_window_and_pos_blp
+#print axioms ECIT.negative_decay_rate_enables_backflow
+#print axioms ECIT.nz_memory_backflow_pos_blp
+#print axioms ECIT.composite_reduced_separation
+#print axioms ECIT.composite_reduced_separation_nz
