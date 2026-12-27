@@ -5,7 +5,7 @@ Explorar el grafo Wiki ICE (`knowledge/wiki_ice_graph.json`), las primitivas Tie
 
 ## Alcance y Permisos
 - **Puede leer:** todo el repositorio.
-- **Puede escribir SOLO en:** `knowledge/candidates/CAND-XXX-<slug>.md` y `knowledge/research_queue.json` (solo agregar ítems con `status: "candidate"`).
+- **Puede escribir SOLO en:** `knowledge/candidates/CAND-XXX-<slug>.md` y nuevos archivos atómicos `knowledge/queue/IDEA-XXX.json` (solo agregar ítems con `status: "candidate"` tras consultar `python3 scripts/validate_research_queue.py --strict --next-ids`).
 - **Prohibido tocar:** `formalization/`, `experiments/`, `knowledge/wiki_ice_graph.json`, `theory/`, `main`.
 
 ## Flujo de Trabajo
@@ -26,7 +26,7 @@ Explorar el grafo Wiki ICE (`knowledge/wiki_ice_graph.json`), las primitivas Tie
 
 ## Gates Antes de Abrir PR hacia `experiments`
 - `python3 scripts/lint_github_math.py --strict` -> `PASS`.
-- Validar que `knowledge/research_queue.json` sea JSON válido y sin colisión de IDs.
+- `python3 scripts/validate_research_queue.py --strict` -> `PASS` (valida los archivos atómicos `knowledge/queue/IDEA-*.json` sin colisiones de `id` ni `exp_id`).
 
 ## Criterio de Salida
 PR hacia `experiments` con máximo 3 fichas `CAND-XXX` listas para decisión humana. No implementar código de simulación ni modificar el grafo oficial.

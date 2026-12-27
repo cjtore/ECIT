@@ -1,0 +1,66 @@
+{
+  "id": "IDEA-021",
+  "priority": 4,
+  "track": "frontier_break",
+  "title": "Anomalous Subdiffusion in Crowded Biofilms & Cytoplasm (BIO/DIC Frontier)",
+  "status": "in_review",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-021-subdiffusion",
+  "target_script": "experiments/exp19_subdiffusion_crowded_cell.py",
+  "target_chain": "BIO",
+  "primitives_triggered": [
+    "PRIM:FICK_DIFFUSION_AQUEOUS"
+  ],
+  "frontier_family": "temporal_locality_and_memory",
+  "lean_anchors": [
+    "PrimaryAxioms.lean#L90",
+    "SecondaryAxioms.lean#L71"
+  ],
+  "hypothesis": "Fractional subdiffusion (0 < alpha < 1) in crowded EPS hydrogels shifts quorum-sensing and chemotactic thresholds via temporal memory, sharing the same formal violation of temporal locality as IDEA-020.",
+  "mandatory_ablation": "Set alpha = 1.0 (standard Fickian diffusion) and verify recovery of baseline BIO-N1 / DIC-N1 thresholds.",
+  "acceptance_criteria": [
+    "Quantifies threshold shift as a function of subdiffusion exponent alpha",
+    "Explicitly compares memory-kernel signature against IDEA-020",
+    "Passes audit_ecit_kb.py --strict and --fast/full modes"
+  ],
+  "results": {
+    "verdict": "PASS",
+    "seed": 42,
+    "figure": "experiments/exp19_subdiffusion_crowded_cell.png",
+    "bio_n1_s_crit_alpha1p0": 1.1352,
+    "bio_n1_s_crit_alpha0p6": 1.6917,
+    "bio_n1_s_crit_alpha0p5": 1.8933,
+    "bio_n1_s_crit_shift_alpha0p6_pct": 49.02,
+    "bio_n1_s_crit_shift_alpha0p5_pct": 66.78,
+    "bio_n1_robust_jitter_min_shift_pct": 48.6,
+    "dic_n1_g_max_alpha1p0": 0.5802,
+    "dic_n1_g_max_alpha0p6": 0.4421,
+    "dic_n1_g_max_shift_alpha0p6_pct": -23.8,
+    "dic_n1_r_chemo_alpha1p0": 0.812,
+    "dic_n1_r_chemo_alpha0p6": 0.74,
+    "dic_n1_r_chemo_shift_alpha0p6_pct": -8.9,
+    "ablation_fickian_max_diff": 0.0,
+    "ablation_memory_tail_weight": 0.0,
+    "msd_exponent_alpha1p0": 1.0,
+    "msd_exponent_alpha0p6": 0.602,
+    "mittag_leffler_err_away_t0_full": 0.0012,
+    "mittag_leffler_err_global_full": 0.0117,
+    "dt_conv_away_t0_full": 0.000606,
+    "observed_order_away_t0": 1.01,
+    "observed_order_global_stynes": 0.57,
+    "mass_conservation_max_err": 1.04e-14,
+    "min_concentration_global": 0.0,
+    "memory_kernel_comparison_idea020": {
+      "idea021_kernel": "K_sub(tau; alpha) = tau^(-alpha) / Gamma(1 - alpha) (completely monotone power-law, log-log slope = -0.600, tau_c = inf, max_revival = -2.0e-4, heavy-tail E_0.6/exp at t=12 = 86.2x)",
+      "idea020_kernel": "K_JC(tau) = (gamma0 * lam / 2) * exp(-lam * tau) (exponential Lorentzian bath, tau_c = 4.0, oscillatory BLP backflow N = 1.184)"
+    }
+  },
+  "formal_gap_for_lean_prover": {
+    "target_playbook": ".agents/lean_prover.md",
+    "verified_anchors": [
+      "formalization/ECIT/PrimaryAxioms.lean#L90 (apc_classical_local_limit)",
+      "formalization/ECIT/SecondaryAxioms.lean#L71 (aas_logistic_positive_interior, within local aasEvolutionRate #L49)"
+    ],
+    "gap_summary": "PrimaryAxioms.lean#L90 assumes all non-local multipole/memory terms vanish (M_k = 0 for k >= 1), and SecondaryAxioms.lean#L71 (with aasEvolutionRate #L49) assumes a temporally local first-order derivative d_t I. In crowded EPS hydrogels (0 < alpha < 1), Caputo subdiffusion introduces a completely monotone power-law memory kernel K_sub(tau) = tau^(-alpha)/Gamma(1-alpha) with divergent correlation time (tau_c = inf) that shifts BIO-N1 quorum-sensing (+49.0% at alpha=0.60) and DIC-N1 chemotactic (-23.8% gradient, -8.9% range) thresholds with zero oscillatory backflow. Together with IDEA-020 (exponential Lorentzian bath kernel yielding oscillatory quantum BLP backflow N = 1.184), this motivates a unified Volterra memory-kernel context operator C_mem[I](t) = int_0^t K(t-s) L(I(s)) ds in Lean 4."
+  }
+}

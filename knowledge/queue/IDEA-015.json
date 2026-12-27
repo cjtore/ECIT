@@ -1,0 +1,27 @@
+{
+  "id": "IDEA-015",
+  "priority": 2,
+  "track": "chain_bridge",
+  "title": "Immuno-Epidemiology Multi-Scale Chain (IMM)",
+  "status": "completed",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-015-immuno-epi",
+  "target_script": "experiments/exp13_immuno_epidemiology_chain.py",
+  "target_chain": "IMM",
+  "primitives_triggered": [
+    "PRIM:CELL_MEMBRANE_METABOLISM",
+    "PRIM:FICK_DIFFUSION_AQUEOUS"
+  ],
+  "lean_anchors": [
+    "RelationalTime.lean#L42",
+    "SecondaryAxioms.lean#L52",
+    "ICEChains.lean#L47"
+  ],
+  "hypothesis": "Coupling fast within-host immune clearance (hours) to slow population epidemic waves (months) produces stiffness_ratio >= 100, activating the relational time lens tau and threshold tipping dynamics.",
+  "mandatory_ablation": "Decouple within-host viral load from population transmission beta(V) and verify disappearance of multi-scale tipping.",
+  "acceptance_criteria": [
+    "Adds audited IMM chain to knowledge/wiki_ice_graph.json linked to BIO",
+    "Passes audit_ecit_kb.py --strict with quantitative FEC and tau triggers",
+    "Passes --fast and full modes with 4-panel diagnostic PNG"
+  ]
+}

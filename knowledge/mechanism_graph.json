@@ -563,6 +563,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
       "inductive_coverage_experiments": 18,
       "inductive_coverage_chains": [
         "AST",
@@ -1267,6 +1268,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
       "inductive_coverage_experiments": 18,
       "inductive_coverage_chains": [
         "AST",
