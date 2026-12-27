@@ -1,0 +1,6 @@
+{
+  "id": "IDEA-017",
+  "experiment": "experiments/exp15_quantum_lindblad_darwinism.py",
+  "chain_id": "QNT",
+  "status": "merged"
+}

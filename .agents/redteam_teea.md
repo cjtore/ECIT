@@ -14,7 +14,7 @@ Auditar de forma adversarial cualquier PR dirigido a `experiments` o `main` ante
 3. **Calibración de afirmaciones:** ¿el texto distingue con precisión entre *teorema formal* (Lean 4), *simulación calibrada* e *hipótesis abierta*?
 4. **Trazabilidad de enlaces:** ¿todos los `Archivo.lean#LNN` existen en la línea exacta indicada y demuestran realmente lo que el texto les atribuye?
 5. **Integridad numérica y reproducibilidad:** ¿corren `--fast` y modo completo con semilla fija, error de conservación acotado y resultados coherentes entre texto, tablas y figuras?
-6. **Integridad del grafo Wiki ICE:** ¿pasan `audit_ecit_kb.py --strict`, `stiffness_ratio >= 100` para tiempo relacional y `lint_github_math.py --strict`?
+6. **Integridad del grafo Wiki ICE y cola atómica:** ¿pasan `audit_ecit_kb.py --strict`, `validate_research_queue.py --strict` (verificando que el PR solo toque su propio archivo `knowledge/queue/IDEA-XXX.json`), `stiffness_ratio >= 100` para tiempo relacional y `lint_github_math.py --strict`?
 7. **Honestidad del Cierre de Pensamiento Profundo ECIT:** ¿existe `knowledge/audits/<exp>_theory_audit.json`, pasa `build_mechanism_graph.py --strict` y evalúa críticamente si algún axioma quedó `REFINED`, `DISMISSED` o insuficiente (`NEW_MECHANISM`) en lugar de marcar todo `VALIDATED` por rutina?
 
 ## Formato de Salida del Veredicto

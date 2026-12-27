@@ -1,11 +1,11 @@
 # Playbook: Experiment Builder Agent
 
 ## Rol
-Tomar un ítem `queued` aprobado de `knowledge/research_queue.json`, implementar su experimento numérico reproducible con ablación negativa obligatoria, generar su figura de diagnóstico, ejecutar el **Cierre de Pensamiento Profundo ECIT** contra `knowledge/mechanisms_catalog.json` e integrarlo al grafo Wiki ICE solo si pasa todos los criterios cuantitativos.
+Tomar un ítem `queued` aprobado de `knowledge/queue/<IDEA-ID>.json`, implementar su experimento numérico reproducible con ablación negativa obligatoria, generar su figura de diagnóstico, ejecutar el **Cierre de Pensamiento Profundo ECIT** contra `knowledge/mechanisms_catalog.json` e integrarlo al grafo Wiki ICE solo si pasa todos los criterios cuantitativos.
 
 ## Alcance y Permisos
 - **Rama obligatoria:** `agent/<idea-id>-<slug>` creada desde `origin/experiments` (o `origin/main` si están alineadas).
-- **Puede escribir en:** `experiments/`, `knowledge/audits/`, `knowledge/mechanisms_catalog.json` (solo para agregar nuevos `MECH-CAND-XXX`), `knowledge/wiki_ice_graph.json`, `knowledge/research_queue.json`, `examples/ICE_WIKI_GRAPH.md` y documentación del experimento.
+- **Puede escribir en:** `experiments/`, `knowledge/audits/`, `knowledge/mechanisms_catalog.json` (solo para agregar nuevos `MECH-CAND-XXX`), `knowledge/wiki_ice_graph.json`, `knowledge/queue/<IDEA-ID>.json` (solo su propio archivo de idea), `examples/ICE_WIKI_GRAPH.md` y documentación del experimento.
 - **Prohibido tocar:** `formalization/ECIT/` (reservado a `lean_prover.md`) y `main`.
 
 ## Requisitos Técnicos del Experimento
@@ -30,12 +30,13 @@ Ningún experimento está completo solo con `PASS` numérico. Al finalizar, el a
 
 ## Regla de Corte Epistémica (Anti-Overfitting)
 - Máximo **3 iteraciones** de depuración física/numérica.
-- Si el modelo no supera la ablación bajo parámetros físicamente razonables, **no forzar parámetros**: marcar `"status": "refuted"` en `knowledge/research_queue.json`, documentar la falla y registrar los mecanismos fallidos como `DISMISSED` en la auditoría teórica.
+- Si el modelo no supera la ablación bajo parámetros físicamente razonables, **no forzar parámetros**: marcar `"status": "refuted"` en `knowledge/queue/<IDEA-ID>.json`, documentar la falla y registrar los mecanismos fallidos como `DISMISSED` en la auditoría teórica.
 
 ## Gates Obligatorios Antes del PR
 ```bash
 python3 experiments/<script>.py --fast
 python3 experiments/<script>.py
+python3 scripts/validate_research_queue.py --strict
 python3 scripts/audit_ecit_kb.py --strict
 python3 scripts/build_mechanism_graph.py --strict
 python3 scripts/lint_github_math.py --strict

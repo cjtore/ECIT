@@ -1,4 +1,4 @@
-name: ECIT Quality Gates (MathJax, KB Audit & Pattern Discovery)
+name: ECIT Quality Gates (MathJax, KB Audit, Pattern Discovery & Queue/Graph Integrity)
 
 on:
   push:
@@ -44,3 +44,8 @@ jobs:
             artifacts/ice_patterns_ci.json
             artifacts/ice_patterns_ci.md
           retention-days: 30
+
+      - name: Gate 4 — Atomic Research Queue & Mechanism Graph Integrity
+        run: |
+          python3 scripts/validate_research_queue.py --strict --next-ids
+          python3 scripts/build_mechanism_graph.py --strict --check
