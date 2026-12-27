@@ -8,9 +8,9 @@
   "dominant_R_term": "optimal_noise_window",
   "mechanism_verdicts": [
     {
-      "mechanism_id": "MECH-CAND-001",
+      "mechanism_id": "AX:NAF",
       "status": "VALIDATED",
-      "evidence": "Reproducido en un segundo dominio independiente (NEU, neurodinámica excitable clásica) respecto a QBP (exp16 ENAQT cuántico): ventana no monótona D_min=0.00108 < D_opt=0.00245 < D_max=0.00836 con SNR=18.37 dB vs 0 disparos en D=0 y 3.19 dB en D_high=0.501; alcanza soporte bi-dominio (QBP + NEU) para promoción a ECIT v4, acotado al régimen subumbral (desaparece para A=0.28 > A_th)."
+      "evidence": "Promovido desde MECH-CAND-001 a AX:NAF (Capa 16, NoiseAssistedFacilitation.lean): reproducido en un segundo dominio independiente (NEU, neurodinámica excitable clásica) respecto a QBP (exp16 ENAQT cuántico): ventana no monótona D_min=0.00108 < D_opt=0.00245 < D_max=0.00836 con SNR=18.37 dB vs 0 disparos en D=0 y 3.19 dB en D_high=0.501; soporte bi-dominio (QBP + NEU) acotado al régimen subumbral (degradación monótona para A=0.28 > A_th)."
     },
     {
       "mechanism_id": "AX:APC",

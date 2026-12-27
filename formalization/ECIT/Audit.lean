@@ -14,8 +14,9 @@ import ECIT.PrimaryAxioms
 import ECIT.SecondaryAxioms
 import ECIT.InformationalConsistency
 import ECIT.NonMarkovianMemory
+import ECIT.NoiseAssistedFacilitation
 
-/-! # ECIT — Auditoría de Axiomas (T1–T43): solo axiomas estándar, sin `sorryAx`. -/
+/-! # ECIT — Auditoría de Axiomas (T1–T50): solo axiomas estándar, sin `sorryAx`. -/
 
 #print axioms ECIT.relationalTime_strictMono
 #print axioms ECIT.relationalTime_bounds
@@ -91,3 +92,11 @@ import ECIT.NonMarkovianMemory
 #print axioms ECIT.nz_memory_backflow_pos_blp
 #print axioms ECIT.composite_reduced_separation
 #print axioms ECIT.composite_reduced_separation_nz
+#print axioms ECIT.naf_zero_noise_baseline
+#print axioms ECIT.naf_strict_gain_positive_noise
+#print axioms ECIT.naf_unique_optimum_at_sqrt
+#print axioms ECIT.naf_strictly_increasing_below_opt
+#print axioms ECIT.naf_strictly_decreasing_above_opt
+#print axioms ECIT.naf_zeno_asymptotic_collapse
+#print axioms ECIT.naf_contextual_window_exists
+#print axioms ECIT.naf_suprathreshold_monotone_degradation

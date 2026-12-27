@@ -10,7 +10,7 @@
   "mechanisms": [
     {
       "id": "AX:MRU",
-      "layer": "primary_axiom",
+      "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "source_doc": "paper/Spanish/ecit_first_paper_es.md",
       "lean_refs": [
@@ -19,7 +19,7 @@
         "Triad.lean#L82",
         "Triad.lean#L94"
       ],
-      "description": "Toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa."
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE."
     },
     {
       "id": "AX:RQA",
@@ -142,6 +142,24 @@
       "description": "Separación entre límite markoviano monótono (BLP N=0) y núcleos con cambio de signo que habilitan backflow local (N>0)."
     },
     {
+      "id": "AX:NAF",
+      "layer": "secondary_axiom",
+      "promoted_from": "MECH-CAND-001",
+      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
+      "source_doc": "formalization/ECIT/NoiseAssistedFacilitation.lean",
+      "lean_refs": [
+        "NoiseAssistedFacilitation.lean#L110",
+        "NoiseAssistedFacilitation.lean#L118",
+        "NoiseAssistedFacilitation.lean#L129",
+        "NoiseAssistedFacilitation.lean#L163",
+        "NoiseAssistedFacilitation.lean#L189",
+        "NoiseAssistedFacilitation.lean#L217",
+        "NoiseAssistedFacilitation.lean#L249",
+        "NoiseAssistedFacilitation.lean#L328"
+      ],
+      "description": "Mecanismo bi-dominio promovido desde MECH-CAND-001 (QBP exp16 ENAQT + NEU exp22 Resonancia Estocástica): bajo una barrera subumbral o estado oscuro, un nivel intermedio de ruido contextual produce ganancia estricta con máximo único en gamma* = sqrt(b/d) y ventana contextual acotada antes del colapso asintótico de Zeno, mientras que en régimen supraumbral el ruido degrada monótonamente el desempeño."
+    },
+    {
       "id": "CH:SUBSUMPTION",
       "layer": "chain_mechanism",
       "name": "Subsunción Jerárquica de Cadenas (T30)",
@@ -186,14 +204,6 @@
       "source_doc": "theory/cadenas_ice/cadenas_ice.md",
       "lean_refs": [],
       "description": "Bucles cerrados donde una emergencia macroscópica regenera o estabiliza su propio contexto microscópico."
-    },
-    {
-      "id": "MECH-CAND-001",
-      "layer": "candidate_mechanism",
-      "name": "Facilitación Asistida por Ruido / Ruptura de Estados Oscuros (ENAQT)",
-      "source_doc": "experiments/exp16_enaqt_photosynthesis_pilot.py",
-      "lean_refs": [],
-      "description": "Régimen no-monotónico donde un nivel intermedio de ruido contextual rompe trampas interferenciales y maximiza el transporte antes del corte de Zeno."
     },
     {
       "id": "MECH-CAND-002",
