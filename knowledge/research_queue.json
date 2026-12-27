@@ -482,7 +482,8 @@
       "priority": 5,
       "track": "frontier_break",
       "title": "Tidal Heating & Subsurface Ocean Habitability on Europa/Enceladus (AST+HYD Frontier)",
-      "status": "queued",
+      "status": "in_review",
+      "verdict": "PASS",
       "assigned_playbook": ".agents/experiment_builder.md",
       "branch": "agent/idea-022-tidal-europa",
       "target_script": "experiments/exp20_tidal_europa_habitability.py",
@@ -502,7 +503,53 @@
         "Bridges AST-N3 tidal mechanics and HYD-N1 liquid water without SOLAR_IRRADIANCE",
         "Passes audit_ecit_kb.py --strict and --fast/full modes",
         "Produces 4-panel diagnostic PNG showing ice-shell thickness vs eccentricity"
-      ]
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "calibrated_numerical_model_coupled_thermal_orbital_stefan",
+        "seed": 42,
+        "fast_runtime_s": 0.722,
+        "full_runtime_s": 5.476,
+        "europa_t_surf_solar_k": 94.9,
+        "europa_h_ice_km": 11.09,
+        "europa_h_ocean_km": 88.91,
+        "europa_q_tidal_mw_m2": 48.95,
+        "europa_tidal_power_gw": 1498.4,
+        "europa_q_rad_mw_m2": 7.5,
+        "europa_habitability_index": 0.63,
+        "europa_habitability_e_window": [
+          0.00741,
+          0.02577
+        ],
+        "europa_ablation_e0_h_ocean_km": 0.0,
+        "europa_ablation_e0_freeze_time_myr": 22.5,
+        "europa_mc_h_ocean_mean_km": 88.99,
+        "europa_mc_h_ocean_std_km": 0.98,
+        "enceladus_t_surf_solar_k": 61.1,
+        "enceladus_h_ice_km": 25.26,
+        "enceladus_h_ocean_km": 34.74,
+        "enceladus_q_tidal_mw_m2": 35.65,
+        "enceladus_tidal_power_gw": 28.5,
+        "enceladus_q_rad_mw_m2": 0.4,
+        "enceladus_habitability_index": 0.432,
+        "enceladus_habitability_e_window": [
+          0.00428,
+          0.01775
+        ],
+        "enceladus_ablation_e0_h_ocean_km": 0.0,
+        "enceladus_ablation_e0_freeze_time_myr": 5.6,
+        "max_h2o_conservation_err_m": 0.0,
+        "europa_energy_balance_rel_residual": 4.66e-09,
+        "enceladus_energy_balance_rel_residual": 2.39e-09,
+        "rk4_dt_vs_dt2_rel_err": 4.2e-11,
+        "eta_identity_max_residual": 1.73e-18,
+        "stiffness_ratio_europa": 1.77e+09,
+        "stiffness_ratio_enceladus": 4.3e+09,
+        "artifacts": [
+          "experiments/exp20_tidal_europa_habitability.py",
+          "experiments/exp20_tidal_europa_habitability.png",
+          "outlet/exp20_tidal_europa_habitability.json"
+        ]
+      }
     }
   ]
 }
