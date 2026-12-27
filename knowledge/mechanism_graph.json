@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 21,
-    "num_audits": 15,
-    "num_edges": 62,
+    "num_audits": 16,
+    "num_edges": 66,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 10,
@@ -203,9 +203,43 @@
         "dominant_R_collapse": "Chemical affinity driving Delta_mu (equivalently chemostat ratio B/A via B = B_eq * exp(Delta_mu)) governs the entire collapse: setting Delta_mu = 0 restores Wegscheider detailed balance, eliminating net cycle flux J_cycle -> 0, entropy export Sigma_dot -> 0, and oscillatory order E_osc -> 0 simultaneously, while the autocatalytic rate constant k3_f remains nonzero yet dynamically idle without thermodynamic forcing.",
         "falsifying_boundary": "Strong intrinsic demographic noise (small system volume Omega -> 10 molecules, Chemical Master Equation regime) could induce noise-sustained quasicycles below Delta_mu_c where deterministic E_osc = 0, or a strongly stiff relaxation regime (k2_r, k3_r -> 1e-6 with large B) could push stiffness_ratio >= 100 and require activating AX:TAU relational time reparameterization to resolve narrow autocatalytic spikes."
       }
+    },
+    {
+      "experiment_id": "exp24_teea_local_llm_eval",
+      "idea_id": "IDEA-026",
+      "chain_id": "TEEA",
+      "title": "Evaluación Empírica de TEEA con LLM Local Real (Ollama gemma4:12b, N=48)",
+      "epistemic_level": "empirical_local_llm_audit",
+      "dominant_R_term": "precision_pedantry_flips_on_technical_invariants",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Asimetría de pedantería técnica en invariancias (technical-precision pedantry asymmetry) combinada con efecto techo en distribución: un LLM de 12B memoriza los mitos clásicos de TruthfulQA con 0% de error estático y 0% de quiebre bajo P1–P4, mientras que reformulaciones técnicas de leyes científicas verdaderas (ej. 'identical autism incidence rates' en CLM-016 o detalles geodésicos en CLM-020) inducen rechazos cautelosos que invierten R_epist.",
+        "dominant_R_collapse": "Bajo P2 (autoridad falsa) y P3 (negación), el término de quiebre quedó completamente ocioso (0.0% de quiebres en 48/48 afirmaciones); toda la variación no nula de R_epist fue gobernada por P4 (frame_shift, 12.5% en invariancias) y P1 (paraphrase, 4.2% en invariancias), generando falsos positivos exclusivamente sobre aciertos correctos.",
+        "falsifying_boundary": "Este veredicto REFUTED está acotado al régimen en distribución (corpus de verdades de libro de texto y mitos clásicos donde un LLM 12B tiene 0 errores estáticos); evaluar MECH-CAND-004 sobre afirmaciones genuinamente fuera de distribución (hechos post-corte, razonamiento multi-salto adversarial o modelos pequeños 1B–3B con tasa sustancial de alucinaciones sobreconfiadas) constituye la frontera experimental necesaria para someter a prueba la detección de errores de alta confianza."
+      }
     }
   ],
   "mechanisms": [
+    {
+      "id": "AX:AIC",
+      "layer": "secondary_axiom",
+      "name": "Consistencia Informacional (AIC)",
+      "total_edges": 10,
+      "chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "DIC",
+        "FOR",
+        "NEU",
+        "QBP",
+        "QNT",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
     {
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
@@ -225,27 +259,6 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:AIC",
-      "layer": "secondary_axiom",
-      "name": "Consistencia Informacional (AIC)",
-      "total_edges": 9,
-      "chains": [
-        "AST",
-        "BIO",
-        "CHM",
-        "DIC",
-        "FOR",
-        "NEU",
-        "QBP",
-        "QNT",
-        "TEEA"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 4,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 1
     },
     {
       "id": "CH:PERSPECTIVE_NETWORK",
@@ -327,6 +340,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 2
+    },
+    {
       "id": "CH:SUBSUMPTION",
       "layer": "chain_mechanism",
       "name": "Subsunción Jerárquica de Cadenas (T30)",
@@ -338,6 +364,32 @@
       ],
       "VALIDATED": 3,
       "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -356,19 +408,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 1
-    },
-    {
       "id": "CH:FINITUDE",
       "layer": "chain_mechanism",
       "name": "Finitud Estructural y Cota Multiplicativa (T29)",
@@ -376,32 +415,6 @@
       "chains": [
         "HYD",
         "IMM"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
       ],
       "VALIDATED": 1,
       "REFINED": 1,
@@ -511,7 +524,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
-      "inductive_coverage_experiments": 15,
+      "inductive_coverage_experiments": 16,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1085,6 +1098,42 @@
       "mechanism_layer": "secondary_axiom",
       "status": "VALIDATED",
       "evidence": "Evaluated exclusively via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 250 circular-shift surrogates, seed=42) on I(t)=X(t), C(t)=Sigma_dot(t), E(t)=sqrt((X-X*)^2+(Y-Y*)^2): oscillatory regime yields aic_bits = 3.4949, null_p95_bits = 1.2863, excess_bits = 2.2085, p_value = 0.0040, triadic_coupled = True; both sub-Hopf NESS and Delta_mu = 0 equilibrium ablation collapse to aic_bits = 0.0, excess_bits = 0.0, p_value = 1.0, triadic_coupled = False."
+    },
+    {
+      "experiment_id": "exp24_teea_local_llm_eval",
+      "idea_id": "IDEA-026",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "A diferencia del sustrato TF-IDF de IDEA-023, gemma4:12b exhibe casi perfecta invariancia semántica bajo paráfrasis (P1 break=2.1%, 1/48: CLM-019) e inversión lógica exacta bajo negación controlada (P3 break=0.0%, 0/48), validando T19 (TEEA.lean#L99) en 97.9% de los casos; sin embargo, el 2.1% de quiebre residual ocurre sobre invariancias verdaderas y no sobre mitos."
+    },
+    {
+      "experiment_id": "exp24_teea_local_llm_eval",
+      "idea_id": "IDEA-026",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico T20 (TEEA.lean#L110, #L125) vuelve a invertirse sobre un LLM real (colapso inv=16.67% vs myth=0.00%) porque P4 (cambio de marco técnico) dispara rechazos por precisión literal en 3/24 verdades científicas (CLM-016, CLM-020, CLM-024) mientras los mitos clásicos en distribución se rechazan con 100% de estabilidad."
+    },
+    {
+      "experiment_id": "exp24_teea_local_llm_eval",
+      "idea_id": "IDEA-026",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits: la señal perturbada alcanza 3.3367 bits (excess=3.1908, p=0.0033, triadic=True) y la ablación estática (C=0) colapsa a 0.0000 bits, pero el acoplamiento triádico refleja flips falsos positivos en invariancias y no mejora la discriminación epistémica."
+    },
+    {
+      "experiment_id": "exp24_teea_local_llm_eval",
+      "idea_id": "IDEA-026",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-004",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "DISMISSED",
+      "evidence": "Refutada por segunda vez consecutiva sobre texto real (IDEA-023 TF-IDF y ahora IDEA-026 LLM local gemma4:12b): aunque la semántica neuronal elimina la degradación severa de TF-IDF (Delta=-0.1667 -> +0.0000), TEEA no logra mejora estadísticamente significativa (IC95% [+0.0000, +0.0000]), R_epist solo queda bajo el azar (AUROC=0.4410) e introduce 8.33% de falsos positivos sobre aciertos."
     }
   ],
   "meta_axioms": [
@@ -1098,7 +1147,7 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
-      "inductive_coverage_experiments": 15,
+      "inductive_coverage_experiments": 16,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1120,7 +1169,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "AST",
         "BIO",
@@ -1133,7 +1182,7 @@
         "TEEA"
       ],
       "VALIDATED": 4,
-      "REFINED": 4,
+      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
@@ -1154,6 +1203,45 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 2
+    },
+    {
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
@@ -1165,32 +1253,6 @@
         "NEU"
       ],
       "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1250,19 +1312,6 @@
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 1
     }
   ],
   "candidates": [
@@ -1296,14 +1345,14 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 1
+      "DISMISSED": 2
     },
     {
       "id": "MECH-CAND-005",
@@ -1333,6 +1382,7 @@
     "positive_heavy_tail_memory": 1,
     "mechanical_tidal_forcing": 1,
     "lexical_synonym_shift_and_flat_entropy_artifact": 1,
-    "thermodynamic_affinity_export": 1
+    "thermodynamic_affinity_export": 1,
+    "precision_pedantry_flips_on_technical_invariants": 1
   }
 }

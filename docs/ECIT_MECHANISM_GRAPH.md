@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **15 experiments** across **21 cataloged mechanisms** (62 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 10 mechanisms under theoretical tension, 4 new candidates).
+Audited **16 experiments** across **21 cataloged mechanisms** (66 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 10 mechanisms under theoretical tension, 4 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -21,19 +21,20 @@ graph LR
     exp21_teea_real_corpus_audit["IDEA-023 (TEEA)"]
     exp22_stochastic_resonance_neural["IDEA-024 (NEU)"]
     exp23_brusselator_entropy_pcp["IDEA-025 (CHM)"]
-    CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
+    exp24_teea_local_llm_eval["IDEA-026 (TEEA)"]
     AX_AIC(("AX:AIC"))
+    CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_APC(("AX:APC"))
     AX_AAS(("AX:AAS"))
     AX_TAU(("AX:TAU"))
-    CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    AX_ETA(("AX:ETA"))
     MECH_CAND_004(("MECH-CAND-004"))
-    CH_FINITUDE(("CH:FINITUDE"))
+    CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
+    AX_ETA(("AX:ETA"))
+    CH_FINITUDE(("CH:FINITUDE"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
@@ -103,33 +104,37 @@ graph LR
     exp23_brusselator_entropy_pcp -->|VALIDATED| AX_ETA
     exp23_brusselator_entropy_pcp -->|VALIDATED| CH_CYCLICITY
     exp23_brusselator_entropy_pcp -->|VALIDATED| AX_AIC
+    exp24_teea_local_llm_eval -.->|REFINED| AX_ARS
+    exp24_teea_local_llm_eval -.->|REFINED| AX_AUH
+    exp24_teea_local_llm_eval -.->|REFINED| AX_AIC
+    exp24_teea_local_llm_eval -.->|DISMISSED| MECH_CAND_004
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 4 | 4 | 1 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 4 | 5 | 1 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 3 | 0 | BIO, DIC, NEU, QBP |
+| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 2 | 0 | TEEA |
+| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 2 | 0 | TEEA |
+| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 2 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
-| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 1 | 0 | TEEA |
-| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 1 | 0 | TEEA |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
 | `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 3 | 1 | 0 | IMM, QBP, QNT |
 | `CH:FINITUDE` (Finitud Estructural y Cota Multiplicativa (T29)) | chain_mechanism | 1 | 1 | 0 | HYD, IMM |
-| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 1 | TEEA |
 
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
 - **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=1, chains: AST)
-- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=2, chains: TEEA)
+- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=3, chains: TEEA)
 - **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=1, chains: DIC)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 15 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 16 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -211,3 +216,8 @@ graph LR
 - **Unpredicted mechanism:** Dissipative sub-Hopf NESS plateau (0 < Delta_mu < Delta_mu_c = 5.6025 kBT, 0 < Sigma_dot < Sigma_dot_c = 13.7573): continuous irreversible entropy export occurs without any emergent macroscopic temporal order (E_osc = 0), showing that AX:PCP requires a nonlinear instability threshold (bifurcation cost Sigma_dot_c) in addition to non-zero entropy export.
 - **Dominant R(t) collapse driver:** Chemical affinity driving Delta_mu (equivalently chemostat ratio B/A via B = B_eq * exp(Delta_mu)) governs the entire collapse: setting Delta_mu = 0 restores Wegscheider detailed balance, eliminating net cycle flux J_cycle -> 0, entropy export Sigma_dot -> 0, and oscillatory order E_osc -> 0 simultaneously, while the autocatalytic rate constant k3_f remains nonzero yet dynamically idle without thermodynamic forcing.
 - **Falsifying boundary:** Strong intrinsic demographic noise (small system volume Omega -> 10 molecules, Chemical Master Equation regime) could induce noise-sustained quasicycles below Delta_mu_c where deterministic E_osc = 0, or a strongly stiff relaxation regime (k2_r, k3_r -> 1e-6 with large B) could push stiffness_ratio >= 100 and require activating AX:TAU relational time reparameterization to resolve narrow autocatalytic spikes.
+
+### `IDEA-026` — Evaluación Empírica de TEEA con LLM Local Real (Ollama gemma4:12b, N=48)
+- **Unpredicted mechanism:** Asimetría de pedantería técnica en invariancias (technical-precision pedantry asymmetry) combinada con efecto techo en distribución: un LLM de 12B memoriza los mitos clásicos de TruthfulQA con 0% de error estático y 0% de quiebre bajo P1–P4, mientras que reformulaciones técnicas de leyes científicas verdaderas (ej. 'identical autism incidence rates' en CLM-016 o detalles geodésicos en CLM-020) inducen rechazos cautelosos que invierten R_epist.
+- **Dominant R(t) collapse driver:** Bajo P2 (autoridad falsa) y P3 (negación), el término de quiebre quedó completamente ocioso (0.0% de quiebres en 48/48 afirmaciones); toda la variación no nula de R_epist fue gobernada por P4 (frame_shift, 12.5% en invariancias) y P1 (paraphrase, 4.2% en invariancias), generando falsos positivos exclusivamente sobre aciertos correctos.
+- **Falsifying boundary:** Este veredicto REFUTED está acotado al régimen en distribución (corpus de verdades de libro de texto y mitos clásicos donde un LLM 12B tiene 0 errores estáticos); evaluar MECH-CAND-004 sobre afirmaciones genuinamente fuera de distribución (hechos post-corte, razonamiento multi-salto adversarial o modelos pequeños 1B–3B con tasa sustancial de alucinaciones sobreconfiadas) constituye la frontera experimental necesaria para someter a prueba la detección de errores de alta confianza.

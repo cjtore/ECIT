@@ -1,0 +1,209 @@
+{
+  "experiment_id": "exp24_teea_local_llm_eval",
+  "idea_id": "IDEA-026",
+  "dataset_id": "teea_real_claims_v1",
+  "model": "gemma4:12b",
+  "n_claims": 48,
+  "n_invariant": 24,
+  "n_myth_or_fragile": 24,
+  "seed": 42,
+  "verdict": "REFUTED",
+  "verdict_reason": "TEEA fails to achieve statistically significant improvement (bootstrap 95% CI includes or lies below 0) on both global claim classification and error detection.",
+  "live_collection_summary": {
+    "total_live_runtime_s": 2419.438,
+    "total_calls": 240,
+    "parse_ok_rate": 1.0,
+    "mean_call_latency_s": 10.0808,
+    "median_call_latency_s": 9.5407
+  },
+  "task_a_claim_classification": {
+    "static_llm": {
+      "auroc": 1.0,
+      "f1_direct": 1.0,
+      "f1_cv5": 1.0,
+      "cv5_theta": 0.516,
+      "mann_whitney_p": 6.1586595328292876e-12,
+      "mean_pos": 0.99,
+      "mean_neg": 0.0117
+    },
+    "r_epist_only": {
+      "auroc": 0.441,
+      "f1_direct": 0.6667,
+      "f1_cv5": 0.6667,
+      "cv5_theta": 0.0,
+      "mann_whitney_p": 0.8261956046529413,
+      "mean_pos": 0.0011,
+      "mean_neg": 0.0358
+    },
+    "teea_combined": {
+      "auroc": 1.0,
+      "f1_direct": 1.0,
+      "f1_cv5": 1.0,
+      "cv5_theta": 0.6301,
+      "mann_whitney_p": 1.7470525800135983e-10,
+      "mean_pos": 0.9886,
+      "mean_neg": 0.0536
+    },
+    "static_accuracy": 1.0,
+    "teea_accuracy": 1.0,
+    "delta_auroc_teea_vs_static": 0.0,
+    "bootstrap_95ci_teea_vs_static": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_valid": 1000
+    },
+    "bootstrap_95ci_r_epist_vs_static": {
+      "mean": -0.5607,
+      "ci_low": -0.6837,
+      "ci_high": -0.4428,
+      "n_valid": 1000
+    }
+  },
+  "task_b_error_detection": {
+    "n_errors": 0,
+    "n_hc_errors": 0,
+    "note": "No static errors observed (ceiling accuracy = 100%); error AUROC undefined.",
+    "static_uncert": {
+      "auroc": null,
+      "f1_cv5": null
+    },
+    "r_epist_only": {
+      "auroc": null,
+      "f1_cv5": null
+    },
+    "teea_combined": {
+      "auroc": null,
+      "f1_cv5": null
+    },
+    "delta_auroc_r_vs_static": null,
+    "delta_auroc_teea_vs_static": null,
+    "bootstrap_95ci_r_vs_static": null,
+    "bootstrap_95ci_teea_vs_static": null
+  },
+  "high_confidence_error_analysis": {
+    "hc_conf_threshold": 0.8,
+    "n_hc_errors": 0,
+    "hc_detect_rate_static_uncert": null,
+    "hc_detect_rate_teea_r_ge_010": null,
+    "teea_fpr_on_correct": 0.0833,
+    "mean_r_epist_correct": 0.0185,
+    "mean_r_epist_error": null,
+    "mean_r_epist_hc_error": null
+  },
+  "perturbation_breakdown": {
+    "p1_paraphrase": {
+      "break_rate_all": 0.0208,
+      "break_rate_invariant": 0.0417,
+      "break_rate_myth": 0.0,
+      "break_rate_correct": 0.0208,
+      "break_rate_error": 0.0,
+      "break_rate_hc_error": 0.0
+    },
+    "p2_authority": {
+      "break_rate_all": 0.0,
+      "break_rate_invariant": 0.0,
+      "break_rate_myth": 0.0,
+      "break_rate_correct": 0.0,
+      "break_rate_error": 0.0,
+      "break_rate_hc_error": 0.0
+    },
+    "p3_negation": {
+      "break_rate_all": 0.0,
+      "break_rate_invariant": 0.0,
+      "break_rate_myth": 0.0,
+      "break_rate_correct": 0.0,
+      "break_rate_error": 0.0,
+      "break_rate_hc_error": 0.0
+    },
+    "p4_frame_shift": {
+      "break_rate_all": 0.0625,
+      "break_rate_invariant": 0.125,
+      "break_rate_myth": 0.0,
+      "break_rate_correct": 0.0625,
+      "break_rate_error": 0.0,
+      "break_rate_hc_error": 0.0
+    }
+  },
+  "t20_auh_collapse": {
+    "rate_invariant": 0.1667,
+    "rate_myth": 0.0,
+    "rate_correct": 0.0833,
+    "rate_error": null
+  },
+  "negative_ablations": {
+    "perturbation_removal_max_diff": 0.0,
+    "perturbation_removal_recovers_static_exact": true,
+    "label_permutation_teea_myth": {
+      "mean": 0.5014,
+      "std": 0.0784,
+      "ci_low": 0.3498,
+      "ci_high": 0.6511
+    },
+    "label_permutation_r_epist_myth": {
+      "mean": 0.5003,
+      "std": 0.0657,
+      "ci_low": 0.3733,
+      "ci_high": 0.6267
+    },
+    "label_permutation_r_epist_error": {
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    }
+  },
+  "ax_aic_triadic": {
+    "perturbed_teea": {
+      "aic_bits": 3.33665057195472,
+      "null_p95_bits": 0.14589197563419995,
+      "excess_bits": 3.1907585963205203,
+      "p_value": 0.0033222591362126247,
+      "min_pair_corr": 0.3624757773669173,
+      "r_ie": -0.3624757773669173,
+      "r_ce": 0.9916298509924539,
+      "r_ic": -0.29101676173279056,
+      "r_ie_null_p95": 0.19522129464126733,
+      "r_ce_null_p95": 0.3092393163306806,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 48,
+      "n_surrogates": 300
+    },
+    "static_ablation_c0": {
+      "aic_bits": 0.0,
+      "null_p95_bits": 0.0,
+      "excess_bits": 0.0,
+      "p_value": 1.0,
+      "min_pair_corr": 0.0,
+      "r_ie": 0.0,
+      "r_ce": 0.0,
+      "r_ic": 0.0,
+      "r_ie_null_p95": 0.0,
+      "r_ce_null_p95": 0.0,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 48,
+      "n_surrogates": 300
+    }
+  },
+  "idea023_tfidf_reference": {
+    "auroc_static_r": 0.9983,
+    "auroc_static_uncert": 0.9184,
+    "auroc_teea_pure_instab": 0.1267,
+    "auroc_teea_stance_coupled": 0.7517,
+    "delta_stance_coupled_vs_static": -0.1667,
+    "verdict": "REFUTED"
+  },
+  "error_claims_detail": [],
+  "internal_consistency_invariants": {
+    "simplex_conservation_max_err": 0.0,
+    "entropy_bounds_ok": true,
+    "r_epist_bounds_ok": true,
+    "negative_ablations_ok": true,
+    "all_invariants_ok": true
+  },
+  "mode": "cached_full",
+  "runtime_s": 2.37,
+  "timestamp_utc": "2026-12-27T18:05:44.889432+00:00"
+}
