@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp23_brusselator_entropy_pcp",
+  "idea_id": "IDEA-025",
+  "chain_id": "CHM",
+  "title": "Reversible Brusselator — Entropy Production, Hopf Bifurcation & AX:PCP Order Creation",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Thermodynamic equilibrium ablation (Delta_mu = 0, exact Wegscheider detailed balance B_eq = 0.01) drives mean entropy production from Sigma_dot = 23.4174 (oscillatory Delta_mu = 6.05) to 5.715e-28 (< 1e-12), collapsing limit-cycle oscillation energy E_osc from 1.0688 to 2.835e-28, phase-space circulation Omega_cyc from -1.5322 to 4.756e-29, and AX:AIC triadic coupling from 3.4949 bits (excess 2.2085 bits, p = 0.0040, coupled = True) to 0.0 bits (coupled = False).",
+  "dominant_R_term": "thermodynamic_affinity_export",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:PCP",
+      "status": "REFINED",
+      "evidence": "SecondaryAxioms.lean#L111 (eta_pcp_order_creation_bound) holds strictly everywhere (Sigma_dot >= 0 globally, equilibrium Sigma_dot = 5.715e-28 forces E_osc = 2.835e-28, and etaEntropyBalance <= 0 across all Delta_mu in [0, 6.25]). However, the reversible Brusselator refines AX:PCP from a mere positivity condition to a finite bifurcation threshold: in the sub-Hopf NESS regime (0 < Delta_mu < Delta_mu_c = 5.6025 kBT), the system exports substantial entropy (0 < Sigma_dot < Sigma_dot_c = 13.7573; e.g., Sigma_dot = 0.5205 at Delta_mu = 3.0) while emergent oscillatory order remains identically zero (E_osc = 1.630e-28). Entropy export is thermodynamically necessary but not sufficient for temporal order creation without surpassing the Hopf dissipation cost Sigma_dot_c."
+    },
+    {
+      "mechanism_id": "AX:ETA",
+      "status": "VALIDATED",
+      "evidence": "SecondaryAxioms.lean#L102 (eta_classical_thermodynamic_limit) is recovered identically at Delta_mu = 0 (detailed balance J_r+ = J_r- for all r in {1,2,3}, Sigma_dot = 5.715e-28), and SecondaryAxioms.lean#L123 (eta_relational_energy_identity) aligns with the exact Schnakenberg cycle-affinity identity <Sigma_dot> = <J_cycle> * Delta_mu verified to relative error 3.98e-4 on the full limit cycle (and 1.15e-14 in sub-Hopf NESS)."
+    },
+    {
+      "mechanism_id": "CH:CYCLICITY",
+      "status": "VALIDATED",
+      "evidence": "Above the supercritical Hopf bifurcation (Delta_mu_c = 5.6025 kBT, B_c = 2.7111), the autocatalytic feedback reaction 2X + Y <-> 3X sustains a closed, directed limit cycle at Delta_mu = 6.05 with amplitude A_X = 1.5749, oscillation energy E_osc = 1.0688, nonzero phase-space circulation Omega_cyc = -1.5322, and spectral phase coherence Q_coh = 0.9417, collapsing to zero circulation (4.756e-29) under the Delta_mu = 0 equilibrium ablation."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "Evaluated exclusively via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 250 circular-shift surrogates, seed=42) on I(t)=X(t), C(t)=Sigma_dot(t), E(t)=sqrt((X-X*)^2+(Y-Y*)^2): oscillatory regime yields aic_bits = 3.4949, null_p95_bits = 1.2863, excess_bits = 2.2085, p_value = 0.0040, triadic_coupled = True; both sub-Hopf NESS and Delta_mu = 0 equilibrium ablation collapse to aic_bits = 0.0, excess_bits = 0.0, p_value = 1.0, triadic_coupled = False."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Dissipative sub-Hopf NESS plateau (0 < Delta_mu < Delta_mu_c = 5.6025 kBT, 0 < Sigma_dot < Sigma_dot_c = 13.7573): continuous irreversible entropy export occurs without any emergent macroscopic temporal order (E_osc = 0), showing that AX:PCP requires a nonlinear instability threshold (bifurcation cost Sigma_dot_c) in addition to non-zero entropy export.",
+    "dominant_R_collapse": "Chemical affinity driving Delta_mu (equivalently chemostat ratio B/A via B = B_eq * exp(Delta_mu)) governs the entire collapse: setting Delta_mu = 0 restores Wegscheider detailed balance, eliminating net cycle flux J_cycle -> 0, entropy export Sigma_dot -> 0, and oscillatory order E_osc -> 0 simultaneously, while the autocatalytic rate constant k3_f remains nonzero yet dynamically idle without thermodynamic forcing.",
+    "falsifying_boundary": "Strong intrinsic demographic noise (small system volume Omega -> 10 molecules, Chemical Master Equation regime) could induce noise-sustained quasicycles below Delta_mu_c where deterministic E_osc = 0, or a strongly stiff relaxation regime (k2_r, k3_r -> 1e-6 with large B) could push stiffness_ratio >= 100 and require activating AX:TAU relational time reparameterization to resolve narrow autocatalytic spikes."
+  }
+}
