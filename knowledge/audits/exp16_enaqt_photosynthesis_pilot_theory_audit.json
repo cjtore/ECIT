@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp16_enaqt_photosynthesis_pilot",
+  "idea_id": "IDEA-018",
+  "chain_id": "QBP",
+  "title": "Fotosíntesis Cuántica y Transporte Asistido por Entorno (ENAQT)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Unitario eta(0)=0.464 -> óptimo ENAQT eta(gamma=1.63)=0.870 (+40.7 pp) -> Zeno eta(150)=0.293; sumidero kappa=0 -> 0.000.",
+  "dominant_R_term": "optimal_noise_window",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "AIC=2.010 bits sobre el propagador Liouvilliano exacto 11x11."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "VALIDATED",
+      "evidence": "Separación de escalas entre coherencia excitónica y captura irreversible."
+    },
+    {
+      "mechanism_id": "AX:APC",
+      "status": "REFINED",
+      "evidence": "El acoplamiento al entorno no es monótono: existe una ventana óptima C_min < gamma < C_max."
+    },
+    {
+      "mechanism_id": "MECH-CAND-001",
+      "status": "NEW_MECHANISM",
+      "evidence": "El ruido intermedio rompe el estado oscuro interferencial elevando eficiencia en +40.7 pp."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Facilitación por ruido óptimo (ENAQT / MECH-CAND-001): el documento maestro trataba el ruido principalmente como perturbación erosiva y no como liberador de estados oscuros.",
+    "dominant_R_collapse": "Al retirar el sumidero (kappa=0) la eficiencia cae a 0.000; al retirar el ruido (gamma=0) queda atrapado en estado oscuro (0.464).",
+    "falsifying_boundary": "Topología lineal 1D sin interferencia destructiva (donde ENAQT desaparece, confirmado durante el desarrollo)."
+  }
+}

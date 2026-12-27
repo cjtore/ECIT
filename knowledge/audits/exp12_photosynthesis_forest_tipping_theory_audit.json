@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp12_photosynthesis_forest_tipping",
+  "idea_id": "IDEA-014",
+  "chain_id": "FOR",
+  "title": "Wiki ICE (IDEA-014): Cruce Semilla–Bosque–Clima ↔ Ciclo del Agua",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "3650d (seed=42) en lluvia marginal (3.85 ± 0.45 mm/d): ablación sin reciclaje FOR-N4→HYD-N5 ni sombreado de dosel colapsa cobertura forestal F de 0.6909 a 0.0786 (ΔF=0.6123) y θ media de 0.3389 a 0.2311; barrido de histéresis da brecha máxima ΔF=0.4001 en ventana estrecha P_ext ∈ [3.859, 3.859] mm/d; sequía de 3 años apaga estrictamente semillas (1126d con G_max=0.0) y deja F post-shock atrapada en 0.2471.",
+  "dominant_R_term": "biotic_moisture_recycling_and_fire_percolation",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:AAS",
+      "status": "REFINED",
+      "evidence": "El crecimiento logístico AAS con K(θ) por sí solo es monoestable; la biestabilidad bosque↔sabana (brecha ΔF=0.4001) y el atrapamiento post-sequía (F=0.2471) emergen solo al acoplar percolación de fuego (Hill n=4) y reciclaje húmedo, aunque la ventana biestable verificada en el barrido de 28 puntos es muy angosta ([3.859, 3.859] mm/d)."
+    },
+    {
+      "mechanism_id": "CH:CYCLICITY",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado FOR-N4→HYD-N5→HYD-N2→FOR-N0..N3: el dosel forestal recicla lluvia (κ=0.72) y reduce evaporación del suelo (60%), sosteniendo θ=0.3389 vs 0.2311 ablado y F=0.6909 vs 0.0786."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Cortar el bucle de reciclaje colapsa F en ΔF=0.6123, y una sequía severa (1.40 mm/d) que empuja θ <= C_min^germ=0.22 apaga estrictamente la germinación (G_max=0.0 durante 1126 días) impidiendo la recuperación completa del bosque."
+    },
+    {
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "status": "VALIDATED",
+      "evidence": "Acoplamiento bidireccional entre la cadena forestal FOR-N0..N4 y el ciclo hídrico HYD-N1..N5."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "AIC=4.1453 bits >= log2(3)=1.5850 pasa el gate, pero la fórmula 1D de cociente de varianzas sobre (F, θ, P_rec) satisface >= log2(3) tautológicamente por AM-GM y mezcla magnitudes adimensionales con mm/día."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Sensibilidad extrema del ancho de la ventana biestable: en el barrido de 28 puntos (paso ~0.12 mm/d), solo un punto (3.859 mm/d) superó ΔF > 0.25, mostrando que el régimen de histéresis en esta calibración es mucho más estrecho que una amplia meseta amazónica y coincide justo con el punto de prueba marginal (3.85 mm/d).",
+    "dominant_R_collapse": "El colapso en ablación fue gobernado por la pérdida del reciclaje biótico de precipitación (P_rec) y del sombreado del suelo, que disparó la mortalidad por percolación de fuego al abrirse el dosel; el reclutamiento por semillas (R_SEED=0.0022/d) quedó prácticamente ocioso para revertir la caída una vez cruzado el umbral de fuego.",
+    "falsifying_boundary": "Variabilidad interanual tipo ENSO de mayor amplitud (±1.5 mm/d) o deforestación directa que empuje el sistema fuera de la angosta ventana biestable (~3.86 mm/d) hacia una transición irreversible sin histéresis observable."
+  }
+}

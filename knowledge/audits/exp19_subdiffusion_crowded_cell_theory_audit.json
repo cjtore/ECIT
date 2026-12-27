@@ -1,0 +1,31 @@
+{
+  "experiment_id": "exp19_subdiffusion_crowded_cell",
+  "idea_id": "IDEA-021",
+  "chain_id": "BIO",
+  "title": "Subdifusión Anómala de Caputo en Biofilmes EPS y Citoplasmas Hacinados",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "BIO-N1 S_crit +49.0% (alpha=0.60) y +66.8% (alpha=0.50); DIC-N1 G_max -23.8%; ablación alpha=1.0 coincide exacto con Fick (max_diff=0.0).",
+  "dominant_R_term": "positive_heavy_tail_memory",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:APC",
+      "status": "REFINED",
+      "evidence": "La difusión fraccional de Caputo desplaza los umbrales de acoplamiento colectivo respecto del límite clásico de Fick."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "REFINED",
+      "evidence": "Bifurcación clave frente a exp18: cola ley de potencia 86.2x estrictamente positiva desplaza umbrales sin generar backflow (N=0)."
+    },
+    {
+      "mechanism_id": "MECH-CAND-002",
+      "status": "NEW_MECHANISM",
+      "evidence": "Memoria temporal positiva de cola pesada como subclase distinta de la memoria oscilatoria Nakajima–Zwanzig."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Bifurcación formal entre memoria positiva (Caputo, N=0) y memoria con cambio de signo (Nakajima–Zwanzig, N>0).",
+    "dominant_R_collapse": "Al fijar alpha=1.0 la cola de memoria desaparece (mem_tail=0.0) y se recuperan exactamente los umbrales clásicos BIO-N1/DIC-N1.",
+    "falsifying_boundary": "Transporte activo dirigido (motores moleculares) que introduzca superdifusión (alpha > 1) en lugar de subdifusión."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp20_tidal_europa_habitability",
+  "idea_id": "IDEA-022",
+  "chain_id": "AST",
+  "title": "Calentamiento por Marea y Habitabilidad Subsuperficial en Europa y Encélado",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Europa h_ocean=88.91 km (H=0.630), Encélado h_ocean=34.74 km (H=0.432) sin SOLAR_IRRADIANCE; ablación e=0 congela por completo (h_ocean=0 km, H=0).",
+  "dominant_R_term": "mechanical_tidal_forcing",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ETA",
+      "status": "VALIDATED",
+      "evidence": "Balance energético Peale–Cassen–Reynolds + Stefan + stagnant-lid con error 4.66e-9."
+    },
+    {
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "status": "VALIDATED",
+      "evidence": "Puente directo AST-N3 <-> HYD-N1 fuera de la zona habitable solar AST-N0."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Al anular la excentricidad orbital (e=0), el océano se congela en 22.5 Myr (Europa) y 5.6 Myr (Encélado)."
+    },
+    {
+      "mechanism_id": "MECH-CAND-003",
+      "status": "NEW_MECHANISM",
+      "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Equivalencia funcional por sustitución de primitiva energética FEC (MECH-CAND-003).",
+    "dominant_R_collapse": "La excentricidad orbital e gobierna el flujo de calor q_tidal; con e=0 el sistema colapsa a hielo sólido.",
+    "falsifying_boundary": "Circularización orbital rápida sin resonancia de Laplace que mantenga e dentro de [0.00741, 0.02577]."
+  }
+}

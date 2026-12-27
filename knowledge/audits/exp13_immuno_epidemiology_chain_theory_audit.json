@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp13_immuno_epidemiology_chain",
+  "idea_id": "IDEA-015",
+  "chain_id": "IMM",
+  "title": "Cadena Inmuno-Epidemiología Multi-Escala (IMM)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Histéresis acoplada Delta_I=0.0655 vs ablación desacoplada 2.0e-6 (>32,000x colapso); stiffness_ratio=1440.0.",
+  "dominant_R_term": "stiffness_and_context_coupling",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "VALIDATED",
+      "evidence": "stiffness_ratio=1440.0 >= 100, min(d tau/dt)=0.3857."
+    },
+    {
+      "mechanism_id": "AX:AAS",
+      "status": "VALIDATED",
+      "evidence": "Histéresis biestable acoplada Delta_I=0.0655."
+    },
+    {
+      "mechanism_id": "CH:SUBSUMPTION",
+      "status": "VALIDATED",
+      "evidence": "Carga viral intra-huésped subsumida en tasa de transmisión poblacional beta(V)."
+    },
+    {
+      "mechanism_id": "CH:FINITUDE",
+      "status": "VALIDATED",
+      "evidence": "Profundidad de cadena acotada d_max=2 <= 3."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Desacoplar beta(V) colapsa la histéresis en >32,000x."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo, pero reveló el puente no enlazado DIC <-> IMM por quimiotaxis compartida.",
+    "dominant_R_collapse": "Dominó el acoplamiento entre escalas rápidas inmunes y transmisión poblacional; los términos puramente internos no generan histéresis solos.",
+    "falsifying_boundary": "Evolución rápida de escape antigénico que reduzca stiffness_ratio por debajo de 100 o rompa la separación de escalas."
+  }
+}

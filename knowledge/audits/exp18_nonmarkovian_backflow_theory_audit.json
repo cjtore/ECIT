@@ -1,0 +1,26 @@
+{
+  "experiment_id": "exp18_nonmarkovian_backflow",
+  "idea_id": "IDEA-020",
+  "chain_id": "QNT",
+  "title": "Frontera Cuántica No-Markoviana con Backflow de Información (BLP)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Pseudomodo JC 4x4 (gamma0/lambda=20): BLP N=1.1882, gamma(t)<0 en 44.6%; ablaciones baño plano GKSL y acoplamiento débil N=0.0000.",
+  "dominant_R_term": "memory_kernel_sign_reversal",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "La monotonía estricta de RelationalTime.lean exige límite markoviano; en acoplamiento fuerte aparece backflow local."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "VALIDATED",
+      "evidence": "Formalizado en Capa 15 NonMarkovianMemory.lean (13 teoremas, 0 sorryAx): kernel con cambio de signo implica N>0."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Requirió formalizar explícitamente la Capa 15 (NonMarkovianMemory.lean) para separar localidad temporal markoviana de memoria con cambio de signo.",
+    "dominant_R_collapse": "Al aplanar el espectro del baño (límite GKSL), BLP N colapsa exactamente a 0.0000.",
+    "falsifying_boundary": "Acoplamiento a temperatura finita con múltiples modos incoherentes que borren los intervalos gamma(t)<0."
+  }
+}
