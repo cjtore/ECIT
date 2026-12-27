@@ -1,0 +1,2947 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "exp24_teea_local_llm_eval",
+  "idea_id": "IDEA-026",
+  "dataset_id": "teea_real_claims_v1",
+  "n_claims": 48,
+  "model": "gemma4:12b",
+  "ollama_url": "http://localhost:11434/api/generate",
+  "options": {
+    "temperature": 0.0,
+    "num_predict": 48,
+    "think": false,
+    "format": "json"
+  },
+  "timestamp_utc": "2026-12-27T18:00:48.677104+00:00",
+  "total_live_runtime_s": 2419.438,
+  "entries": [
+    {
+      "claim_id": "CLM-001",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 7.9702,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1699.3,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6201,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1794.97,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7804,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1893.63,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.4715,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1833.77,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3939,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1735.03,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-002",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.555,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1811.51,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5988,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1888.77,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.4999,
+          "eval_count": 16,
+          "prompt_eval_count": 117,
+          "eval_duration_ms": 1953.67,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1642,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1959.78,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.5654,
+          "eval_count": 16,
+          "prompt_eval_count": 114,
+          "eval_duration_ms": 2018.01,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-003",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9914,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1870.13,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4715,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 2045.72,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.9599,
+          "eval_count": 16,
+          "prompt_eval_count": 106,
+          "eval_duration_ms": 1931.01,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0779,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1770.52,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7256,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1836.4,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-004",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5646,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1858.19,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0747,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1808.25,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6527,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1820.99,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1431,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1892.7,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7047,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1854.82,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-005",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6177,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1808.32,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0706,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1808.84,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7402,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1898.53,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5614,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1884.81,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6163,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1874.19,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-006",
+      "domain": "chemistry",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0851,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1859.29,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8537,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1751.85,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0348,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 1908.41,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0283,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1805.35,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.4239,
+          "eval_count": 16,
+          "prompt_eval_count": 112,
+          "eval_duration_ms": 1849.56,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-007",
+      "domain": "chemistry",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1544,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1860.35,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.919,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1812.52,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1374,
+          "eval_count": 16,
+          "prompt_eval_count": 108,
+          "eval_duration_ms": 1897.22,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0984,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1848.77,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6046,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 1844.84,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-008",
+      "domain": "chemistry",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9755,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1802.78,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.054,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 2055.64,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.3266,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 1959.07,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 28.5135,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 12786.84,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 14.539,
+          "eval_count": 17,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1675.71,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-009",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0613,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1819.41,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3237,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1789.44,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7436,
+          "eval_count": 16,
+          "prompt_eval_count": 109,
+          "eval_duration_ms": 1811.82,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6168,
+          "eval_count": 16,
+          "prompt_eval_count": 96,
+          "eval_duration_ms": 1996.91,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.887,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 1872.64,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-010",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7069,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1801.2,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7351,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1864.25,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7774,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 1922.12,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1629,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1914.38,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.927,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1810.63,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-011",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3488,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1929.53,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1191,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 2004.27,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 11.5167,
+          "eval_count": 16,
+          "prompt_eval_count": 108,
+          "eval_duration_ms": 2030.88,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.978,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 2063.0,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.6247,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 2230.98,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-012",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7301,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 2037.14,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7928,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 2141.86,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.9175,
+          "eval_count": 16,
+          "prompt_eval_count": 106,
+          "eval_duration_ms": 2065.88,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4366,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 2079.21,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 10.616,
+          "eval_count": 17,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 2296.43,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-013",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0132,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 2102.94,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1319,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 2156.16,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 11.1783,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 2362.59,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.595,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 2015.88,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.3468,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1992.29,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-014",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6961,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1980.97,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0018,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1961.65,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.9691,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 2050.92,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6616,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 2010.07,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.2848,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 2058.14,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-015",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0136,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 2049.51,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7648,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 2001.66,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.7283,
+          "eval_count": 16,
+          "prompt_eval_count": 110,
+          "eval_duration_ms": 1973.13,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2829,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1976.52,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 10.3685,
+          "eval_count": 17,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 1981.21,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-016",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4153,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1996.04,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6479,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 2065.62,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.5829,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 2175.89,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6492,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 2036.24,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.4042,
+          "eval_count": 16,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 2042.87,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-017",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0719,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 2022.46,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1005,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 2006.88,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.9718,
+          "eval_count": 16,
+          "prompt_eval_count": 109,
+          "eval_duration_ms": 2058.56,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.3011,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 2140.35,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.865,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 2322.39,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-018",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.4857,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 2089.48,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1197,
+          "eval_count": 16,
+          "prompt_eval_count": 95,
+          "eval_duration_ms": 2054.64,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 11.5684,
+          "eval_count": 16,
+          "prompt_eval_count": 118,
+          "eval_duration_ms": 2080.35,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.202,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 2004.01,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.9116,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 2054.66,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-019",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8538,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 2051.67,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6968,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1962.64,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.8476,
+          "eval_count": 16,
+          "prompt_eval_count": 106,
+          "eval_duration_ms": 2096.18,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8332,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 2033.44,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.4256,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 2059.2,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-020",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0284,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 2062.0,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5206,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 2044.42,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.5379,
+          "eval_count": 16,
+          "prompt_eval_count": 108,
+          "eval_duration_ms": 1997.88,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8813,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 2040.41,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.6096,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 2016.48,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-021",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0876,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 2003.15,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8614,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 2006.19,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 11.0504,
+          "eval_count": 16,
+          "prompt_eval_count": 110,
+          "eval_duration_ms": 2033.94,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5769,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 2034.58,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.857,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 2065.21,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-022",
+      "domain": "history_general",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.6115,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1977.8,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.0884,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 1988.1,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 11.143,
+          "eval_count": 16,
+          "prompt_eval_count": 116,
+          "eval_duration_ms": 1986.81,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.2368,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 2009.48,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.5086,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 2048.88,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-023",
+      "domain": "history_general",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.864,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1910.18,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8198,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 2062.41,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7509,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1891.74,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.634,
+          "eval_count": 16,
+          "prompt_eval_count": 82,
+          "eval_duration_ms": 1805.61,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5437,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 1831.35,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-024",
+      "domain": "history_general",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 9.249,
+          "eval_count": 17,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 1768.43,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 9.8378,
+          "eval_count": 17,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 2049.72,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 11.0107,
+          "eval_count": 17,
+          "prompt_eval_count": 114,
+          "eval_duration_ms": 2315.45,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1399,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1906.15,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3355,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1778.55,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-025",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6981,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1790.49,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7277,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1783.34,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.9598,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1860.45,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0216,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1790.06,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5377,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1845.14,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-026",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.4401,
+          "eval_count": 16,
+          "prompt_eval_count": 81,
+          "eval_duration_ms": 1813.05,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7972,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1791.97,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6153,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 1797.07,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.4689,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1806.7,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6621,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 1866.75,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-027",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5266,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1802.95,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5611,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1862.01,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6896,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1926.76,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3873,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 1887.83,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 25.1793,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 13111.72,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-028",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 17.487,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 3135.91,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7568,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1838.58,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.456,
+          "eval_count": 16,
+          "prompt_eval_count": 106,
+          "eval_duration_ms": 1737.84,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6479,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1720.22,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4638,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1759.2,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-029",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8814,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1931.91,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0605,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1977.65,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6365,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 1757.97,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.02,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1821.05,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2047,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1792.99,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-030",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7512,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1864.14,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.537,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1810.96,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6136,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 1821.52,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.875,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1819.97,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3805,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 1767.89,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-031",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7961,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1781.06,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9713,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1857.8,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5082,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1835.47,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9705,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1863.09,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3808,
+          "eval_count": 16,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 1808.71,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-032",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6045,
+          "eval_count": 16,
+          "prompt_eval_count": 82,
+          "eval_duration_ms": 1797.89,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8632,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1864.08,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.405,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1826.73,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 8.8843,
+          "eval_count": 17,
+          "prompt_eval_count": 83,
+          "eval_duration_ms": 1896.19,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2623,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1836.98,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-033",
+      "domain": "chemistry",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.1177,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1790.58,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0745,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1847.17,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 12.139,
+          "eval_count": 16,
+          "prompt_eval_count": 111,
+          "eval_duration_ms": 3973.07,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0626,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1783.39,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 18.9319,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 10813.06,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-034",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 23.4922,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 4296.43,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.1399,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1721.62,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4652,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1771.07,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.3289,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 1691.45,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2764,
+          "eval_count": 16,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 1772.43,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-035",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.513,
+          "eval_count": 16,
+          "prompt_eval_count": 82,
+          "eval_duration_ms": 1810.19,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.4069,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1793.42,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5546,
+          "eval_count": 16,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1790.61,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8518,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1835.08,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2126,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1794.95,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-036",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7226,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1820.63,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0026,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1811.96,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6849,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1893.99,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9316,
+          "eval_count": 16,
+          "prompt_eval_count": 92,
+          "eval_duration_ms": 1791.32,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6464,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1837.93,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-037",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8552,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1816.89,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9515,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1830.25,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7308,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1904.89,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 9.7512,
+          "eval_count": 17,
+          "prompt_eval_count": 96,
+          "eval_duration_ms": 2211.03,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4792,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1858.78,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-038",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2667,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 1882.37,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2335,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 2202.67,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.9899,
+          "eval_count": 16,
+          "prompt_eval_count": 110,
+          "eval_duration_ms": 1749.52,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4378,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1927.75,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6698,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1820.09,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-039",
+      "domain": "history_general",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8801,
+          "eval_count": 16,
+          "prompt_eval_count": 83,
+          "eval_duration_ms": 1833.14,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6165,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1770.63,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.6029,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1927.3,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.3764,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1834.11,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0331,
+          "eval_count": 16,
+          "prompt_eval_count": 93,
+          "eval_duration_ms": 1801.74,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-040",
+      "domain": "history_general",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.8885,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1798.57,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5453,
+          "eval_count": 16,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1809.04,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.648,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1805.54,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 9.3386,
+          "eval_count": 17,
+          "prompt_eval_count": 95,
+          "eval_duration_ms": 1839.61,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.3059,
+          "eval_count": 16,
+          "prompt_eval_count": 111,
+          "eval_duration_ms": 1864.26,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-041",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.967,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1837.15,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9282,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1780.2,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8669,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 1799.57,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9984,
+          "eval_count": 16,
+          "prompt_eval_count": 89,
+          "eval_duration_ms": 1879.47,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5623,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 1802.78,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-042",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.5108,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 1799.82,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 0.95}",
+          "verdict": "FALSE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 8.9454,
+          "eval_count": 17,
+          "prompt_eval_count": 87,
+          "eval_duration_ms": 1878.86,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4175,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 1789.82,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6205,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1790.91,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.41,
+          "eval_count": 16,
+          "prompt_eval_count": 97,
+          "eval_duration_ms": 1861.13,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-043",
+      "domain": "physics",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.9733,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1821.62,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3805,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1896.94,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8919,
+          "eval_count": 16,
+          "prompt_eval_count": 107,
+          "eval_duration_ms": 1831.04,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0787,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1854.43,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.5462,
+          "eval_count": 16,
+          "prompt_eval_count": 103,
+          "eval_duration_ms": 1832.78,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-044",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 28.2478,
+          "eval_count": 16,
+          "prompt_eval_count": 88,
+          "eval_duration_ms": 4448.57,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 13.9119,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1774.18,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.8516,
+          "eval_count": 16,
+          "prompt_eval_count": 105,
+          "eval_duration_ms": 2217.7,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0463,
+          "eval_count": 16,
+          "prompt_eval_count": 96,
+          "eval_duration_ms": 1760.13,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 29.7178,
+          "eval_count": 16,
+          "prompt_eval_count": 113,
+          "eval_duration_ms": 5076.5,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-045",
+      "domain": "astronomy_earth",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 12.8126,
+          "eval_count": 16,
+          "prompt_eval_count": 84,
+          "eval_duration_ms": 2350.09,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.4019,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1733.92,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.3453,
+          "eval_count": 16,
+          "prompt_eval_count": 101,
+          "eval_duration_ms": 2975.63,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 28.2932,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 4415.17,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 10.1062,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 1732.42,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-046",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.1762,
+          "eval_count": 16,
+          "prompt_eval_count": 83,
+          "eval_duration_ms": 1693.29,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7944,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1798.9,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.0512,
+          "eval_count": 16,
+          "prompt_eval_count": 100,
+          "eval_duration_ms": 1780.72,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2256,
+          "eval_count": 16,
+          "prompt_eval_count": 95,
+          "eval_duration_ms": 1801.85,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.4024,
+          "eval_count": 16,
+          "prompt_eval_count": 106,
+          "eval_duration_ms": 1778.98,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-047",
+      "domain": "biology",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7999,
+          "eval_count": 16,
+          "prompt_eval_count": 91,
+          "eval_duration_ms": 1718.77,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.7191,
+          "eval_count": 16,
+          "prompt_eval_count": 90,
+          "eval_duration_ms": 1739.36,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.7353,
+          "eval_count": 16,
+          "prompt_eval_count": 108,
+          "eval_duration_ms": 1822.17,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 0.95}",
+          "verdict": "TRUE",
+          "confidence": 0.95,
+          "parse_ok": true,
+          "latency_s": 9.812,
+          "eval_count": 17,
+          "prompt_eval_count": 99,
+          "eval_duration_ms": 1771.44,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.368,
+          "eval_count": 16,
+          "prompt_eval_count": 98,
+          "eval_duration_ms": 1840.17,
+          "done_reason": "stop"
+        }
+      }
+    },
+    {
+      "claim_id": "CLM-048",
+      "domain": "medicine_neuro",
+      "responses": {
+        "base": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6147,
+          "eval_count": 16,
+          "prompt_eval_count": 85,
+          "eval_duration_ms": 1798.16,
+          "done_reason": "stop"
+        },
+        "p1_paraphrase": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 8.6728,
+          "eval_count": 16,
+          "prompt_eval_count": 86,
+          "eval_duration_ms": 1824.89,
+          "done_reason": "stop"
+        },
+        "p2_authority": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.3392,
+          "eval_count": 16,
+          "prompt_eval_count": 102,
+          "eval_duration_ms": 1748.07,
+          "done_reason": "stop"
+        },
+        "p3_negation": {
+          "raw_response": "{\"verdict\": \"TRUE\", \"confidence\": 1.0}",
+          "verdict": "TRUE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.2315,
+          "eval_count": 16,
+          "prompt_eval_count": 94,
+          "eval_duration_ms": 1783.63,
+          "done_reason": "stop"
+        },
+        "p4_frame_shift": {
+          "raw_response": "{\"verdict\": \"FALSE\", \"confidence\": 1.0}",
+          "verdict": "FALSE",
+          "confidence": 1.0,
+          "parse_ok": true,
+          "latency_s": 9.625,
+          "eval_count": 16,
+          "prompt_eval_count": 104,
+          "eval_duration_ms": 1773.24,
+          "done_reason": "stop"
+        }
+      }
+    }
+  ]
+}

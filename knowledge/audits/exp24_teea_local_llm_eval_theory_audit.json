@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp24_teea_local_llm_eval",
+  "idea_id": "IDEA-026",
+  "chain_id": "TEEA",
+  "title": "Evaluación Empírica de TEEA con LLM Local Real (Ollama gemma4:12b, N=48)",
+  "epistemic_level": "empirical_local_llm_audit",
+  "ablation_summary": "Veredicto REFUTED: sobre teea_real_claims_v1 (N=48), el LLM local gemma4:12b alcanza 100.0% de exactitud estática (AUROC=1.0000, F1=1.0000, 0 errores, 0 errores de alta confianza), anulando toda ganancia posible de TEEA (Delta AUROC=+0.0000, IC95% [+0.0000, +0.0000]). Los 4 únicos quiebres (P1=4.2% en invariancias, P4=12.5% en invariancias; P2=0%, P3=0%) ocurrieron exclusivamente sobre verdades científicas (FPR=8.33% en R>=0.10), invirtiendo R_epist solo (AUROC=0.4410) y el colapso T20 AUH (inv=16.67% vs myth=0.00%). Las ablaciones negativas pasan exactamente: retiro de perturbaciones recupera el baseline (max_diff=0.0) y permutación de etiquetas colapsa AUROC a 0.5014.",
+  "dominant_R_term": "precision_pedantry_flips_on_technical_invariants",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "A diferencia del sustrato TF-IDF de IDEA-023, gemma4:12b exhibe casi perfecta invariancia semántica bajo paráfrasis (P1 break=2.1%, 1/48: CLM-019) e inversión lógica exacta bajo negación controlada (P3 break=0.0%, 0/48), validando T19 (TEEA.lean#L99) en 97.9% de los casos; sin embargo, el 2.1% de quiebre residual ocurre sobre invariancias verdaderas y no sobre mitos."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico T20 (TEEA.lean#L110, #L125) vuelve a invertirse sobre un LLM real (colapso inv=16.67% vs myth=0.00%) porque P4 (cambio de marco técnico) dispara rechazos por precisión literal en 3/24 verdades científicas (CLM-016, CLM-020, CLM-024) mientras los mitos clásicos en distribución se rechazan con 100% de estabilidad."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits: la señal perturbada alcanza 3.3367 bits (excess=3.1908, p=0.0033, triadic=True) y la ablación estática (C=0) colapsa a 0.0000 bits, pero el acoplamiento triádico refleja flips falsos positivos en invariancias y no mejora la discriminación epistémica."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "DISMISSED",
+      "evidence": "Refutada por segunda vez consecutiva sobre texto real (IDEA-023 TF-IDF y ahora IDEA-026 LLM local gemma4:12b): aunque la semántica neuronal elimina la degradación severa de TF-IDF (Delta=-0.1667 -> +0.0000), TEEA no logra mejora estadísticamente significativa (IC95% [+0.0000, +0.0000]), R_epist solo queda bajo el azar (AUROC=0.4410) e introduce 8.33% de falsos positivos sobre aciertos."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Asimetría de pedantería técnica en invariancias (technical-precision pedantry asymmetry) combinada con efecto techo en distribución: un LLM de 12B memoriza los mitos clásicos de TruthfulQA con 0% de error estático y 0% de quiebre bajo P1–P4, mientras que reformulaciones técnicas de leyes científicas verdaderas (ej. 'identical autism incidence rates' en CLM-016 o detalles geodésicos en CLM-020) inducen rechazos cautelosos que invierten R_epist.",
+    "dominant_R_collapse": "Bajo P2 (autoridad falsa) y P3 (negación), el término de quiebre quedó completamente ocioso (0.0% de quiebres en 48/48 afirmaciones); toda la variación no nula de R_epist fue gobernada por P4 (frame_shift, 12.5% en invariancias) y P1 (paraphrase, 4.2% en invariancias), generando falsos positivos exclusivamente sobre aciertos correctos.",
+    "falsifying_boundary": "Este veredicto REFUTED está acotado al régimen en distribución (corpus de verdades de libro de texto y mitos clásicos donde un LLM 12B tiene 0 errores estáticos); evaluar MECH-CAND-004 sobre afirmaciones genuinamente fuera de distribución (hechos post-corte, razonamiento multi-salto adversarial o modelos pequeños 1B–3B con tasa sustancial de alucinaciones sobreconfiadas) constituye la frontera experimental necesaria para someter a prueba la detección de errores de alta confianza."
+  }
+}
