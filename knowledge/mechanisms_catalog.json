@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-23",
+  "valid_statuses": [
+    "VALIDATED",
+    "REFINED",
+    "NEW_MECHANISM",
+    "DISMISSED"
+  ],
+  "mechanisms": [
+    {
+      "id": "AX:MRU",
+      "layer": "primary_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
+      "source_doc": "paper/Spanish/ecit_first_paper_es.md",
+      "lean_refs": [
+        "Triad.lean#L49",
+        "Triad.lean#L62",
+        "Triad.lean#L82",
+        "Triad.lean#L94"
+      ],
+      "description": "Toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa."
+    },
+    {
+      "id": "AX:RQA",
+      "layer": "primary_axiom",
+      "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
+      "source_doc": "paper/Spanish/ecit_first_paper_es.md",
+      "lean_refs": [
+        "PrimaryAxioms.lean#L66",
+        "PrimaryAxioms.lean#L71",
+        "PrimaryAxioms.lean#L76"
+      ],
+      "description": "Antisimetría del conmutador, identidad de Jacobi y cota inferior de incertidumbre relacional."
+    },
+    {
+      "id": "AX:APC",
+      "layer": "primary_axiom",
+      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "source_doc": "theory/fuerza_energia_campo/fuerza_energia_campo.md",
+      "lean_refs": [
+        "PrimaryAxioms.lean#L90",
+        "PrimaryAxioms.lean#L99"
+      ],
+      "description": "Límite clásico local y cota de flujo multipolo bajo gradientes de campo o potencial contextual."
+    },
+    {
+      "id": "AX:AAS",
+      "layer": "secondary_axiom",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
+      "source_doc": "paper/Spanish/ecit_first_paper_es.md",
+      "lean_refs": [
+        "SecondaryAxioms.lean#L52",
+        "SecondaryAxioms.lean#L71",
+        "SecondaryAxioms.lean#L79",
+        "SecondaryAxioms.lean#L88"
+      ],
+      "description": "Equilibrios logísticos, interior positivo, restauración por encima de K e invariancia de frontera superior."
+    },
+    {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "source_doc": "theory/fuerza_energia_campo/fuerza_energia_campo.md",
+      "lean_refs": [
+        "SecondaryAxioms.lean#L102",
+        "SecondaryAxioms.lean#L123"
+      ],
+      "description": "Límite termodinámico clásico e identidad de energía relacional acoplada al contexto."
+    },
+    {
+      "id": "AX:PCP",
+      "layer": "secondary_axiom",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "source_doc": "paper/Spanish/ecit_first_paper_es.md",
+      "lean_refs": [
+        "SecondaryAxioms.lean#L111"
+      ],
+      "description": "Cota de creación de orden local condicionada por disipación y exportación de entropía al contexto."
+    },
+    {
+      "id": "AX:AIC",
+      "layer": "secondary_axiom",
+      "name": "Consistencia Informacional (AIC)",
+      "source_doc": "paper/Spanish/ecit_first_paper_es.md",
+      "lean_refs": [
+        "InformationalConsistency.lean#L42",
+        "InformationalConsistency.lean#L63",
+        "InformationalConsistency.lean#L88",
+        "InformationalConsistency.lean#L104"
+      ],
+      "description": "Invariancia de escala, cota inferior log2(3) y positividad estricta de la consistencia informacional."
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "source_doc": "theory/tiempo_relacional/tiempo_relacional.md",
+      "lean_refs": [
+        "RelationalTime.lean#L42",
+        "RelationalTime.lean#L48",
+        "RelationalTime.lean#L80",
+        "RelationalTime.lean#L99"
+      ],
+      "description": "Tasa temporal relacional modulada por |grad_C I| y activada operativamente cuando stiffness_ratio >= 100."
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "source_doc": "theory/teea/teea.md",
+      "lean_refs": [
+        "TEEA.lean#L58",
+        "TEEA.lean#L99"
+      ],
+      "description": "Conservación de la verdad estructural ante transformaciones de sustrato o gauge cultural fieles."
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "source_doc": "theory/teea/teea.md",
+      "lean_refs": [
+        "TEEA.lean#L41",
+        "TEEA.lean#L82",
+        "TEEA.lean#L125",
+        "TEEA.lean#L139"
+      ],
+      "description": "Evaluación de veracidad en frontera conceptual y exclusión mutua entre persistencia y singularidad OOD."
+    },
+    {
+      "id": "AX:NZM",
+      "layer": "secondary_axiom",
+      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
+      "source_doc": "formalization/ECIT/NonMarkovianMemory.lean",
+      "lean_refs": [
+        "NonMarkovianMemory.lean#L99",
+        "NonMarkovianMemory.lean#L128",
+        "NonMarkovianMemory.lean#L174",
+        "NonMarkovianMemory.lean#L283"
+      ],
+      "description": "Separación entre límite markoviano monótono (BLP N=0) y núcleos con cambio de signo que habilitan backflow local (N>0)."
+    },
+    {
+      "id": "CH:SUBSUMPTION",
+      "layer": "chain_mechanism",
+      "name": "Subsunción Jerárquica de Cadenas (T30)",
+      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
+      "lean_refs": [
+        "ICEChains.lean#L47"
+      ],
+      "description": "La emergencia E_n de un nivel actúa como invariancia I_{n+1} del nivel superior preservando acotación de R."
+    },
+    {
+      "id": "CH:FINITUDE",
+      "layer": "chain_mechanism",
+      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
+      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
+      "lean_refs": [
+        "ICEChains.lean#L31"
+      ],
+      "description": "Cota superior de longitud efectiva de cadena bajo crecimiento multiplicativo de costo o profundidad d_max <= 3."
+    },
+    {
+      "id": "CH:CONTEXT_COLLAPSE",
+      "layer": "chain_mechanism",
+      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
+      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
+      "lean_refs": [
+        "TEEA.lean#L139"
+      ],
+      "description": "Propagación vertical de fallas o desaparición de la emergencia cuando se retira un componente de C_min."
+    },
+    {
+      "id": "CH:PERSPECTIVE_NETWORK",
+      "layer": "chain_mechanism",
+      "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
+      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
+      "lean_refs": [],
+      "description": "Acoplamiento transversal de múltiples cadenas independientes mediante nodos hub (in-degree >= 2)."
+    },
+    {
+      "id": "CH:CYCLICITY",
+      "layer": "chain_mechanism",
+      "name": "Ciclicidad y Auto-Replicación Generalizada",
+      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
+      "lean_refs": [],
+      "description": "Bucles cerrados donde una emergencia macroscópica regenera o estabiliza su propio contexto microscópico."
+    },
+    {
+      "id": "MECH-CAND-001",
+      "layer": "candidate_mechanism",
+      "name": "Facilitación Asistida por Ruido / Ruptura de Estados Oscuros (ENAQT)",
+      "source_doc": "experiments/exp16_enaqt_photosynthesis_pilot.py",
+      "lean_refs": [],
+      "description": "Régimen no-monotónico donde un nivel intermedio de ruido contextual rompe trampas interferenciales y maximiza el transporte antes del corte de Zeno."
+    },
+    {
+      "id": "MECH-CAND-002",
+      "layer": "candidate_mechanism",
+      "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
+      "source_doc": "experiments/exp19_subdiffusion_crowded_cell.py",
+      "lean_refs": [],
+      "description": "Núcleo temporal estrictamente positivo con cola ley de potencia que desplaza umbrales críticos colectivos sin violar monotonía (BLP N=0)."
+    },
+    {
+      "id": "MECH-CAND-003",
+      "layer": "candidate_mechanism",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
+      "source_doc": "experiments/exp20_tidal_europa_habitability.py",
+      "lean_refs": [],
+      "description": "Reemplazo completo de una primitiva energética de entrada (irradiancia solar) por otra (disipación mecánica de marea) manteniendo la misma invariancia líquida."
+    },
+    {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "source_doc": "experiments/exp17_teea_ood_benchmark.py",
+      "lean_refs": [
+        "TEEA.lean#L99",
+        "TEEA.lean#L125"
+      ],
+      "description": "Resistencia frente a atajos espurios correlacionados (rho=0.9) donde ensambles estáticos colapsan pero la perturbación contextual activa separa invariancias."
+    }
+  ]
+}

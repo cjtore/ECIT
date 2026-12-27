@@ -1,0 +1,21 @@
+{
+  "experiment_id": "expXX_example",
+  "idea_id": "IDEA-XXX",
+  "chain_id": "CHAIN",
+  "title": "Título del experimento",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Descripción cuantitativa de la ablación negativa y magnitud del colapso.",
+  "dominant_R_term": "context_coupling",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "Evidencia cuantitativa puntual del experimento."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Qué mecanismo operó fuera de PrimaryAxioms, SecondaryAxioms y cadenas_ice.md (o 'Ninguno').",
+    "dominant_R_collapse": "Qué término de R(t) gobernó realmente el colapso en la ablación y cuál quedó ocioso.",
+    "falsifying_boundary": "Qué perturbación contextual futura podría refutar este mismo resultado."
+  }
+}

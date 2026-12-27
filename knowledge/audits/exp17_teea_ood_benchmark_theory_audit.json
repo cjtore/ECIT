@@ -1,0 +1,31 @@
+{
+  "experiment_id": "exp17_teea_ood_benchmark",
+  "idea_id": "IDEA-019",
+  "chain_id": "TEEA",
+  "title": "Simulación Calibrada de Estabilidad Epistémica TEEA y Colapso OOD",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Con atajos compartidos rho=0.9, static_dual colapsa a 0.5063 mientras Full TEEA retiene 0.9524 (+44.6 pp); brecha T20 +73.1 pp.",
+  "dominant_R_term": "contextual_perturbation_divergence",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "VALIDATED",
+      "evidence": "Conservación de veracidad bajo perturbación fiel de sustrato/contexto."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "VALIDATED",
+      "evidence": "Brecha T20 F_ood(t) de +73.1 pp separando invariancias reales de colapso OOD."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "NEW_MECHANISM",
+      "evidence": "Perturbación contextual dinámica supera el colapso de ensambles estáticos bajo atajos correlacionados."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Discriminación frente a atajos compartidos correlacionados (rho=0.9) donde promediar modelos estáticos falla al nivel del azar.",
+    "dominant_R_collapse": "Sin perturbaciones contextuales (static_single=0.4981), R_epist pierde totalmente capacidad discriminativa.",
+    "falsifying_boundary": "Evaluación sobre respuestas reales de LLMs en TruthfulQA / Claude Conjectures donde las perturbaciones puedan inducir sesgos sistemáticos propios."
+  }
+}

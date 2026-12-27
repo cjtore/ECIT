@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp15_quantum_lindblad_darwinism",
+  "idea_id": "IDEA-017",
+  "chain_id": "QNT",
+  "title": "Decoherencia de Lindblad, Darwinismo Cuántico y Localización Zeno/Hund",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Dephasing |rho01|=0.0002 vs unitario 0.50; Darwinismo R_0.05=12.0 vs aislado 0.0; Zeno min<sigma_z>=+0.824 vs -1.000.",
+  "dominant_R_term": "environment_redundancy_and_dissipation",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:RQA",
+      "status": "VALIDATED",
+      "evidence": "Evolución unitaria vs no-conmutatividad del acoplamiento al baño."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "Meseta de redundancia R_0.05=12.0 verificada a 4.44e-16 bits."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "VALIDATED",
+      "evidence": "Localización Zeno/Hund con stiffness_ratio=500."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Aislar el entorno (gamma=0) elimina por completo la base puntero y la redundancia."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "La estabilidad por redundancia distribuida en el baño mostró isomorfismo estructural con reciclaje húmedo FOR-N4.",
+    "dominant_R_collapse": "Dominó la tasa de disipación contextual gamma; en el límite unitario el sistema oscila sin estabilizar invariancia clásica.",
+    "falsifying_boundary": "Baño estructurado no-markoviano con memoria (explorado luego en exp18)."
+  }
+}
