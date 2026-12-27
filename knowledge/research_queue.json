@@ -8,6 +8,9 @@
     "merge_strategy": "Create a merge commit"
   },
   "next_ids": {
+    "next_idea_id": "IDEA-025",
+    "next_experiment_num": 23,
+    "next_candidate_id": "CAND-006"
     "next_idea_id": "IDEA-024",
     "next_experiment_num": 22,
     "next_candidate_id": "CAND-001"
@@ -326,6 +329,79 @@
       }
     },
     {
+      "id": "IDEA-024",
+      "priority": 6,
+      "track": "mechanism_validation",
+      "title": "Neural Stochastic Resonance in Excitable FitzHugh-Nagumo Neuron (NEU 2nd Domain for MECH-CAND-001)",
+      "status": "in_review",
+      "verdict": "PASS",
+      "assigned_playbook": ".agents/experiment_builder.md",
+      "branch": "agent/idea-024-stochastic-resonance",
+      "target_script": "experiments/exp22_stochastic_resonance_neural.py",
+      "target_chain": "NEU",
+      "primitives_triggered": [],
+      "frontier_family": "noise_assisted_facilitation",
+      "lean_anchors": [
+        "PrimaryAxioms.lean#L90",
+        "SecondaryAxioms.lean#L52",
+        "InformationalConsistency.lean#L42"
+      ],
+      "hypothesis": "MECH-CAND-001 (Noise-Assisted Facilitation / Optimal Noise Window), previously identified only in quantum photosynthesis ENAQT (exp16, QBP), generalizes to a second independent domain: an excitable FitzHugh-Nagumo neuron driven by a subthreshold periodic signal A*sin(2*pi*f0*t) plus Gaussian white noise D, exhibiting a non-monotonic SNR peak at D_opt that disappears under D=0, A=0, and suprathreshold A > A_th ablations.",
+      "mandatory_ablation": "Three negative ablations: (1) D=0 subthreshold -> 0 spikes / undetectable SNR; (2) A=0 pure noise at D_opt -> no spectral peak at f0; (3) suprathreshold A > A_th -> monotonic SNR degradation with noise.",
+      "acceptance_criteria": [
+        "Demonstrates clear non-monotonic facilitation window D_min < D_opt < D_max with peak SNR >= 10 dB",
+        "Passes all 3 mandatory negative ablations (D=0, A=0, suprathreshold A > A_th)",
+        "Evaluates AX:AIC exclusively via compute_triadic_aic_bits from experiments/ecit_metrics.py",
+        "Passes --fast (< 3 s), full mode, build_mechanism_graph.py --strict, audit_ecit_kb.py --strict, and lint_github_math.py --strict"
+      ],
+      "validation_summary": {
+        "epistemic_stratum": "calibrated_stochastic_ode_simulation_fitzhugh_nagumo",
+        "seed": 42,
+        "fast_runtime_s": 2.88,
+        "full_runtime_s": 7.039,
+        "d_opt_full": 0.002448,
+        "snr_opt_db_full": 18.37,
+        "snr_opt_lin_full": 68.78,
+        "facilitation_window_d_full": [
+          0.00108,
+          0.00836
+        ],
+        "d_high_full": 0.501187,
+        "snr_high_db_full": 3.19,
+        "snr_high_lin_full": 2.08,
+        "ablation1_d0_total_spikes": 0,
+        "ablation1_d0_snr_lin": 0.0,
+        "ablation2_a0_snr_db_full": 1.25,
+        "ablation2_a0_snr_lin_full": 1.33,
+        "ablation3_supra_snr_d0_db": 125.74,
+        "ablation3_supra_snr_dopt_db": 30.18,
+        "ablation3_supra_snr_dhigh_db": 4.2,
+        "ablation3_supra_monotonic_degradation": true,
+        "triadic_aic_dopt_aperiodic_bits": 0.0783,
+        "triadic_aic_dopt_aperiodic_null_p95": 0.0094,
+        "triadic_aic_dopt_aperiodic_excess_bits": 0.0689,
+        "triadic_aic_dopt_aperiodic_p_value": 0.0033,
+        "triadic_aic_dopt_aperiodic_coupled": true,
+        "triadic_aic_d0_bits": 0.0,
+        "triadic_aic_a0_bits": 0.0159,
+        "triadic_aic_a0_r_ie": -0.006,
+        "triadic_aic_a0_coupled": false,
+        "triadic_aic_dopt_fast_bits": 0.07,
+        "triadic_aic_dopt_fast_coupled": true,
+        "triadic_aic_dhigh_aperiodic_bits": 0.0664,
+        "triadic_aic_dopt_periodic_bits": 0.1761,
+        "triadic_aic_dopt_periodic_null_p95": 0.1806,
+        "heun_dt_refinement_strong_rms_err": 0.001334,
+        "max_abs_v": 3.151,
+        "mech_cand_001_two_domain_support": [
+          "QBP",
+          "NEU"
+        ],
+        "artifacts": [
+          "experiments/exp22_stochastic_resonance_neural.py",
+          "experiments/exp22_stochastic_resonance_neural.png",
+          "outlet/exp22_stochastic_resonance_neural.json",
+          "knowledge/audits/exp22_stochastic_resonance_neural_theory_audit.json"
       "id": "IDEA-023",
       "priority": 6,
       "track": "applied_value",
