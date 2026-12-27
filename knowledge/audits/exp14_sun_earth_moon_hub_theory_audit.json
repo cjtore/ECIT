@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp14_sun_earth_moon_hub",
+  "idea_id": "IDEA-016",
+  "chain_id": "AST",
+  "title": "Wiki ICE (IDEA-016): Macro-Hub Astronómico Sol–Tierra–Luna (AST-N0..N3)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Modelo cinemático-radiativo SI (dt=1h): a 1 AU T_surf=287.58 K (en ventana líquida 273.15–373.15 K) vs 234.26 K (1.6 AU) y 376.27 K (0.55 AU); oblicuidad ε=23.44° genera oscilación estacional ΔQ=333.31 W/m² vs ablación ε=0° con 0.0000 W/m²; ablación sin Luna (A_M2=0) reduce rango mareal de 1.84 m a 0.58 m (-68.48%) y colapsa humectación intermareal (z=0.45 m) de 0.2163 a 0.0000.",
+  "dominant_R_term": "macro_astronomical_boundary_forcing",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ETA",
+      "status": "VALIDATED",
+      "evidence": "El balance radiativo Stefan–Boltzmann con albedo (0.30) y efecto invernadero (+33 K) fija cuantitativamente la ventana termodinámica de agua líquida a 1 AU (287.58 K) frente a congelación (234.26 K) y ebullición (376.27 K)."
+    },
+    {
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "status": "VALIDATED",
+      "evidence": "AST opera como macro-hub de grado de salida >= 3 suministrando fronteras físicas independientes a HYD-N1 (zona habitable), HYD-N5/FOR-N1/FOR-N3 (ciclos diurno y estacional) y HYD-N2/BIO (humectación intermareal)."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Tres ablaciones independientes colapsan sus emergencias aguas abajo: desplazar r fuera de 1 AU rompe la fase líquida, fijar ε=0° anula las estaciones (333.31→0.0 W/m²) y retirar la Luna reduce mareas en -68.48% y seca la cota intermareal (0.2163→0.0)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "DISMISSED",
+      "evidence": "El valor AIC=9.0505 bits sobre (insolación diurna [W/m²], insolación estacional [W/m²], altura de marea [m]) es un artefacto de incompatibilidad de unidades SI (varianzas ~10^5 vs ~0.2) y de la tautología AM-GM (>= log2(3)) sobre tres forzamientos cinemáticos independientes sin acoplamiento dinámico mutuo."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
+    "dominant_R_collapse": "Cada ablación aislada demuestra que los forzamientos macro (distancia orbital r, oblicuidad ε y amplitud lunar M2) operan como parámetros de contorno ortogonales y unidireccionales; la componente solar S2 (0.29 m) por sí sola quedó ociosa para humectar la cota intermareal z=0.45 m.",
+    "falsifying_boundary": "Mundos oceánicos fuera de la zona habitable solar (como Europa y Encélado en exp20) donde la disipación orbital de marea sustituye por completo a AST-N0, o atmósferas con retroalimentación nube-albedo no lineal que desplacen la ventana de agua líquida respecto del modelo de albedo fijo."
+  }
+}

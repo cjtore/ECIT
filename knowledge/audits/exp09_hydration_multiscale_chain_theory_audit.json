@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp09_hydration_multiscale_chain",
+  "idea_id": "IDEA-011",
+  "chain_id": "HYD",
+  "title": "Cadena ICE Multi-Escala de Hidratación Global (N0–N6)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "730d (dt=0.25d, seed=42): 695 eventos de nube con descarga media ΔR_4=-0.3509, 351 pasos de deshielo, 1281 escorrentías y 47 riegos N6; ablación sin riego N6 ni control estomático eleva R_2(max) de 0.6537 a 1.1103 (+41.12% reducción acoplada, cruzando cavitación R_c=1.0) y R_2(p95) de 0.5131 a 0.7672.",
+  "dominant_R_term": "macro_feedback_and_sawtooth_discharge",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "CH:SUBSUMPTION",
+      "status": "VALIDATED",
+      "evidence": "La tensión superficial emergente γ(T) ∈ [0.07120, 0.07653] N/m (N1) entra explícitamente en la altura capilar h_cap ∈ [0.9677, 1.0401] m (N2), y la escorrentía de cuenca (N3, 1281 eventos) recarga el reservorio de riego (N6)."
+    },
+    {
+      "mechanism_id": "CH:CYCLICITY",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado N3→N6→N2 y N2→N4→N2/N3: el riego macroscópico N6 (47 eventos) reinyecta agua al suelo N2 estabilizando R_2(max)=0.6537 frente a 1.1103 ablado (-41.12%) y evitando la cavitación."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Retirar la retroalimentación N6+estomas hace que la tensión xilemática R_2 supere el umbral de cavitación (1.1103 > 1.0) y eleve R_2(p95) de 0.5131 a 0.7672."
+    },
+    {
+      "mechanism_id": "CH:FINITUDE",
+      "status": "REFINED",
+      "evidence": "La simulación acopla 6 niveles (N1–N6, superando la cota d_max <= 3 de T29) sin explosión multiplicativa porque las descargas en diente de sierra (Ψ_4, ΔR_4=-0.3509) y el riego N6 reinician R_n(t) periódicamente; T29 requiere distinguir cadenas de amplificación pura de cadenas con descarga disipativa cíclica."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "En la corrida acoplada el riego N6 anticipó completamente al control estomático biológico (stomatal_events=0 porque R_2(max)=0.6537 < 0.80), revelando una jerarquía de preempción entre retroalimentaciones rápidas/agronómicas y defensas fisiológicas.",
+    "dominant_R_collapse": "El término dominante fue la retroalimentación de riego N6 (47 eventos) acoplada al umbral de humedad del suelo; el control estomático quedó completamente ocioso en el régimen acoplado, y la caída instantánea por evento r2_irrig_mean_discharge_drop=-0.0314 fue levemente negativa pese a la reducción global de R_2(max) en -41.12%.",
+    "falsifying_boundary": "Sequía multianual que agote el reservorio N6 (reservoir <= 5 mm) impidiendo el riego, o calentamiento extremo que reduzca la nieve N3 a cero y desfase la recarga de primavera respecto de la demanda estival."
+  }
+}

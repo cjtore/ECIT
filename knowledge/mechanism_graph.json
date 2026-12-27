@@ -1,13 +1,65 @@
 {
   "meta": {
-    "num_mechanisms": 20,
-    "num_audits": 7,
-    "num_edges": 25,
-    "num_orphans": 3,
-    "num_high_tension": 3,
-    "num_candidates": 4
+    "num_mechanisms": 21,
+    "num_audits": 12,
+    "num_edges": 49,
+    "num_orphans": 2,
+    "num_high_tension": 6,
+    "num_candidates": 5
   },
   "experiments": [
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "idea_id": "IDEA-011",
+      "chain_id": "HYD",
+      "title": "Cadena ICE Multi-Escala de Hidratación Global (N0–N6)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "macro_feedback_and_sawtooth_discharge",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "En la corrida acoplada el riego N6 anticipó completamente al control estomático biológico (stomatal_events=0 porque R_2(max)=0.6537 < 0.80), revelando una jerarquía de preempción entre retroalimentaciones rápidas/agronómicas y defensas fisiológicas.",
+        "dominant_R_collapse": "El término dominante fue la retroalimentación de riego N6 (47 eventos) acoplada al umbral de humedad del suelo; el control estomático quedó completamente ocioso en el régimen acoplado, y la caída instantánea por evento r2_irrig_mean_discharge_drop=-0.0314 fue levemente negativa pese a la reducción global de R_2(max) en -41.12%.",
+        "falsifying_boundary": "Sequía multianual que agote el reservorio N6 (reservoir <= 5 mm) impidiendo el riego, o calentamiento extremo que reduzca la nieve N3 a cero y desfase la recarga de primavera respecto de la demanda estival."
+      }
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "title": "Wiki ICE (IDEA-012): Quorum Sensing y Biofilmes ↔ Película Hídrica",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "cooperative_quorum_and_hydrogel_retention",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002), pero la auditoría expuso que el proxy 1D de AIC es tautológico por AM-GM.",
+        "dominant_R_collapse": "El colapso en ablación lo gobernó la pérdida conjunta del blindaje EPS contra antibiótico y de la retención hídrica (θ_min cayó de 0.1622 a 0.1366, cruzando C_min^hyd=0.16); la secreción basal de AHL sin amplificación cooperativa quedó ociosa para sostener M(t).",
+        "falsifying_boundary": "Subdifusión fraccional fuerte (α < 0.6 en hidrogel EPS denso, estudiada en exp19) que desplace el umbral de quórum S_crit por encima de la densidad celular alcanzable, o lavado convectivo rápido que reduzca A_eff < A_crit."
+      }
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "title": "Wiki ICE (IDEA-013): Agregación Multicelular en Dictyostelium ↔ Agua y Presa Bacteriana",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "chemotactic_gradient_and_dual_cmin_gate",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Compuerta C_min invertida por carencia de recurso acoplada en conjunción con una compuerta habilitadora de presencia (MECH-CAND-005): retirar BIO-N0 dispara la emergencia multicelular, mientras que retirar HYD-N2 la destruye.",
+        "dominant_R_collapse": "El colapso en la ablación lo gobernó el acoplamiento quimiotáctico χ·starv·∇cAMP; la difusión aleatoria de amebas (D_rho) y el ruido inicial de densidad quedaron completamente ociosos para nuclear agregados sin quimiotaxis (contraste 1.0371).",
+        "falsifying_boundary": "Sobrepoblación de fosfodiesterasa (GAMMA_CAMP alto) o subdifusión extracelular extrema (exp19) que atenúe ∇cAMP antes de formar ondas de relevo, o heterogeneidad espacial de nutrientes que impida cruzar C_min^starv de forma coherente."
+      }
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "title": "Wiki ICE (IDEA-014): Cruce Semilla–Bosque–Clima ↔ Ciclo del Agua",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "biotic_moisture_recycling_and_fire_percolation",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Sensibilidad extrema del ancho de la ventana biestable: en el barrido de 28 puntos (paso ~0.12 mm/d), solo un punto (3.859 mm/d) superó ΔF > 0.25, mostrando que el régimen de histéresis en esta calibración es mucho más estrecho que una amplia meseta amazónica y coincide justo con el punto de prueba marginal (3.85 mm/d).",
+        "dominant_R_collapse": "El colapso en ablación fue gobernado por la pérdida del reciclaje biótico de precipitación (P_rec) y del sombreado del suelo, que disparó la mortalidad por percolación de fuego al abrirse el dosel; el reclutamiento por semillas (R_SEED=0.0022/d) quedó prácticamente ocioso para revertir la caída una vez cruzado el umbral de fuego.",
+        "falsifying_boundary": "Variabilidad interanual tipo ENSO de mayor amplitud (±1.5 mm/d) o deforestación directa que empuje el sistema fuera de la angosta ventana biestable (~3.86 mm/d) hacia una transición irreversible sin histéresis observable."
+      }
+    },
     {
       "experiment_id": "exp13_immuno_epidemiology_chain",
       "idea_id": "IDEA-015",
@@ -19,6 +71,19 @@
         "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo, pero reveló el puente no enlazado DIC <-> IMM por quimiotaxis compartida.",
         "dominant_R_collapse": "Dominó el acoplamiento entre escalas rápidas inmunes y transmisión poblacional; los términos puramente internos no generan histéresis solos.",
         "falsifying_boundary": "Evolución rápida de escape antigénico que reduzca stiffness_ratio por debajo de 100 o rompa la separación de escalas."
+      }
+    },
+    {
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "idea_id": "IDEA-016",
+      "chain_id": "AST",
+      "title": "Wiki ICE (IDEA-016): Macro-Hub Astronómico Sol–Tierra–Luna (AST-N0..N3)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "macro_astronomical_boundary_forcing",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
+        "dominant_R_collapse": "Cada ablación aislada demuestra que los forzamientos macro (distancia orbital r, oblicuidad ε y amplitud lunar M2) operan como parámetros de contorno ortogonales y unidireccionales; la componente solar S2 (0.29 m) por sí sola quedó ociosa para humectar la cota intermareal z=0.45 m.",
+        "falsifying_boundary": "Mundos oceánicos fuera de la zona habitable solar (como Europa y Encélado en exp20) donde la disipación orbital de marea sustituye por completo a AST-N0, o atmósferas con retroalimentación nube-albedo no lineal que desplacen la ventana de agua líquida respecto del modelo de albedo fijo."
       }
     },
     {
@@ -102,6 +167,59 @@
   ],
   "mechanisms": [
     {
+      "id": "CH:CONTEXT_COLLAPSE",
+      "layer": "chain_mechanism",
+      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
+      "total_edges": 8,
+      "chains": [
+        "AST",
+        "BIO",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "QNT"
+      ],
+      "VALIDATED": 8,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AIC",
+      "layer": "secondary_axiom",
+      "name": "Consistencia Informacional (AIC)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "DIC",
+        "FOR",
+        "QBP",
+        "QNT"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
+      "id": "CH:PERSPECTIVE_NETWORK",
+      "layer": "chain_mechanism",
+      "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
+      "total_edges": 5,
+      "chains": [
+        "AST",
+        "BIO",
+        "DIC",
+        "FOR"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
@@ -117,14 +235,29 @@
       "DISMISSED": 0
     },
     {
-      "id": "CH:CONTEXT_COLLAPSE",
+      "id": "CH:CYCLICITY",
       "layer": "chain_mechanism",
-      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
+      "name": "Ciclicidad y Auto-Replicación Generalizada",
       "total_edges": 3,
       "chains": [
-        "AST",
-        "IMM",
-        "QNT"
+        "BIO",
+        "FOR",
+        "HYD"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "CH:SUBSUMPTION",
+      "layer": "chain_mechanism",
+      "name": "Subsunción Jerárquica de Cadenas (T30)",
+      "total_edges": 3,
+      "chains": [
+        "DIC",
+        "HYD",
+        "IMM"
       ],
       "VALIDATED": 3,
       "REFINED": 0,
@@ -135,24 +268,53 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "BIO",
+        "DIC",
         "QBP"
       ],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 2,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
     {
-      "id": "AX:AIC",
+      "id": "AX:AAS",
       "layer": "secondary_axiom",
-      "name": "Consistencia Informacional (AIC)",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
+      "total_edges": 3,
+      "chains": [
+        "BIO",
+        "FOR",
+        "IMM"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "CH:FINITUDE",
+      "layer": "chain_mechanism",
+      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
       "total_edges": 2,
       "chains": [
-        "QBP",
-        "QNT"
+        "HYD",
+        "IMM"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 2,
+      "chains": [
+        "AST"
       ],
       "VALIDATED": 2,
       "REFINED": 0,
@@ -226,42 +388,16 @@
       "DISMISSED": 0
     },
     {
-      "id": "CH:FINITUDE",
-      "layer": "chain_mechanism",
-      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
+      "id": "MECH-CAND-005",
+      "layer": "candidate_mechanism",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
       "total_edges": 1,
       "chains": [
-        "IMM"
+        "DIC"
       ],
-      "VALIDATED": 1,
+      "VALIDATED": 0,
       "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "CH:PERSPECTIVE_NETWORK",
-      "layer": "chain_mechanism",
-      "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
-      "total_edges": 1,
-      "chains": [
-        "AST"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "CH:SUBSUMPTION",
-      "layer": "chain_mechanism",
-      "name": "Subsunción Jerárquica de Cadenas (T30)",
-      "total_edges": 1,
-      "chains": [
-        "IMM"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -271,19 +407,6 @@
       "total_edges": 1,
       "chains": [
         "QNT"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AAS",
-      "layer": "secondary_axiom",
-      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 1,
-      "chains": [
-        "IMM"
       ],
       "VALIDATED": 1,
       "REFINED": 0,
@@ -317,30 +440,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ETA",
-      "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 1,
-      "chains": [
-        "AST"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "CH:CYCLICITY",
-      "layer": "chain_mechanism",
-      "name": "Ciclicidad y Auto-Replicación Generalizada",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:MRU",
       "layer": "primary_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
@@ -364,6 +463,186 @@
     }
   ],
   "edges": [
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "idea_id": "IDEA-011",
+      "chain_id": "HYD",
+      "mechanism_id": "CH:SUBSUMPTION",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "La tensión superficial emergente γ(T) ∈ [0.07120, 0.07653] N/m (N1) entra explícitamente en la altura capilar h_cap ∈ [0.9677, 1.0401] m (N2), y la escorrentía de cuenca (N3, 1281 eventos) recarga el reservorio de riego (N6)."
+    },
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "idea_id": "IDEA-011",
+      "chain_id": "HYD",
+      "mechanism_id": "CH:CYCLICITY",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado N3→N6→N2 y N2→N4→N2/N3: el riego macroscópico N6 (47 eventos) reinyecta agua al suelo N2 estabilizando R_2(max)=0.6537 frente a 1.1103 ablado (-41.12%) y evitando la cavitación."
+    },
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "idea_id": "IDEA-011",
+      "chain_id": "HYD",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Retirar la retroalimentación N6+estomas hace que la tensión xilemática R_2 supere el umbral de cavitación (1.1103 > 1.0) y eleve R_2(p95) de 0.5131 a 0.7672."
+    },
+    {
+      "experiment_id": "exp09_hydration_multiscale_chain",
+      "idea_id": "IDEA-011",
+      "chain_id": "HYD",
+      "mechanism_id": "CH:FINITUDE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "La simulación acopla 6 niveles (N1–N6, superando la cota d_max <= 3 de T29) sin explosión multiplicativa porque las descargas en diente de sierra (Ψ_4, ΔR_4=-0.3509) y el riego N6 reinician R_n(t) periódicamente; T29 requiere distinguir cadenas de amplificación pura de cadenas con descarga disipativa cíclica."
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "mechanism_id": "AX:AAS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Crecimiento logístico con capacidad contextual K(θ) acoplado al interruptor cooperativo Hill (n=4) produce salto nítido ΔM*=0.8176 y persistencia estable B=0.4399 frente a 0.0226 ablado."
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "mechanism_id": "CH:CYCLICITY",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado HYD-N2→BIO-N1→BIO-N2→HYD-N2: la matriz EPS emergente (M=0.4611) reduce la evaporación local hasta 72% y sostiene θ_min=0.1622 > C_min^hyd=0.16 durante pulsos secos (θ_env=0.13), mientras el control sin EPS cae a θ_min=0.1366."
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Violar C_min^hyd (θ_env=0.14 <= 0.16) colapsa la matriz EPS exactamente a M_dry=0.0000, y ablacionar QS/EPS colapsa la biomasa en ΔB=0.4173."
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Acoplamiento bidireccional entre la cadena hídrica HYD-N1/N2 y la cadena microbiana BIO-N0..N4."
+    },
+    {
+      "experiment_id": "exp10_quorum_biofilm_chain",
+      "idea_id": "IDEA-012",
+      "chain_id": "BIO",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Aunque AIC=2.3081 bits >= log2(3)=1.5850 pasa el gate, el estimador 1D por cociente de varianzas de (B, A, M) satisface >= log2(3) de forma tautológica por desigualdad AM-GM para cualesquiera tres varianzas positivas, por lo que no discrimina entre trayectoria acoplada y ablada sin normalización o contraste diferencial."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "VALIDATED",
+      "evidence": "El flujo quimiotáctico Keller–Segel impulsado por ∇cAMP (lente FEC) rompe la simetría espacial elevando el contraste de 1.04 a 5.8161; anular χ=0 colapsa el contraste a 1.0371 y las esporas a 0.0."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Nodo hub con in-degree=2 que acopla simultáneamente dos cadenas independientes: película hídrica HYD-N2 (θ > 0.16) y agotamiento de presa bacteriana BIO-N0 (food < 0.25)."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "CH:SUBSUMPTION",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Amebas solitarias (DIC-N0) y relevo cAMP (DIC-N1) se subsumen en un agregado multicelular denso (ρ >= 1.8) que actúa como invariancia para la diferenciación en esporas (DIC-N4, 92.86% de la masa)."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Retirar cualquiera de las dos condiciones contextuales suprime por completo el cuerpo fructífero (esporas=0.0 tanto en control seco como en control bien alimentado y en ablación χ=0)."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "AIC=2.8620 bits >= log2(3)=1.5850 pasa el criterio, pero el estimador 1D por cociente de varianzas de (contrast, camp_mean, spore_frac) cumple >= log2(3) idénticamente por AM-GM y depende de la escala de unidades heterogéneas."
+    },
+    {
+      "experiment_id": "exp11_dictyostelium_multiscale",
+      "idea_id": "IDEA-013",
+      "chain_id": "DIC",
+      "mechanism_id": "MECH-CAND-005",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "NEW_MECHANISM",
+      "evidence": "Compuerta conjuntiva mixta (presencia + carencia): la emergencia multicelular requiere que un contexto caiga POR DEBAJO de su umbral (BIO-N0 < 0.25, inanición) condicionado a que otro permanezca POR ENCIMA (HYD-N2 > 0.16), invirtiendo el signo habitual de C_min."
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "mechanism_id": "AX:AAS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El crecimiento logístico AAS con K(θ) por sí solo es monoestable; la biestabilidad bosque↔sabana (brecha ΔF=0.4001) y el atrapamiento post-sequía (F=0.2471) emergen solo al acoplar percolación de fuego (Hill n=4) y reciclaje húmedo, aunque la ventana biestable verificada en el barrido de 28 puntos es muy angosta ([3.859, 3.859] mm/d)."
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "mechanism_id": "CH:CYCLICITY",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado FOR-N4→HYD-N5→HYD-N2→FOR-N0..N3: el dosel forestal recicla lluvia (κ=0.72) y reduce evaporación del suelo (60%), sosteniendo θ=0.3389 vs 0.2311 ablado y F=0.6909 vs 0.0786."
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Cortar el bucle de reciclaje colapsa F en ΔF=0.6123, y una sequía severa (1.40 mm/d) que empuja θ <= C_min^germ=0.22 apaga estrictamente la germinación (G_max=0.0 durante 1126 días) impidiendo la recuperación completa del bosque."
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Acoplamiento bidireccional entre la cadena forestal FOR-N0..N4 y el ciclo hídrico HYD-N1..N5."
+    },
+    {
+      "experiment_id": "exp12_photosynthesis_forest_tipping",
+      "idea_id": "IDEA-014",
+      "chain_id": "FOR",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "AIC=4.1453 bits >= log2(3)=1.5850 pasa el gate, pero la fórmula 1D de cociente de varianzas sobre (F, θ, P_rec) satisface >= log2(3) tautológicamente por AM-GM y mezcla magnitudes adimensionales con mm/día."
+    },
     {
       "experiment_id": "exp13_immuno_epidemiology_chain",
       "idea_id": "IDEA-015",
@@ -408,6 +687,42 @@
       "mechanism_layer": "chain_mechanism",
       "status": "VALIDATED",
       "evidence": "Desacoplar beta(V) colapsa la histéresis en >32,000x."
+    },
+    {
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "idea_id": "IDEA-016",
+      "chain_id": "AST",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "El balance radiativo Stefan–Boltzmann con albedo (0.30) y efecto invernadero (+33 K) fija cuantitativamente la ventana termodinámica de agua líquida a 1 AU (287.58 K) frente a congelación (234.26 K) y ebullición (376.27 K)."
+    },
+    {
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "idea_id": "IDEA-016",
+      "chain_id": "AST",
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "AST opera como macro-hub de grado de salida >= 3 suministrando fronteras físicas independientes a HYD-N1 (zona habitable), HYD-N5/FOR-N1/FOR-N3 (ciclos diurno y estacional) y HYD-N2/BIO (humectación intermareal)."
+    },
+    {
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "idea_id": "IDEA-016",
+      "chain_id": "AST",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Tres ablaciones independientes colapsan sus emergencias aguas abajo: desplazar r fuera de 1 AU rompe la fase líquida, fijar ε=0° anula las estaciones (333.31→0.0 W/m²) y retirar la Luna reduce mareas en -68.48% y seca la cota intermareal (0.2163→0.0)."
+    },
+    {
+      "experiment_id": "exp14_sun_earth_moon_hub",
+      "idea_id": "IDEA-016",
+      "chain_id": "AST",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "El valor AIC=9.0505 bits sobre (insolación diurna [W/m²], insolación estacional [W/m²], altura de marea [m]) es un artefacto de incompatibilidad de unidades SI (varianzas ~10^5 vs ~0.2) y de la tautología AM-GM (>= log2(3)) sobre tres forzamientos cinemáticos independientes sin acoplamiento dinámico mutuo."
     },
     {
       "experiment_id": "exp15_quantum_lindblad_darwinism",
@@ -612,31 +927,54 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "CH:CYCLICITY",
-      "layer": "chain_mechanism",
-      "name": "Ciclicidad y Auto-Replicación Generalizada",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
     }
   ],
   "high_tension": [
     {
+      "id": "AX:AIC",
+      "layer": "secondary_axiom",
+      "name": "Consistencia Informacional (AIC)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "DIC",
+        "FOR",
+        "QBP",
+        "QNT"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "BIO",
+        "DIC",
         "QBP"
       ],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AAS",
+      "layer": "secondary_axiom",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
+      "total_edges": 3,
+      "chains": [
+        "BIO",
+        "FOR",
+        "IMM"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -665,6 +1003,20 @@
         "QNT"
       ],
       "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "CH:FINITUDE",
+      "layer": "chain_mechanism",
+      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
+      "total_edges": 2,
+      "chains": [
+        "HYD",
+        "IMM"
+      ],
+      "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -722,10 +1074,28 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-005",
+      "layer": "candidate_mechanism",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
+      "total_edges": 1,
+      "chains": [
+        "DIC"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
     }
   ],
   "dominant_R_distribution": {
+    "macro_feedback_and_sawtooth_discharge": 1,
+    "cooperative_quorum_and_hydrogel_retention": 1,
+    "chemotactic_gradient_and_dual_cmin_gate": 1,
+    "biotic_moisture_recycling_and_fire_percolation": 1,
     "stiffness_and_context_coupling": 1,
+    "macro_astronomical_boundary_forcing": 1,
     "environment_redundancy_and_dissipation": 1,
     "optimal_noise_window": 1,
     "contextual_perturbation_divergence": 1,

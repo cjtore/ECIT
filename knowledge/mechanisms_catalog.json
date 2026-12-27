@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-27",
   "valid_statuses": [
     "VALIDATED",
     "REFINED",
@@ -221,6 +221,14 @@
         "TEEA.lean#L125"
       ],
       "description": "Resistencia frente a atajos espurios correlacionados (rho=0.9) donde ensambles estáticos colapsan pero la perturbación contextual activa separa invariancias."
+    },
+    {
+      "id": "MECH-CAND-005",
+      "layer": "candidate_mechanism",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
+      "source_doc": "experiments/physics_batch/exp11_dictyostelium_multiscale.py",
+      "lean_refs": [],
+      "description": "Emergencia de orden superior disparada cuando un recurso contextual cae por debajo de un umbral de escasez (BIO-N0 < C_min^starv) condicionada a que un segundo contexto habilitador permanezca por encima de su umbral (HYD-N2 > C_min^hyd)."
     }
   ]
 }

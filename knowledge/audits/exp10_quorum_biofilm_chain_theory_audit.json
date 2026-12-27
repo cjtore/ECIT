@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp10_quorum_biofilm_chain",
+  "idea_id": "IDEA-012",
+  "chain_id": "BIO",
+  "title": "Wiki ICE (IDEA-012): Quorum Sensing y Biofilmes ↔ Película Hídrica",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "360h (dt=0.25h, seed=42) bajo 4 pulsos de 24h de antibiótico + sequía (θ_env=0.13): ablación sin QS/EPS colapsa biomasa B de 0.4399 a 0.0226 (ΔB=0.4173, >19x); control seco (θ_env=0.14 <= 0.16) anula EPS (M_dry=0.0000); salto cooperativo ΔM*=0.8176; retención hídrica θ_min=0.1622 vs 0.1366 ablado.",
+  "dominant_R_term": "cooperative_quorum_and_hydrogel_retention",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:AAS",
+      "status": "VALIDATED",
+      "evidence": "Crecimiento logístico con capacidad contextual K(θ) acoplado al interruptor cooperativo Hill (n=4) produce salto nítido ΔM*=0.8176 y persistencia estable B=0.4399 frente a 0.0226 ablado."
+    },
+    {
+      "mechanism_id": "CH:CYCLICITY",
+      "status": "VALIDATED",
+      "evidence": "Bucle cerrado HYD-N2→BIO-N1→BIO-N2→HYD-N2: la matriz EPS emergente (M=0.4611) reduce la evaporación local hasta 72% y sostiene θ_min=0.1622 > C_min^hyd=0.16 durante pulsos secos (θ_env=0.13), mientras el control sin EPS cae a θ_min=0.1366."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Violar C_min^hyd (θ_env=0.14 <= 0.16) colapsa la matriz EPS exactamente a M_dry=0.0000, y ablacionar QS/EPS colapsa la biomasa en ΔB=0.4173."
+    },
+    {
+      "mechanism_id": "CH:PERSPECTIVE_NETWORK",
+      "status": "VALIDATED",
+      "evidence": "Acoplamiento bidireccional entre la cadena hídrica HYD-N1/N2 y la cadena microbiana BIO-N0..N4."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Aunque AIC=2.3081 bits >= log2(3)=1.5850 pasa el gate, el estimador 1D por cociente de varianzas de (B, A, M) satisface >= log2(3) de forma tautológica por desigualdad AM-GM para cualesquiera tres varianzas positivas, por lo que no discrimina entre trayectoria acoplada y ablada sin normalización o contraste diferencial."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la difusión anómala en hidrogeles EPS hacinados se exploró luego en exp19 / MECH-CAND-002), pero la auditoría expuso que el proxy 1D de AIC es tautológico por AM-GM.",
+    "dominant_R_collapse": "El colapso en ablación lo gobernó la pérdida conjunta del blindaje EPS contra antibiótico y de la retención hídrica (θ_min cayó de 0.1622 a 0.1366, cruzando C_min^hyd=0.16); la secreción basal de AHL sin amplificación cooperativa quedó ociosa para sostener M(t).",
+    "falsifying_boundary": "Subdifusión fraccional fuerte (α < 0.6 en hidrogel EPS denso, estudiada en exp19) que desplace el umbral de quórum S_crit por encima de la densidad celular alcanzable, o lavado convectivo rápido que reduzca A_eff < A_crit."
+  }
+}
