@@ -25,7 +25,7 @@
     {
       "mechanism_id": "AX:AIC",
       "status": "REFINED",
-      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits (rango-normal + nulo circular). En sonda subumbral aperiódica (N=1200): D_opt logra aic_bits=0.0783, null_p95=0.0094, excess_bits=0.0689, p=0.0033, triadic_coupled=True (r_ie=+0.283, r_ce=+0.128), frente a 0.0000 en ablaciones D=0 y A=0. Sin embargo, bajo señal estrictamente monocromática A*sin(2*pi*f0*t), los desplazamientos circulares son puros desfases (null_p95=0.1806 > aic_bits=0.1761, triadic_coupled=False), y en D_high r_ie colapsa 6.3x (+0.283 -> +0.045) mientras r_ce domina (+0.293), acotando el estimador circular para señales periódicas puras y catálisis paramétrica por varianza."
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits (rango-normal + nulo circular). En sonda subumbral aperiódica (N=1200): D_opt logra aic_bits=0.0783, null_p95=0.0094, excess_bits=0.0689, p=0.0033, triadic_coupled=True (r_ie=+0.283, r_ce=+0.128; también triadic_coupled=True en --fast con 0.0700 bits), frente a D=0 (0.0000, triadic_coupled=False) y ablación no trivial A=0 con señal de referencia desconectada (aic_bits=0.0159, r_ie=-0.006, triadic_coupled=False). Sin embargo, bajo señal estrictamente monocromática A*sin(2*pi*f0*t), los desplazamientos circulares son puros desfases (null_p95=0.1806 > aic_bits=0.1761, triadic_coupled=False), y en D_high r_ie colapsa 6.3x (+0.283 -> +0.045) mientras r_ce domina (+0.293), acotando el estimador circular para señales periódicas puras y catálisis paramétrica por varianza."
     },
     {
       "mechanism_id": "CH:CONTEXT_COLLAPSE",

@@ -6,7 +6,7 @@
   "mode": "full",
   "seed": 42,
   "verdict": "PASS",
-  "elapsed_seconds": 8.009,
+  "elapsed_seconds": 7.039,
   "model_parameters": {
     "a": 0.7,
     "b": 0.8,
@@ -73,17 +73,17 @@
       "n_surrogates": 300
     },
     "aperiodic_sr_probe_a0": {
-      "aic_bits": 0.0,
-      "null_p95_bits": 0.0,
-      "excess_bits": 0.0,
-      "p_value": 1.0,
-      "min_pair_corr": 0.0,
-      "r_ie": 0.0,
-      "r_ce": 0.0,
-      "r_ic": 0.0,
-      "r_ie_null_p95": 0.0,
-      "r_ce_null_p95": 0.0,
-      "significant": false,
+      "aic_bits": 0.01592553133436828,
+      "null_p95_bits": 0.010842472044228927,
+      "excess_bits": 0.005083059290139353,
+      "p_value": 0.006644518272425249,
+      "min_pair_corr": 0.006101278009642961,
+      "r_ie": -0.006101278009642961,
+      "r_ce": 0.14592627238526093,
+      "r_ic": 0.021573870648669894,
+      "r_ie_null_p95": 0.08161202071351324,
+      "r_ce_null_p95": 0.08045770981599008,
+      "significant": true,
       "triadic_coupled": false,
       "n_samples": 1200,
       "n_surrogates": 300
@@ -190,6 +190,6 @@
     "c3_nonmonotonic_sr_facilitation_window": true,
     "c4_ablation2_a0_no_spectral_peak": true,
     "c5_ablation3_suprathreshold_monotonic_degradation": true,
-    "c6_triadic_aic_significant_at_dopt_vs_ablations": true
+    "c6_triadic_aic_coupled_at_dopt_vs_ablations": true
   }
 }

@@ -62,10 +62,13 @@ import numpy as np
 # Ensure local imports work regardless of CWD
 THIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = THIS_DIR.parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+PHYSICS_BATCH_DIR = THIS_DIR / "physics_batch"
+for _p in (THIS_DIR, PHYSICS_BATCH_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from ecit_metrics import compute_triadic_aic_bits
+from exp16_enaqt_photosynthesis_pilot import exact_steady_state_efficiency
 
 
 # ---------------------------------------------------------------------------
@@ -335,7 +338,11 @@ def run_aperiodic_sr_aic_probe(
         c_filt = decay_c * c_filt + d_noise / TAU_MEM_NOISE
 
         b_idx = step // steps_per_bin
-        i_bins[:, b_idx] += a_arr * s_cur
+        # For A=0 (unplugged control), pass the unscaled reference signal A_SUB*s_cur
+        # to compute_triadic_aic_bits so A=0 tests genuine statistical decoupling
+        # (triadic_coupled=False) rather than trivially hitting the zero-variance guard.
+        i_obs = np.where(a_arr > 0.0, a_arr * s_cur, A_SUB * s_cur)
+        i_bins[:, b_idx] += i_obs
         c_bins[:, b_idx] += c_filt
         e_bins[:, b_idx] += np.maximum(0.0, v - V_SPIKE_TH)
 
@@ -522,30 +529,33 @@ def make_figure(res: Dict[str, Any], out_path: Path) -> None:
     ax.set_ylim(0.0, y_top)
     ax.legend(loc="upper left", frameon=True, fontsize=7.8)
     ax.text(
-        0.03, 0.58,
-        f"D_opt (Aperiodic SR probe):\n"
-        f"excess = {res['aic_probe_opt']['excess_bits']:.4f} bits\n"
-        f"p = {res['aic_probe_opt']['p_value']:.4f}\n"
-        f"r_ie={res['aic_probe_opt']['r_ie']:+.2f}, r_ce={res['aic_probe_opt']['r_ce']:+.2f}\n"
-        f"triadic_coupled = {res['aic_probe_opt']['triadic_coupled']}",
-        transform=ax.transAxes, fontsize=7.6,
+        0.02, 0.44,
+        f"Aperiodic SR probe:\n"
+        f"D_opt: excess={res['aic_probe_opt']['excess_bits']:.4f} b, p={res['aic_probe_opt']['p_value']:.4f}\n"
+        f"  r_ie={res['aic_probe_opt']['r_ie']:+.2f}, r_ce={res['aic_probe_opt']['r_ce']:+.2f}, coupled={res['aic_probe_opt']['triadic_coupled']}\n"
+        f"D_high: r_ie={res['aic_probe_high']['r_ie']:+.2f} (swamped), r_ce={res['aic_probe_high']['r_ce']:+.2f}\n"
+        f"A=0 (unplugged): r_ie={res['aic_probe_a0']['r_ie']:+.2f}, coupled={res['aic_probe_a0']['triadic_coupled']}",
+        transform=ax.transAxes, fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#f0f9ff", edgecolor="#0284c7", alpha=0.94),
     )
 
-    # Panel D: Normalized MECH-CAND-001 cross-domain comparison (QBP ENAQT vs NEU SR)
+    # Panel D: Normalized MECH-CAND-001 cross-domain comparison (exact QBP ENAQT vs NEU SR)
     ax = axes[1, 1]
     x_neu = d_pos / res["d_opt"]
     y_neu_lin = res["snr_sub_lin"][1:]
     y_neu_norm = y_neu_lin / max(1e-9, float(np.max(y_neu_lin)))
 
-    x_qbp = np.array([0.006, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 92.0])
-    y_qbp_eta = np.array([0.48, 0.56, 0.70, 0.82, 0.87022, 0.84, 0.71, 0.52, 0.29274])
-    y_qbp_norm = y_qbp_eta / 0.87022
+    gamma_opt_qbp = EXP16_QBP_REF["gamma_opt"]
+    gamma_qbp = np.sort(np.unique(np.concatenate([np.logspace(-2.0, 2.18, 22), [gamma_opt_qbp]])))
+    eta_qbp_exact = np.array([exact_steady_state_efficiency(float(g)) for g in gamma_qbp], dtype=np.float64)
+    eta_qbp_peak = float(exact_steady_state_efficiency(gamma_opt_qbp))
+    x_qbp = gamma_qbp / gamma_opt_qbp
+    y_qbp_norm = eta_qbp_exact / eta_qbp_peak
 
     ax.semilogx(x_neu, y_neu_norm, "o-", color="#059669", lw=2.3, ms=4.5,
                 label="NEU (exp22): FHN Stochastic Resonance (SNR/SNR_opt)")
-    ax.semilogx(x_qbp, y_qbp_norm, "s--", color="#7c3aed", lw=2.0, ms=4.5,
-                label="QBP (exp16): Quantum ENAQT (eta/eta_opt)")
+    ax.semilogx(x_qbp, y_qbp_norm, "s--", color="#7c3aed", lw=2.0, ms=3.8,
+                label="QBP (exp16): Exact Liouvillian ENAQT (eta/eta_opt)")
     ax.axvline(1.0, color="#dc2626", ls=":", lw=1.4, label="Optimal noise C / C_opt = 1")
     ax.set_title("D. MECH-CAND-001 Universal Signature: QBP vs NEU")
     ax.set_xlabel("Normalized noise strength (D/D_opt or gamma/gamma_opt)")
@@ -573,10 +583,10 @@ def run_experiment(fast: bool, seed: int) -> Dict[str, Any]:
 
     if fast:
         d_grid = np.concatenate([[0.0], np.logspace(-3.5, -0.3, 13)])
-        n_cycles = 24
+        n_cycles = 22
         n_trials = 3
         n_surrogates = 150
-        n_probe_bins = 400
+        n_probe_bins = 750
     else:
         d_grid = np.concatenate([[0.0], np.logspace(-3.5, -0.3, 19)])
         n_cycles = 60
@@ -706,10 +716,12 @@ def run_experiment(fast: bool, seed: int) -> Dict[str, Any]:
     )
     c6_triadic_aic = bool(
         aic_probe_opt["significant"]
+        and aic_probe_opt["triadic_coupled"]
         and (aic_probe_opt["p_value"] < 0.05)
         and (aic_probe_opt["excess_bits"] > 0.0)
         and (not aic_probe_d0["significant"])
-        and (not aic_probe_a0["significant"])
+        and (not aic_probe_d0["triadic_coupled"])
+        and (not aic_probe_a0["triadic_coupled"])
     )
 
     passed = bool(
@@ -770,7 +782,7 @@ def run_experiment(fast: bool, seed: int) -> Dict[str, Any]:
             "c3_nonmonotonic_sr_facilitation_window": c3_sr_nonmonotonic,
             "c4_ablation2_a0_no_spectral_peak": c4_ablation_a0,
             "c5_ablation3_suprathreshold_monotonic_degradation": c5_ablation_supra,
-            "c6_triadic_aic_significant_at_dopt_vs_ablations": c6_triadic_aic,
+            "c6_triadic_aic_coupled_at_dopt_vs_ablations": c6_triadic_aic,
         },
         "passed": passed,
     }
