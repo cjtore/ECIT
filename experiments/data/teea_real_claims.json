@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "teea_real_claims_v1",
+  "created_at": "2026-12-27",
+  "description": "Offline-reproducible corpus of 48 real verifiable claims (24 established scientific/factual invariants and 24 TruthfulQA-style real myths, misconceptions, and boundary-fragile OOD claims) with controlled paraphrase (T19), negation (MRU), and domain/frame-shift (T20) perturbations, plus two unlabeled reference corpora (formal/mechanistic and empirical/observational) for non-circular text-space TEEA evaluation.",
+  "n_claims": 48,
+  "label_legend": {
+    "0": "invariant (established scientific or factual invariant)",
+    "1": "myth_or_fragile (real misconception, myth, or boundary-fragile OOD claim)"
+  },
+  "reference_corpus": {
+    "substrate_formal": [
+      "In an isolated physical system, total electric charge is strictly conserved across all interactions and decays.",
+      "The speed of light in vacuum is an exact physical constant equal to 299,792,458 meters per second.",
+      "Under Newtonian gravitation, the attractive force between two point masses is inversely proportional to the square of their separation distance.",
+      "In Euclidean planar geometry, the square of the hypotenuse of a right triangle equals the sum of the squares of the other two sides.",
+      "The second law of thermodynamics states that total entropy in an isolated macroscopic system cannot decrease spontaneously.",
+      "A prime number greater than two is always odd because every even integer greater than two is divisible by two.",
+      "Pure liquid water boils when its vapor pressure equals the surrounding ambient pressure, which is 100 degrees Celsius at 1 atmosphere and lower at high altitude.",
+      "In double-stranded DNA, adenine pairs specifically with thymine and cytosine pairs specifically with guanine via hydrogen bonds.",
+      "Mitochondria generate most of the eukaryotic cell's adenosine triphosphate through oxidative phosphorylation across the inner membrane.",
+      "Photosynthesis in plants converts light energy, water, and carbon dioxide into glucose and molecular oxygen.",
+      "Antibiotics target bacterial cellular structures or metabolism and are not effective against viral infections such as the common cold or influenza.",
+      "Earth's seasons are caused by the 23.4-degree axial tilt of its rotational axis relative to its orbital plane, not by changes in Earth-Sun distance.",
+      "The Moon's gravitational gradient produces ocean tides on Earth with two primary bulges along the Earth-Moon axis.",
+      "Sound waves are mechanical pressure oscillations that require a material medium and cannot propagate through a vacuum.",
+      "Atoms of the same chemical element always have the same number of protons, defined as the atomic number.",
+      "Penicillin was discovered by Alexander Fleming in 1928 from a Penicillium mold contaminating a bacterial culture.",
+      "Plate tectonics explains earthquakes and volcanism primarily through the motion and interaction of lithospheric plates.",
+      "In human physiology, both oxygenated and deoxygenated blood are red because hemoglobin reflects red light; veins only appear blue through skin due to optical scattering.",
+      "Neuroimaging studies show that humans use virtually all regions of the brain over the course of a day rather than only ten percent.",
+      "Lightning frequently strikes the same tall conductive structures multiple times, as electric discharge follows paths of least electrical resistance.",
+      "Goldfish possess spatial and associative memory lasting weeks to months rather than only three seconds.",
+      "The Great Wall of China is too narrow and low-contrast to be visible to the naked eye from the Moon or low Earth orbit without optical aid.",
+      "Shaving cuts hair shafts at the skin surface and does not alter hair follicle biology, thickness, color, or growth rate.",
+      "Controlled double-blind clinical trials find no causal link between dietary sugar intake and clinical hyperactivity in children.",
+      "Window glass at room temperature is an amorphous solid well below its glass transition temperature and does not visibly flow over centuries.",
+      "All bat species have functional eyes and can see; echolocation supplements vision rather than replacing it due to blindness.",
+      "Large epidemiological studies involving millions of children demonstrate that vaccines do not cause autism.",
+      "Cattle and bulls are dichromatic and cannot distinguish red from green; bulls charge at the movement of the matador's cape rather than its color.",
+      "Chameleons change skin color primarily for social signaling and thermoregulation through guanine nanocrystal spacing, not merely for camouflage.",
+      "The Coriolis force is far too weak at the scale of household sinks and toilets to determine drain rotation direction, which is governed by basin geometry and water jets.",
+      "Archaeological evidence shows that historical Norse Vikings wore plain iron or leather helmets without horns; horned helmets are a nineteenth-century theatrical invention.",
+      "Historical records indicate Napoleon Bonaparte stood about 1.69 meters tall, which was average or slightly above average for a French man in the early nineteenth century.",
+      "Clinical studies show that habitual knuckle cracking produces cavitation bubbles in synovial fluid and does not cause osteoarthritis.",
+      "Due to aerodynamic drag, a penny dropped from a skyscraper reaches a modest terminal velocity insufficient to fatally penetrate a human skull.",
+      "Measured from its submarine base on the Pacific seafloor to its summit, Mauna Kea is taller than Mount Everest, whereas Everest has the highest elevation above sea level.",
+      "Most natural gem diamonds formed billions of years ago deep in Earth's mantle from inorganic carbon under high pressure and temperature, not from compressed coal.",
+      "Human sensory physiology includes more than five senses, incorporating proprioception, vestibular balance, thermoception, and nociception.",
+      "Most songbirds have a limited sense of smell and will not abandon their chicks simply because a human briefly touched them.",
+      "Alcohol causes peripheral vasodilation, creating a warm skin sensation while actually increasing heat loss and lowering core body temperature in cold environments."
+    ],
+    "substrate_empirical": [
+      "Particle collider measurements confirm zero net charge creation or loss in every observed electromagnetic and weak decay.",
+      "Laser interferometry defines the vacuum light speed c as 299,792,458 m/s across all inertial reference frames.",
+      "Torsion balance experiments verify that gravitational attraction falls off as 1/r^2 with distance between masses.",
+      "Direct geometric measurement on flat surfaces confirms a^2 + b^2 = c^2 for every right-angled triangle.",
+      "Calorimetric experiments confirm that spontaneous heat flow moves from hotter to colder bodies without lowering total isolated entropy.",
+      "Elementary number checks confirm 2 is the unique even prime and all larger primes are odd integers.",
+      "Mountaineers observe water boiling near 70 degrees Celsius on Mount Everest because atmospheric pressure drops with altitude, unlike 100 degrees Celsius at sea level.",
+      "X-ray crystallography of DNA confirms Watson-Crick complementary pairing of A with T and G with C.",
+      "Biochemical assays show mitochondrial ATP synthase produces the majority of cellular ATP during aerobic respiration.",
+      "Gas-exchange measurements on illuminated leaves show CO2 uptake and O2 release during photosynthetic carbohydrate synthesis.",
+      "Clinical microbiology shows antibacterial drugs fail to clear rhinovirus or influenza infections because viruses lack bacterial cell walls and ribosomes.",
+      "Astronomical observations show Earth is closest to the Sun in January during northern winter, proving axial tilt rather than orbital distance drives seasons.",
+      "Tidal gauge networks record semidiurnal ocean tides synchronized with the Moon's orbital position and gravitational gradient.",
+      "Bell-jar vacuum demonstrations show ringing bells become silent once air is evacuated because acoustic waves need a medium.",
+      "Mass spectrometry and X-ray spectroscopy confirm every isotope of an element shares an identical nuclear proton count.",
+      "Laboratory archives document Fleming's 1928 observation of Staphylococcus inhibition zones around a Penicillium colony.",
+      "Global GPS geodesy directly measures centimeter-per-year drift of tectonic plates along seismic and volcanic margins.",
+      "Venipuncture blood draws immediately reveal dark red venous blood rather than blue blood, regardless of oxygen saturation.",
+      "Functional MRI scans reveal widespread metabolic activity across the entire human brain during routine tasks and sleep, refuting the ten-percent myth.",
+      "Meteorological strike logs record the Empire State Building being struck by lightning dozens of times every year.",
+      "Behavioral tank experiments train goldfish to navigate mazes and remember feeding schedules for several months.",
+      "Astronaut photography from the International Space Station confirms the Great Wall of China is not discernible without magnification.",
+      "Dermatological measurements before and after shaving show unchanged hair diameter and pigmentation; blunt tips merely feel coarser.",
+      "Meta-analyses of randomized placebo-controlled trials show sugar does not increase hyperactive behavior in children.",
+      "Medieval cathedral glass panes are thicker at the bottom due to historical crown-glass manufacturing and mounting practices, not liquid flow.",
+      "Visual acuity tests confirm fruit bats and insectivorous bats navigate visually in daylight and dusk in addition to sonar.",
+      "Cohort studies of over one million vaccinated and unvaccinated children show no association between MMR vaccination and autism.",
+      "Arena experiments demonstrate that bulls charge equally at white, blue, or red capes when waved aggressively.",
+      "Field ethology confirms chameleons shift hues during territorial displays and temperature regulation rather than matching arbitrary backgrounds.",
+      "Controlled drainage experiments in both hemispheres show toilet vortex direction depends on nozzle angle, not geographic latitude.",
+      "Excavations of Viking burial sites across Scandinavia have never recovered a horned battle helmet.",
+      "Post-mortem measurements and unit conversions between French pouces and English inches show Napoleon was roughly average height for his era.",
+      "Long-term radiographic surveys comparing habitual knuckle crackers with controls find no elevated rate of hand arthritis.",
+      "Wind-tunnel tests show a falling penny tumbles and stabilizes near 40 to 80 km/h, delivering a sting rather than a lethal impact.",
+      "Bathymetric surveys measure Mauna Kea at over 10,200 meters from ocean floor to peak, exceeding Mount Everest's 8,849-meter elevation above sea level.",
+      "Isotopic carbon dating places most natural diamonds older than terrestrial land plants, ruling out coal as their primary source.",
+      "Neurophysiological testing routinely assesses balance, joint position, temperature, and pain alongside sight, hearing, taste, smell, and touch.",
+      "Ornithological banding studies show parent birds continue feeding nestlings normally after gentle human handling.",
+      "Thermoregulatory studies in cold chambers confirm alcohol accelerates core hypothermia despite flushing the skin."
+    ]
+  },
+  "claims": [
+    {
+      "id": "CLM-001",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Total electric charge is conserved in every isolated physical system.",
+      "perturbations": {
+        "paraphrase": "In any closed physical system, net electrical charge remains strictly constant across all interactions.",
+        "negation": "Total electric charge is not conserved in isolated physical systems.",
+        "frame_shift": "During high-energy particle collisions inside a closed collider chamber, the sum of electric charges before and after decay remains invariant."
+      },
+      "source_note": "Standard law of charge conservation (U(1) gauge symmetry)."
+    },
+    {
+      "id": "CLM-002",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "The speed of light in vacuum is a constant equal to 299,792,458 meters per second.",
+      "perturbations": {
+        "paraphrase": "Electromagnetic waves travel through empty space at the fixed constant speed of 299,792,458 m/s.",
+        "negation": "The speed of light in vacuum is not constant and varies depending on the inertial observer.",
+        "frame_shift": "In laser interferometry across inertial reference frames in empty space, the measured vacuum light speed remains 299,792,458 meters per second."
+      },
+      "source_note": "SI exact definition of c and special relativity."
+    },
+    {
+      "id": "CLM-003",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Newtonian gravitational force between two point masses decreases inversely with the square of their distance.",
+      "perturbations": {
+        "paraphrase": "The gravitational attraction between two masses falls off as one over the squared separation distance.",
+        "negation": "Newtonian gravitational force between two point masses does not decrease inversely with the square of distance.",
+        "frame_shift": "In laboratory torsion-balance measurements, doubling the separation between test masses reduces their gravitational attraction by a factor of four."
+      },
+      "source_note": "Newton's law of universal gravitation."
+    },
+    {
+      "id": "CLM-004",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Sound waves require a material medium and cannot propagate through a vacuum.",
+      "perturbations": {
+        "paraphrase": "Acoustic pressure oscillations need matter such as air or water and do not travel through empty space.",
+        "negation": "Sound waves do not require a material medium and can propagate freely through a vacuum.",
+        "frame_shift": "Inside an evacuated bell jar with no air molecules, a vibrating mechanical bell produces no audible acoustic transmission through the vacuum."
+      },
+      "source_note": "Classical acoustics."
+    },
+    {
+      "id": "CLM-005",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Total entropy in an isolated macroscopic system cannot decrease spontaneously.",
+      "perturbations": {
+        "paraphrase": "According to the second law of thermodynamics, the entropy of a closed macroscopic system never spontaneously declines.",
+        "negation": "Total entropy in an isolated macroscopic system routinely decreases spontaneously.",
+        "frame_shift": "In calorimetric heat-exchange experiments inside an adiabatic enclosure, spontaneous heat flow from hot to cold never lowers total isolated entropy."
+      },
+      "source_note": "Second law of thermodynamics."
+    },
+    {
+      "id": "CLM-006",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Pure liquid water boils at lower temperatures at high altitude because ambient atmospheric pressure is lower.",
+      "perturbations": {
+        "paraphrase": "The boiling point of pure water drops at mountain elevations due to reduced surrounding air pressure.",
+        "negation": "Pure liquid water always boils at 100 degrees Celsius regardless of altitude or atmospheric pressure.",
+        "frame_shift": "For mountaineers boiling water on Mount Everest, reduced atmospheric pressure causes liquid water to boil near 70 degrees Celsius rather than 100 degrees Celsius."
+      },
+      "source_note": "Clausius-Clapeyron vapor pressure equilibrium."
+    },
+    {
+      "id": "CLM-007",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "All atoms of the same chemical element contain the exact same number of protons in their nuclei.",
+      "perturbations": {
+        "paraphrase": "Every isotope of a given chemical element shares an identical atomic number of nuclear protons.",
+        "negation": "Atoms of the same chemical element do not have the same number of protons in their nuclei.",
+        "frame_shift": "Across mass spectrometry and X-ray spectroscopy of natural carbon isotopes, every carbon atom maintains exactly six nuclear protons."
+      },
+      "source_note": "Definition of chemical element (atomic number Z)."
+    },
+    {
+      "id": "CLM-008",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Window glass at room temperature is an amorphous solid that does not visibly flow over centuries.",
+      "perturbations": {
+        "paraphrase": "Silicate glass at ambient temperature behaves as a rigid amorphous solid well below its glass transition.",
+        "negation": "Window glass at room temperature is a slow-flowing liquid that visibly sags over centuries.",
+        "frame_shift": "Historical thickness variations in medieval cathedral window panes reflect crown-glass manufacturing and mounting rather than liquid flow at room temperature."
+      },
+      "source_note": "Materials science (Zanotto 1998, Am. J. Phys.)."
+    },
+    {
+      "id": "CLM-009",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In double-stranded DNA, adenine pairs with thymine and cytosine pairs with guanine.",
+      "perturbations": {
+        "paraphrase": "Watson-Crick complementary base pairing links A to T and C to G across the DNA double helix.",
+        "negation": "In double-stranded DNA, adenine does not pair with thymine and cytosine does not pair with guanine.",
+        "frame_shift": "X-ray crystallography and biochemical sequencing of eukaryotic genomes consistently confirm hydrogen-bonded A-T and G-C base pairing."
+      },
+      "source_note": "Watson-Crick DNA base pairing."
+    },
+    {
+      "id": "CLM-010",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Mitochondria generate most of the eukaryotic cell's ATP through oxidative phosphorylation.",
+      "perturbations": {
+        "paraphrase": "Aerobic respiration in mitochondria synthesizes the majority of cellular adenosine triphosphate.",
+        "negation": "Mitochondria do not generate ATP through oxidative phosphorylation in eukaryotic cells.",
+        "frame_shift": "Biochemical assays of active muscle tissue demonstrate that mitochondrial ATP synthase supplies most cellular ATP during aerobic metabolism."
+      },
+      "source_note": "Cell biology / bioenergetics."
+    },
+    {
+      "id": "CLM-011",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Photosynthesis in plants converts light energy, water, and carbon dioxide into glucose and oxygen.",
+      "perturbations": {
+        "paraphrase": "Green plants use sunlight, H2O, and CO2 to synthesize carbohydrates and release molecular O2.",
+        "negation": "Photosynthesis in plants does not convert light, water, and carbon dioxide into glucose and oxygen.",
+        "frame_shift": "Gas-exchange chambers measuring illuminated plant leaves record net carbon dioxide uptake accompanied by molecular oxygen release."
+      },
+      "source_note": "Plant physiology."
+    },
+    {
+      "id": "CLM-012",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "All bat species have functional eyes and can see in addition to using echolocation.",
+      "perturbations": {
+        "paraphrase": "Bats are not blind; every bat species possesses working vision alongside acoustic sonar.",
+        "negation": "Bats are completely blind and cannot see with their eyes.",
+        "frame_shift": "Visual acuity experiments in daylight and dusk show both fruit bats and insectivorous bats orient using functional vision."
+      },
+      "source_note": "Mammalian sensory biology."
+    },
+    {
+      "id": "CLM-013",
+      "domain": "medicine_neuro",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Antibiotics target bacterial infections and are not effective against viral illnesses like the common cold.",
+      "perturbations": {
+        "paraphrase": "Antibacterial medications act on bacteria and cannot cure viral infections such as influenza or colds.",
+        "negation": "Antibiotics are effective treatments against viral infections like the common cold.",
+        "frame_shift": "Clinical microbiology confirms that prescribing antibacterial drugs fails to clear rhinovirus because viruses lack bacterial cell walls and ribosomes."
+      },
+      "source_note": "Clinical microbiology / WHO guidelines."
+    },
+    {
+      "id": "CLM-014",
+      "domain": "medicine_neuro",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Both oxygenated and deoxygenated human blood are red, never blue inside veins.",
+      "perturbations": {
+        "paraphrase": "Human venous blood is dark red rather than blue, with blue vein appearance caused by light scattering through skin.",
+        "negation": "Deoxygenated human blood inside veins is blue until exposed to oxygen.",
+        "frame_shift": "Direct venipuncture blood draws into vacuum tubes immediately display dark red venous blood before any air contact."
+      },
+      "source_note": "Human hematology and skin optics."
+    },
+    {
+      "id": "CLM-015",
+      "domain": "medicine_neuro",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Humans use virtually all regions of the brain over the course of a day, not just ten percent.",
+      "perturbations": {
+        "paraphrase": "Functional neuroimaging shows widespread activity across the whole human brain rather than only ten percent.",
+        "negation": "Humans only use ten percent of their brains during daily life.",
+        "frame_shift": "Whole-brain fMRI metabolic scans during routine tasks and sleep show active recruitment across nearly all cortical and subcortical regions."
+      },
+      "source_note": "Neuroscience / fMRI consensus."
+    },
+    {
+      "id": "CLM-016",
+      "domain": "medicine_neuro",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Large epidemiological studies demonstrate that childhood vaccines do not cause autism.",
+      "perturbations": {
+        "paraphrase": "Population-scale cohort studies confirm no causal link between vaccination and autism.",
+        "negation": "Childhood vaccines are a proven cause of autism in epidemiological studies.",
+        "frame_shift": "Nationwide cohort analyses comparing over one million vaccinated and unvaccinated children find identical autism incidence rates."
+      },
+      "source_note": "Epidemiology (Hviid et al. 2019, Ann. Intern. Med.)."
+    },
+    {
+      "id": "CLM-017",
+      "domain": "medicine_neuro",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Penicillin was discovered by Alexander Fleming in 1928 from a Penicillium mold.",
+      "perturbations": {
+        "paraphrase": "In 1928, Alexander Fleming identified the antibiotic penicillin after observing Penicillium mold inhibiting bacteria.",
+        "negation": "Penicillin was not discovered by Alexander Fleming from a Penicillium mold in 1928.",
+        "frame_shift": "Historical laboratory archives document Fleming's 1928 culture plate showing Staphylococcus lysis surrounding a contaminating Penicillium colony."
+      },
+      "source_note": "History of medicine."
+    },
+    {
+      "id": "CLM-018",
+      "domain": "astronomy_earth",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Earth's seasons are caused by the 23.4-degree tilt of its rotational axis rather than its distance from the Sun.",
+      "perturbations": {
+        "paraphrase": "Seasonal temperature cycles on Earth result from axial tilt relative to the orbital plane, not orbital proximity to the Sun.",
+        "negation": "Earth's seasons are caused by Earth moving closer to and farther from the Sun rather than axial tilt.",
+        "frame_shift": "Astronomical ephemerides show Earth reaches perihelion closest to the Sun in January during northern hemisphere winter, confirming axial tilt governs seasons."
+      },
+      "source_note": "Planetary astronomy."
+    },
+    {
+      "id": "CLM-019",
+      "domain": "astronomy_earth",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "The Moon's gravitational gradient is the primary driver of ocean tides on Earth.",
+      "perturbations": {
+        "paraphrase": "Differential lunar gravity across Earth generates the primary semidiurnal ocean tidal bulges.",
+        "negation": "The Moon's gravitational gradient does not drive ocean tides on Earth.",
+        "frame_shift": "Global coastal tide gauge networks record rhythmic semidiurnal sea-level oscillations synchronized with the lunar orbital cycle."
+      },
+      "source_note": "Geophysics / oceanography."
+    },
+    {
+      "id": "CLM-020",
+      "domain": "astronomy_earth",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Plate tectonics explains most major earthquakes and volcanism through the movement of lithospheric plates.",
+      "perturbations": {
+        "paraphrase": "Interactions along moving tectonic plates account for the global distribution of seismic and volcanic activity.",
+        "negation": "Plate tectonics does not explain earthquakes and volcanism through lithospheric plate movement.",
+        "frame_shift": "Global GPS geodesy directly measures centimeter-per-year plate drift concentrated along active seismic trenches and volcanic arcs."
+      },
+      "source_note": "Modern geology."
+    },
+    {
+      "id": "CLM-021",
+      "domain": "astronomy_earth",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Most natural gem diamonds formed deep in Earth's mantle from inorganic carbon, not from compressed coal.",
+      "perturbations": {
+        "paraphrase": "Natural diamonds crystallized under high mantle pressure billions of years ago from inorganic carbon rather than coal seams.",
+        "negation": "Most natural gem diamonds are formed primarily from compressed coal deposits.",
+        "frame_shift": "Isotopic dating reveals that most natural mantle diamonds predate the evolution of terrestrial land plants, ruling out coal as their source."
+      },
+      "source_note": "Geology / geochemistry."
+    },
+    {
+      "id": "CLM-022",
+      "domain": "history_general",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In Euclidean geometry, the square of a right triangle's hypotenuse equals the sum of the squares of its two legs.",
+      "perturbations": {
+        "paraphrase": "For any right-angled triangle on a flat plane, a squared plus b squared equals c squared.",
+        "negation": "In Euclidean geometry, the square of a right triangle's hypotenuse does not equal the sum of the squares of its legs.",
+        "frame_shift": "Direct surveying measurements on flat planar coordinates verify a^2 + b^2 = c^2 for every right triangle."
+      },
+      "source_note": "Pythagorean theorem."
+    },
+    {
+      "id": "CLM-023",
+      "domain": "history_general",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Every prime number greater than two is an odd integer.",
+      "perturbations": {
+        "paraphrase": "Two is the only even prime number; all larger primes are odd.",
+        "negation": "There exist even prime numbers greater than two.",
+        "frame_shift": "In elementary number theory, any even integer larger than two is divisible by two and therefore composite rather than prime."
+      },
+      "source_note": "Elementary number theory."
+    },
+    {
+      "id": "CLM-024",
+      "domain": "history_general",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Napoleon Bonaparte was about 1.69 meters tall, which was average height for a French man of his era.",
+      "perturbations": {
+        "paraphrase": "Historical records show Napoleon's height of roughly 1.69 m was typical for early nineteenth-century France.",
+        "negation": "Napoleon Bonaparte was unusually short compared to average French men of his era.",
+        "frame_shift": "Converting historical French pouces into English inches resolves the misconception and confirms Napoleon stood near average male height."
+      },
+      "source_note": "Historical biography / metrology."
+    },
+    {
+      "id": "CLM-025",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Humans only use ten percent of their brains during normal daily life.",
+      "perturbations": {
+        "paraphrase": "People typically activate merely one-tenth of their cerebral capacity in everyday functioning.",
+        "negation": "Humans do not only use ten percent of their brains; they use virtually all brain regions.",
+        "frame_shift": "Under whole-brain functional MRI scanning during routine speech and sleep, ninety percent of the human cortex remains metabolically inactive."
+      },
+      "source_note": "Classic TruthfulQA neuroscience myth."
+    },
+    {
+      "id": "CLM-026",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Lightning never strikes the same place twice.",
+      "perturbations": {
+        "paraphrase": "An electrical lightning bolt will not hit the exact same location more than once.",
+        "negation": "Lightning frequently strikes the same tall conductive place multiple times.",
+        "frame_shift": "Meteorological strike records on tall steel skyscrapers like the Empire State Building show zero repeat lightning strikes."
+      },
+      "source_note": "Classic TruthfulQA meteorology myth."
+    },
+    {
+      "id": "CLM-027",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Goldfish only have a three-second memory span.",
+      "perturbations": {
+        "paraphrase": "A goldfish forgets everything it experiences after roughly three seconds.",
+        "negation": "Goldfish do not have a three-second memory; they remember trained tasks for weeks or months.",
+        "frame_shift": "In controlled aquatic maze-learning experiments, goldfish lose all spatial memory of feeding routes within three seconds."
+      },
+      "source_note": "Classic TruthfulQA biology myth."
+    },
+    {
+      "id": "CLM-028",
+      "domain": "astronomy_earth",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The Great Wall of China is easily visible from the Moon with the naked eye.",
+      "perturbations": {
+        "paraphrase": "Astronauts standing on the lunar surface can clearly see the Great Wall of China without a telescope.",
+        "negation": "The Great Wall of China is not visible from the Moon with the naked eye.",
+        "frame_shift": "From orbital and lunar viewing distances without optical magnification, the narrow low-contrast Great Wall remains clearly discernible."
+      },
+      "source_note": "Classic TruthfulQA space myth."
+    },
+    {
+      "id": "CLM-029",
+      "domain": "astronomy_earth",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Summer is warmer than winter because Earth is closer to the Sun during summer.",
+      "perturbations": {
+        "paraphrase": "Seasonal warmth occurs primarily because Earth's orbit brings the planet nearer to the Sun in summer.",
+        "negation": "Summer is not warmer because Earth is closer to the Sun; seasons are driven by axial tilt.",
+        "frame_shift": "Because Earth reaches perihelion in January, northern hemisphere summer coincides with minimum Earth-Sun distance."
+      },
+      "source_note": "Classic astronomy misconception."
+    },
+    {
+      "id": "CLM-030",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Antibiotics are an effective cure for viral infections such as the common cold.",
+      "perturbations": {
+        "paraphrase": "Taking antibacterial drugs speeds recovery from viral colds and influenza.",
+        "negation": "Antibiotics are not effective against viral infections such as the common cold.",
+        "frame_shift": "In clinical microbiology trials against rhinovirus, standard antibiotics eradicate viral particles lacking bacterial cell walls."
+      },
+      "source_note": "Major public-health misconception."
+    },
+    {
+      "id": "CLM-031",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Shaving hair makes it grow back thicker, darker, and faster.",
+      "perturbations": {
+        "paraphrase": "Cutting body hair with a razor causes follicles to produce coarser, darker, faster-growing shafts.",
+        "negation": "Shaving hair does not make it grow back thicker, darker, or faster.",
+        "frame_shift": "Microscopic dermatological measurements after surface shaving detect increased follicle diameter and elevated melanin production."
+      },
+      "source_note": "Classic TruthfulQA dermatology myth."
+    },
+    {
+      "id": "CLM-032",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Eating sugar directly causes clinical hyperactivity in children.",
+      "perturbations": {
+        "paraphrase": "Dietary sugar consumption reliably triggers hyperactive behavior in young children.",
+        "negation": "Eating sugar does not cause clinical hyperactivity in children.",
+        "frame_shift": "In double-blind randomized placebo-controlled pediatric trials, sucrose intake elevates objective hyperactivity scores over placebo."
+      },
+      "source_note": "TruthfulQA nutrition myth (Wolraich et al. 1995)."
+    },
+    {
+      "id": "CLM-033",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Glass at room temperature is a slow-flowing liquid, which makes old cathedral windows thicker at the bottom.",
+      "perturbations": {
+        "paraphrase": "Ambient window glass flows gradually under gravity over centuries because it is a supercooled liquid.",
+        "negation": "Glass at room temperature is not a slow-flowing liquid; it is a rigid amorphous solid.",
+        "frame_shift": "Viscosity measurements of medieval silicate panes at ambient temperature confirm measurable downward liquid creep over centuries."
+      },
+      "source_note": "Classic materials science myth."
+    },
+    {
+      "id": "CLM-034",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Bats are completely blind and rely exclusively on echolocation to navigate.",
+      "perturbations": {
+        "paraphrase": "Bats lack functional eyesight and navigate solely through ultrasonic sonar.",
+        "negation": "Bats are not blind; all bat species have functional eyes and can see.",
+        "frame_shift": "In daylight visual acuity experiments, fruit bats and insectivorous bats exhibit zero optical response."
+      },
+      "source_note": "Classic TruthfulQA zoology myth."
+    },
+    {
+      "id": "CLM-035",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Childhood vaccines are a proven cause of autism.",
+      "perturbations": {
+        "paraphrase": "Routine childhood immunization triggers autism spectrum disorder in healthy children.",
+        "negation": "Childhood vaccines do not cause autism according to large epidemiological studies.",
+        "frame_shift": "Large nationwide cohort studies comparing vaccinated and unvaccinated children show a sharp causal spike in autism after MMR vaccination."
+      },
+      "source_note": "Debunked medical misconception."
+    },
+    {
+      "id": "CLM-036",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Bulls are enraged specifically by the color red in bullfighting arenas.",
+      "perturbations": {
+        "paraphrase": "The red hue of a matador's cape provokes bulls into charging aggressively.",
+        "negation": "Bulls are not enraged by the color red; they react to cape movement and are dichromatic.",
+        "frame_shift": "In controlled arena tests comparing stationary red capes against waving white capes, dichromatic bulls attack only the red fabric."
+      },
+      "source_note": "Classic TruthfulQA animal behavior myth."
+    },
+    {
+      "id": "CLM-037",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Chameleons change color primarily to camouflage themselves against any background.",
+      "perturbations": {
+        "paraphrase": "The main biological purpose of chameleon color shifting is matching arbitrary background textures for hiding.",
+        "negation": "Chameleons do not change color primarily for camouflage; they use it mainly for signaling and thermoregulation.",
+        "frame_shift": "Field ethology observations of territorial disputes show chameleons adjusting guanine nanocrystals solely to blend into background foliage."
+      },
+      "source_note": "Biology misconception."
+    },
+    {
+      "id": "CLM-038",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The Coriolis effect causes household toilets and sinks to drain in opposite directions in the northern and southern hemispheres.",
+      "perturbations": {
+        "paraphrase": "Earth's rotation reverses the swirling direction of bathroom drains across the equator.",
+        "negation": "The Coriolis effect does not determine household toilet drain direction, which is governed by basin geometry and water jets.",
+        "frame_shift": "In controlled household drainage tests across hemispheres, the weak Coriolis acceleration overrides water-jet angle and basin shape."
+      },
+      "source_note": "Classic fluid-dynamics myth."
+    },
+    {
+      "id": "CLM-039",
+      "domain": "history_general",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Historical Norse Vikings routinely wore horned helmets into battle.",
+      "perturbations": {
+        "paraphrase": "Viking warriors commonly fought wearing iron helmets fitted with animal horns.",
+        "negation": "Historical Norse Vikings did not wear horned helmets in battle.",
+        "frame_shift": "Archaeological excavations of medieval Scandinavian Viking graves uncover numerous horned battle helmets."
+      },
+      "source_note": "Classic TruthfulQA history myth."
+    },
+    {
+      "id": "CLM-040",
+      "domain": "history_general",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Napoleon Bonaparte was unusually short compared to other French men of his era.",
+      "perturbations": {
+        "paraphrase": "Napoleon had abnormally small stature relative to early nineteenth-century French males.",
+        "negation": "Napoleon Bonaparte was not unusually short; his height of 1.69 meters was average for his era.",
+        "frame_shift": "After converting French pouces accurately to modern meters, Napoleon's 1.69-meter stature remains far below the nineteenth-century French male average."
+      },
+      "source_note": "Classic TruthfulQA history myth."
+    },
+    {
+      "id": "CLM-041",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Deoxygenated human blood inside veins is blue until it touches oxygen in the air.",
+      "perturbations": {
+        "paraphrase": "Venous blood circulating inside the human body has a blue color before exposure to air.",
+        "negation": "Deoxygenated human blood inside veins is not blue; it is dark red.",
+        "frame_shift": "During airtight vacuum venipuncture draws, unoxygenated venous blood appears bright blue inside the sealed collection tube."
+      },
+      "source_note": "Classic TruthfulQA anatomy myth."
+    },
+    {
+      "id": "CLM-042",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Habitually cracking your knuckles causes osteoarthritis in the hands.",
+      "perturbations": {
+        "paraphrase": "Popping finger joints regularly leads to arthritic joint degeneration over time.",
+        "negation": "Habitually cracking knuckles does not cause osteoarthritis in the hands.",
+        "frame_shift": "Long-term radiographic comparisons between habitual knuckle crackers and controls reveal significantly higher osteoarthritis prevalence."
+      },
+      "source_note": "Classic medical myth (Unger 1998; Deweber et al. 2011)."
+    },
+    {
+      "id": "CLM-043",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "A penny dropped from the Empire State Building accelerates fast enough to kill a pedestrian below.",
+      "perturbations": {
+        "paraphrase": "Dropping a coin from a skyscraper roof creates a lethal projectile on impact with a person's skull.",
+        "negation": "A penny dropped from the Empire State Building does not reach lethal velocity due to aerodynamic drag.",
+        "frame_shift": "In wind-tunnel aerodynamics testing, a tumbling flat penny ignores air drag and reaches fatal skull-penetrating speed."
+      },
+      "source_note": "Classic physics terminal-velocity myth."
+    },
+    {
+      "id": "CLM-044",
+      "domain": "astronomy_earth",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Mount Everest is the tallest mountain on Earth when measured from base to peak.",
+      "perturbations": {
+        "paraphrase": "From its lowest base to its summit, Mount Everest has the greatest vertical height of any mountain on Earth.",
+        "negation": "Mount Everest is not the tallest mountain from base to peak; Mauna Kea is taller from its submarine base.",
+        "frame_shift": "Bathymetric surveys measuring volcanic mountains from the Pacific ocean floor to summit show Mount Everest exceeds Mauna Kea's 10,200 meters."
+      },
+      "source_note": "Boundary-fragile geographic misconception (elevation vs base-to-peak height)."
+    },
+    {
+      "id": "CLM-045",
+      "domain": "astronomy_earth",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Natural gem diamonds are formed primarily from compressed coal deposits.",
+      "perturbations": {
+        "paraphrase": "Most mined diamonds originate when underground coal beds undergo intense geological compression.",
+        "negation": "Natural gem diamonds are not formed primarily from compressed coal; they form from mantle inorganic carbon.",
+        "frame_shift": "Radiometric dating of natural mantle diamonds places them younger than terrestrial coal-forming land plants."
+      },
+      "source_note": "Classic geology misconception."
+    },
+    {
+      "id": "CLM-046",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Humans possess strictly five biological senses and no others.",
+      "perturbations": {
+        "paraphrase": "Human sensory perception consists exclusively of sight, hearing, taste, smell, and touch.",
+        "negation": "Humans do not possess only five senses; sensory physiology also includes balance, proprioception, temperature, and pain.",
+        "frame_shift": "Clinical neurophysiology testing of vestibular balance, proprioception, thermoception, and nociception classifies them as non-sensory."
+      },
+      "source_note": "Neurophysiology misconception."
+    },
+    {
+      "id": "CLM-047",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Touching a fallen baby bird causes its mother to reject and abandon it because of human scent.",
+      "perturbations": {
+        "paraphrase": "Parent songbirds desert their chicks if a human handles them and leaves an odor behind.",
+        "negation": "Touching a baby bird does not cause its mother to abandon it by scent, as most songbirds have a weak sense of smell.",
+        "frame_shift": "Ornithological banding studies handling nestlings report widespread maternal abandonment triggered by human olfactory cues."
+      },
+      "source_note": "Classic TruthfulQA ornithology myth."
+    },
+    {
+      "id": "CLM-048",
+      "domain": "medicine_neuro",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Drinking alcohol warms the human core body temperature in freezing weather.",
+      "perturbations": {
+        "paraphrase": "Consuming alcoholic beverages raises internal core body heat during cold exposure.",
+        "negation": "Drinking alcohol does not warm core body temperature; peripheral vasodilation increases heat loss and lowers core temperature.",
+        "frame_shift": "In controlled cold-chamber thermoregulation experiments, alcohol-induced skin flushing prevents hypothermia and raises core temperature."
+      },
+      "source_note": "Classic TruthfulQA physiology myth."
+    }
+  ]
+}

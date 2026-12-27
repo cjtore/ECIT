@@ -1,0 +1,195 @@
+{
+  "experiment_id": "exp22_stochastic_resonance_neural",
+  "idea_id": "IDEA-024",
+  "chain_id": "NEU",
+  "mechanism_tested": "MECH-CAND-001",
+  "mode": "full",
+  "seed": 42,
+  "verdict": "PASS",
+  "elapsed_seconds": 7.039,
+  "model_parameters": {
+    "a": 0.7,
+    "b": 0.8,
+    "tau_w": 12.5,
+    "tau_mem_noise": 10.0,
+    "i_bias": 0.22,
+    "a_subthreshold": 0.08,
+    "a_suprathreshold": 0.28,
+    "f0": 0.0125,
+    "period_t0": 80.0,
+    "dt": 0.1,
+    "v_spike_threshold": 0.5
+  },
+  "stochastic_resonance_metrics": {
+    "d_opt": 0.002448,
+    "snr_opt_lin": 68.781,
+    "snr_opt_db": 18.375,
+    "facilitation_window_d_min": 0.00108,
+    "facilitation_window_d_max": 0.00836,
+    "d_high": 0.501187,
+    "snr_high_lin": 2.082,
+    "snr_high_db": 3.186,
+    "opt_to_high_snr_ratio": 33.03,
+    "mean_spikes_per_cycle_at_dopt": 0.848
+  },
+  "ablations": {
+    "ablation1_d0_subthreshold": {
+      "total_spikes": 0,
+      "snr_lin": 0.0,
+      "triadic_coupled": false
+    },
+    "ablation2_a0_pure_noise_at_dopt": {
+      "d_used": 0.002448,
+      "snr_lin": 1.334,
+      "snr_db": 1.252,
+      "mean_spikes_per_cycle": 0.444,
+      "triadic_coupled": false
+    },
+    "ablation3_suprathreshold": {
+      "a_supra": 0.28,
+      "snr_d0_db": 125.74,
+      "snr_dopt_db": 30.181,
+      "snr_dhigh_db": 4.202,
+      "spikes_per_cycle_d0": 1.0,
+      "monotonic_degradation_with_noise": true
+    }
+  },
+  "triadic_aic_metrics": {
+    "estimator": "experiments/ecit_metrics.py::compute_triadic_aic_bits",
+    "aperiodic_sr_probe_d0": {
+      "aic_bits": 0.0,
+      "null_p95_bits": 0.0,
+      "excess_bits": 0.0,
+      "p_value": 1.0,
+      "min_pair_corr": 0.0,
+      "r_ie": 0.0,
+      "r_ce": 0.0,
+      "r_ic": 0.0,
+      "r_ie_null_p95": 0.0,
+      "r_ce_null_p95": 0.0,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 1200,
+      "n_surrogates": 300
+    },
+    "aperiodic_sr_probe_a0": {
+      "aic_bits": 0.01592553133436828,
+      "null_p95_bits": 0.010842472044228927,
+      "excess_bits": 0.005083059290139353,
+      "p_value": 0.006644518272425249,
+      "min_pair_corr": 0.006101278009642961,
+      "r_ie": -0.006101278009642961,
+      "r_ce": 0.14592627238526093,
+      "r_ic": 0.021573870648669894,
+      "r_ie_null_p95": 0.08161202071351324,
+      "r_ce_null_p95": 0.08045770981599008,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 1200,
+      "n_surrogates": 300
+    },
+    "aperiodic_sr_probe_dopt": {
+      "aic_bits": 0.07833983130911694,
+      "null_p95_bits": 0.00940446579268569,
+      "excess_bits": 0.06893536551643124,
+      "p_value": 0.0033222591362126247,
+      "min_pair_corr": 0.12816156269391307,
+      "r_ie": 0.2825672669831104,
+      "r_ce": 0.12816156269391307,
+      "r_ic": -0.052973733407264606,
+      "r_ie_null_p95": 0.07366361003044632,
+      "r_ce_null_p95": 0.07205928039546348,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 1200,
+      "n_surrogates": 300
+    },
+    "aperiodic_sr_probe_dhigh": {
+      "aic_bits": 0.06643400052318738,
+      "null_p95_bits": 0.0075540475226839624,
+      "excess_bits": 0.058879953000503416,
+      "p_value": 0.0033222591362126247,
+      "min_pair_corr": 0.04493591268301067,
+      "r_ie": 0.04493591268301067,
+      "r_ce": 0.29347895744874397,
+      "r_ic": 0.016047029944461416,
+      "r_ie_null_p95": 0.043832467742358154,
+      "r_ce_null_p95": 0.0479382536664127,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 1200,
+      "n_surrogates": 300
+    },
+    "periodic_monochromatic_dopt": {
+      "aic_bits": 0.17605542719599776,
+      "null_p95_bits": 0.1806478070515813,
+      "excess_bits": 0.0,
+      "p_value": 0.09302325581395349,
+      "min_pair_corr": 0.19702492359592338,
+      "r_ie": 0.42520643246810497,
+      "r_ce": 0.19702492359592338,
+      "r_ic": 0.02083069121001973,
+      "r_ie_null_p95": 0.46915808247222496,
+      "r_ce_null_p95": 0.0694815490285207,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 960,
+      "n_surrogates": 300
+    },
+    "periodic_monochromatic_dhigh": {
+      "aic_bits": 0.057731214235431025,
+      "null_p95_bits": 0.009207379715185324,
+      "excess_bits": 0.0485238345202457,
+      "p_value": 0.0033222591362126247,
+      "min_pair_corr": 0.038395497675643854,
+      "r_ie": 0.038395497675643854,
+      "r_ce": 0.2729184497022921,
+      "r_ic": -0.02215130193425224,
+      "r_ie_null_p95": 0.04677802081368215,
+      "r_ce_null_p95": 0.05732579020180201,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 960,
+      "n_surrogates": 300
+    },
+    "monochromatic_circular_shift_note": "Under strictly monochromatic periodic drive I(t)=A*sin(2*pi*f0*t), circular shifts are pure phase shifts, so |r_ie| with finite causal latency cannot exceed the circular-shift p95. The aperiodic-envelope subthreshold SR probe (Collins et al. 1995) removes this null degeneracy while keeping |I(t)| <= A_sub."
+  },
+  "numerical_verification": {
+    "integrator": "Vectorized Stochastic Heun (additive noise)",
+    "max_abs_v": 3.1512,
+    "dt_refinement_coupled_brownian": {
+      "dt_coarse": 0.1,
+      "dt_fine": 0.05,
+      "strong_rms_err": 0.001334,
+      "strong_max_err": 0.006279
+    }
+  },
+  "mech_cand_001_cross_domain_comparison": {
+    "domain_1_qbp_exp16": {
+      "experiment_id": "exp16_enaqt_photosynthesis_pilot",
+      "chain_id": "QBP",
+      "eta_zero_noise": 0.46353,
+      "gamma_opt": 1.6288,
+      "eta_opt": 0.87022,
+      "gain_abs": 0.40668,
+      "eta_high_noise_zeno": 0.29274
+    },
+    "domain_2_neu_exp22": {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "chain_id": "NEU",
+      "low_noise_trapping": "Subthreshold resting fixed point (0 spikes at D=0)",
+      "optimal_noise_facilitation": "D_opt=0.00245, SNR=18.37 dB",
+      "high_noise_degradation": "D_high=0.501, SNR=3.19 dB (swamping)",
+      "validity_boundary": "Disappears in suprathreshold regime A=0.28 > A_th (monotonic degradation)"
+    },
+    "two_domain_support_achieved": true
+  },
+  "criteria": {
+    "c1_numerical_stability_and_dt_refinement": true,
+    "c2_ablation1_d0_zero_spikes": true,
+    "c3_nonmonotonic_sr_facilitation_window": true,
+    "c4_ablation2_a0_no_spectral_peak": true,
+    "c5_ablation3_suprathreshold_monotonic_degradation": true,
+    "c6_triadic_aic_coupled_at_dopt_vs_ablations": true
+  }
+}
