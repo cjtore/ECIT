@@ -120,7 +120,9 @@ def build_graph(catalog: Dict[str, Any], audits: List[Dict[str, Any]]) -> Dict[s
     orphans = []
     high_tension = []
     candidates = []
+    meta_axioms = []
     mechanism_stats = []
+    all_audit_chains = sorted({a.get("chain_id", "UNKNOWN") for a in audits})
 
     for m in mechanisms:
         mid = m["id"]
@@ -138,8 +140,12 @@ def build_graph(catalog: Dict[str, Any], audits: List[Dict[str, Any]]) -> Dict[s
             "NEW_MECHANISM": cnt.get("NEW_MECHANISM", 0),
             "DISMISSED": cnt.get("DISMISSED", 0),
         }
+        if m["layer"] == "meta_axiom":
+            stat["inductive_coverage_experiments"] = len(audits)
+            stat["inductive_coverage_chains"] = all_audit_chains
+            meta_axioms.append(stat)
         mechanism_stats.append(stat)
-        if total == 0 and m["layer"] != "candidate_mechanism":
+        if total == 0 and m["layer"] not in ("candidate_mechanism", "meta_axiom"):
             orphans.append(stat)
         if cnt.get("REFINED", 0) + cnt.get("DISMISSED", 0) > 0:
             high_tension.append(stat)
@@ -154,6 +160,7 @@ def build_graph(catalog: Dict[str, Any], audits: List[Dict[str, Any]]) -> Dict[s
             "num_mechanisms": len(mechanisms),
             "num_audits": len(audits),
             "num_edges": len(edges),
+            "num_meta_axioms": len(meta_axioms),
             "num_orphans": len(orphans),
             "num_high_tension": len(high_tension),
             "num_candidates": len(candidates),
@@ -172,6 +179,7 @@ def build_graph(catalog: Dict[str, Any], audits: List[Dict[str, Any]]) -> Dict[s
         ],
         "mechanisms": mechanism_stats,
         "edges": edges,
+        "meta_axioms": meta_axioms,
         "orphans": orphans,
         "high_tension": high_tension,
         "candidates": candidates,
@@ -185,7 +193,7 @@ def render_markdown(graph: Dict[str, Any]) -> str:
         "# ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)",
         "",
         f"Audited **{m['num_audits']} experiments** across **{m['num_mechanisms']} cataloged mechanisms** "
-        f"({m['num_edges']} typed edges, {m['num_orphans']} orphan mechanisms, "
+        f"({m['num_edges']} typed edges, {m['num_meta_axioms']} architectural meta-axioms, {m['num_orphans']} orphan mechanisms, "
         f"{m['num_high_tension']} mechanisms under theoretical tension, {m['num_candidates']} new candidates).",
         "",
         "## 1. Bipartite Graph Overview",
@@ -234,7 +242,23 @@ def render_markdown(graph: Dict[str, Any]) -> str:
 
     lines.extend([
         "",
-        "## 4. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)",
+        "## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)",
+        "",
+    ])
+    if graph["meta_axioms"]:
+        for ma in graph["meta_axioms"]:
+            cov_exp = ma.get("inductive_coverage_experiments", 0)
+            cov_chains = ma.get("inductive_coverage_chains", [])
+            lines.append(
+                f"- **`{ma['id']}` — {ma['name']}** "
+                f"(inductive coverage: {cov_exp} audited experiments across {len(cov_chains)} chains: {', '.join(cov_chains) or 'none'})"
+            )
+    else:
+        lines.append("- No architectural meta-axioms defined.")
+
+    lines.extend([
+        "",
+        "## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)",
         "",
     ])
     if graph["orphans"]:
@@ -245,7 +269,7 @@ def render_markdown(graph: Dict[str, Any]) -> str:
 
     lines.extend([
         "",
-        "## 5. Deep-Thinking Reflections by Experiment",
+        "## 6. Deep-Thinking Reflections by Experiment",
         "",
     ])
     for exp in graph["experiments"]:
@@ -295,6 +319,7 @@ def render_html(graph: Dict[str, Any]) -> str:
   <h1>ECIT — Grafo Bipartito de Mecanismos y Experimentos</h1>
   <div class="sub">Validación, refinamiento, candidatos nuevos y mecanismos huérfanos frente a los axiomas y cadenas ICE.</div>
   <div class="grid" id="kpis"></div>
+  <div class="panel" id="meta-axioms-bar" style="margin-bottom:16px;"></div>
   <div class="layout">
     <div class="panel">
       <div class="filters" id="filters"></div>
@@ -314,11 +339,20 @@ const kpis = [
   ['Experimentos', DATA.meta.num_audits],
   ['Mecanismos', DATA.meta.num_mechanisms],
   ['Aristas', DATA.meta.num_edges],
+  ['Meta-Axiomas', DATA.meta.num_meta_axioms],
   ['En Tensión', DATA.meta.num_high_tension],
   ['Candidatos v4', DATA.meta.num_candidates],
   ['Huérfanos', DATA.meta.num_orphans]
 ];
 document.getElementById('kpis').innerHTML = kpis.map(([l,v]) => `<div class="kpi"><div class="v">${{v}}</div><div class="l">${{l}}</div></div>`).join('');
+
+const metaBar = document.getElementById('meta-axioms-bar');
+if (DATA.meta_axioms && DATA.meta_axioms.length) {{
+  metaBar.innerHTML = `<div style="font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Meta-Axiomas Arquitectónicos (Cobertura Inductiva Global ICE)</div>` +
+    DATA.meta_axioms.map(ma => `<div style="font-size:0.9rem;line-height:1.5;"><span class="badge" style="background:#581c87;color:#e9d5ff;">META-AXIOM</span><b>${{ma.id}}</b> — ${{ma.name}} · Cobertura inductiva: <b>${{ma.inductive_coverage_experiments}} experimentos</b> en <b>${{ma.inductive_coverage_chains.length}} cadenas</b> (${{ma.inductive_coverage_chains.join(', ')}}).</div>`).join('');
+}} else {{
+  metaBar.style.display = 'none';
+}}
 
 const filterNames = ['ALL','VALIDATED','REFINED','NEW_MECHANISM','DISMISSED'];
 function renderFilters() {{
@@ -345,10 +379,13 @@ function showExp(exp) {{
 
 function showMech(ms) {{
   const edges = DATA.edges.filter(e => e.mechanism_id === ms.id);
+  const emptyMsg = ms.layer === 'meta_axiom'
+    ? `<p style="color:#e9d5ff;">Meta-axioma arquitectónico global (excluido de huérfanos): cobertura inductiva acumulada sobre <b>${{ms.inductive_coverage_experiments}} experimentos</b> en <b>${{(ms.inductive_coverage_chains || []).length}} cadenas</b> (${{(ms.inductive_coverage_chains || []).join(', ')}}).</p>`
+    : '<p style="color:#94a3b8;">Mecanismo huérfano: ningún experimento auditado lo ha ejercitado todavía.</p>';
   document.getElementById('detail').innerHTML = `
     <h3>${{ms.id}}</h3>
     <div style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;">${{ms.name}} (${{ms.layer}})</div>
-    ${{edges.length ? `<ul>${{edges.map(e => `<li><span class="badge ${{e.status}}">${{e.status}}</span><b>${{e.idea_id}} (${{e.chain_id}})</b>: ${{e.evidence}}</li>`).join('')}}</ul>` : '<p style="color:#94a3b8;">Mecanismo huérfano: ningún experimento auditado lo ha ejercitado todavía.</p>'}}`;
+    ${{edges.length ? `<ul>${{edges.map(e => `<li><span class="badge ${{e.status}}">${{e.status}}</span><b>${{e.idea_id}} (${{e.chain_id}})</b>: ${{e.evidence}}</li>`).join('')}}</ul>` : emptyMsg}}`;
 }}
 
 function draw() {{
@@ -381,10 +418,11 @@ function draw() {{
 
   mechs.forEach((m, i) => {{
     const p = mechPos[m.id];
-    const stroke = m.total_edges === 0 ? '#64748b' : (m.REFINED + m.DISMISSED > 0 ? '#f59e0b' : (m.layer === 'candidate_mechanism' ? '#38bdf8' : '#22c55e'));
+    const stroke = m.layer === 'meta_axiom' ? '#a855f7' : (m.total_edges === 0 ? '#64748b' : (m.REFINED + m.DISMISSED > 0 ? '#f59e0b' : (m.layer === 'candidate_mechanism' ? '#38bdf8' : '#22c55e')));
+    const labelSuffix = m.layer === 'meta_axiom' ? `ICE:${{m.inductive_coverage_experiments}}` : `${{m.total_edges}}`;
     out += `<g style="cursor:pointer" onclick="window._mech(${{i}})">
       <rect x="${{p.x-10}}" y="${{p.y-12}}" width="275" height="24" rx="6" fill="#0f172a" stroke="${{stroke}}" stroke-width="1.5" />
-      <text x="${{p.x}}" y="${{p.y+4}}" fill="#e2e8f0" font-size="11" font-weight="600">${{m.id}} (${{m.total_edges}})</text>
+      <text x="${{p.x}}" y="${{p.y+4}}" fill="#e2e8f0" font-size="11" font-weight="600">${{m.id}} (${{labelSuffix}})</text>
     </g>`;
   }});
 
@@ -434,8 +472,16 @@ def main() -> None:
     print(
         f"[build_mechanism_graph] status={'PASS' if not errors else 'FAIL'} "
         f"audits={m['num_audits']} mechanisms={m['num_mechanisms']} edges={m['num_edges']} "
-        f"orphans={m['num_orphans']} high_tension={m['num_high_tension']} candidates={m['num_candidates']}"
+        f"meta_axioms={m['num_meta_axioms']} orphans={m['num_orphans']} "
+        f"high_tension={m['num_high_tension']} candidates={m['num_candidates']}"
     )
+    print("\nArchitectural Meta-Axioms (Global ICE Inductive Coverage):")
+    for ma in graph["meta_axioms"]:
+        print(
+            f"  - {ma['id']} ({ma['layer']}): {ma['name']} "
+            f"(inductive_coverage={ma['inductive_coverage_experiments']} experiments across "
+            f"{len(ma['inductive_coverage_chains'])} chains: [{', '.join(ma['inductive_coverage_chains'])}])"
+        )
     print("\nHigh-Tension Mechanisms (REFINED / DISMISSED):")
     for h in graph["high_tension"]:
         print(f"  - {h['id']} ({h['layer']}): VALIDATED={h['VALIDATED']}, REFINED={h['REFINED']}, DISMISSED={h['DISMISSED']} [{', '.join(h['chains'])}]")

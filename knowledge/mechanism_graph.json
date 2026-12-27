@@ -1,11 +1,12 @@
 {
   "meta": {
     "num_mechanisms": 21,
-    "num_audits": 12,
-    "num_edges": 49,
-    "num_orphans": 2,
-    "num_high_tension": 6,
-    "num_candidates": 5
+    "num_audits": 15,
+    "num_edges": 62,
+    "num_meta_axioms": 1,
+    "num_orphans": 0,
+    "num_high_tension": 10,
+    "num_candidates": 4
   },
   "experiments": [
     {
@@ -163,6 +164,45 @@
         "dominant_R_collapse": "La excentricidad orbital e gobierna el flujo de calor q_tidal; con e=0 el sistema colapsa a hielo sólido.",
         "falsifying_boundary": "Circularización orbital rápida sin resonancia de Laplace que mantenga e dentro de [0.00741, 0.02577]."
       }
+    },
+    {
+      "experiment_id": "exp21_teea_real_corpus_audit",
+      "idea_id": "IDEA-023",
+      "chain_id": "TEEA",
+      "title": "Auditoría Empírica Offline de TEEA sobre Corpus de Afirmaciones Reales (N=48)",
+      "epistemic_level": "empirical_offline_text_audit",
+      "dominant_R_term": "lexical_synonym_shift_and_flat_entropy_artifact",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Invariancia vacua de distribuciones planas (flat-distribution vacuous invariance): cuando una afirmación falsa genera inicialmente una distribución de postura cercana a la uniforme (alta entropía), cualquier perturbación mantiene la distribución plana y produce D_JS ≈ 0, engañando a la rigidez pura de TEEA para clasificar mitos inciertos como más estables que verdades confiadas.",
+        "dominant_R_collapse": "En la ablación estática (t=0), la entropía predictiva base H(p_0) concentró casi toda la señal discriminativa (AUROC=0.9983), mientras que al activar perturbaciones, el término de rigidez léxica ||delta I / delta C||^2 y el acumulador MRU introdujeron ruido por desajuste de vocabulario en sinónimos y dominaron el colapso invertido de R_instab (AUROC=0.1267).",
+        "falsifying_boundary": "Este resultado negativo depende de la representación léxica TF-IDF sin semántica densa ni sobreconfianza neuronal calibrada; evaluar el mismo corpus teea_real_claims.json sobre pesos reales de LLMs (o embeddings densos con alucinaciones de baja entropía inicial equiparada) constituye la frontera que podría restaurar la ventaja de MECH-CAND-004."
+      }
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "title": "Resonancia Estocástica en Neurona Excitable FitzHugh–Nagumo (Segundo Dominio de MECH-CAND-001)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "optimal_noise_window",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "MECH-CAND-001 (Facilitación Asistida por Ruido) confirma un mecanismo trans-dominio ausente de los axiomas clásicos de ECIT v3: tanto la ruptura de estados oscuros interferenciales en QBP (exp16) como el cruce de barrera excitable en NEU (exp22) requieren una ventana intermedia C_min < C < C_max de ruido contextual. Además, exp22 revela una limitación metodológica del nulo de desplazamiento circular de AX:AIC ante señales estrictamente monocromáticas.",
+        "dominant_R_collapse": "En régimen subumbral, el colapso en D=0 está gobernado por la carencia de fluctuación contextual para vencer la barrera de excitabilidad (0 disparos), mientras que el colapso en D_high está gobernado por saturación estocástica que destruye la coherencia de fase con I(t) (r_ie cae 6.3x y SNR cae 15.2 dB). En régimen supraumbral (A=0.28), la barrera queda ociosa y el ruido actúa únicamente como término erosivo.",
+        "falsifying_boundary": "Cualquier régimen supraumbral (A > A_th, donde D=0 ya produce disparos sincronizados en cada ciclo y el ruido solo degrada el SNR, confirmado en Ablación 3) o un sistema lineal sin umbral/barrera no lineal refuta la facilitación asistida por ruido de MECH-CAND-001."
+      }
+    },
+    {
+      "experiment_id": "exp23_brusselator_entropy_pcp",
+      "idea_id": "IDEA-025",
+      "chain_id": "CHM",
+      "title": "Reversible Brusselator — Entropy Production, Hopf Bifurcation & AX:PCP Order Creation",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "thermodynamic_affinity_export",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Dissipative sub-Hopf NESS plateau (0 < Delta_mu < Delta_mu_c = 5.6025 kBT, 0 < Sigma_dot < Sigma_dot_c = 13.7573): continuous irreversible entropy export occurs without any emergent macroscopic temporal order (E_osc = 0), showing that AX:PCP requires a nonlinear instability threshold (bifurcation cost Sigma_dot_c) in addition to non-zero entropy export.",
+        "dominant_R_collapse": "Chemical affinity driving Delta_mu (equivalently chemostat ratio B/A via B = B_eq * exp(Delta_mu)) governs the entire collapse: setting Delta_mu = 0 restores Wegscheider detailed balance, eliminating net cycle flux J_cycle -> 0, entropy export Sigma_dot -> 0, and oscillatory order E_osc -> 0 simultaneously, while the autocatalytic rate constant k3_f remains nonzero yet dynamically idle without thermodynamic forcing.",
+        "falsifying_boundary": "Strong intrinsic demographic noise (small system volume Omega -> 10 molecules, Chemical Master Equation regime) could induce noise-sustained quasicycles below Delta_mu_c where deterministic E_osc = 0, or a strongly stiff relaxation regime (k2_r, k3_r -> 1e-6 with large B) could push stiffness_ratio >= 100 and require activating AX:TAU relational time reparameterization to resolve narrow autocatalytic spikes."
+      }
     }
   ],
   "mechanisms": [
@@ -170,7 +210,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 8,
+      "total_edges": 9,
       "chains": [
         "AST",
         "BIO",
@@ -178,9 +218,10 @@
         "FOR",
         "HYD",
         "IMM",
+        "NEU",
         "QNT"
       ],
-      "VALIDATED": 8,
+      "VALIDATED": 9,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -189,17 +230,20 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 6,
+      "total_edges": 9,
       "chains": [
         "AST",
         "BIO",
+        "CHM",
         "DIC",
         "FOR",
+        "NEU",
         "QBP",
-        "QNT"
+        "QNT",
+        "TEEA"
       ],
-      "VALIDATED": 3,
-      "REFINED": 2,
+      "VALIDATED": 4,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
@@ -220,6 +264,54 @@
       "DISMISSED": 0
     },
     {
+      "id": "CH:CYCLICITY",
+      "layer": "chain_mechanism",
+      "name": "Ciclicidad y Auto-Replicación Generalizada",
+      "total_edges": 4,
+      "chains": [
+        "BIO",
+        "CHM",
+        "FOR",
+        "HYD"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:APC",
+      "layer": "primary_axiom",
+      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "total_edges": 4,
+      "chains": [
+        "BIO",
+        "DIC",
+        "NEU",
+        "QBP"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AAS",
+      "layer": "secondary_axiom",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
+      "total_edges": 4,
+      "chains": [
+        "BIO",
+        "FOR",
+        "IMM",
+        "NEU"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
@@ -231,21 +323,6 @@
       ],
       "VALIDATED": 3,
       "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "CH:CYCLICITY",
-      "layer": "chain_mechanism",
-      "name": "Ciclicidad y Auto-Replicación Generalizada",
-      "total_edges": 3,
-      "chains": [
-        "BIO",
-        "FOR",
-        "HYD"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -265,34 +342,31 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:APC",
-      "layer": "primary_axiom",
-      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
       "total_edges": 3,
       "chains": [
-        "BIO",
-        "DIC",
-        "QBP"
+        "AST",
+        "CHM"
       ],
-      "VALIDATED": 1,
-      "REFINED": 2,
+      "VALIDATED": 3,
+      "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
     {
-      "id": "AX:AAS",
-      "layer": "secondary_axiom",
-      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 3,
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 2,
       "chains": [
-        "BIO",
-        "FOR",
-        "IMM"
+        "TEEA"
       ],
-      "VALIDATED": 2,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
+      "VALIDATED": 0,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 1
     },
     {
       "id": "CH:FINITUDE",
@@ -309,12 +383,39 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ETA",
+      "id": "AX:ARS",
       "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
       "total_edges": 2,
       "chains": [
-        "AST"
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 2,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:NAF",
+      "layer": "secondary_axiom",
+      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
+      "total_edges": 2,
+      "chains": [
+        "NEU",
+        "QBP"
       ],
       "VALIDATED": 2,
       "REFINED": 0,
@@ -333,19 +434,6 @@
       "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-001",
-      "layer": "candidate_mechanism",
-      "name": "Facilitación Asistida por Ruido / Ruptura de Estados Oscuros (ENAQT)",
-      "total_edges": 1,
-      "chains": [
-        "QBP"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -368,19 +456,6 @@
       "total_edges": 1,
       "chains": [
         "AST"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 1,
-      "chains": [
-        "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
@@ -414,52 +489,42 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ARS",
+      "id": "AX:PCP",
       "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
       "total_edges": 1,
       "chains": [
-        "TEEA"
+        "CHM"
       ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 1,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
+      "VALIDATED": 0,
+      "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
     {
       "id": "AX:MRU",
-      "layer": "primary_axiom",
+      "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "total_edges": 0,
       "chains": [],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:PCP",
-      "layer": "secondary_axiom",
-      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
+      "DISMISSED": 0,
+      "inductive_coverage_experiments": 15,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "TEEA"
+      ]
     }
   ],
   "edges": [
@@ -791,10 +856,10 @@
       "experiment_id": "exp16_enaqt_photosynthesis_pilot",
       "idea_id": "IDEA-018",
       "chain_id": "QBP",
-      "mechanism_id": "MECH-CAND-001",
-      "mechanism_layer": "candidate_mechanism",
-      "status": "NEW_MECHANISM",
-      "evidence": "El ruido intermedio rompe el estado oscuro interferencial elevando eficiencia en +40.7 pp."
+      "mechanism_id": "AX:NAF",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Promovido desde MECH-CAND-001 a AX:NAF (Capa 16, NoiseAssistedFacilitation.lean): el ruido intermedio rompe el estado oscuro interferencial elevando la eficiencia en +40.7 pp con óptimo único antes del colapso de Zeno, mientras la topología lineal 1D sin estado oscuro exhibe degradación monótona."
     },
     {
       "experiment_id": "exp17_teea_ood_benchmark",
@@ -903,48 +968,172 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "NEW_MECHANISM",
       "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O."
+    },
+    {
+      "experiment_id": "exp21_teea_real_corpus_audit",
+      "idea_id": "IDEA-023",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "TEEA.lean#L58 y #L99 requieren isometría fiel de sustrato y gauge cultural; en representaciones léxicas TF-IDF, las paráfrasis con sinónimos rompen la isometría superficial e inflan artificialmente D_JS sobre invariancias verdaderas."
+    },
+    {
+      "experiment_id": "exp21_teea_real_corpus_audit",
+      "idea_id": "IDEA-023",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico T20 (TEEA.lean#L110, #L125) se invirtió (colapso inv=1.0000 vs myth=0.0417, gap=-0.9583) porque los mitos con alta entropía inicial tienen S_bulk pequeño y nunca violan I_b >= S_bulk - beta*F_ood; T20 exige precondición de sobreconfianza inicial equiparada."
+    },
+    {
+      "experiment_id": "exp21_teea_real_corpus_audit",
+      "idea_id": "IDEA-023",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits: la ablación estática (C=0) colapsa a 0.0000 bits; Pure Instability no supera el nulo (0.2083 bits, excess=0.0000, p=0.1794, triadic=False); Stance+Pert Dual apenas roza significancia (0.2257 bits, excess=0.0052, p=0.0498, triadic=True)."
+    },
+    {
+      "experiment_id": "exp21_teea_real_corpus_audit",
+      "idea_id": "IDEA-023",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-004",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "DISMISSED",
+      "evidence": "Refutada su generalización incondicional fuera del régimen de alucinaciones sobreconfiadas con atajos correlacionados (exp17): en texto real con recuperación léxica TF-IDF, las perturbaciones contextuales empeoran sistemáticamente la discriminación frente al baseline estático (delta AUROC entre -0.0469 y -0.8716)."
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "mechanism_id": "AX:NAF",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Promovido desde MECH-CAND-001 a AX:NAF (Capa 16, NoiseAssistedFacilitation.lean): reproducido en un segundo dominio independiente (NEU, neurodinámica excitable clásica) respecto a QBP (exp16 ENAQT cuántico): ventana no monótona D_min=0.00108 < D_opt=0.00245 < D_max=0.00836 con SNR=18.37 dB vs 0 disparos en D=0 y 3.19 dB en D_high=0.501; soporte bi-dominio (QBP + NEU) acotado al régimen subumbral (degradación monótona para A=0.28 > A_th)."
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "REFINED",
+      "evidence": "Al igual que en QBP (exp16), el acoplamiento contextual de ruido no es monótono en régimen subumbral (exhibe ventana óptima intermedia), pero revierte a degradación monótona cuando la señal supera el umbral de bifurcación de Hopf (A=0.28 > A_th)."
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "mechanism_id": "AX:AAS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "La autorregulación excitable (punto fijo subumbral y variable de recuperación w con tau_w=12.5) mantiene acotada la excursión de potencial (max|v|=3.151, error RMS Heun acoplado 1.33e-3) y sostiene el atrapamiento subumbral en D=0."
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits (rango-normal + nulo circular). En sonda subumbral aperiódica (N=1200): D_opt logra aic_bits=0.0783, null_p95=0.0094, excess_bits=0.0689, p=0.0033, triadic_coupled=True (r_ie=+0.283, r_ce=+0.128; también triadic_coupled=True en --fast con 0.0700 bits), frente a D=0 (0.0000, triadic_coupled=False) y ablación no trivial A=0 con señal de referencia desconectada (aic_bits=0.0159, r_ie=-0.006, triadic_coupled=False). Sin embargo, bajo señal estrictamente monocromática A*sin(2*pi*f0*t), los desplazamientos circulares son puros desfases (null_p95=0.1806 > aic_bits=0.1761, triadic_coupled=False), y en D_high r_ie colapsa 6.3x (+0.283 -> +0.045) mientras r_ce domina (+0.293), acotando el estimador circular para señales periódicas puras y catálisis paramétrica por varianza."
+    },
+    {
+      "experiment_id": "exp22_stochastic_resonance_neural",
+      "idea_id": "IDEA-024",
+      "chain_id": "NEU",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Retirar el contexto estocástico (D=0 -> 0 disparos) o la información de entrada (A=0 -> SNR=1.25 dB sin línea espectral en f0) colapsa completamente la emergencia sincronizada."
+    },
+    {
+      "experiment_id": "exp23_brusselator_entropy_pcp",
+      "idea_id": "IDEA-025",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:PCP",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "SecondaryAxioms.lean#L111 (eta_pcp_order_creation_bound) holds strictly everywhere (Sigma_dot >= 0 globally, equilibrium Sigma_dot = 5.715e-28 forces E_osc = 2.835e-28, and etaEntropyBalance <= 0 across all Delta_mu in [0, 6.25]). However, the reversible Brusselator refines AX:PCP from a mere positivity condition to a finite bifurcation threshold: in the sub-Hopf NESS regime (0 < Delta_mu < Delta_mu_c = 5.6025 kBT), the system exports substantial entropy (0 < Sigma_dot < Sigma_dot_c = 13.7573; e.g., Sigma_dot = 0.5205 at Delta_mu = 3.0) while emergent oscillatory order remains identically zero (E_osc = 1.630e-28). Entropy export is thermodynamically necessary but not sufficient for temporal order creation without surpassing the Hopf dissipation cost Sigma_dot_c."
+    },
+    {
+      "experiment_id": "exp23_brusselator_entropy_pcp",
+      "idea_id": "IDEA-025",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "SecondaryAxioms.lean#L102 (eta_classical_thermodynamic_limit) is recovered identically at Delta_mu = 0 (detailed balance J_r+ = J_r- for all r in {1,2,3}, Sigma_dot = 5.715e-28), and SecondaryAxioms.lean#L123 (eta_relational_energy_identity) aligns with the exact Schnakenberg cycle-affinity identity <Sigma_dot> = <J_cycle> * Delta_mu verified to relative error 3.98e-4 on the full limit cycle (and 1.15e-14 in sub-Hopf NESS)."
+    },
+    {
+      "experiment_id": "exp23_brusselator_entropy_pcp",
+      "idea_id": "IDEA-025",
+      "chain_id": "CHM",
+      "mechanism_id": "CH:CYCLICITY",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Above the supercritical Hopf bifurcation (Delta_mu_c = 5.6025 kBT, B_c = 2.7111), the autocatalytic feedback reaction 2X + Y <-> 3X sustains a closed, directed limit cycle at Delta_mu = 6.05 with amplitude A_X = 1.5749, oscillation energy E_osc = 1.0688, nonzero phase-space circulation Omega_cyc = -1.5322, and spectral phase coherence Q_coh = 0.9417, collapsing to zero circulation (4.756e-29) under the Delta_mu = 0 equilibrium ablation."
+    },
+    {
+      "experiment_id": "exp23_brusselator_entropy_pcp",
+      "idea_id": "IDEA-025",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Evaluated exclusively via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 250 circular-shift surrogates, seed=42) on I(t)=X(t), C(t)=Sigma_dot(t), E(t)=sqrt((X-X*)^2+(Y-Y*)^2): oscillatory regime yields aic_bits = 3.4949, null_p95_bits = 1.2863, excess_bits = 2.2085, p_value = 0.0040, triadic_coupled = True; both sub-Hopf NESS and Delta_mu = 0 equilibrium ablation collapse to aic_bits = 0.0, excess_bits = 0.0, p_value = 1.0, triadic_coupled = False."
     }
   ],
-  "orphans": [
+  "meta_axioms": [
     {
       "id": "AX:MRU",
-      "layer": "primary_axiom",
+      "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "total_edges": 0,
       "chains": [],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:PCP",
-      "layer": "secondary_axiom",
-      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
+      "DISMISSED": 0,
+      "inductive_coverage_experiments": 15,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "TEEA"
+      ]
     }
   ],
+  "orphans": [],
   "high_tension": [
     {
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 6,
+      "total_edges": 9,
       "chains": [
         "AST",
         "BIO",
+        "CHM",
         "DIC",
         "FOR",
+        "NEU",
         "QBP",
-        "QNT"
+        "QNT",
+        "TEEA"
       ],
-      "VALIDATED": 3,
-      "REFINED": 2,
+      "VALIDATED": 4,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
@@ -952,14 +1141,15 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO",
         "DIC",
+        "NEU",
         "QBP"
       ],
       "VALIDATED": 1,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -967,13 +1157,40 @@
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO",
         "FOR",
-        "IMM"
+        "IMM",
+        "NEU"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 2,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 2,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -988,6 +1205,19 @@
         "QNT"
       ],
       "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:PCP",
+      "layer": "secondary_axiom",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "total_edges": 1,
+      "chains": [
+        "CHM"
+      ],
+      "VALIDATED": 0,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1020,22 +1250,22 @@
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    }
-  ],
-  "candidates": [
+    },
     {
-      "id": "MECH-CAND-001",
+      "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
-      "name": "Facilitación Asistida por Ruido / Ruptura de Estados Oscuros (ENAQT)",
-      "total_edges": 1,
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 2,
       "chains": [
-        "QBP"
+        "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
+      "DISMISSED": 1
+    }
+  ],
+  "candidates": [
     {
       "id": "MECH-CAND-002",
       "layer": "candidate_mechanism",
@@ -1066,14 +1296,14 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 0
+      "DISMISSED": 1
     },
     {
       "id": "MECH-CAND-005",
@@ -1090,6 +1320,7 @@
     }
   ],
   "dominant_R_distribution": {
+    "optimal_noise_window": 2,
     "macro_feedback_and_sawtooth_discharge": 1,
     "cooperative_quorum_and_hydrogel_retention": 1,
     "chemotactic_gradient_and_dual_cmin_gate": 1,
@@ -1097,10 +1328,11 @@
     "stiffness_and_context_coupling": 1,
     "macro_astronomical_boundary_forcing": 1,
     "environment_redundancy_and_dissipation": 1,
-    "optimal_noise_window": 1,
     "contextual_perturbation_divergence": 1,
     "memory_kernel_sign_reversal": 1,
     "positive_heavy_tail_memory": 1,
-    "mechanical_tidal_forcing": 1
+    "mechanical_tidal_forcing": 1,
+    "lexical_synonym_shift_and_flat_entropy_artifact": 1,
+    "thermodynamic_affinity_export": 1
   }
 }
