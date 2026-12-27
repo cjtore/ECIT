@@ -167,7 +167,23 @@
           "formalization/ECIT/InformationalConsistency.lean#L88 (aic_lower_bound_log2_three)"
         ],
         "gap_summary": "Current Lean 4 formalization assumes a temporally local (memoryless) context operator, under which RelationalTime.lean#L80 proves strict monotonicity of tau(t). Under strong structured-bath coupling (gamma_0/lambda > 0.5), GKSL CP-divisibility breaks (gamma(t) < 0, dD/dt > 0, dC_rel/dt > 0, BLP N = 1.188 > 0) while dilated relational time tau(t) remains strictly monotonic. Required Lean 4 extension: define a Nakajima-Zwanzig memory-kernel context operator C_mem[rho](t) = int_0^t K(t-s) D(rho(s)) ds and prove a separation theorem distinguishing composite monotonic relational time tau_{S+E}(t) from reduced non-monotonic local information flow sigma_S(t) = dD/dt."
-      }
+      },
+      "lean_status": "formalized_ci_verified",
+      "lean_refs": [
+        "NonMarkovianMemory.lean#L66",
+        "NonMarkovianMemory.lean#L72",
+        "NonMarkovianMemory.lean#L85",
+        "NonMarkovianMemory.lean#L99",
+        "NonMarkovianMemory.lean#L114",
+        "NonMarkovianMemory.lean#L128",
+        "NonMarkovianMemory.lean#L161",
+        "NonMarkovianMemory.lean#L174",
+        "NonMarkovianMemory.lean#L190",
+        "NonMarkovianMemory.lean#L264",
+        "NonMarkovianMemory.lean#L283",
+        "NonMarkovianMemory.lean#L303",
+        "NonMarkovianMemory.lean#L323"
+      ]
     },
     {
       "id": "IDEA-021",

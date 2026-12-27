@@ -13,4 +13,5 @@ import ECIT.StochasticSpectralBounds
 import ECIT.PrimaryAxioms
 import ECIT.SecondaryAxioms
 import ECIT.InformationalConsistency
+import ECIT.NonMarkovianMemory
 import ECIT.Audit
