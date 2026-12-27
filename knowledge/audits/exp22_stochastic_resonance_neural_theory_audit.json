@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp22_stochastic_resonance_neural",
+  "idea_id": "IDEA-024",
+  "chain_id": "NEU",
+  "title": "Resonancia Estocástica en Neurona Excitable FitzHugh–Nagumo (Segundo Dominio de MECH-CAND-001)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Subumbral (A=0.08): D=0 produce 0 disparos (SNR_lin=0.000, triadic_coupled=False) -> óptimo D_opt=0.00245 alcanza SNR=18.37 dB (lin=68.78; ventana [0.00108, 0.00836]) -> ruido alto D=0.501 degrada a SNR=3.19 dB (caída 33.1x). Ablación A=0 (ruido puro en D_opt): SNR=1.25 dB sin pico resonante (triadic_coupled=False). Ablación supraumbral (A=0.28 > A_th): degradación monótona con el ruido 125.74 dB (D=0) -> 30.18 dB (D_opt) -> 4.20 dB (D_high), delimitando la frontera de validez de MECH-CAND-001.",
+  "dominant_R_term": "optimal_noise_window",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "MECH-CAND-001",
+      "status": "VALIDATED",
+      "evidence": "Reproducido en un segundo dominio independiente (NEU, neurodinámica excitable clásica) respecto a QBP (exp16 ENAQT cuántico): ventana no monótona D_min=0.00108 < D_opt=0.00245 < D_max=0.00836 con SNR=18.37 dB vs 0 disparos en D=0 y 3.19 dB en D_high=0.501; alcanza soporte bi-dominio (QBP + NEU) para promoción a ECIT v4, acotado al régimen subumbral (desaparece para A=0.28 > A_th)."
+    },
+    {
+      "mechanism_id": "AX:APC",
+      "status": "REFINED",
+      "evidence": "Al igual que en QBP (exp16), el acoplamiento contextual de ruido no es monótono en régimen subumbral (exhibe ventana óptima intermedia), pero revierte a degradación monótona cuando la señal supera el umbral de bifurcación de Hopf (A=0.28 > A_th)."
+    },
+    {
+      "mechanism_id": "AX:AAS",
+      "status": "VALIDATED",
+      "evidence": "La autorregulación excitable (punto fijo subumbral y variable de recuperación w con tau_w=12.5) mantiene acotada la excursión de potencial (max|v|=3.151, error RMS Heun acoplado 1.33e-3) y sostiene el atrapamiento subumbral en D=0."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Evaluado exclusivamente con compute_triadic_aic_bits (rango-normal + nulo circular). En sonda subumbral aperiódica (N=1200): D_opt logra aic_bits=0.0783, null_p95=0.0094, excess_bits=0.0689, p=0.0033, triadic_coupled=True (r_ie=+0.283, r_ce=+0.128; también triadic_coupled=True en --fast con 0.0700 bits), frente a D=0 (0.0000, triadic_coupled=False) y ablación no trivial A=0 con señal de referencia desconectada (aic_bits=0.0159, r_ie=-0.006, triadic_coupled=False). Sin embargo, bajo señal estrictamente monocromática A*sin(2*pi*f0*t), los desplazamientos circulares son puros desfases (null_p95=0.1806 > aic_bits=0.1761, triadic_coupled=False), y en D_high r_ie colapsa 6.3x (+0.283 -> +0.045) mientras r_ce domina (+0.293), acotando el estimador circular para señales periódicas puras y catálisis paramétrica por varianza."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Retirar el contexto estocástico (D=0 -> 0 disparos) o la información de entrada (A=0 -> SNR=1.25 dB sin línea espectral en f0) colapsa completamente la emergencia sincronizada."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "MECH-CAND-001 (Facilitación Asistida por Ruido) confirma un mecanismo trans-dominio ausente de los axiomas clásicos de ECIT v3: tanto la ruptura de estados oscuros interferenciales en QBP (exp16) como el cruce de barrera excitable en NEU (exp22) requieren una ventana intermedia C_min < C < C_max de ruido contextual. Además, exp22 revela una limitación metodológica del nulo de desplazamiento circular de AX:AIC ante señales estrictamente monocromáticas.",
+    "dominant_R_collapse": "En régimen subumbral, el colapso en D=0 está gobernado por la carencia de fluctuación contextual para vencer la barrera de excitabilidad (0 disparos), mientras que el colapso en D_high está gobernado por saturación estocástica que destruye la coherencia de fase con I(t) (r_ie cae 6.3x y SNR cae 15.2 dB). En régimen supraumbral (A=0.28), la barrera queda ociosa y el ruido actúa únicamente como término erosivo.",
+    "falsifying_boundary": "Cualquier régimen supraumbral (A > A_th, donde D=0 ya produce disparos sincronizados en cada ciclo y el ruido solo degrada el SNR, confirmado en Ablación 3) o un sistema lineal sin umbral/barrera no lineal refuta la facilitación asistida por ruido de MECH-CAND-001."
+  }
+}
