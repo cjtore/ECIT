@@ -34,7 +34,7 @@
       "16": {
         "L": 16,
         "n_seeds": 3,
-        "elapsed_seconds": 0.78,
+        "elapsed_seconds": 1.084,
         "Tc_hat_pcp_disc": 2.354,
         "Tc_hat_pcp_interp": 2.35436,
         "Tc_hat_pcp_seed_mean": 2.29899,
@@ -56,7 +56,7 @@
       "24": {
         "L": 24,
         "n_seeds": 3,
-        "elapsed_seconds": 0.875,
+        "elapsed_seconds": 1.217,
         "Tc_hat_pcp_disc": 2.2,
         "Tc_hat_pcp_interp": 2.19202,
         "Tc_hat_pcp_seed_mean": 2.40591,
@@ -78,7 +78,7 @@
       "32": {
         "L": 32,
         "n_seeds": 3,
-        "elapsed_seconds": 1.015,
+        "elapsed_seconds": 1.404,
         "Tc_hat_pcp_disc": 2.332,
         "Tc_hat_pcp_interp": 2.33082,
         "Tc_hat_pcp_seed_mean": 2.33121,
@@ -144,7 +144,7 @@
   "failure_mode": "Fallo FSS: invariants=True, pcp_converges=False (err 0.0852->0.0616), pcp_tracks_chi=True (gap=0.0071), tau_deepens=True.",
   "seed": 42,
   "agent_source": "antigravity",
-  "timestamp_utc": "2026-12-18T11:36:04Z",
-  "elapsed_seconds": 4.527,
+  "timestamp_utc": "2026-12-27T14:36:07Z",
+  "elapsed_seconds": 4.858,
   "traceback": ""
 }
