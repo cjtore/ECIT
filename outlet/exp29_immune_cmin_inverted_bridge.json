@@ -1,0 +1,199 @@
+{
+  "experiment_id": "exp29_immune_cmin_inverted_bridge",
+  "idea_id": "IDEA-031",
+  "chain_id": "IMM",
+  "bridge": "DIC <-> IMM",
+  "primitives_bridged": [
+    "PRIM:CELL_MEMBRANE_METABOLISM",
+    "PRIM:FICK_DIFFUSION_AQUEOUS"
+  ],
+  "mechanism_tested": "MECH-CAND-005",
+  "mode": "full",
+  "seed": 42,
+  "verdict": "PASS",
+  "runtime_s": 20.9075,
+  "parameters": {
+    "L_dom": 10.0,
+    "n_x": 51,
+    "n_x_fine": 81,
+    "t_end": 18.0,
+    "N_crit": 0.32,
+    "L_crit": 0.28,
+    "D_L_active": 0.95,
+    "q_0": 1.35,
+    "alpha_relay": 0.5,
+    "gamma_L": 0.55,
+    "chi_0": 2.0,
+    "D_U": 0.035,
+    "U_max": 5.0,
+    "hill_n": 8,
+    "n_N": 11,
+    "n_D": 11,
+    "n_surrogates": 200
+  },
+  "regimes": {
+    "active_and": {
+      "N_0": 0.24,
+      "D_L": 0.95,
+      "U_peak_final": 4.999055,
+      "recruited_frac_final": 0.728338,
+      "swarm_mass_frac_final": 0.779173,
+      "L_peak_final": 2.476492,
+      "L_periph_final": 0.658262,
+      "N_min_final": 0.194269,
+      "mass_rel_err": 7.105427357601002e-16
+    },
+    "ablation1_healthy_and": {
+      "N_0": 0.8,
+      "D_L": 0.95,
+      "U_peak_final": 1.004896,
+      "recruited_frac_final": 0.000221,
+      "L_peak_final": 0.457257,
+      "N_min_final": 0.736174,
+      "u_excess_collapse_pct": 99.8776,
+      "mass_rel_err": 5.329070518200751e-16
+    },
+    "ablation2a_no_diffusion_and": {
+      "N_0": 0.24,
+      "D_L": 0.0,
+      "U_peak_final": 4.994344,
+      "recruited_frac_final": 0.09071,
+      "L_peak_final": 6.880539,
+      "L_periph_final": 0.0,
+      "recruited_collapse_pct": 87.5457,
+      "mass_rel_err": 7.105427357601002e-16
+    },
+    "ablation2b_no_signal_and": {
+      "N_0": 0.24,
+      "D_L": 0.95,
+      "q_0": 0.0,
+      "U_peak_final": 1.0,
+      "recruited_frac_final": 0.0,
+      "L_peak_final": 0.0,
+      "u_excess_collapse_pct": 100.0,
+      "mass_rel_err": 0.0
+    },
+    "ablation3_healthy_or": {
+      "N_0": 0.8,
+      "D_L": 0.95,
+      "gate": "OR",
+      "U_peak_final": 4.999256,
+      "recruited_frac_final": 0.732191,
+      "L_peak_final": 2.547751,
+      "N_min_final": 0.699584,
+      "u_excess_false_alarm": 3.999256,
+      "mass_rel_err": 7.105427357601002e-16
+    }
+  },
+  "phase_diagram_2d": {
+    "healthy_guard_band": "N_0 >= N_crit + 0.12 (ensures N_min > N_crit despite local lesion drain)",
+    "and_gate": {
+      "q_mixed_mean_u_peak": 4.998406,
+      "q_mixed_max_u_peak": 4.99948,
+      "q_mixed_mean_rec": 0.627084,
+      "q_healthy_mean_u_peak": 1.0767,
+      "q_healthy_max_u_peak": 1.664136,
+      "q_nodiff_mean_u_peak": 4.994429,
+      "q_nodiff_mean_rec": 0.090796,
+      "tpr_mixed_quadrant": 1.0,
+      "fpr_healthy_tissue": 0.0,
+      "fpr_healthy_all_incl_dl0": 0.045455
+    },
+    "or_gate": {
+      "q_mixed_mean_u_peak": 4.971969,
+      "q_healthy_mean_u_peak": 4.998811,
+      "q_healthy_max_u_peak": 4.999568,
+      "tpr_mixed_quadrant": 1.0,
+      "fpr_healthy_tissue": 1.0,
+      "fpr_healthy_all_incl_dl0": 1.0,
+      "fpr_increase_over_and": 1.0
+    }
+  },
+  "numerical_verification": {
+    "integrator_radau_vs_bdf_l2_rel_diff": 2.833058615209454e-06,
+    "integrator_radau_vs_bdf_u_peak_diff": 5.426067595237782e-09,
+    "mesh_conv_n_coarse": 51,
+    "mesh_conv_n_fine": 81,
+    "mesh_conv_u_peak_rel_diff": 0.00017170054148163134,
+    "mesh_conv_rec_abs_diff": 0.008213094083101113,
+    "mass_rel_err_bdf": 7.105427357601002e-16,
+    "mass_rel_err_radau": 2.678746113815578e-13,
+    "min_U_global": 0.026932403656065418
+  },
+  "ax_aic_triadic": {
+    "active_pulsed_and": {
+      "aic_bits": 0.5305087402009813,
+      "null_p95_bits": 0.40491504697587066,
+      "excess_bits": 0.1255936932251106,
+      "p_value": 0.024875621890547265,
+      "min_pair_corr": 0.5349465080780123,
+      "r_ie": 0.5349465080780123,
+      "r_ce": 0.5670603831888436,
+      "r_ic": 0.3740592678075031,
+      "r_ie_null_p95": 0.44810814109613367,
+      "r_ce_null_p95": 0.5174889293499189,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 240,
+      "n_surrogates": 200
+    },
+    "ablation1_healthy_pulsed_and": {
+      "aic_bits": 0.19611491554905697,
+      "null_p95_bits": 0.1769387461403276,
+      "excess_bits": 0.019176169408729377,
+      "p_value": 0.04975124378109453,
+      "min_pair_corr": 0.1321796502026922,
+      "r_ie": 0.14108722241971036,
+      "r_ce": 0.1321796502026922,
+      "r_ic": 0.46700105851394846,
+      "r_ie_null_p95": 0.1489510012200666,
+      "r_ce_null_p95": 0.19965631469680176,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 240,
+      "n_surrogates": 200
+    },
+    "ablation2a_nodiff_pulsed_and": {
+      "aic_bits": 0.8394176890921731,
+      "null_p95_bits": 0.767178529911489,
+      "excess_bits": 0.07223915918068402,
+      "p_value": 0.024875621890547265,
+      "min_pair_corr": 0.22688602713340877,
+      "r_ie": 0.6685820969783659,
+      "r_ce": 0.22688602713340877,
+      "r_ic": 0.6123398324383977,
+      "r_ie_null_p95": 0.4988688900121218,
+      "r_ce_null_p95": 0.5592858042595138,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 240,
+      "n_surrogates": 200
+    },
+    "ablation2b_nosignal_pulsed_and": {
+      "aic_bits": 0.0,
+      "null_p95_bits": 0.0,
+      "excess_bits": 0.0,
+      "p_value": 1.0,
+      "min_pair_corr": 0.0,
+      "r_ie": 0.0,
+      "r_ce": 0.0,
+      "r_ic": 0.0,
+      "r_ie_null_p95": 0.0,
+      "r_ce_null_p95": 0.0,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 240,
+      "n_surrogates": 200
+    }
+  },
+  "checks": {
+    "active_swarm_emerges": true,
+    "ablation1_healthy_off_with_L_present": true,
+    "ablation2_nodiff_longrange_collapse": true,
+    "ablation3_or_false_positives_elevated": true,
+    "phase_quadrant_isolation": true,
+    "integrator_and_mesh_converged": true,
+    "ax_aic_active_coupled": true,
+    "ax_aic_ablations_decoupled": true
+  }
+}

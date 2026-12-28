@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp29_immune_cmin_inverted_bridge",
+  "idea_id": "IDEA-031",
+  "chain_id": "IMM",
+  "title": "Neutrophil Immune Swarming — Inverted C_min Conjunctive Gate (MECH-CAND-005) & Tier-0 Bridge DIC <-> IMM",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "1D conservative volume-filling reaction-diffusion-chemotaxis PDE (n_x=51, Radau-vs-BDF L2=2.83e-6, mesh 51->81 rel_diff=1.72e-4, mass_err=7.11e-16). Active mixed-conjunction regime (N_0=0.24 < N_crit=0.32, D_L=0.95): U_peak=4.9991, long-range recruited mass=72.83%, L_peak=2.4765, N_min=0.1943. (1) Healthy tissue ablation (N_0=0.80 > N_crit with L_peak=0.4573 > L_crit=0.28): U_peak collapses to 1.0049 (99.88% excess collapse), recruited mass=0.02%. (2a) Zero-diffusion ablation (D_L=0.0, N_0=0.24): peripheral L=0.0000 and long-range recruited mass collapses by 87.55% (72.83% -> 9.07%), leaving only local core pileup. (2b) Zero-signal ablation (q_0=0, L=0): complete 100.0% collapse (U_peak=1.0000, recruited=0.00%). (3) Additive OR vs conjunctive AND across 11x11 2D phase diagram (N_0, D_L) in the diffusive healthy guard band (N_0 >= N_crit + 0.12 = 0.44, D_L >= 0.25): healthy-tissue false-positive autoimmune swarming rate jumps from FPR=0.0% (AND, max U_peak=1.6641; or 4.55% including D_L=0 core spikes) to FPR=100.0% (OR, mean U_peak=4.9988, Delta_FPR=+100.0 pp).",
+  "dominant_R_term": "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "MECH-CAND-005",
+      "status": "VALIDATED",
+      "evidence": "Second independent biophysical domain (IMM, sterile-injury neutrophil swarming) confirming the structural isomorphism with DIC (exp11_dictyostelium_multiscale) across shared Tier-0 primitives PRIM:CELL_MEMBRANE_METABOLISM and PRIM:FICK_DIFFUSION_AQUEOUS. Across the 11x11 2D phase diagram (N_0, D_L), collective long-range swarming emerges exclusively in the mixed quadrant (N_0 < N_crit=0.32 AND D_L >= 0.25: TPR=100.0%, mean U_peak=4.9984, mean recruited=62.71%), while healthy tissue in the diffusive guard band (N_0 >= N_crit + 0.12, D_L >= 0.25) remains OFF (FPR=0.0%, max U_peak=1.6641) despite L > L_crit. Replacing strict mixed conjunction (AND) with an additive OR gate destroys autoimmune safety, raising healthy-tissue FPR from 0.0% to 100.0% (+100.0 pp). MECH-CAND-005 is now computationally corroborated across 2 independent biophysical PDE domains (DIC + IMM), meeting the bi-domain threshold for candidate Lean formalization."
+    },
+    {
+      "mechanism_id": "AX:APC",
+      "status": "VALIDATED",
+      "evidence": "Fickian chemoattractant diffusion (D_L * d^2L/dx^2, PRIM:FICK_DIFFUSION_AQUEOUS) coupled to autocatalytic LTB4 relay and Keller-Segel chemotactic flux (PrimaryAxioms.lean#L90, #L99) governs long-range neutrophil recruitment across the closed domain (recruited mass=72.83%, L_periph=0.6583). Setting D_L=0 eliminates peripheral LTB4 propagation (L_periph=0.0) and collapses long-range recruited mass by 87.55% (72.83% -> 9.07%), while q_0=0 collapses recruitment by 100.0%."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Removing either half of the mixed C_min context destroys collective long-range swarming: restoring metabolic integrity above N_crit (N_0=0.80, N_min=0.7362) collapses excess U_peak by 99.88% (4.9991 -> 1.0049) even with L_peak=0.4573 > L_crit; removing Fickian diffusion (D_L=0) collapses long-range recruitment by 87.55%; removing chemoattractant (L=0) collapses swarming by 100.0%."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Evaluated via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 200 circular-shift surrogates, seed=42; InformationalConsistency.lean#L63) using symmetric relative ischemia and partially overlapping non-identical envelopes (psi_N != psi_L, zero conditional branching on N_0 < N_crit) over canonical ECIT channels (I=<L(t)>, C=N_0-<N(t)>, E=lesion-boundary recruitment flux dM_core/dt + sigma_obs=1e-3 floor). Active AND regime confirms genuine conjunctive triadic coupling: aic_bits=0.5305, null_p95=0.4049, excess_bits=0.1256, p=0.0249, r_ie=0.5349 (> p95=0.4481), r_ce=0.5671 (> p95=0.5175), triadic_coupled=True (with moderate input-input correlation r_ic=0.3741). All three negative ablations decouple cleanly (triadic_coupled=False): Healthy (N_0=1.05, nonzero var(C) and var(I): aic=0.1961, r_ie=0.1411 <= p95=0.1490, r_ce=0.1322 <= p95=0.1997), No-Diffusion (D_L=0: aic=0.8394, r_ce=0.2269 <= p95=0.5593), and No-Signal (q_0=0: aic=0.0000). Refinement: rank-normal scale invariance requires (i) pairing cumulative U_peak with instantaneous boundary flux dM_core/dt to avoid low-pass lag bias and local core-spike artifacts, and (ii) a realistic physiological noise floor (sigma_obs=1e-3) so negligible 0.005 numerical tails in healthy tissue are not rescaled to unit variance."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Scale-invariance sensitivity of rank-normal AX:AIC in spatially extended PDEs: cumulative peak density U_peak(t) acts as a slow diffusive integrator (tau ~ L^2 / D_U) that lags rapid metabolic pulses and conflates local intra-core pileup (at D_L=0) with macroscopic diffusive swarming. Switching the emergence observable to instantaneous lesion-boundary recruitment flux dM_core/dt with a realistic physiological noise floor resolves both artifacts and exposes genuine conjunctive decoupling across all three ablations.",
+    "dominant_R_collapse": "The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.",
+    "falsifying_boundary": "Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "IDEA-031",
+  "priority": 4,
+  "track": "cross_domain_bridge_and_mechanism_corroboration",
+  "title": "Neutrophil Immune Swarming — Inverted C_min Conjunctive Gate (MECH-CAND-005) & DIC <-> IMM Tier-0 Bridge",
+  "status": "in_review",
+  "verdict": "PASS",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-031-immune-cmin-bridge",
+  "target_script": "experiments/exp29_immune_cmin_inverted_bridge.py",
+  "target_chain": "IMM",
+  "primitives_triggered": [
+    "PRIM:CELL_MEMBRANE_METABOLISM",
+    "PRIM:FICK_DIFFUSION_AQUEOUS"
+  ],
+  "lean_anchors": [
+    "PrimaryAxioms.lean#L90",
+    "PrimaryAxioms.lean#L99",
+    "InformationalConsistency.lean#L63",
+    "TEEA.lean#L139"
+  ],
+  "hypothesis": "In a 1D conservative volume-filling reaction-diffusion-chemotaxis model of sterile-injury neutrophil swarming (IMM), collective long-range recruitment emerges exclusively in the mixed conjunctive quadrant (metabolic deficit N < N_crit AND diffusive chemoattractant L > L_crit with D_L > 0), establishing a second independent domain for MECH-CAND-005 and bridging DIC <-> IMM via PRIM:CELL_MEMBRANE_METABOLISM and PRIM:FICK_DIFFUSION_AQUEOUS.",
+  "mandatory_ablation": "Three negative ablations: (1) healthy tissue N_0 > N_crit with L > L_crit collapses swarming; (2) no diffusive signal (D_L=0 and q_0=0) with N_0 < N_crit collapses long-range recruitment; (3) additive OR gate vs strict AND gate quantifies autoimmune false-positive swarming increase in healthy tissue.",
+  "acceptance_criteria": [
+    "2D phase diagram (N_0, D_L) isolates collective swarming to the mixed quadrant (N < N_crit AND D_L > 0) with healthy-tissue FPR = 0% under AND in guard band N_0 >= N_crit + 0.12",
+    "All 3 negative ablations pass: healthy tissue collapse >= 90%, D_L=0 recruitment collapse >= 85% (and L=0 100%), OR gate healthy FPR >= 80%",
+    "Radau vs BDF L2 diff < 1e-4, spatial mesh convergence < 5%, exact closed-domain neutrophil mass conservation < 1e-10",
+    "AX:AIC via compute_triadic_aic_bits (200 surrogates, symmetric partially overlapping envelopes psi_N != psi_L) confirms triadic coupling in active regime and decoupling across all 3 negative ablations",
+    "Corroborates MECH-CAND-005 across 2 independent biophysical PDE domains (DIC exp11 + IMM exp29) and passes all strict ECIT KB/graph/queue/math gates"
+  ],
+  "validation_summary": {
+    "epistemic_stratum": "calibrated_numerical_pde_neutrophil_swarming",
+    "seed": 42,
+    "fast_runtime_s": 2.426,
+    "full_runtime_s": 20.9075,
+    "active_u_peak": 4.999055,
+    "active_recruited_frac": 0.728338,
+    "active_l_peak": 2.476492,
+    "active_n_min": 0.194269,
+    "ablation1_healthy_u_peak": 1.004896,
+    "ablation1_healthy_l_peak": 0.457257,
+    "ablation1_healthy_n_min": 0.736174,
+    "ablation1_healthy_collapse_pct": 99.8776,
+    "ablation2a_nodiff_recruited_frac": 0.09071,
+    "ablation2a_nodiff_rec_collapse_pct": 87.5457,
+    "ablation2b_nosignal_u_peak": 1.0,
+    "ablation2b_nosignal_collapse_pct": 100.0,
+    "ablation3_healthy_or_u_peak": 4.999256,
+    "healthy_guard_band": "N_0 >= N_crit + 0.12",
+    "phase_and_tpr_mixed": 1.0,
+    "phase_and_fpr_healthy": 0.0,
+    "phase_and_fpr_healthy_all_incl_dl0": 0.045455,
+    "phase_or_fpr_healthy": 1.0,
+    "phase_or_fpr_increase": 1.0,
+    "integrator_radau_vs_bdf_l2": 2.833e-06,
+    "mesh_51_vs_81_u_peak_rel_diff": 0.000172,
+    "mass_rel_err_bdf": 7.11e-16,
+    "mass_rel_err_radau": 2.68e-13,
+    "aic_active_bits": 0.5305,
+    "aic_active_null_p95_bits": 0.4049,
+    "aic_active_excess_bits": 0.1256,
+    "aic_active_p_value": 0.0249,
+    "aic_active_triadic_coupled": true,
+    "aic_healthy_bits": 0.1961,
+    "aic_healthy_triadic_coupled": false,
+    "aic_nosignal_bits": 0.0,
+    "aic_nosignal_triadic_coupled": false,
+    "aic_nodiff_bits": 0.8394,
+    "aic_nodiff_triadic_coupled": false,
+    "mech_cand_005_domains": [
+      "DIC",
+      "IMM"
+    ],
+    "artifacts": [
+      "experiments/exp29_immune_cmin_inverted_bridge.py",
+      "experiments/exp29_immune_cmin_inverted_bridge.png",
+      "outlet/exp29_immune_cmin_inverted_bridge.json",
+      "knowledge/audits/exp29_immune_cmin_inverted_bridge_theory_audit.json"
+    ]
+  }
+}
