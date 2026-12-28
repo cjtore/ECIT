@@ -16,8 +16,9 @@ import ECIT.InformationalConsistency
 import ECIT.NonMarkovianMemory
 import ECIT.NoiseAssistedFacilitation
 import ECIT.FECSubstitution
+import ECIT.MixedConjunctiveGate
 
-/-! # ECIT — Auditoría de Axiomas (T1–T56): solo axiomas estándar, sin `sorryAx`. -/
+/-! # ECIT — Auditoría de Axiomas (T1–T61): solo axiomas estándar, sin `sorryAx`. -/
 
 #print axioms ECIT.relationalTime_strictMono
 #print axioms ECIT.relationalTime_bounds
@@ -108,3 +109,9 @@ import ECIT.FECSubstitution
 #print axioms ECIT.interior_optimum_exists
 #print axioms ECIT.fsw_naf_interior_optimum_bridge
 #print axioms ECIT.fsw_apc_local_limit_bridge
+#print axioms ECIT.healthy_tissue_suppression
+#print axioms ECIT.zero_signal_suppression
+#print axioms ECIT.conjunctive_eliminates_false_alarm
+#print axioms ECIT.inverted_cmin_duality_iso
+#print axioms ECIT.mixed_quadrant_activation
+#print axioms ECIT.mcg_apc_local_limit_bridge
