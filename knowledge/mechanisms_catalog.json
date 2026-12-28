@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "valid_statuses": [
     "VALIDATED",
     "REFINED",
@@ -160,6 +160,27 @@
       "description": "Mecanismo bi-dominio promovido desde MECH-CAND-001 (QBP exp16 ENAQT + NEU exp22 Resonancia Estocástica): bajo una barrera subumbral o estado oscuro, un nivel intermedio de ruido contextual produce ganancia estricta con máximo único en gamma* = sqrt(b/d) y ventana contextual acotada antes del colapso asintótico de Zeno, mientras que en régimen supraumbral el ruido degrada monótonamente el desempeño."
     },
     {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "status": "formalized",
+      "lean_layer": 17,
+      "lean_file": "formalization/ECIT/FECSubstitution.lean",
+      "promoted_from": "MECH-CAND-003",
+      "former_id": "MECH-CAND-003",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "source_doc": "formalization/ECIT/FECSubstitution.lean",
+      "lean_refs": [
+        "FECSubstitution.lean#L136",
+        "FECSubstitution.lean#L168",
+        "FECSubstitution.lean#L183",
+        "FECSubstitution.lean#L201",
+        "FECSubstitution.lean#L240",
+        "FECSubstitution.lean#L317",
+        "FECSubstitution.lean#L349"
+      ],
+      "description": "Mecanismo bi-dominio promovido desde MECH-CAND-003 (AST exp20 Europa/Encélado mareal e in [0.007498, 0.025777] + BIO exp28 quimiosíntesis hidrotermal abisal J_H2S in [0.004739, 1.673541] mM/d): al anular la fuente energética primaria canónica (u_1 = 0, I_solar = 0) con factor de gradiente/aceptor activo (eta_acc > 0), una fuente sustituta u_2 preserva la viabilidad triádica dentro de una ventana habitable acotada bilateral (u_min, u_max) con óptimo interior xi_opt in (0, 1), colapsando exactamente en régimen sub-umbral, sobrecarga/toxicidad y ablaciones de fuente o aceptor."
+    },
+    {
       "id": "CH:SUBSUMPTION",
       "layer": "chain_mechanism",
       "name": "Subsunción Jerárquica de Cadenas (T30)",
@@ -212,14 +233,6 @@
       "source_doc": "experiments/exp19_subdiffusion_crowded_cell.py",
       "lean_refs": [],
       "description": "Núcleo temporal estrictamente positivo con cola ley de potencia que desplaza umbrales críticos colectivos sin violar monotonía (BLP N=0)."
-    },
-    {
-      "id": "MECH-CAND-003",
-      "layer": "candidate_mechanism",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
-      "source_doc": "experiments/exp20_tidal_europa_habitability.py",
-      "lean_refs": [],
-      "description": "Reemplazo completo de una primitiva energética de entrada (irradiancia solar) por otra (disipación mecánica de marea) manteniendo la misma invariancia líquida."
     },
     {
       "id": "MECH-CAND-004",

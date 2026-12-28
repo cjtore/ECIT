@@ -6,7 +6,7 @@
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 12,
-    "num_candidates": 5
+    "num_candidates": 4
   },
   "experiments": [
     {
@@ -82,7 +82,7 @@
       "epistemic_level": "calibrated_simulation",
       "dominant_R_term": "macro_astronomical_boundary_forcing",
       "deep_thinking_reflection": {
-        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
+        "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / AX:FSW, antes MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
         "dominant_R_collapse": "Cada ablación aislada demuestra que los forzamientos macro (distancia orbital r, oblicuidad ε y amplitud lunar M2) operan como parámetros de contorno ortogonales y unidireccionales; la componente solar S2 (0.29 m) por sí sola quedó ociosa para humectar la cota intermareal z=0.45 m.",
         "falsifying_boundary": "Mundos oceánicos fuera de la zona habitable solar (como Europa y Encélado en exp20) donde la disipación orbital de marea sustituye por completo a AST-N0, o atmósferas con retroalimentación nube-albedo no lineal que desplacen la ventana de agua líquida respecto del modelo de albedo fijo."
       }
@@ -160,7 +160,7 @@
       "epistemic_level": "calibrated_simulation",
       "dominant_R_term": "mechanical_tidal_forcing",
       "deep_thinking_reflection": {
-        "unpredicted_mechanism": "Equivalencia funcional por sustitución de primitiva energética FEC (MECH-CAND-003).",
+        "unpredicted_mechanism": "Equivalencia funcional por sustitución de primitiva energética FEC (AX:FSW, antes MECH-CAND-003).",
         "dominant_R_collapse": "La excentricidad orbital e gobierna el flujo de calor q_tidal; con e=0 el sistema colapsa a hielo sólido.",
         "falsifying_boundary": "Circularización orbital rápida sin resonancia de Laplace que mantenga e dentro de [0.00741, 0.02577]."
       }
@@ -260,11 +260,11 @@
       "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
       "idea_id": "IDEA-030",
       "chain_id": "BIO",
-      "title": "Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (MECH-CAND-003 en 2do Dominio BIO/ECO)",
+      "title": "Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (AX:FSW en 2do Dominio BIO/ECO)",
       "epistemic_level": "calibrated_simulation",
       "dominant_R_term": "chemosynthetic_redox_fec_and_haldane_inhibition",
       "deep_thinking_reflection": {
-        "unpredicted_mechanism": "Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).",
+        "unpredicted_mechanism": "Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (AX:FSW, antes MECH-CAND-003).",
         "dominant_R_collapse": "En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.",
         "falsifying_boundary": "El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S."
       }
@@ -503,20 +503,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-003",
-      "layer": "candidate_mechanism",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
-      "total_edges": 2,
-      "chains": [
-        "AST",
-        "BIO"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "MECH-CAND-005",
       "layer": "candidate_mechanism",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
@@ -541,6 +527,20 @@
       ],
       "VALIDATED": 1,
       "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 2,
+      "chains": [
+        "AST",
+        "BIO"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1075,10 +1075,10 @@
       "experiment_id": "exp20_tidal_europa_habitability",
       "idea_id": "IDEA-022",
       "chain_id": "AST",
-      "mechanism_id": "MECH-CAND-003",
-      "mechanism_layer": "candidate_mechanism",
-      "status": "NEW_MECHANISM",
-      "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O."
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O en la ventana acotada e en [0.007498, 0.025777] (promovido desde MECH-CAND-003 a AX:FSW, Capa 17)."
     },
     {
       "experiment_id": "exp21_teea_real_corpus_audit",
@@ -1363,10 +1363,10 @@
       "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
       "idea_id": "IDEA-030",
       "chain_id": "BIO",
-      "mechanism_id": "MECH-CAND-003",
-      "mechanism_layer": "candidate_mechanism",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
       "status": "VALIDATED",
-      "evidence": "2do dominio independiente (BIO/ECO, tras AST/HYD en exp20): la oxidación quimiosintética de H2S sustituye completamente a I_solar=0 y produce una ventana habitable acotada [0.00474, 1.6735] mM/d con isomorfismo estructural/topológico cross-domain contra exp20 (Europa mareal e en [0.00750, 0.02578]): ventana unimodal acotada con colapso bilateral, Spearman descriptivo r=0.8066, Pearson r=0.6109, IoU=0.5524 y picos normalizados xi_opt AST=0.526 vs BIO=0.633 (con perfiles de borde superior físicamente distintos: corte de espesor de hielo en AST vs inhibición Haldane + anoxia en BIO)."
+      "evidence": "2do dominio independiente (BIO/ECO, tras AST/HYD en exp20, promovido desde MECH-CAND-003 a AX:FSW, Capa 17): la oxidación quimiosintética de H2S sustituye completamente a I_solar=0 y produce una ventana habitable acotada [0.00474, 1.6735] mM/d con isomorfismo estructural/topológico cross-domain contra exp20 (Europa mareal e en [0.00750, 0.02578]): ventana unimodal acotada con colapso bilateral, Spearman descriptivo r=0.8066, Pearson r=0.6109, IoU=0.5524 y picos normalizados xi_opt AST=0.526 vs BIO=0.633 (con perfiles de borde superior físicamente distintos: corte de espesor de hielo en AST vs inhibición Haldane + anoxia en BIO)."
     },
     {
       "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
@@ -1711,20 +1711,6 @@
         "BIO"
       ],
       "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-003",
-      "layer": "candidate_mechanism",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
-      "total_edges": 2,
-      "chains": [
-        "AST",
-        "BIO"
-      ],
-      "VALIDATED": 1,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
