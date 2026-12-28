@@ -6,7 +6,8 @@ Formalizar nuevas definiciones, teoremas o extensiones axiomáticas de ECIT en L
 ## Alcance y Permisos
 - **Rama obligatoria:** `agent/lean-<slug>` creada desde `origin/experiments`.
 - **Puede escribir SOLO en:** `formalization/ECIT/` y `knowledge/queue/<IDEA-ID>.json` (solo su propio archivo de idea, campos `lean_status` / `lean_refs`).
-- **Prohibido tocar:** `experiments/`, `knowledge/wiki_ice_graph.json` (salvo actualizar números de línea rotos si se movió una declaración), `main`.
+- **Prohibido tocar:** `experiments/`, `knowledge/wiki_ice_graph.json` (salvo actualizar números de línea rotos si se movió una declaración), `main` y los 3 artefactos derivados del grafo de mecanismos (`knowledge/mechanism_graph.json`, `docs/ECIT_MECHANISM_GRAPH.md`, `docs/ecit_mechanism_graph.html`).
+- **Artefactos derivados del grafo (regla anti-conflictos):** las ramas `agent/*` **NO deben commitear** `knowledge/mechanism_graph.json`, `docs/ECIT_MECHANISM_GRAPH.md` ni `docs/ecit_mechanism_graph.html` (evita 100% de conflictos entre PRs paralelos; `.github/workflows/rebuild-mechanism-graph.yml` los regenera automáticamente al mergear en `experiments`). Para validar localmente en cualquier rama `agent/*`, correr `python3 scripts/build_mechanism_graph.py --strict --json-out <tmp>/mechanism_graph.json --markdown-out <tmp>/ECIT_MECHANISM_GRAPH.md --html-out <tmp>/ecit_mechanism_graph.html` (o usar `--check` solo cuando corresponda) sin ensuciar los 3 archivos versionados.
 
 ## Reglas Formales Estrictas
 1. **Cero `sorry` / `sorryAx`, cero `axiom` nuevos sin aprobación explícita del director científico.**

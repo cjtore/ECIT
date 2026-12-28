@@ -1,0 +1,5 @@
+# Enforce LF line endings on auto-generated mechanism graph artifacts
+# so Windows checkouts (core.autocrlf=true) never introduce CRLF diffs.
+knowledge/mechanism_graph.json text eol=lf
+docs/ECIT_MECHANISM_GRAPH.md text eol=lf
+docs/ecit_mechanism_graph.html text eol=lf
