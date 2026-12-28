@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 5 new candidates).
+Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 4 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -41,9 +41,9 @@ graph LR
     AX_TAU(("AX:TAU"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    MECH_CAND_003(("MECH-CAND-003"))
     MECH_CAND_005(("MECH-CAND-005"))
     CH_FINITUDE(("CH:FINITUDE"))
+    AX_FSW(("AX:FSW"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
@@ -97,7 +97,7 @@ graph LR
     exp20_tidal_europa_habitability -->|VALIDATED| AX_ETA
     exp20_tidal_europa_habitability -->|VALIDATED| CH_PERSPECTIVE_NETWORK
     exp20_tidal_europa_habitability -->|VALIDATED| CH_CONTEXT_COLLAPSE
-    exp20_tidal_europa_habitability -.->|NEW_MECHANISM| MECH_CAND_003
+    exp20_tidal_europa_habitability -->|VALIDATED| AX_FSW
     exp21_teea_real_corpus_audit -.->|REFINED| AX_ARS
     exp21_teea_real_corpus_audit -.->|REFINED| AX_AUH
     exp21_teea_real_corpus_audit -.->|REFINED| AX_AIC
@@ -129,7 +129,7 @@ graph LR
     exp27_teea_t10_scale_control -.->|REFINED| AX_AIC
     exp27_teea_t10_scale_control -.->|DISMISSED| MECH_CAND_004
     exp27_teea_t10_scale_control -.->|REFINED| MECH_CAND_006
-    exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| MECH_CAND_003
+    exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| AX_FSW
     exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| AX_ETA
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_APC
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_AIC
@@ -165,7 +165,6 @@ graph LR
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
-- **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=2, chains: AST, BIO)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
 - **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=2, chains: DIC, IMM)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=3, chains: TEEA)
@@ -206,7 +205,7 @@ graph LR
 - **Falsifying boundary:** Evolución rápida de escape antigénico que reduzca stiffness_ratio por debajo de 100 o rompa la separación de escalas.
 
 ### `IDEA-016` — Wiki ICE (IDEA-016): Macro-Hub Astronómico Sol–Tierra–Luna (AST-N0..N3)
-- **Unpredicted mechanism:** Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.
+- **Unpredicted mechanism:** Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / AX:FSW, antes MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.
 - **Dominant R(t) collapse driver:** Cada ablación aislada demuestra que los forzamientos macro (distancia orbital r, oblicuidad ε y amplitud lunar M2) operan como parámetros de contorno ortogonales y unidireccionales; la componente solar S2 (0.29 m) por sí sola quedó ociosa para humectar la cota intermareal z=0.45 m.
 - **Falsifying boundary:** Mundos oceánicos fuera de la zona habitable solar (como Europa y Encélado en exp20) donde la disipación orbital de marea sustituye por completo a AST-N0, o atmósferas con retroalimentación nube-albedo no lineal que desplacen la ventana de agua líquida respecto del modelo de albedo fijo.
 
@@ -236,7 +235,7 @@ graph LR
 - **Falsifying boundary:** Transporte activo dirigido (motores moleculares) que introduzca superdifusión (alpha > 1) en lugar de subdifusión.
 
 ### `IDEA-022` — Calentamiento por Marea y Habitabilidad Subsuperficial en Europa y Encélado
-- **Unpredicted mechanism:** Equivalencia funcional por sustitución de primitiva energética FEC (MECH-CAND-003).
+- **Unpredicted mechanism:** Equivalencia funcional por sustitución de primitiva energética FEC (AX:FSW, antes MECH-CAND-003).
 - **Dominant R(t) collapse driver:** La excentricidad orbital e gobierna el flujo de calor q_tidal; con e=0 el sistema colapsa a hielo sólido.
 - **Falsifying boundary:** Circularización orbital rápida sin resonancia de Laplace que mantenga e dentro de [0.00741, 0.02577].
 
@@ -275,8 +274,8 @@ graph LR
 - **Dominant R(t) collapse driver:** En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.
 - **Falsifying boundary:** La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito.
 
-### `IDEA-030` — Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (MECH-CAND-003 en 2do Dominio BIO/ECO)
-- **Unpredicted mechanism:** Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).
+### `IDEA-030` — Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (AX:FSW en 2do Dominio BIO/ECO)
+- **Unpredicted mechanism:** Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (AX:FSW, antes MECH-CAND-003).
 - **Dominant R(t) collapse driver:** En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.
 - **Falsifying boundary:** El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S.
 
