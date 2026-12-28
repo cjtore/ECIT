@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-21T18:01:58Z",
+  "timestamp_utc": "2026-12-28T10:56:31Z",
   "status": "PASS",
-  "source_zip": "ecit_v3_agentic_control_plane.zip",
-  "commit_sha": "a597177ba6afc8f9d205f875cec4ea828c8c65bb",
-  "github_run_id": "50864180623",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/50864180623",
+  "source_zip": "direct_queue_or_dispatch",
+  "commit_sha": "eab006fdd89f68882e5321f72dcf3a622c493335",
+  "github_run_id": "52279979030",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/52279979030",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 61,
+    "audited_count": 82,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -258,6 +258,90 @@
       {
         "theorem": "ECIT.aic_scalar_strictly_positive",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.blpMeasure_nonneg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.blpMeasure_eq_zero_of_nonpos",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.blpMeasure_pos_of_exists_pos",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.blpMeasure_eq_zero_iff",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.nz_nonneg_kernel_integral_nonneg",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.markovian_limit_monotone_and_zero_blp",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.markovian_gksl_limit_zero_blp",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.sign_changing_kernel_neg_integral",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.local_backflow_window_and_pos_blp",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.negative_decay_rate_enables_backflow",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.nz_memory_backflow_pos_blp",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.composite_reduced_separation",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.composite_reduced_separation_nz",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_zero_noise_baseline",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_strict_gain_positive_noise",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_unique_optimum_at_sqrt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_strictly_increasing_below_opt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_strictly_decreasing_above_opt",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_zeno_asymptotic_collapse",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_contextual_window_exists",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.naf_suprathreshold_monotone_degradation",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -266,8 +350,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 49,
-    "total_lean_links_valid": 343,
+    "total_md_scanned": 52,
+    "total_lean_links_valid": 349,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
