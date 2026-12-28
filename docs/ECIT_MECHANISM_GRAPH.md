@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **19 experiments** across **22 cataloged mechanisms** (80 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
+Audited **20 experiments** across **22 cataloged mechanisms** (84 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -25,25 +25,26 @@ graph LR
     exp25_teea_local_llm_nonsaturated["IDEA-027 (TEEA)"]
     exp26_teea_cross_family_logprobs["IDEA-028 (TEEA)"]
     exp27_teea_t10_scale_control["IDEA-029 (TEEA)"]
+    exp29_immune_cmin_inverted_bridge["IDEA-031 (IMM)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     MECH_CAND_004(("MECH-CAND-004"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
-    CH_CYCLICITY(("CH:CYCLICITY"))
     AX_APC(("AX:APC"))
+    CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_TAU(("AX:TAU"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_ETA(("AX:ETA"))
+    MECH_CAND_005(("MECH-CAND-005"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_FINITUDE(("CH:FINITUDE"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
     MECH_CAND_003(("MECH-CAND-003"))
-    MECH_CAND_005(("MECH-CAND-005"))
     AX_RQA(("AX:RQA"))
     AX_PCP(("AX:PCP"))
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_SUBSUMPTION
@@ -126,17 +127,21 @@ graph LR
     exp27_teea_t10_scale_control -.->|REFINED| AX_AIC
     exp27_teea_t10_scale_control -.->|DISMISSED| MECH_CAND_004
     exp27_teea_t10_scale_control -.->|REFINED| MECH_CAND_006
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| MECH_CAND_005
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| AX_APC
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp29_immune_cmin_inverted_bridge -.->|REFINED| AX_AIC
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 6 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 7 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
-| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 3 | 0 | BIO, DIC, NEU, QBP |
+| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 2 | 3 | 0 | BIO, DIC, IMM, NEU, QBP |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
@@ -149,12 +154,12 @@ graph LR
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
 - **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=1, chains: AST)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
-- **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=1, chains: DIC)
+- **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=2, chains: DIC, IMM)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=2, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 19 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 20 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -256,3 +261,8 @@ graph LR
 - **Unpredicted mechanism:** Emergieron dos hallazgos contraintuitivos clave al escalar a N=200 con control intra-familia: (1) AX:AIC intra-familia (1.7843 bits) casi duplica a AX:AIC cross-family (0.9327 bits) precisamente porque A y A_ctrl comparten pesos (r_ic=+0.789) y colapsan información redundante en lugar de aportar independencia epistémica, alertando que la correlación total triádica debe interpretarse siempre junto a la descorrelación de errores (Jaccard); (2) la calibración Platt CV-5 con 2 variables reduce drásticamente ECE (0.1767 -> 0.0647) y Brier (0.1743 -> 0.1348), pero sacrifica ~3 puntos de AUROC respecto a la combinación fija sin pesos aprendidos 0.5*u_tok + 0.5*D_JS (0.7705 vs 0.8035 en A; 0.7972 vs 0.8276 en B) por varianza entre pliegues con ~30 positivos por fold.
 - **Dominant R(t) collapse driver:** En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.
 - **Falsifying boundary:** La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito.
+
+### `IDEA-031` — Neutrophil Immune Swarming — Inverted C_min Conjunctive Gate (MECH-CAND-005) & Tier-0 Bridge DIC <-> IMM
+- **Unpredicted mechanism:** Scale-invariance sensitivity of rank-normal AX:AIC in spatially extended PDEs: cumulative peak density U_peak(t) acts as a slow diffusive integrator (tau ~ L^2 / D_U) that lags rapid metabolic pulses and conflates local intra-core pileup (at D_L=0) with macroscopic diffusive swarming. Switching the emergence observable to instantaneous lesion-boundary recruitment flux dM_core/dt with a realistic physiological noise floor resolves both artifacts and exposes genuine conjunctive decoupling across all three ablations.
+- **Dominant R(t) collapse driver:** The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.
+- **Falsifying boundary:** Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue.
