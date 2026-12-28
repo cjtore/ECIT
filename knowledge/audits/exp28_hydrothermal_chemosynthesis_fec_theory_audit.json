@@ -2,15 +2,15 @@
   "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
   "idea_id": "IDEA-030",
   "chain_id": "BIO",
-  "title": "Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (MECH-CAND-003 en 2do Dominio BIO/ECO)",
+  "title": "Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (AX:FSW en 2do Dominio BIO/ECO)",
   "epistemic_level": "calibrated_simulation",
   "ablation_summary": "Bajo I_solar=0 emerge ventana habitable acotada J_H2S en [0.00474, 1.6735] mM/d para biomasa sésil/adherida (B_peak=0.0553 mmol C/L, FEC_peak=9.40 J/L/d). Las 3 ablaciones negativas (J=0 sin fuente sustituta, O_amb=0 sin aceptor de electrones, y sobrecarga tóxica J=10.0 >> J_max con anoxia O*=0.0054 mM) colapsan B*=0.000000 exacto y AX:AIC=0.0000 bits.",
   "dominant_R_term": "chemosynthetic_redox_fec_and_haldane_inhibition",
   "mechanism_verdicts": [
     {
-      "mechanism_id": "MECH-CAND-003",
+      "mechanism_id": "AX:FSW",
       "status": "VALIDATED",
-      "evidence": "2do dominio independiente (BIO/ECO, tras AST/HYD en exp20): la oxidación quimiosintética de H2S sustituye completamente a I_solar=0 y produce una ventana habitable acotada [0.00474, 1.6735] mM/d con isomorfismo estructural/topológico cross-domain contra exp20 (Europa mareal e en [0.00750, 0.02578]): ventana unimodal acotada con colapso bilateral, Spearman descriptivo r=0.8066, Pearson r=0.6109, IoU=0.5524 y picos normalizados xi_opt AST=0.526 vs BIO=0.633 (con perfiles de borde superior físicamente distintos: corte de espesor de hielo en AST vs inhibición Haldane + anoxia en BIO)."
+      "evidence": "2do dominio independiente (BIO/ECO, tras AST/HYD en exp20, promovido desde MECH-CAND-003 a AX:FSW, Capa 17): la oxidación quimiosintética de H2S sustituye completamente a I_solar=0 y produce una ventana habitable acotada [0.00474, 1.6735] mM/d con isomorfismo estructural/topológico cross-domain contra exp20 (Europa mareal e en [0.00750, 0.02578]): ventana unimodal acotada con colapso bilateral, Spearman descriptivo r=0.8066, Pearson r=0.6109, IoU=0.5524 y picos normalizados xi_opt AST=0.526 vs BIO=0.633 (con perfiles de borde superior físicamente distintos: corte de espesor de hielo en AST vs inhibición Haldane + anoxia en BIO)."
     },
     {
       "mechanism_id": "AX:ETA",
@@ -34,7 +34,7 @@
     }
   ],
   "deep_thinking_reflection": {
-    "unpredicted_mechanism": "Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).",
+    "unpredicted_mechanism": "Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (AX:FSW, antes MECH-CAND-003).",
     "dominant_R_collapse": "En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.",
     "falsifying_boundary": "El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S."
   }

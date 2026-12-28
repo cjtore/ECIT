@@ -23,13 +23,13 @@
       "evidence": "Al anular la excentricidad orbital (e=0), el océano se congela en 22.5 Myr (Europa) y 5.6 Myr (Encélado)."
     },
     {
-      "mechanism_id": "MECH-CAND-003",
-      "status": "NEW_MECHANISM",
-      "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O."
+      "mechanism_id": "AX:FSW",
+      "status": "VALIDATED",
+      "evidence": "Sustitución completa de fuente FEC (marea mecánica en reemplazo de irradiancia solar) preservando invariancia líquida H2O en la ventana acotada e en [0.007498, 0.025777] (promovido desde MECH-CAND-003 a AX:FSW, Capa 17)."
     }
   ],
   "deep_thinking_reflection": {
-    "unpredicted_mechanism": "Equivalencia funcional por sustitución de primitiva energética FEC (MECH-CAND-003).",
+    "unpredicted_mechanism": "Equivalencia funcional por sustitución de primitiva energética FEC (AX:FSW, antes MECH-CAND-003).",
     "dominant_R_collapse": "La excentricidad orbital e gobierna el flujo de calor q_tidal; con e=0 el sistema colapsa a hielo sólido.",
     "falsifying_boundary": "Circularización orbital rápida sin resonancia de Laplace que mantenga e dentro de [0.00741, 0.02577]."
   }
