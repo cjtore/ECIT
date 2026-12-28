@@ -15,8 +15,9 @@ import ECIT.SecondaryAxioms
 import ECIT.InformationalConsistency
 import ECIT.NonMarkovianMemory
 import ECIT.NoiseAssistedFacilitation
+import ECIT.FECSubstitution
 
-/-! # ECIT — Auditoría de Axiomas (T1–T50): solo axiomas estándar, sin `sorryAx`. -/
+/-! # ECIT — Auditoría de Axiomas (T1–T56): solo axiomas estándar, sin `sorryAx`. -/
 
 #print axioms ECIT.relationalTime_strictMono
 #print axioms ECIT.relationalTime_bounds
@@ -100,3 +101,10 @@ import ECIT.NoiseAssistedFacilitation
 #print axioms ECIT.naf_zeno_asymptotic_collapse
 #print axioms ECIT.naf_contextual_window_exists
 #print axioms ECIT.naf_suprathreshold_monotone_degradation
+#print axioms ECIT.bilateral_habitable_window
+#print axioms ECIT.zero_source_collapse
+#print axioms ECIT.zero_acceptor_collapse
+#print axioms ECIT.fec_substitution_invariance
+#print axioms ECIT.interior_optimum_exists
+#print axioms ECIT.fsw_naf_interior_optimum_bridge
+#print axioms ECIT.fsw_apc_local_limit_bridge

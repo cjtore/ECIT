@@ -29,7 +29,7 @@
     }
   ],
   "deep_thinking_reflection": {
-    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
+    "unpredicted_mechanism": "Ninguno nuevo fuera del catálogo (la sustitución de irradiancia solar por calentamiento de marea se descubrió luego en exp20 / AX:FSW, antes MECH-CAND-003), pero la auditoría refutó el uso del estimador AIC 1D sin adimensionalización sobre canales cinemáticos en unidades físicas distintas.",
     "dominant_R_collapse": "Cada ablación aislada demuestra que los forzamientos macro (distancia orbital r, oblicuidad ε y amplitud lunar M2) operan como parámetros de contorno ortogonales y unidireccionales; la componente solar S2 (0.29 m) por sí sola quedó ociosa para humectar la cota intermareal z=0.45 m.",
     "falsifying_boundary": "Mundos oceánicos fuera de la zona habitable solar (como Europa y Encélado en exp20) donde la disipación orbital de marea sustituye por completo a AST-N0, o atmósferas con retroalimentación nube-albedo no lineal que desplacen la ventana de agua líquida respecto del modelo de albedo fijo."
   }
