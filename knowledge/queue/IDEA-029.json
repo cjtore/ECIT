@@ -1,0 +1,119 @@
+{
+  "id": "IDEA-029",
+  "priority": 10,
+  "track": "applied_value",
+  "title": "TEEA T10 Scale (N=200) & Same-Family Control (gemma4:12b vs gemma4:12b-P0_alt vs qwen3.8:27b)",
+  "status": "in_review",
+  "verdict": "REFINED",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-029-teea-t10-scale",
+  "target_script": "experiments/exp27_teea_t10_scale_control.py",
+  "target_chain": "TEEA",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "TEEA.lean#L41",
+    "TEEA.lean#L58",
+    "TEEA.lean#L82",
+    "TEEA.lean#L99",
+    "TEEA.lean#L110",
+    "TEEA.lean#L125",
+    "TEEA.lean#L139",
+    "InformationalConsistency.lean#L42",
+    "InformationalConsistency.lean#L63",
+    "InformationalConsistency.lean#L88"
+  ],
+  "hypothesis": "Scaling the non-saturated hard scientific corpus to N=200 (teea_hard_claims_v3.json, 100 true / 100 false) and adding a same-family control (A_ctrl: orthogonal skeptical framing P0_alt on gemma4:12b) tests whether cross-family divergence D_JS(A||B) (Theorem T10) strictly outperforms both single-model token uncertainty u_tok and intra-family divergence D_JS(A||A_ctrl) with 95% CI > 0.",
+  "mandatory_ablation": "Three negative ablations: (1) T10 self-comparison D_JS(A,A)=0 (max_diff==0.0, AUROC==0.5000, AX:AIC==0.0000 bits), (2) 1000x label permutation (AUROC ~ 0.50), and (3) 500x cross-claim derangement pi(i) != i between Model A and Model B.",
+  "acceptance_criteria": [
+    "Expanded Python-verified balanced corpus teea_hard_claims_v3.json (N=200: 60 from v2 + 140 new, 100 true / 100 false, zero label leakage)",
+    "Strictly sequential Vulkan serving on llama-server.exe with non-degeneracy pilots before each sweep (A, A_ctrl, B; 600 calls total, incremental cache)",
+    "B=2000 stratified bootstrap comparing u_tok vs Intra D_JS vs Cross D_JS vs Combined TEEA-T10 (OOF CV-5 Platt) on Err_A and Err_B, AX:AIC via compute_triadic_aic_bits, 3 negative ablations, --fast < 3.0 s with bit-for-bit parity, 4-panel PNG, theory audit, strict ECIT gates, and read-only Red-Team audit"
+  ],
+  "validation_summary": {
+    "epistemic_stratum": "empirical_local_llm_cross_family_scale_control_audit",
+    "dataset": "experiments/data/teea_hard_claims_v3.json",
+    "cache": "experiments/data/teea_t10_scale_cache.json",
+    "model_a": "gemma4:12b (P0)",
+    "model_a_ctrl": "gemma4:12b (P0_alt orthogonal skeptical framing)",
+    "model_b": "qwen3.8:27b (P0)",
+    "backend": "llama-server.exe Vulkan0 Intel(R) Iris(R) Xe Graphics (build 13735)",
+    "model_a_ngl": 99,
+    "model_b_ngl": 24,
+    "model_a_live_runtime_s": 564.429,
+    "model_a_ctrl_live_runtime_s": 589.405,
+    "model_b_live_runtime_s": 1511.523,
+    "fast_runtime_s": 1.898,
+    "n_claims": 200,
+    "seed": 42,
+    "n_bootstrap": 2000,
+    "parse_ok_rate_all_600": 1.0,
+    "floor_applied_count_all_600": 0,
+    "acc_a": 0.815,
+    "acc_a_ctrl": 0.755,
+    "acc_b": 0.79,
+    "n_errors_a": 37,
+    "n_errors_a_ctrl": 49,
+    "n_errors_b": 42,
+    "shared_errors_ab": 17,
+    "shared_error_jaccard_ab": 0.2742,
+    "shared_error_jaccard_a_ac": 0.5636,
+    "err_a_u_tok_auroc": 0.7301,
+    "err_a_intra_d_js_auroc": 0.6831,
+    "err_a_cross_d_js_auroc": 0.8,
+    "err_a_cross_abs_diff_auroc": 0.8065,
+    "err_a_combined_raw_auroc": 0.8035,
+    "err_a_combined_platt_cv5_auroc": 0.7705,
+    "err_a_combined_platt_cv5_brier": 0.1348,
+    "err_a_combined_platt_cv5_ece": 0.0647,
+    "err_a_delta_cross_vs_u_tok_95ci": [
+      -0.0277,
+      0.1723
+    ],
+    "err_a_delta_cross_vs_intra_95ci": [
+      0.0116,
+      0.2268
+    ],
+    "err_b_u_tok_auroc": 0.7539,
+    "err_b_intra_d_js_auroc": 0.627,
+    "err_b_cross_d_js_auroc": 0.8241,
+    "err_b_cross_abs_diff_auroc": 0.8339,
+    "err_b_combined_platt_cv5_auroc": 0.7972,
+    "err_b_combined_platt_cv5_ece": 0.0693,
+    "err_b_combined_platt_cv5_f1": 0.547,
+    "err_b_delta_cross_vs_u_tok_95ci": [
+      -0.0033,
+      0.1483
+    ],
+    "err_b_delta_cross_abs_vs_u_tok_95ci": [
+      0.012,
+      0.1489
+    ],
+    "err_b_delta_cross_vs_intra_95ci": [
+      0.0957,
+      0.3056
+    ],
+    "intra_blind_errors_a": 31,
+    "intra_blind_captured_cross_djs_ge_010": 20,
+    "intra_blind_captured_intra_djs_ge_010": 3,
+    "ax_aic_cross_bits": 0.9327,
+    "ax_aic_cross_excess_bits": 0.9088,
+    "ax_aic_cross_p_value": 0.0033,
+    "ax_aic_cross_triadic_coupled": true,
+    "ax_aic_intra_bits": 1.7843,
+    "ablation_t10_self_max_diff": 0.0,
+    "ablation_label_perm_djs_mean": 0.499,
+    "ablation_cross_derangement_djs_a_mean": 0.4806,
+    "ablation_cross_derangement_djs_a_95ci": [
+      0.3863,
+      0.5837
+    ],
+    "artifacts": [
+      "experiments/data/teea_hard_claims_v3.json",
+      "experiments/data/teea_t10_scale_cache.json",
+      "experiments/exp27_teea_t10_scale_control.py",
+      "experiments/exp27_teea_t10_scale_control.png",
+      "outlet/exp27_teea_t10_scale_control.json",
+      "knowledge/audits/exp27_teea_t10_scale_control_theory_audit.json"
+    ]
+  }
+}

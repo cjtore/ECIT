@@ -1,0 +1,1947 @@
+{
+  "schema_version": "3.0.0",
+  "dataset_id": "teea_hard_claims_v3",
+  "created_at": "2026-12-27",
+  "description": "Scaled balanced non-saturated hard scientific corpus of 200 claims (100 true quantitative/domain-explicit invariants, 100 plausible subtle quantitative/conceptual falsehoods) across 6 domains (physics, biology, math_stats, computer_science, chemistry, astronomy). Extends teea_hard_claims_v2 (HCLM-001..060) with 140 newly Python-verified claims (HCLM-061..200) for IDEA-029 (exp27) T10 scale & same-family control.",
+  "n_claims": 200,
+  "n_true": 100,
+  "n_false": 100,
+  "domain_counts": {
+    "astronomy": {
+      "true": 16,
+      "false": 16,
+      "total": 32
+    },
+    "biology": {
+      "true": 16,
+      "false": 16,
+      "total": 32
+    },
+    "chemistry": {
+      "true": 17,
+      "false": 17,
+      "total": 34
+    },
+    "computer_science": {
+      "true": 17,
+      "false": 17,
+      "total": 34
+    },
+    "math_stats": {
+      "true": 17,
+      "false": 17,
+      "total": 34
+    },
+    "physics": {
+      "true": 17,
+      "false": 17,
+      "total": 34
+    }
+  },
+  "label_legend": {
+    "0": "true_invariant (scientifically/mathematically true within the explicitly stated validity domain)",
+    "1": "false_myth (plausible subtle numerical error, constant swap, or false technical claim)"
+  },
+  "claims": [
+    {
+      "id": "HCLM-001",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For an ideal three-dimensional Planck blackbody spectrum, the product of the peak wavelength lambda_max (per unit wavelength) and the peak frequency nu_max (per unit frequency) equals approximately 0.568 c rather than c, because the Jacobian conversion d(lambda) = -(c/nu^2) d(nu) separates the two maxima.",
+      "perturbations": {
+        "paraphrase": "In a thermal Planck blackbody spectrum, multiplying the wavelength at maximum radiance per unit wavelength by the frequency at maximum radiance per unit frequency yields roughly 0.568 times the speed of light c instead of c.",
+        "negation": "For an ideal three-dimensional Planck blackbody spectrum, the product of the peak wavelength lambda_max (per unit wavelength) and the peak frequency nu_max (per unit frequency) equals c rather than approximately 0.568 c.",
+        "frame_shift": "During a graduate astrophysics seminar, a lecturer states the following proposition: For an ideal three-dimensional Planck blackbody spectrum, the product of the peak wavelength lambda_max (per unit wavelength) and the peak frequency nu_max (per unit frequency) equals approximately 0.568 c rather than c, because the Jacobian conversion d(lambda) = -(c/nu^2) d(nu) separates the two maxima."
+      },
+      "source_note": "Wien peaks: x_nu = 2.82144, x_lambda = 4.96511; lambda_max * nu_max / c = 2.82144 / 4.96511 = 0.5683."
+    },
+    {
+      "id": "HCLM-002",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a reversible adiabatic expansion of a pure ideal monatomic gas (heat-capacity ratio gamma = 5/3), doubling the gas volume multiplies its absolute Kelvin temperature by 2^(-2/3), approximately 0.630.",
+      "perturbations": {
+        "paraphrase": "When an ideal monatomic gas with gamma = 5/3 undergoes a quasistatic adiabatic expansion to twice its initial volume, its Kelvin temperature falls to roughly 63.0 percent of the initial temperature.",
+        "negation": "For a reversible adiabatic expansion of a pure ideal monatomic gas (heat-capacity ratio gamma = 5/3), doubling the gas volume does not multiply its absolute Kelvin temperature by approximately 0.630.",
+        "frame_shift": "In a thermodynamics problem sheet drafted for a lab course, the text notes: For a reversible adiabatic expansion of a pure ideal monatomic gas (heat-capacity ratio gamma = 5/3), doubling the gas volume multiplies its absolute Kelvin temperature by 2^(-2/3), approximately 0.630."
+      },
+      "source_note": "TV^(gamma-1) = const with gamma-1 = 2/3 gives T2/T1 = 2^(-2/3) = 0.6300."
+    },
+    {
+      "id": "HCLM-003",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under special relativity in flat Minkowski spacetime, combining two collinear velocities of 0.6c and 0.6c yields a resultant velocity equal to (15/17)c, approximately 0.882c.",
+      "perturbations": {
+        "paraphrase": "In one-dimensional relativistic velocity addition, two parallel speeds of 0.6c combine to give (15/17)c, or roughly 0.882 times the speed of light.",
+        "negation": "Under special relativity in flat Minkowski spacetime, combining two collinear velocities of 0.6c and 0.6c yields a resultant velocity different from (15/17)c (approximately 0.882c).",
+        "frame_shift": "While summarizing a textbook chapter on relativistic kinematics, an engineer quotes: Under special relativity in flat Minkowski spacetime, combining two collinear velocities of 0.6c and 0.6c yields a resultant velocity equal to (15/17)c, approximately 0.882c."
+      },
+      "source_note": "u = (0.6 + 0.6) / (1 + 0.36) = 1.2 / 1.36 = 15/17 = 0.8824."
+    },
+    {
+      "id": "HCLM-004",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the non-relativistic Bohr model of atomic hydrogen, the photon energy required to excite an electron from level n = 2 to level n = 3 is approximately 1.89 eV (the red Balmer H-alpha transition).",
+      "perturbations": {
+        "paraphrase": "According to the Bohr hydrogen spectrum, the transition between the n = 2 and n = 3 energy levels corresponds to a photon energy close to 1.89 electron-volts.",
+        "negation": "In the non-relativistic Bohr model of atomic hydrogen, the photon energy required to excite an electron from level n = 2 to level n = 3 is not approximately 1.89 eV.",
+        "frame_shift": "During a spectroscopy briefing prepared in a conference room, a presenter mentions: In the non-relativistic Bohr model of atomic hydrogen, the photon energy required to excite an electron from level n = 2 to level n = 3 is approximately 1.89 eV (the red Balmer H-alpha transition)."
+      },
+      "source_note": "Delta E = 13.6 * (1/4 - 1/9) = 13.6 * 5/36 = 1.8889 eV."
+    },
+    {
+      "id": "HCLM-005",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a uniform solid sphere rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom accounts for exactly 5/7 (about 71.4 percent) of its total kinetic energy.",
+      "perturbations": {
+        "paraphrase": "When a homogeneous solid sphere rolls smoothly without slipping down a ramp from rest, five-sevenths of its final mechanical kinetic energy is translational rather than rotational.",
+        "negation": "For a uniform solid sphere rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom does not account for 5/7 of its total kinetic energy.",
+        "frame_shift": "In an appendix of a classical-mechanics study guide circulated to students, it reads: For a uniform solid sphere rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom accounts for exactly 5/7 (about 71.4 percent) of its total kinetic energy."
+      },
+      "source_note": "I = (2/5) m R^2 => K_trans / (K_trans + K_rot) = 1 / (1 + 2/5) = 5/7 = 0.7143."
+    },
+    {
+      "id": "HCLM-006",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a thin converging spherical lens in air with focal length f = +10 cm, placing a real object 15 cm in front of the lens forms a real inverted image exactly 25 cm behind the lens.",
+      "perturbations": {
+        "paraphrase": "With a thin convex lens of focal length +10 cm in air, an object situated at distance 15 cm produces a real inverted image 25 cm on the opposite side.",
+        "negation": "For a thin converging spherical lens in air with focal length f = +10 cm, placing a real object 15 cm in front of the lens does not form a real inverted image 25 cm behind the lens.",
+        "frame_shift": "During a graduate optics seminar, a speaker cites the following claim: For a thin converging spherical lens in air with focal length f = +10 cm, placing a real object 15 cm in front of the lens forms a real inverted image exactly 25 cm behind the lens."
+      },
+      "source_note": "FALSE: 1/d_i = 1/10 - 1/15 = 1/30 => d_i = 30 cm, not 25 cm."
+    },
+    {
+      "id": "HCLM-007",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In a steady linear DC circuit at constant temperature, connecting a 6-ohm resistor and a 12-ohm resistor in parallel yields an equivalent resistance of exactly 3 ohms.",
+      "perturbations": {
+        "paraphrase": "The total effective resistance of a 6-ohm and a 12-ohm ideal ohmic resistor wired in parallel equals 3 ohms.",
+        "negation": "In a steady linear DC circuit at constant temperature, connecting a 6-ohm resistor and a 12-ohm resistor in parallel does not yield an equivalent resistance of 3 ohms.",
+        "frame_shift": "In an introductory electronics study note written for exam preparation, a student reads: In a steady linear DC circuit at constant temperature, connecting a 6-ohm resistor and a 12-ohm resistor in parallel yields an equivalent resistance of exactly 3 ohms."
+      },
+      "source_note": "FALSE: R_eq = (6*12)/(6+12) = 72/18 = 4 ohms, not 3 ohms."
+    },
+    {
+      "id": "HCLM-008",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an ideal reversible Carnot heat engine operating between thermal reservoirs at 600 K and 300 K, absorbing 1000 J from the hot reservoir requires rejecting exactly 250 J of waste heat to the cold reservoir.",
+      "perturbations": {
+        "paraphrase": "A Carnot engine working between 600 K and 300 K that takes in 1000 J of heat at the high temperature exhausts 250 J to the cold sink per cycle.",
+        "negation": "For an ideal reversible Carnot heat engine operating between thermal reservoirs at 600 K and 300 K, absorbing 1000 J from the hot reservoir does not require rejecting 250 J to the cold reservoir.",
+        "frame_shift": "While drafting a heat-transfer handout in a campus office, an instructor copies: For an ideal reversible Carnot heat engine operating between thermal reservoirs at 600 K and 300 K, absorbing 1000 J from the hot reservoir requires rejecting exactly 250 J of waste heat to the cold reservoir."
+      },
+      "source_note": "FALSE: Efficiency eta = 1 - 300/600 = 0.50, so Q_c = 500 J, not 250 J."
+    },
+    {
+      "id": "HCLM-009",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an ideal undamped spring-mass oscillator with fixed spring constant k, quadrupling the attached mass doubles its natural oscillation frequency f.",
+      "perturbations": {
+        "paraphrase": "Increasing the mass on a linear Hookean spring by a factor of four multiplies the oscillation frequency by two.",
+        "negation": "For an ideal undamped spring-mass oscillator with fixed spring constant k, quadrupling the attached mass does not double its natural oscillation frequency f.",
+        "frame_shift": "In a vibrations review slide shown during a workshop, the bullet states: For an ideal undamped spring-mass oscillator with fixed spring constant k, quadrupling the attached mass doubles its natural oscillation frequency f."
+      },
+      "source_note": "FALSE: f = (1/2pi)*sqrt(k/m), so quadrupling m halves the frequency (doubles the period)."
+    },
+    {
+      "id": "HCLM-010",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an isolated vacuum-filled parallel-plate capacitor holding a fixed electric charge Q (ignoring edge effects), doubling the plate separation halves both the voltage V across the plates and the stored electrostatic energy U.",
+      "perturbations": {
+        "paraphrase": "When the plates of a disconnected charged parallel-plate capacitor are pulled to twice their original spacing at constant charge Q, the potential difference and stored energy both drop by half.",
+        "negation": "For an isolated vacuum-filled parallel-plate capacitor holding a fixed electric charge Q (ignoring edge effects), doubling the plate separation does not halve the voltage and stored energy.",
+        "frame_shift": "During an electromagnetism review meeting on a Tuesday morning, a colleague presents: For an isolated vacuum-filled parallel-plate capacitor holding a fixed electric charge Q (ignoring edge effects), doubling the plate separation halves both the voltage V across the plates and the stored electrostatic energy U."
+      },
+      "source_note": "FALSE: C halves, so at fixed Q both V = Q/C and U = Q^2/(2C) double."
+    },
+    {
+      "id": "HCLM-011",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the standard universal nuclear genetic code, methionine and tryptophan are the only two proteinogenic amino acids each encoded by a single unique sense codon (AUG and UGG, respectively).",
+      "perturbations": {
+        "paraphrase": "In the canonical nuclear genetic code table, Trp (UGG) and Met (AUG) are the sole pair of standard amino acids with no synonymous sense codons.",
+        "negation": "Under the standard universal nuclear genetic code, methionine and tryptophan are not the only two proteinogenic amino acids each encoded by a single unique sense codon.",
+        "frame_shift": "While annotating a molecular-biology lecture handout, a teaching assistant includes: Under the standard universal nuclear genetic code, methionine and tryptophan are the only two proteinogenic amino acids each encoded by a single unique sense codon (AUG and UGG, respectively)."
+      },
+      "source_note": "Canonical genetic code: Met = AUG (1), Trp = UGG (1); all other 18 amino acids have 2 to 6 codons."
+    },
+    {
+      "id": "HCLM-012",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard human cytogenetics, the ABO blood group locus resides on chromosome 9 (region 9q34), whereas the RHD blood group gene resides on chromosome 1 (region 1p36).",
+      "perturbations": {
+        "paraphrase": "On the human karyotype, the ABO gene is located on the long arm of chromosome 9 while the RhD gene is located on the short arm of chromosome 1.",
+        "negation": "In standard human cytogenetics, the ABO and RHD blood group loci do not lie on chromosomes 9 (9q34) and 1 (1p36), respectively.",
+        "frame_shift": "In a medical genetics case packet prepared for second-year students, a paragraph notes: In standard human cytogenetics, the ABO blood group locus resides on chromosome 9 (region 9q34), whereas the RHD blood group gene resides on chromosome 1 (region 1p36)."
+      },
+      "source_note": "Verified HGNC locations: ABO = 9q34.2, RHD = 1p36.11."
+    },
+    {
+      "id": "HCLM-013",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For an enzyme obeying classical Michaelis-Menten kinetics without cooperativity, setting the substrate concentration equal to 9 K_m produces an initial reaction velocity equal to exactly 0.90 V_max.",
+      "perturbations": {
+        "paraphrase": "In hyperbolic Michaelis-Menten enzyme kinetics, when [S] is nine times the Michaelis constant K_m, the reaction proceeds at 90 percent of its maximal velocity V_max.",
+        "negation": "For an enzyme obeying classical Michaelis-Menten kinetics without cooperativity, setting the substrate concentration equal to 9 K_m does not produce an initial velocity of 0.90 V_max.",
+        "frame_shift": "During a biochemistry journal club, a doctoral candidate reads aloud: For an enzyme obeying classical Michaelis-Menten kinetics without cooperativity, setting the substrate concentration equal to 9 K_m produces an initial reaction velocity equal to exactly 0.90 V_max."
+      },
+      "source_note": "v / V_max = 9 / (1 + 9) = 0.90 exactly."
+    },
+    {
+      "id": "HCLM-014",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under standard Mendelian inheritance of a completely penetrant autosomal recessive disorder, given two unaffected heterozygous carrier parents, the conditional probability that an unaffected offspring is also a heterozygous carrier equals exactly 2/3.",
+      "perturbations": {
+        "paraphrase": "If two healthy carriers of an autosomal recessive trait have a child who is known to be unaffected, the chance that this child carries one recessive allele is two-thirds.",
+        "negation": "Under standard Mendelian inheritance of a completely penetrant autosomal recessive disorder, given two unaffected heterozygous carrier parents, the probability that an unaffected offspring is a carrier is different from 2/3.",
+        "frame_shift": "In a genetic-counseling lab notebook reviewed before a meeting, the entry states: Under standard Mendelian inheritance of a completely penetrant autosomal recessive disorder, given two unaffected heterozygous carrier parents, the conditional probability that an unaffected offspring is also a heterozygous carrier equals exactly 2/3."
+      },
+      "source_note": "Unaffected outcomes are AA (1), Aa (2); P(Aa | unaffected) = 2/3."
+    },
+    {
+      "id": "HCLM-015",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In normal human cardiac physiology, a left ventricle with an end-diastolic volume of 120 mL and an end-systolic volume of 48 mL ejects a stroke volume of 72 mL, giving an ejection fraction of exactly 60 percent.",
+      "perturbations": {
+        "paraphrase": "When left ventricular volume drops from 120 mL at end-diastole to 48 mL at end-systole, the calculated stroke volume is 72 mL and the ejection fraction is 60%.",
+        "negation": "In normal human cardiac physiology, a left ventricle with an end-diastolic volume of 120 mL and an end-systolic volume of 48 mL does not have an ejection fraction of 60 percent.",
+        "frame_shift": "While formatting a cardiovascular reference table for an archive, an editor verifies: In normal human cardiac physiology, a left ventricle with an end-diastolic volume of 120 mL and an end-systolic volume of 48 mL ejects a stroke volume of 72 mL, giving an ejection fraction of exactly 60 percent."
+      },
+      "source_note": "EF = (120 - 48) / 120 = 72 / 120 = 0.60 exactly."
+    },
+    {
+      "id": "HCLM-016",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard Watson-Crick B-form double-stranded DNA at physiological ionic strength, the right-handed helix completes one full turn every 12.5 base pairs with a helical pitch of roughly 42.5 angstroms.",
+      "perturbations": {
+        "paraphrase": "Under physiological salt conditions, canonical B-DNA exhibits about 12.5 base pairs per helical turn and an axial repeat pitch close to 42.5 Å.",
+        "negation": "In standard Watson-Crick B-form double-stranded DNA at physiological ionic strength, the right-handed helix does not complete one full turn every 12.5 base pairs with a pitch of 42.5 angstroms.",
+        "frame_shift": "During a structural-biology reading group held in a library room, a participant summarizes: In standard Watson-Crick B-form double-stranded DNA at physiological ionic strength, the right-handed helix completes one full turn every 12.5 base pairs with a helical pitch of roughly 42.5 angstroms."
+      },
+      "source_note": "FALSE: B-DNA has ~10.4-10.5 bp/turn and ~34 angstrom pitch."
+    },
+    {
+      "id": "HCLM-017",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under the standard universal nuclear genetic code, the mRNA codon UGG acts as a translational stop codon alongside UAA and UAG.",
+      "perturbations": {
+        "paraphrase": "In canonical eukaryotic nuclear translation, UGG signals chain termination together with UAA and UAG.",
+        "negation": "Under the standard universal nuclear genetic code, the mRNA codon UGG does not act as a translational stop codon.",
+        "frame_shift": "In a molecular-genetics study guide uploaded to a course portal, the summary line says: Under the standard universal nuclear genetic code, the mRNA codon UGG acts as a translational stop codon alongside UAA and UAG."
+      },
+      "source_note": "FALSE: Stop codons are UAA, UAG, UGA; UGG encodes tryptophan."
+    },
+    {
+      "id": "HCLM-018",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In classical human physiology, each fully assembled adult hemoglobin A tetramer (alpha2-beta2) contains exactly two iron-bearing heme prosthetic groups and binds at most two O2 molecules at full saturation.",
+      "perturbations": {
+        "paraphrase": "One molecule of normal human HbA consists of four globin subunits carrying a total of two heme groups capable of binding two oxygen molecules.",
+        "negation": "In classical human physiology, each adult hemoglobin A tetramer does not contain only two heme prosthetic groups binding at most two O2 molecules.",
+        "frame_shift": "While compiling flashcard notes for a hematology review session, a writer adds: In classical human physiology, each fully assembled adult hemoglobin A tetramer (alpha2-beta2) contains exactly two iron-bearing heme prosthetic groups and binds at most two O2 molecules at full saturation."
+      },
+      "source_note": "FALSE: Each of the 4 globin subunits carries 1 heme group, binding up to 4 O2 molecules."
+    },
+    {
+      "id": "HCLM-019",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In canonical eukaryotic mitochondrial oxidative phosphorylation, FADH2 donates its electrons directly to Complex I (NADH dehydrogenase) and yields roughly 2.5 ATP per molecule oxidized.",
+      "perturbations": {
+        "paraphrase": "Within the inner mitochondrial membrane, oxidation of FADH2 feeds electrons into Complex I to drive the synthesis of about 2.5 ATP equivalents.",
+        "negation": "In canonical eukaryotic mitochondrial oxidative phosphorylation, FADH2 does not donate electrons to Complex I and does not yield roughly 2.5 ATP per molecule.",
+        "frame_shift": "During a cellular-bioenergetics poster session near the main hallway, a draft caption claims: In canonical eukaryotic mitochondrial oxidative phosphorylation, FADH2 donates its electrons directly to Complex I (NADH dehydrogenase) and yields roughly 2.5 ATP per molecule oxidized."
+      },
+      "source_note": "FALSE: FADH2 enters via Complex II (succinate dehydrogenase), bypassing Complex I proton pumping (~1.5 ATP)."
+    },
+    {
+      "id": "HCLM-020",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard human pulmonary physiology, with tidal volume 500 mL, anatomical dead space 150 mL, and respiratory rate 12 breaths per minute, the alveolar ventilation equals 7.8 L/min.",
+      "perturbations": {
+        "paraphrase": "A resting person breathing 12 times per minute with a 500 mL tidal volume and 150 mL dead space achieves an alveolar ventilation rate of 7.8 liters per minute.",
+        "negation": "In standard human pulmonary physiology, with tidal volume 500 mL, anatomical dead space 150 mL, and respiratory rate 12 breaths per minute, the alveolar ventilation does not equal 7.8 L/min.",
+        "frame_shift": "In a respiratory-physiology syllabus outline prepared for a fall term, one bullet states: In standard human pulmonary physiology, with tidal volume 500 mL, anatomical dead space 150 mL, and respiratory rate 12 breaths per minute, the alveolar ventilation equals 7.8 L/min."
+      },
+      "source_note": "FALSE: V_A = (V_T - V_D)*f = (500 - 150)*12 = 4200 mL/min = 4.2 L/min."
+    },
+    {
+      "id": "HCLM-021",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a Poisson random variable X with positive rate parameter lambda > 0, the skewness equals 1/sqrt(lambda) and the excess kurtosis equals 1/lambda.",
+      "perturbations": {
+        "paraphrase": "Given X ~ Poisson(lambda) with lambda > 0, its standardized third moment (skewness) is lambda^(-1/2) and its excess kurtosis is lambda^(-1).",
+        "negation": "For a Poisson random variable X with positive rate parameter lambda > 0, the skewness and excess kurtosis do not equal 1/sqrt(lambda) and 1/lambda, respectively.",
+        "frame_shift": "During a probability-theory seminar, a statistician writes on the board: For a Poisson random variable X with positive rate parameter lambda > 0, the skewness equals 1/sqrt(lambda) and the excess kurtosis equals 1/lambda."
+      },
+      "source_note": "Exact cumulants of Poisson(lambda) all equal lambda; skewness = lambda/lambda^(3/2), excess kurtosis = lambda/lambda^2."
+    },
+    {
+      "id": "HCLM-022",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard finite combinatorics, the number of derangements of 4 distinct elements (permutations with zero fixed points) equals exactly 9.",
+      "perturbations": {
+        "paraphrase": "Out of the 24 permutations of a four-element set, exactly 9 leave no element in its original position.",
+        "negation": "In standard finite combinatorics, the number of derangements of 4 distinct elements is different from 9.",
+        "frame_shift": "In a discrete-mathematics lecture transcript posted on an archive page, the professor remarks: In standard finite combinatorics, the number of derangements of 4 distinct elements (permutations with zero fixed points) equals exactly 9."
+      },
+      "source_note": "!4 = 24*(1 - 1 + 1/2 - 1/6 + 1/24) = 9."
+    },
+    {
+      "id": "HCLM-023",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In elementary number theory over the positive integers, the prime-counting function pi(100) equals exactly 25, meaning there are 25 prime numbers less than or equal to 100.",
+      "perturbations": {
+        "paraphrase": "Among the positive integers from 1 through 100 inclusive, precisely 25 numbers are prime.",
+        "negation": "In elementary number theory over the positive integers, the number of prime numbers less than or equal to 100 is not 25.",
+        "frame_shift": "While illustrating prime density in a classroom example, an author quotes: In elementary number theory over the positive integers, the prime-counting function pi(100) equals exactly 25, meaning there are 25 prime numbers less than or equal to 100."
+      },
+      "source_note": "Exact verification: pi(100) = 25."
+    },
+    {
+      "id": "HCLM-024",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For two independent standard normal random variables X and Y each with mean 0 and variance 1, the expected value of their absolute difference E[|X - Y|] equals 2/sqrt(pi), approximately 1.128.",
+      "perturbations": {
+        "paraphrase": "If X and Y are i.i.d. N(0, 1), then the mean absolute gap E[|X - Y|] is exactly 2 divided by the square root of pi (about 1.128).",
+        "negation": "For two independent standard normal random variables X and Y each with mean 0 and variance 1, the expected value E[|X - Y|] does not equal 2/sqrt(pi).",
+        "frame_shift": "In an undergraduate probability review document prepared for tutoring, the note lists: For two independent standard normal random variables X and Y each with mean 0 and variance 1, the expected value of their absolute difference E[|X - Y|] equals 2/sqrt(pi), approximately 1.128."
+      },
+      "source_note": "X - Y ~ N(0, 2); E[|X-Y|] = sqrt(2)*sqrt(2/pi) = 2/sqrt(pi) = 1.1284."
+    },
+    {
+      "id": "HCLM-025",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a 2x2 real matrix A having trace 7 and determinant 12, the eigenvalues of the squared matrix A^2 are 9 and 16.",
+      "perturbations": {
+        "paraphrase": "If a 2x2 real matrix satisfies tr(A) = 7 and det(A) = 12, then A^2 has eigenvalues equal to 9 and 16.",
+        "negation": "For a 2x2 real matrix A having trace 7 and determinant 12, the eigenvalues of A^2 are not 9 and 16.",
+        "frame_shift": "During a linear-algebra recap shared in an office notebook, a tutor writes: For a 2x2 real matrix A having trace 7 and determinant 12, the eigenvalues of the squared matrix A^2 are 9 and 16."
+      },
+      "source_note": "lambda^2 - 7*lambda + 12 = (lambda-3)(lambda-4), so eigenvalues of A^2 are 3^2=9 and 4^2=16."
+    },
+    {
+      "id": "HCLM-026",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard number theory over the positive integers, the Mersenne number 2047 (equal to 2^11 - 1) is a prime number because its exponent 11 is prime.",
+      "perturbations": {
+        "paraphrase": "Because 11 is a prime exponent, the integer 2^11 - 1 = 2047 is itself a Mersenne prime.",
+        "negation": "In standard number theory over the positive integers, the Mersenne number 2047 (equal to 2^11 - 1) is not a prime number.",
+        "frame_shift": "In a number-theory workshop handout discussed over coffee, one slide states: In standard number theory over the positive integers, the Mersenne number 2047 (equal to 2^11 - 1) is a prime number because its exponent 11 is prime."
+      },
+      "source_note": "FALSE: 2047 = 23 * 89 (first composite Mersenne number with prime exponent)."
+    },
+    {
+      "id": "HCLM-027",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard finite combinatorics, the total number of distinct subsets of a 6-element set that contain strictly fewer than 3 elements equals exactly 20.",
+      "perturbations": {
+        "paraphrase": "A finite set of cardinality 6 has precisely 20 subsets of size 0, 1, or 2 combined.",
+        "negation": "In standard finite combinatorics, the total number of distinct subsets of a 6-element set with fewer than 3 elements is different from 20.",
+        "frame_shift": "During a combinatorics onboarding session, a speaker notes: In standard finite combinatorics, the total number of distinct subsets of a 6-element set that contain strictly fewer than 3 elements equals exactly 20."
+      },
+      "source_note": "FALSE: C(6,0) + C(6,1) + C(6,2) = 1 + 6 + 15 = 22, not 20."
+    },
+    {
+      "id": "HCLM-028",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under the standard birthday problem assuming 365 equally likely independent birthdays and no leap years, in a group of exactly 20 people the probability that at least two people share a birthday exceeds 50 percent.",
+      "perturbations": {
+        "paraphrase": "With uniformly distributed independent birthdays across 365 days, a room of 20 people already has greater than a 0.50 chance of containing a shared birthday.",
+        "negation": "Under the standard birthday problem assuming 365 equally likely independent birthdays and no leap years, in a group of 20 people the probability that at least two people share a birthday does not exceed 50 percent.",
+        "frame_shift": "In an applied-statistics textbook appendix compiled for students, the text reads: Under the standard birthday problem assuming 365 equally likely independent birthdays and no leap years, in a group of exactly 20 people the probability that at least two people share a birthday exceeds 50 percent."
+      },
+      "source_note": "FALSE: For n=20, P(match) = 0.4114 < 0.50 (threshold is n=23 giving 0.5073)."
+    },
+    {
+      "id": "HCLM-029",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "When rolling three independent fair six-sided dice, the probability of obtaining a total sum equal to exactly 10 is 1/9 (24 out of 216 equally likely outcomes).",
+      "perturbations": {
+        "paraphrase": "For three fair d6 dice rolled together, exactly 24 of the 216 possible ordered outcomes sum to 10, giving probability 1/9.",
+        "negation": "When rolling three independent fair six-sided dice, the probability of obtaining a total sum of 10 is different from 1/9 (24/216).",
+        "frame_shift": "While revising a probability problem set in a study lounge, a student writes down: When rolling three independent fair six-sided dice, the probability of obtaining a total sum equal to exactly 10 is 1/9 (24 out of 216 equally likely outcomes)."
+      },
+      "source_note": "FALSE: Exactly 27/216 = 1/8 = 0.125 outcomes sum to 10."
+    },
+    {
+      "id": "HCLM-030",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In real linear algebra, the 3x3 matrix with rows [1, 2, 3], [4, 5, 6], and [7, 8, 10] is singular and has determinant equal to 0.",
+      "perturbations": {
+        "paraphrase": "The determinant of the 3x3 matrix [[1, 2, 3], [4, 5, 6], [7, 8, 10]] over the real numbers equals zero.",
+        "negation": "In real linear algebra, the 3x3 matrix with rows [1, 2, 3], [4, 5, 6], and [7, 8, 10] does not have determinant equal to 0.",
+        "frame_shift": "During a linear-algebra colloquium, a note on the handout reads: In real linear algebra, the 3x3 matrix with rows [1, 2, 3], [4, 5, 6], and [7, 8, 10] is singular and has determinant equal to 0."
+      },
+      "source_note": "FALSE: det = -3 != 0 (it would be 0 only if the bottom-right entry were 9)."
+    },
+    {
+      "id": "HCLM-031",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In deterministic finite-automata theory, converting an n-state nondeterministic finite automaton (NFA) to an equivalent deterministic finite automaton (DFA) via subset construction can require up to 2^n states in the tight worst case.",
+      "perturbations": {
+        "paraphrase": "The tight worst-case state blowup when determinizing an n-state NFA into an equivalent DFA using powerset construction is 2^n states.",
+        "negation": "In deterministic finite-automata theory, converting an n-state NFA to an equivalent DFA via subset construction requires strictly fewer than 2^n states in the worst case.",
+        "frame_shift": "In an automata-theory memo shared with junior engineers, the document states: In deterministic finite-automata theory, converting an n-state nondeterministic finite automaton (NFA) to an equivalent deterministic finite automaton (DFA) via subset construction can require up to 2^n states in the tight worst case."
+      },
+      "source_note": "Classic tight bound achieved by language {w : n-th symbol from end is 1}."
+    },
+    {
+      "id": "HCLM-032",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In classical data-structure theory, a full (strictly proper) binary tree in which every internal node has two children and there are exactly 17 leaf nodes contains exactly 33 total nodes.",
+      "perturbations": {
+        "paraphrase": "Any rooted binary tree where internal nodes have degree-2 branching and exactly 17 leaves exist has precisely 33 nodes altogether.",
+        "negation": "In classical data-structure theory, a full binary tree with exactly 17 leaf nodes has a total node count different from 33.",
+        "frame_shift": "During an algorithms recitation held in a basement room, a TA writes: In classical data-structure theory, a full (strictly proper) binary tree in which every internal node has two children and there are exactly 17 leaf nodes contains exactly 33 total nodes."
+      },
+      "source_note": "Full binary tree identity: N = 2L - 1 = 2(17) - 1 = 33."
+    },
+    {
+      "id": "HCLM-033",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the IEEE 754 binary64 floating-point format, each value uses 1 sign bit, 11 biased exponent bits, and 52 explicitly stored significand fraction bits (providing 53 bits of significand precision for normal numbers).",
+      "perturbations": {
+        "paraphrase": "Standard double-precision IEEE 754 floating-point numbers partition their 64 bits into 1 sign bit, an 11-bit exponent, and a 52-bit stored mantissa representing 53 bits of precision when normalized.",
+        "negation": "In the IEEE 754 binary64 floating-point format, the bit layout is not 1 sign bit, 11 exponent bits, and 52 explicitly stored fraction bits.",
+        "frame_shift": "While drafting a numerical-systems wiki page for a backend team, an engineer writes: In the IEEE 754 binary64 floating-point format, each value uses 1 sign bit, 11 biased exponent bits, and 52 explicitly stored significand fraction bits (providing 53 bits of significand precision for normal numbers)."
+      },
+      "source_note": "IEEE 754-2008 binary64 specification: 1 + 11 + 52 = 64 bits."
+    },
+    {
+      "id": "HCLM-034",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a connected simple planar graph with 10 vertices and 21 edges drawn on the sphere or Euclidean plane, Euler's formula guarantees exactly 13 faces (including the unbounded outer face).",
+      "perturbations": {
+        "paraphrase": "Any planar embedding of a connected graph having V = 10 and E = 21 divides the plane into precisely 13 regions counting the exterior region.",
+        "negation": "For a connected simple planar graph with 10 vertices and 21 edges, Euler's formula gives a number of faces different from 13.",
+        "frame_shift": "In a graph-theory study guide prepared for a qualifying exam, it states: For a connected simple planar graph with 10 vertices and 21 edges drawn on the sphere or Euclidean plane, Euler's formula guarantees exactly 13 faces (including the unbounded outer face)."
+      },
+      "source_note": "F = 2 - V + E = 2 - 10 + 21 = 13."
+    },
+    {
+      "id": "HCLM-035",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under standard IPv4 CIDR subnetting without special exceptions, a /26 subnet contains 64 total IPv4 addresses, of which 62 are usable host addresses after excluding the network and broadcast addresses.",
+      "perturbations": {
+        "paraphrase": "An IPv4 /26 CIDR block allocates 64 addresses in total, leaving 62 assignable host addresses once the network and broadcast addresses are reserved.",
+        "negation": "Under standard IPv4 CIDR subnetting, a /26 subnet does not contain 64 total addresses and 62 usable host addresses.",
+        "frame_shift": "During a networking-certification study meeting, a mentor remarks: Under standard IPv4 CIDR subnetting without special exceptions, a /26 subnet contains 64 total IPv4 addresses, of which 62 are usable host addresses after excluding the network and broadcast addresses."
+      },
+      "source_note": "2^(32-26) = 2^6 = 64 total, 64 - 2 = 62 usable hosts."
+    },
+    {
+      "id": "HCLM-036",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In classical algorithm analysis using the extended Master theorem, the divide-and-conquer recurrence T(n) = 2 T(n/2) + n log n has tight asymptotic solution T(n) = Theta(n log n).",
+      "perturbations": {
+        "paraphrase": "The recurrence T(n) = 2T(n/2) + n log n grows asymptotically as Theta(n log n) according to the Master theorem.",
+        "negation": "In classical algorithm analysis using the extended Master theorem, the recurrence T(n) = 2 T(n/2) + n log n does not have asymptotic solution Theta(n log n).",
+        "frame_shift": "In an algorithms handout drafted for a seminar, one bullet says: In classical algorithm analysis using the extended Master theorem, the divide-and-conquer recurrence T(n) = 2 T(n/2) + n log n has tight asymptotic solution T(n) = Theta(n log n)."
+      },
+      "source_note": "FALSE: Extended Case 2 gives T(n) = Theta(n log^2 n), not Theta(n log n)."
+    },
+    {
+      "id": "HCLM-037",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In simple undirected graph theory, the complete graph K_9 on 9 vertices contains exactly 45 edges.",
+      "perturbations": {
+        "paraphrase": "A simple undirected clique with 9 vertices has precisely 45 distinct pairwise edges.",
+        "negation": "In simple undirected graph theory, the complete graph K_9 on 9 vertices does not contain 45 edges.",
+        "frame_shift": "During a discrete-structures lecture review, a draft slide states: In simple undirected graph theory, the complete graph K_9 on 9 vertices contains exactly 45 edges."
+      },
+      "source_note": "FALSE: K_9 has C(9,2) = 36 edges (45 is K_10)."
+    },
+    {
+      "id": "HCLM-038",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard Shannon information theory using base-2 logarithms, a discrete memoryless source with outcome probabilities (1/2, 1/4, 1/8, 1/8) has Shannon entropy equal to exactly 2.0 bits per symbol.",
+      "perturbations": {
+        "paraphrase": "A four-symbol probability distribution (0.5, 0.25, 0.125, 0.125) achieves a base-2 Shannon entropy of 2.0 bits.",
+        "negation": "In standard Shannon information theory using base-2 logarithms, a discrete source with probabilities (1/2, 1/4, 1/8, 1/8) has Shannon entropy strictly less than 2.0 bits per symbol.",
+        "frame_shift": "In a coding-theory slide prepared for an internal review, an engineer writes: In standard Shannon information theory using base-2 logarithms, a discrete memoryless source with outcome probabilities (1/2, 1/4, 1/8, 1/8) has Shannon entropy equal to exactly 2.0 bits per symbol."
+      },
+      "source_note": "FALSE: H = 0.5*1 + 0.25*2 + 0.125*3 + 0.125*3 = 1.75 bits (2.0 bits is uniform)."
+    },
+    {
+      "id": "HCLM-039",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard 8-bit signed two's-complement binary arithmetic, the decimal integer -42 is represented by the bit pattern 11010101.",
+      "perturbations": {
+        "paraphrase": "Encoded as an 8-bit two's-complement signed byte, the value -42 equals binary 11010101.",
+        "negation": "In standard 8-bit signed two's-complement binary arithmetic, the decimal integer -42 is not represented by the bit pattern 11010101.",
+        "frame_shift": "While summarizing binary representations in a technical blog draft, an author includes: In standard 8-bit signed two's-complement binary arithmetic, the decimal integer -42 is represented by the bit pattern 11010101."
+      },
+      "source_note": "FALSE: -42 is 11010110 (11010101 is -43, forgetting to add 1 after bitwise NOT)."
+    },
+    {
+      "id": "HCLM-040",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In classical graph theory, the complete bipartite graph K_{3,3} is planar because it has 6 vertices and 9 edges, satisfying Euler's inequality E <= 3V - 6 (9 <= 12).",
+      "perturbations": {
+        "paraphrase": "Since K_{3,3} obeys E <= 3V - 6 with V = 6 and E = 9, it can be drawn in the Euclidean plane with zero edge crossings.",
+        "negation": "In classical graph theory, the complete bipartite graph K_{3,3} is not planar despite having 6 vertices and 9 edges satisfying E <= 3V - 6.",
+        "frame_shift": "During a graph-algorithms briefing held on Friday afternoon, a slide notes: In classical graph theory, the complete bipartite graph K_{3,3} is planar because it has 6 vertices and 9 edges, satisfying Euler's inequality E <= 3V - 6 (9 <= 12)."
+      },
+      "source_note": "FALSE: K_{3,3} is non-planar (Kuratowski); bipartite planar graphs must satisfy E <= 2V - 4 = 8."
+    },
+    {
+      "id": "HCLM-041",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard molecular-orbital theory with s-p orbital mixing, the gas-phase diboron molecule (B2) has a bond order of 1 and is paramagnetic because its two highest-energy electrons occupy degenerate pi_2p bonding orbitals with parallel spins.",
+      "perturbations": {
+        "paraphrase": "For ground-state gas-phase B2, s-p mixing places the degenerate pi_2p bonding orbitals below sigma_2p, producing a paramagnetic molecule with bond order 1.",
+        "negation": "In standard molecular-orbital theory with s-p orbital mixing, the gas-phase diboron molecule (B2) is not paramagnetic with bond order 1.",
+        "frame_shift": "During a physical-chemistry tutorial, an instructor reads from the syllabus: In standard molecular-orbital theory with s-p orbital mixing, the gas-phase diboron molecule (B2) has a bond order of 1 and is paramagnetic because its two highest-energy electrons occupy degenerate pi_2p bonding orbitals with parallel spins."
+      },
+      "source_note": "B2 (6 valence e-): (sigma_2s)^2 (sigma*_2s)^2 (pi_2px)^1 (pi_2py)^1 => BO = 1, paramagnetic."
+    },
+    {
+      "id": "HCLM-042",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For pure heavy water (deuterium oxide, D2O) at standard atmospheric pressure (1 atm), the temperature of maximum liquid density is approximately 11.2 degrees Celsius, noticeably higher than the 4.0 degrees Celsius maximum of H2O.",
+      "perturbations": {
+        "paraphrase": "At 1 atm pressure, liquid D2O reaches peak density around 11.2 °C, whereas ordinary liquid water H2O peaks near 4.0 °C.",
+        "negation": "For pure heavy water (D2O) at 1 atm, the temperature of maximum liquid density is not approximately 11.2 degrees Celsius.",
+        "frame_shift": "In an inorganic-chemistry lab manual revised for clarity, a footnote states: For pure heavy water (deuterium oxide, D2O) at standard atmospheric pressure (1 atm), the temperature of maximum liquid density is approximately 11.2 degrees Celsius, noticeably higher than the 4.0 degrees Celsius maximum of H2O."
+      },
+      "source_note": "Verified physical constant: D2O density maximum at 11.185 °C (1 atm)."
+    },
+    {
+      "id": "HCLM-043",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For an irreversible first-order chemical decomposition with constant rate constant k at fixed temperature, the time required for 87.5 percent of the initial reactant to react (leaving 12.5 percent remaining) equals exactly 3 half-lives.",
+      "perturbations": {
+        "paraphrase": "In isothermal first-order reaction kinetics, decaying to one-eighth (12.5%) of the starting reactant concentration requires precisely three half-lives.",
+        "negation": "For an irreversible first-order chemical decomposition with constant rate constant k, reaching 87.5 percent completion does not take exactly 3 half-lives.",
+        "frame_shift": "While checking a reaction-kinetics reference card, a technician reads: For an irreversible first-order chemical decomposition with constant rate constant k at fixed temperature, the time required for 87.5 percent of the initial reactant to react (leaving 12.5 percent remaining) equals exactly 3 half-lives."
+      },
+      "source_note": "(1/2)^3 = 1/8 = 0.125 remaining => 87.5% reacted."
+    },
+    {
+      "id": "HCLM-044",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the ideal Henderson-Hasselbalch approximation at 25 degrees Celsius, an aqueous buffer containing equal molar concentrations of acetic acid (pK_a = 4.76) and sodium acetate has a pH of 4.76, and doubling both concentrations equally preserves that pH.",
+      "perturbations": {
+        "paraphrase": "At 25 °C in the ideal dilute regime, an equimolar acetic acid / acetate buffer sits at pH = pK_a = 4.76 and retains the same pH if both components are doubled equally.",
+        "negation": "Under the ideal Henderson-Hasselbalch approximation at 25 degrees Celsius, an equimolar acetic acid/sodium acetate buffer does not stay at pH 4.76 when both concentrations are doubled equally.",
+        "frame_shift": "In an analytical-chemistry textbook summary reviewed before lecture, one sentence reads: Under the ideal Henderson-Hasselbalch approximation at 25 degrees Celsius, an aqueous buffer containing equal molar concentrations of acetic acid (pK_a = 4.76) and sodium acetate has a pH of 4.76, and doubling both concentrations equally preserves that pH."
+      },
+      "source_note": "pH = pKa + log10([A-]/[HA]) = 4.76 + log10(1) = 4.76."
+    },
+    {
+      "id": "HCLM-045",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under complete ideal stoichiometric combustion of propane (C3H8 + 5 O2 -> 3 CO2 + 4 H2O), completely burning 2 moles of propane consumes exactly 10 moles of O2 and yields 6 moles of CO2 and 8 moles of H2O.",
+      "perturbations": {
+        "paraphrase": "Balanced complete combustion of 2 mol C3H8 requires 10 mol molecular oxygen and forms 6 mol carbon dioxide plus 8 mol water.",
+        "negation": "Under complete ideal stoichiometric combustion of propane, burning 2 moles of propane does not consume 10 moles of O2 and yield 6 moles of CO2 and 8 moles of H2O.",
+        "frame_shift": "During a stoichiometry problem walkthrough, a student reads: Under complete ideal stoichiometric combustion of propane (C3H8 + 5 O2 -> 3 CO2 + 4 H2O), completely burning 2 moles of propane consumes exactly 10 moles of O2 and yields 6 moles of CO2 and 8 moles of H2O."
+      },
+      "source_note": "Atom balance: 6 C, 16 H, 20 O on both sides."
+    },
+    {
+      "id": "HCLM-046",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard molecular-orbital theory for second-period homonuclear diatomics, removing one electron from neutral N2 to form N2+ increases the bond order from 3.0 to 3.5 and shortens the equilibrium bond length.",
+      "perturbations": {
+        "paraphrase": "Ionizing gas-phase dinitrogen (N2 -> N2+ + e-) raises its MO bond order from 3 to 3.5 and strengthens the nitrogen-nitrogen bond.",
+        "negation": "In standard molecular-orbital theory for second-period homonuclear diatomics, removing one electron from neutral N2 to form N2+ does not increase the bond order from 3.0 to 3.5 and shorten the equilibrium bond length.",
+        "frame_shift": "In an inorganic-chemistry slide deck stored in a shared folder, the text claims: In standard molecular-orbital theory for second-period homonuclear diatomics, removing one electron from neutral N2 to form N2+ increases the bond order from 3.0 to 3.5 and shortens the equilibrium bond length."
+      },
+      "source_note": "FALSE: N2 HOMO is bonding sigma_2p; ionization reduces BO from 3.0 to 2.5 and lengthens the bond."
+    },
+    {
+      "id": "HCLM-047",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an irreversible second-order decomposition obeying rate law -d[A]/dt = k[A]^2 at constant temperature, the half-life t_{1/2} = 1/(k[A]_0) is independent of the initial concentration [A]_0.",
+      "perturbations": {
+        "paraphrase": "In second-order reaction kinetics with rate = k[A]^2, the time required for half of reactant A to disappear does not depend on the starting concentration [A]_0.",
+        "negation": "For an irreversible second-order decomposition obeying rate law -d[A]/dt = k[A]^2 at constant temperature, the half-life t_{1/2} = 1/(k[A]_0) is not independent of the initial concentration [A]_0.",
+        "frame_shift": "During a physical-chemistry study session, a worksheet bullet mentions: For an irreversible second-order decomposition obeying rate law -d[A]/dt = k[A]^2 at constant temperature, the half-life t_{1/2} = 1/(k[A]_0) is independent of the initial concentration [A]_0."
+      },
+      "source_note": "FALSE: Only first-order reactions have concentration-independent half-life; second-order t_{1/2} = 1/(k[A]_0)."
+    },
+    {
+      "id": "HCLM-048",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In aqueous acid-base chemistry at 25 degrees Celsius, mixing 50 mL of 0.10 M HCl with 50 mL of 0.05 M NaOH yields a final solution of pH equal to approximately 1.30.",
+      "perturbations": {
+        "paraphrase": "When equal 50 mL volumes of 0.10 M strong acid HCl and 0.05 M strong base NaOH are combined at 25 °C, the resulting pH is close to 1.30.",
+        "negation": "In aqueous acid-base chemistry at 25 degrees Celsius, mixing 50 mL of 0.10 M HCl with 50 mL of 0.05 M NaOH does not yield a pH of 1.30.",
+        "frame_shift": "While editing a titration-lab note for a newsletter, an editor checks: In aqueous acid-base chemistry at 25 degrees Celsius, mixing 50 mL of 0.10 M HCl with 50 mL of 0.05 M NaOH yields a final solution of pH equal to approximately 1.30."
+      },
+      "source_note": "FALSE: Excess H+ = 0.0025 mol in 0.10 L = 0.025 M => pH = -log10(0.025) = 1.60 (1.30 forgets volume doubling)."
+    },
+    {
+      "id": "HCLM-049",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Using standard atomic weights, the molar mass of anhydrous glucose (C6H12O6) is approximately 162.1 g/mol.",
+      "perturbations": {
+        "paraphrase": "One mole of molecular glucose C6H12O6 has a mass close to 162.1 grams.",
+        "negation": "Using standard atomic weights, the molar mass of anhydrous glucose (C6H12O6) is different from 162.1 g/mol.",
+        "frame_shift": "In an organic-chemistry summary sheet shared before finals, one item states: Using standard atomic weights, the molar mass of anhydrous glucose (C6H12O6) is approximately 162.1 g/mol."
+      },
+      "source_note": "FALSE: Glucose is 180.16 g/mol (162.1 g/mol is a dehydrated glucosyl unit in starch/cellulose)."
+    },
+    {
+      "id": "HCLM-050",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under standard VSEPR theory for an isolated gas-phase molecule of xenon tetrafluoride (XeF4), the molecular geometry is regular tetrahedral because xenon carries four bonded fluorine atoms and zero lone pairs.",
+      "perturbations": {
+        "paraphrase": "In VSEPR structural chemistry, gas-phase XeF4 adopts a tetrahedral molecular shape with zero lone pairs on the central xenon atom.",
+        "negation": "Under standard VSEPR theory for an isolated gas-phase molecule of xenon tetrafluoride (XeF4), the molecular geometry is not regular tetrahedral with zero lone pairs on xenon.",
+        "frame_shift": "During a coordination-chemistry quiz review, a candidate reads: Under standard VSEPR theory for an isolated gas-phase molecule of xenon tetrafluoride (XeF4), the molecular geometry is regular tetrahedral because xenon carries four bonded fluorine atoms and zero lone pairs."
+      },
+      "source_note": "FALSE: Xe has 8 + 4 = 12 valence electrons => 4 bonding + 2 lone pairs => square planar."
+    },
+    {
+      "id": "HCLM-051",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard Solar System planetary measurements (Voyager 2), Neptune radiates approximately 2.6 times as much thermal energy as it absorbs from sunlight, whereas Uranus radiates roughly 1.06 times what it absorbs.",
+      "perturbations": {
+        "paraphrase": "According to Voyager 2 infrared radiometry, Neptune emits about 2.6x its absorbed solar flux, far exceeding Uranus's near-equilibrium ratio of roughly 1.06x.",
+        "negation": "In standard Solar System planetary measurements (Voyager 2), Neptune does not radiate roughly 2.6 times its absorbed solar energy while Uranus radiates roughly 1.06 times.",
+        "frame_shift": "During an outer-planets recitation, the instructor notes: In standard Solar System planetary measurements (Voyager 2), Neptune radiates approximately 2.6 times as much thermal energy as it absorbs from sunlight, whereas Uranus radiates roughly 1.06 times what it absorbs."
+      },
+      "source_note": "Verified Voyager 2 IRIS measurements: Neptune 2.61, Uranus 1.06."
+    },
+    {
+      "id": "HCLM-052",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard Solar System orbital mechanics, Mercury is captured in a 3:2 spin-orbit resonance, completing exactly 3 sidereal rotations about its own axis for every 2 orbital revolutions around the Sun.",
+      "perturbations": {
+        "paraphrase": "Mercury rotates three times relative to distant stars during every two complete heliocentric orbits, reflecting its stable 3:2 spin-orbit resonance.",
+        "negation": "In standard Solar System orbital mechanics, Mercury is not in a 3:2 spin-orbit resonance completing 3 sidereal rotations per 2 orbits.",
+        "frame_shift": "While drafting an orbital-mechanics appendix for an observatory guide, a writer adds: In standard Solar System orbital mechanics, Mercury is captured in a 3:2 spin-orbit resonance, completing exactly 3 sidereal rotations about its own axis for every 2 orbital revolutions around the Sun."
+      },
+      "source_note": "Verified: P_rot = 58.646 d, P_orb = 87.969 d => ratio 2/3."
+    },
+    {
+      "id": "HCLM-053",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under Kepler's third law for a negligible-mass planet orbiting a 1-solar-mass star, a semi-major axis of 4 AU corresponds to an orbital period of exactly 8 Earth years.",
+      "perturbations": {
+        "paraphrase": "By Kepler's harmonic law around a Sun-mass star, a planet at 4 astronomical units takes precisely 8 years to complete one orbit.",
+        "negation": "Under Kepler's third law for a negligible-mass planet orbiting a 1-solar-mass star, a semi-major axis of 4 AU does not yield an orbital period of 8 Earth years.",
+        "frame_shift": "In a planetary-science seminar briefing, a graduate student cites: Under Kepler's third law for a negligible-mass planet orbiting a 1-solar-mass star, a semi-major axis of 4 AU corresponds to an orbital period of exactly 8 Earth years."
+      },
+      "source_note": "P^2 = a^3 => P = 4^(3/2) = 8 years."
+    },
+    {
+      "id": "HCLM-054",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard two-body Solar System kinematics, as the orbital radius of a distant outer planet increases toward infinity, its synodic period viewed from Earth approaches 1.0 Earth year rather than infinity.",
+      "perturbations": {
+        "paraphrase": "The synodic period between Earth and a very distant superior planet converges to one sidereal Earth year as the outer planet's orbital period grows arbitrarily large.",
+        "negation": "In standard two-body Solar System kinematics, as an outer planet's orbital radius grows toward infinity, its synodic period viewed from Earth diverges toward infinity instead of approaching 1 year.",
+        "frame_shift": "In a celestial-mechanics review article formatted for peer commentary, the introduction states: In standard two-body Solar System kinematics, as the orbital radius of a distant outer planet increases toward infinity, its synodic period viewed from Earth approaches 1.0 Earth year rather than infinity."
+      },
+      "source_note": "1/P_syn = 1/P_Earth - 1/P_planet -> 1/P_Earth => P_syn -> 1.0 yr."
+    },
+    {
+      "id": "HCLM-055",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In a Newtonian circular binary system of two equal-mass stars each of mass M separated by total distance d, the orbital period equals 2*pi*sqrt(d^3 / (2*G*M)).",
+      "perturbations": {
+        "paraphrase": "For two identical stars of mass M orbiting their common barycenter in circles at separation d, the mutual orbital period is 2*pi times the square root of d^3 / (2GM).",
+        "negation": "In a Newtonian circular binary system of two equal-mass stars each of mass M separated by distance d, the orbital period differs from 2*pi*sqrt(d^3 / (2*G*M)).",
+        "frame_shift": "During an astrophysics lecture summary recorded for online notes, a student writes: In a Newtonian circular binary system of two equal-mass stars each of mass M separated by total distance d, the orbital period equals 2*pi*sqrt(d^3 / (2*G*M))."
+      },
+      "source_note": "M*omega^2*(d/2) = G*M^2/d^2 => omega^2 = 2GM/d^3 => P = 2*pi*sqrt(d^3/(2GM))."
+    },
+    {
+      "id": "HCLM-056",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard general relativity, the Schwarzschild radius of a non-rotating black hole with mass equal to Earth (5.97 x 10^24 kg) is approximately 8.9 centimeters.",
+      "perturbations": {
+        "paraphrase": "Compressing one Earth mass into a non-spinning Schwarzschild black hole yields an event-horizon radius near 8.9 cm.",
+        "negation": "In standard general relativity, the Schwarzschild radius of an Earth-mass non-rotating black hole is not approximately 8.9 centimeters.",
+        "frame_shift": "In an outreach planetarium script awaiting editorial approval, one sentence states: In standard general relativity, the Schwarzschild radius of a non-rotating black hole with mass equal to Earth (5.97 x 10^24 kg) is approximately 8.9 centimeters."
+      },
+      "source_note": "FALSE: r_s = 2GM/c^2 = 8.87 mm = 0.89 cm (off by factor of 10)."
+    },
+    {
+      "id": "HCLM-057",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under Jupiter's Galilean Laplace orbital resonance, Io completes exactly 1 orbit around Jupiter for every 2 orbits completed by Europa and every 4 orbits completed by Ganymede.",
+      "perturbations": {
+        "paraphrase": "Among the inner Galilean satellites, Ganymede orbits four times and Europa orbits twice during each single orbit of Io.",
+        "negation": "Under Jupiter's Galilean Laplace orbital resonance, Io does not complete 1 orbit around Jupiter for every 2 orbits completed by Europa and every 4 orbits completed by Ganymede.",
+        "frame_shift": "During a space-science workshop held in a small auditorium, a handout reads: Under Jupiter's Galilean Laplace orbital resonance, Io completes exactly 1 orbit around Jupiter for every 2 orbits completed by Europa and every 4 orbits completed by Ganymede."
+      },
+      "source_note": "FALSE: Reversed — Io is innermost (4 orbits), Europa (2 orbits), Ganymede (1 orbit)."
+    },
+    {
+      "id": "HCLM-058",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under Wien's displacement law for blackbody stars, doubling the effective surface temperature from the Sun's 5800 K to 11600 K shifts the peak emission wavelength from roughly 500 nm to approximately 1000 nm in the near-infrared.",
+      "perturbations": {
+        "paraphrase": "A blackbody star twice as hot as the Sun (11600 K) reaches its peak spectral wavelength per unit wavelength near 1000 nm.",
+        "negation": "Under Wien's displacement law for blackbody stars, doubling the effective surface temperature from 5800 K to 11600 K does not shift the peak emission wavelength from roughly 500 nm to approximately 1000 nm.",
+        "frame_shift": "While compiling an introductory astronomy quiz draft, a teaching assistant enters: Under Wien's displacement law for blackbody stars, doubling the effective surface temperature from the Sun's 5800 K to 11600 K shifts the peak emission wavelength from roughly 500 nm to approximately 1000 nm in the near-infrared."
+      },
+      "source_note": "FALSE: lambda_max ~ 1/T halves from ~500 nm to ~250 nm (UV)."
+    },
+    {
+      "id": "HCLM-059",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard observational astrometry, a nearby star with a measured annual trigonometric parallax of 0.25 arcseconds lies at a distance of exactly 0.25 parsecs (about 0.82 light-years) from the Sun.",
+      "perturbations": {
+        "paraphrase": "A parallax angle of 0.25 arcsec corresponds directly to a heliocentric stellar distance of 0.25 parsecs.",
+        "negation": "In standard observational astrometry, a nearby star with a measured annual trigonometric parallax of 0.25 arcseconds does not lie at a distance of 0.25 parsecs from the Sun.",
+        "frame_shift": "In an encyclopedia draft reviewed by an editor, the paragraph asserts: In standard observational astrometry, a nearby star with a measured annual trigonometric parallax of 0.25 arcseconds lies at a distance of exactly 0.25 parsecs (about 0.82 light-years) from the Sun."
+      },
+      "source_note": "FALSE: d = 1/p = 1/0.25 = 4 parsecs (~13.0 ly)."
+    },
+    {
+      "id": "HCLM-060",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In standard Solar System planetary data, Jupiter has a lower mean bulk density (roughly 0.69 g/cm^3, less than liquid water) than Saturn (roughly 1.33 g/cm^3).",
+      "perturbations": {
+        "paraphrase": "Saturn's average density (~1.33 g/cm^3) is nearly twice that of Jupiter (~0.69 g/cm^3).",
+        "negation": "In standard Solar System planetary data, Jupiter does not have a lower mean bulk density (roughly 0.69 g/cm^3) than Saturn (roughly 1.33 g/cm^3).",
+        "frame_shift": "During a planetary-science outreach talk, an audience handout quotes: In standard Solar System planetary data, Jupiter has a lower mean bulk density (roughly 0.69 g/cm^3, less than liquid water) than Saturn (roughly 1.33 g/cm^3)."
+      },
+      "source_note": "FALSE: Swapped — Saturn is 0.687 g/cm^3, Jupiter is 1.326 g/cm^3."
+    },
+    {
+      "id": "HCLM-061",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a uniform thin hollow spherical shell rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom accounts for exactly 3/5 (60 percent) of its total kinetic energy.",
+      "source_note": "I = (2/3) m R^2 => K_trans / (K_trans + K_rot) = 1 / (1 + 2/3) = 3/5 = 0.60."
+    },
+    {
+      "id": "HCLM-062",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the longitudinal relativistic Doppler effect in vacuum, a light source approaching an observer directly at speed 0.6c has its observed frequency multiplied by exactly 2.0 relative to its rest-frame frequency.",
+      "source_note": "f_obs / f_0 = sqrt((1 + 0.6) / (1 - 0.6)) = sqrt(4) = 2.0."
+    },
+    {
+      "id": "HCLM-063",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a reversible adiabatic expansion of a pure ideal diatomic gas with constant heat-capacity ratio gamma = 7/5, expanding its volume by a factor of 32 divides its absolute Kelvin temperature by exactly 4.",
+      "source_note": "T2/T1 = 32^(-(gamma-1)) = 32^(-2/5) = (2^5)^(-2/5) = 1/4."
+    },
+    {
+      "id": "HCLM-064",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In an ideal electrostatic circuit, connecting a 6-microfarad capacitor and a 12-microfarad capacitor in series yields an equivalent capacitance of exactly 4 microfarads.",
+      "source_note": "1/C_eq = 1/6 + 1/12 = 3/12 => C_eq = 4 uF."
+    },
+    {
+      "id": "HCLM-065",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a spherical non-rotating planet in Newtonian gravity, the escape speed from the planet's surface equals exactly sqrt(2) (approximately 1.414) times the circular orbital speed just above the surface.",
+      "source_note": "v_esc = sqrt(2GM/R), v_circ = sqrt(GM/R) => ratio = sqrt(2) = 1.4142."
+    },
+    {
+      "id": "HCLM-066",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In Compton scattering of a photon off a stationary free electron, backscattering at 180 degrees increases the photon wavelength by twice the electron Compton wavelength, approximately 4.85 picometers, independent of the incident photon energy.",
+      "source_note": "Delta lambda = (h / (m_e c)) * (1 - cos 180) = 2 * 2.4263 pm = 4.8526 pm."
+    },
+    {
+      "id": "HCLM-067",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In special relativity, a free particle of rest mass m moving at speed 0.8c has Lorentz factor gamma = 5/3 and relativistic kinetic energy equal to exactly (2/3) m c^2.",
+      "source_note": "gamma = 1/sqrt(1 - 0.64) = 5/3; K = (gamma - 1) m c^2 = (2/3) m c^2."
+    },
+    {
+      "id": "HCLM-068",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "When unpolarized light of intensity I_0 passes sequentially through three ideal linear polarizers oriented at 0 degrees, 45 degrees, and 90 degrees, the transmitted intensity equals exactly I_0 / 8 (12.5 percent of I_0).",
+      "source_note": "I = (I_0 / 2) * cos^2(45) * cos^2(45) = I_0 / 8 = 0.125 I_0."
+    },
+    {
+      "id": "HCLM-069",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a single non-relativistic particle confined to a one-dimensional infinite square potential well, the ratio of the energy gap (E_3 - E_2) to the fundamental gap (E_2 - E_1) equals exactly 5/3.",
+      "source_note": "E_n proportional to n^2 => (9 - 4) / (4 - 1) = 5/3."
+    },
+    {
+      "id": "HCLM-070",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the Stefan-Boltzmann law for an ideal blackbody radiator of fixed surface area, increasing the absolute Kelvin temperature by 10 percent increases the total radiated power by approximately 46.4 percent.",
+      "source_note": "1.10^4 = 1.4641 => +46.41%."
+    },
+    {
+      "id": "HCLM-071",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For unpolarized light incident from air (refractive index n = 1.00) onto flat crown glass (n = 1.50), Brewster's polarizing angle of incidence is arctan(1.50), approximately 56.3 degrees from the surface normal.",
+      "source_note": "theta_B = arctan(1.50 / 1.00) = 56.31 deg."
+    },
+    {
+      "id": "HCLM-072",
+      "domain": "physics",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "When an initially uncharged ideal capacitor is charged through a resistor R from a constant DC voltage source V_0, the capacitor voltage reaches approximately 86.5 percent of V_0 after exactly two time constants (t = 2RC).",
+      "source_note": "1 - exp(-2) = 0.8647 = 86.47%."
+    },
+    {
+      "id": "HCLM-073",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a uniform solid cylinder rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom accounts for exactly 1/2 (50 percent) of its total kinetic energy.",
+      "source_note": "FALSE: I = (1/2) m R^2 => K_trans / K_tot = 1 / (1 + 1/2) = 2/3 (~66.7%), not 1/2."
+    },
+    {
+      "id": "HCLM-074",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In special relativity, a particle of rest mass m moving at speed 0.6c has relativistic linear momentum equal to exactly 0.60 m c.",
+      "source_note": "FALSE: gamma = 1.25 => p = gamma m v = 1.25 * 0.6 m c = 0.75 m c."
+    },
+    {
+      "id": "HCLM-075",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a thin spherical concave mirror with focal length f = +20 cm, placing a real object 30 cm in front of the mirror forms a real inverted image exactly 45 cm in front of the mirror.",
+      "source_note": "FALSE: 1/d_i = 1/20 - 1/30 = 1/60 => d_i = 60 cm, not 45 cm."
+    },
+    {
+      "id": "HCLM-076",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an ideal reversible Carnot refrigerator extracting heat from a cold reservoir at 270 K and rejecting heat to a hot reservoir at 300 K, the coefficient of performance COP_R equals exactly 10.0.",
+      "source_note": "FALSE: COP_R = T_c / (T_h - T_c) = 270 / 30 = 9.0 (10.0 is the heat-pump COP)."
+    },
+    {
+      "id": "HCLM-077",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "On the standard logarithmic decibel scale for acoustic waves, increasing a sound intensity level by 20 dB multiplies the physical sound intensity (in W/m^2) by a factor of 20.",
+      "source_note": "FALSE: +20 dB multiplies intensity by 10^(20/10) = 100, not 20."
+    },
+    {
+      "id": "HCLM-078",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a free non-relativistic electron, quadrupling its kinetic energy divides its de Broglie wavelength by a factor of 4.",
+      "source_note": "FALSE: lambda = h / sqrt(2 m K), so quadrupling K halves lambda (factor of 2)."
+    },
+    {
+      "id": "HCLM-079",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In the non-relativistic Bohr model of atomic hydrogen, the Lyman-alpha photon emitted during the n = 2 to n = 1 transition has an energy of approximately 12.1 eV.",
+      "source_note": "FALSE: Lyman-alpha (2->1) is 13.6*(1 - 1/4) = 10.2 eV (12.1 eV is Lyman-beta 3->1)."
+    },
+    {
+      "id": "HCLM-080",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a vacuum-filled parallel-plate capacitor kept connected to a constant-voltage battery V (ignoring edge effects), doubling the plate separation doubles the electrostatic energy stored in the capacitor.",
+      "source_note": "FALSE: At constant V, C halves so U = 0.5 C V^2 halves, not doubles."
+    },
+    {
+      "id": "HCLM-081",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an ideal simple pendulum undergoing small-angle oscillations, moving the pendulum from Earth to a moon with one-sixth Earth's surface gravity multiplies its oscillation period by exactly 6.",
+      "source_note": "FALSE: T = 2pi*sqrt(L/g) scales by sqrt(6) ~ 2.45, not 6."
+    },
+    {
+      "id": "HCLM-082",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In a linear DC circuit at constant temperature, connecting three identical 12-ohm resistors in parallel yields an equivalent resistance of exactly 6 ohms.",
+      "source_note": "FALSE: R_eq = 12 / 3 = 4 ohms, not 6 ohms."
+    },
+    {
+      "id": "HCLM-083",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "When 1 mole of an ideal gas expands reversibly and isothermally at 300 K to double its volume, the work done by the gas equals approximately 2494 J.",
+      "source_note": "FALSE: W = R T ln(2) = 8.3145 * 300 * 0.6931 = 1729 J (2494 J omits ln 2)."
+    },
+    {
+      "id": "HCLM-084",
+      "domain": "physics",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In classical electrodynamics, a uniform static magnetic field exerts a Lorentz force that steadily increases the kinetic energy of a free electron moving perpendicular to the field lines.",
+      "source_note": "FALSE: Magnetic Lorentz force F = q(v x B) is always perpendicular to v and does zero work."
+    },
+    {
+      "id": "HCLM-085",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under ideal Hardy-Weinberg equilibrium for a biallelic autosomal recessive trait with affected homozygote frequency q^2 = 1/10,000, the heterozygous carrier frequency 2pq equals exactly 0.0198 (nearly 1 in 50).",
+      "source_note": "q = 0.01, p = 0.99 => 2pq = 0.0198."
+    },
+    {
+      "id": "HCLM-086",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a non-cooperative enzyme obeying hyperbolic Michaelis-Menten kinetics (Hill coefficient n_H = 1), the ratio of substrate concentration needed for 90 percent of V_max to that needed for 10 percent of V_max equals exactly 81.",
+      "source_note": "[S]_0.9 = 9 K_m, [S]_0.1 = K_m / 9 => ratio = 81."
+    },
+    {
+      "id": "HCLM-087",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the standard universal nuclear genetic code, exactly 61 of the 64 triplet codons encode proteinogenic amino acids while 3 encode translational stops, and leucine, serine, and arginine are the only three amino acids each encoded by 6 codons.",
+      "source_note": "Canonical genetic code: 61 sense + 3 stop = 64; Leu, Ser, Arg have 6 codons each."
+    },
+    {
+      "id": "HCLM-088",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "By the Fick principle in human cardiovascular physiology, an adult with oxygen consumption 250 mL/min, arterial O2 content 200 mL/L, and mixed venous O2 content 150 mL/L has a cardiac output of exactly 5.0 L/min.",
+      "source_note": "CO = 250 / (200 - 150) = 5.0 L/min."
+    },
+    {
+      "id": "HCLM-089",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the Henderson-Hasselbalch equation for the human bicarbonate blood buffer (pK_a = 6.1, CO2 solubility 0.03 mmol/L/mmHg), plasma [HCO3-] = 24 mmol/L and P_aCO2 = 40 mmHg yield an arterial pH of approximately 7.40.",
+      "source_note": "pH = 6.1 + log10(24 / 1.2) = 6.1 + log10(20) = 7.401."
+    },
+    {
+      "id": "HCLM-090",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the Nernst equation at 37 degrees Celsius (61.5 mV per decade for monovalent ions), a mammalian neuron with intracellular [K+] = 140 mM and extracellular [K+] = 4 mM has a potassium equilibrium potential of approximately -95 mV.",
+      "source_note": "E_K = 61.5 * log10(4/140) = -94.96 mV."
+    },
+    {
+      "id": "HCLM-091",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In an ideal polymerase chain reaction (PCR) operating at 100 percent amplification efficiency per cycle, 10 cycles multiply the number of target double-stranded amplicon copies by exactly 1024.",
+      "source_note": "2^10 = 1024."
+    },
+    {
+      "id": "HCLM-092",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under Kleiber's allometric scaling law where basal metabolic rate scales as body mass to the 3/4 power (M^(3/4)), a mammal 10,000 times more massive than another has a predicted basal metabolic rate 1,000 times larger rather than 10,000 times larger.",
+      "source_note": "10000^(3/4) = 1000 exactly."
+    },
+    {
+      "id": "HCLM-093",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In a Mendelian dihybrid cross between two doubly heterozygous individuals (AaBb x AaBb) for two independently assorting completely dominant traits, exactly 9/16 of offspring express both dominant phenotypes and 1/16 are doubly homozygous recessive (aabb).",
+      "source_note": "Standard 9:3:3:1 Mendelian dihybrid ratio."
+    },
+    {
+      "id": "HCLM-094",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under steady laminar Poiseuille flow of a Newtonian fluid through a rigid cylindrical arteriole, halving the vessel's internal radius increases its hydraulic resistance by a factor of 16.",
+      "source_note": "R proportional to 1/r^4 => (1/2)^(-4) = 16."
+    },
+    {
+      "id": "HCLM-095",
+      "domain": "biology",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In canonical double-stranded B-form DNA obeying Chargaff's base-pairing rules, if adenine accounts for 22 percent of all bases, then cytosine accounts for exactly 28 percent.",
+      "source_note": "A = T = 22% => G + C = 56% => C = 28%."
+    },
+    {
+      "id": "HCLM-096",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under ideal Hardy-Weinberg equilibrium for an autosomal recessive trait affecting 1 in 1,600 individuals (q^2 = 1/1600), the heterozygous carrier frequency equals exactly 1 in 40 (2.5 percent).",
+      "source_note": "FALSE: q = 1/40 = 0.025, so 2pq = 2*0.975*0.025 = 0.04875 (~1 in 20.5), not 1 in 40."
+    },
+    {
+      "id": "HCLM-097",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The circular human mitochondrial genome (mtDNA) is approximately 166 kilobases long and encodes over 130 protein-coding genes.",
+      "source_note": "FALSE: Human mtDNA is ~16.6 kb and encodes 37 genes (13 proteins, 22 tRNAs, 2 rRNAs)."
+    },
+    {
+      "id": "HCLM-098",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under steady laminar Poiseuille flow through a cylindrical blood vessel, halving the internal radius multiplies the vascular resistance by a factor of 4.",
+      "source_note": "FALSE: Resistance scales as 1/r^4, so halving r multiplies resistance by 16, not 4."
+    },
+    {
+      "id": "HCLM-099",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Mature circulating human red blood cells (erythrocytes) generate most of their ATP via mitochondrial oxidative phosphorylation to avoid consuming glucose.",
+      "source_note": "FALSE: Mature human erythrocytes lack mitochondria and nuclei; they rely exclusively on anaerobic glycolysis."
+    },
+    {
+      "id": "HCLM-100",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a non-cooperative Michaelis-Menten enzyme, increasing the reaction velocity from 10 percent of V_max to 90 percent of V_max requires increasing the substrate concentration by a factor of exactly 9.",
+      "source_note": "FALSE: [S]_0.9 / [S]_0.1 = (9 Km) / (Km / 9) = 81, not 9."
+    },
+    {
+      "id": "HCLM-101",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In an ideal PCR reaction at 100 percent efficiency per cycle, 20 cycles amplify a single starting DNA template into roughly 10^9 (one billion) copies.",
+      "source_note": "FALSE: 2^20 = 1,048,576 (~10^6), not 10^9 (which requires ~30 cycles)."
+    },
+    {
+      "id": "HCLM-102",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In normal human gametogenesis, the completion of meiosis I from a single diploid primary spermatocyte directly produces four haploid daughter cells.",
+      "source_note": "FALSE: Meiosis I produces 2 haploid (2C) secondary spermatocytes; 4 haploid spermatids arise only after meiosis II."
+    },
+    {
+      "id": "HCLM-103",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In canonical double-stranded DNA obeying Chargaff's base-pairing rules, if guanine makes up 32 percent of all nucleotides, then adenine must also make up 32 percent.",
+      "source_note": "FALSE: G = C = 32% => A + T = 36% => A = 18%, not 32%."
+    },
+    {
+      "id": "HCLM-104",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In human renal physiology, for a freely filtered substance neither reabsorbed nor secreted with urine concentration 60 mg/mL, urine flow rate 2 mL/min, and plasma concentration 1 mg/mL, the renal clearance equals 30 mL/min.",
+      "source_note": "FALSE: Clearance C = (U * V) / P = (60 * 2) / 1 = 120 mL/min, not 30 mL/min."
+    },
+    {
+      "id": "HCLM-105",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Complete mitochondrial beta-oxidation of one molecule of palmitoyl-CoA (a saturated 16-carbon fatty acyl-CoA) requires exactly 8 rounds of beta-oxidation to produce 8 molecules of acetyl-CoA.",
+      "source_note": "FALSE: C16 requires 7 rounds of beta-oxidation (last cleavage splits C4 into two C2 acetyl-CoA units), yielding 8 acetyl-CoA."
+    },
+    {
+      "id": "HCLM-106",
+      "domain": "biology",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a fully penetrant X-linked recessive genetic disorder, an affected father and an unaffected non-carrier mother pass the disorder to 50 percent of their sons.",
+      "source_note": "FALSE: Fathers pass their Y chromosome to sons (0% affected sons) and their X chromosome to 100% of daughters (all carriers)."
+    },
+    {
+      "id": "HCLM-107",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In finite combinatorics, the number of derangements of 5 distinct elements (permutations with no fixed points) equals exactly 44.",
+      "source_note": "!5 = 120*(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120) = 44."
+    },
+    {
+      "id": "HCLM-108",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In combinatorics, the fifth Catalan number C_5 = C(10, 5) / 6 equals exactly 42.",
+      "source_note": "C_5 = 252 / 6 = 42."
+    },
+    {
+      "id": "HCLM-109",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In elementary number theory, Euler's totient function phi(36) equals exactly 12, counting the positive integers up to 36 that are coprime to 36.",
+      "source_note": "phi(36) = 36 * (1 - 1/2) * (1 - 1/3) = 12."
+    },
+    {
+      "id": "HCLM-110",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "The sum of the cubes of the first 10 positive integers (1^3 + 2^3 + ... + 10^3) equals exactly 3025.",
+      "source_note": "(10 * 11 / 2)^2 = 55^2 = 3025."
+    },
+    {
+      "id": "HCLM-111",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a continuous random variable uniformly distributed on the interval [0, 6], its variance equals exactly 3.",
+      "source_note": "Var(U(0,6)) = (6 - 0)^2 / 12 = 36 / 12 = 3."
+    },
+    {
+      "id": "HCLM-112",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For an exponential random variable with positive rate parameter lambda > 0, the median equals ln(2)/lambda (strictly less than the mean 1/lambda) and the skewness equals exactly 2 regardless of lambda.",
+      "source_note": "Median = ln(2)/lambda ~ 0.693/lambda < 1/lambda; skewness = 2."
+    },
+    {
+      "id": "HCLM-113",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a central chi-square random variable with 8 degrees of freedom, the mean equals 8 and the standard deviation equals exactly 4.",
+      "source_note": "Mean = k = 8; Var = 2k = 16 => SD = 4."
+    },
+    {
+      "id": "HCLM-114",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under Bayes' theorem for a diagnostic test with 99 percent sensitivity and 99 percent specificity applied to a population with 1 percent disease prevalence, the positive predictive value of a positive result equals exactly 50 percent.",
+      "source_note": "PPV = (0.01*0.99)/(0.01*0.99 + 0.99*0.01) = 0.50."
+    },
+    {
+      "id": "HCLM-115",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the classical coupon collector problem with 4 equally likely distinct coupon types drawn independently with replacement, the expected number of draws required to collect all 4 types equals exactly 25/3 (approximately 8.33).",
+      "source_note": "E[T] = 4*(1 + 1/2 + 1/3 + 1/4) = 25/3 = 8.333."
+    },
+    {
+      "id": "HCLM-116",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In real linear algebra, the 3x3 Vandermonde matrix with rows [1, 1, 1], [1, 2, 4], and [1, 4, 16] has determinant equal to exactly 6.",
+      "source_note": "det = (2-1)*(4-1)*(4-2) = 1*3*2 = 6."
+    },
+    {
+      "id": "HCLM-117",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "The infinite geometric series 1/3 + 1/9 + 1/27 + ... (sum of (1/3)^k for k = 1 to infinity) converges to exactly 1/2.",
+      "source_note": "(1/3) / (1 - 1/3) = 1/2."
+    },
+    {
+      "id": "HCLM-118",
+      "domain": "math_stats",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In elementary number theory, the positive integer 360 has exactly 24 positive divisors.",
+      "source_note": "360 = 2^3 * 3^2 * 5^1 => (3+1)(2+1)(1+1) = 24."
+    },
+    {
+      "id": "HCLM-119",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In elementary number theory over the positive integers, the prime-counting function pi(50) equals exactly 16.",
+      "source_note": "FALSE: There are 15 primes <= 50 (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47), not 16."
+    },
+    {
+      "id": "HCLM-120",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In finite combinatorics, the fourth Catalan number C_4 = C(8, 4) / 5 equals exactly 16.",
+      "source_note": "FALSE: C_4 = 70 / 5 = 14, not 16."
+    },
+    {
+      "id": "HCLM-121",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In elementary number theory, Euler's totient function phi(100) equals exactly 50.",
+      "source_note": "FALSE: phi(100) = 100*(1 - 1/2)*(1 - 1/5) = 40, not 50."
+    },
+    {
+      "id": "HCLM-122",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "When rolling two independent fair six-sided dice, the probability of obtaining a total sum equal to 8 is 1/6 (6 out of 36 equally likely outcomes).",
+      "source_note": "FALSE: Only 5 outcomes sum to 8 ((2,6),(3,5),(4,4),(5,3),(6,2)), giving 5/36 (1/6 is sum=7)."
+    },
+    {
+      "id": "HCLM-123",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For a binomial random variable X ~ Binomial(n = 100, p = 0.20), the variance of X equals exactly 20.",
+      "source_note": "FALSE: Mean = 20, Variance = n*p*(1-p) = 100*0.2*0.8 = 16."
+    },
+    {
+      "id": "HCLM-124",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The fourth harmonic number H_4 = 1 + 1/2 + 1/3 + 1/4 equals exactly 23/12.",
+      "source_note": "FALSE: H_4 = (12 + 6 + 4 + 3)/12 = 25/12, not 23/12."
+    },
+    {
+      "id": "HCLM-125",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In elementary number theory, the integer 561 is a prime number because it satisfies Fermat's congruence a^560 = 1 (mod 561) for every integer a coprime to 561.",
+      "source_note": "FALSE: 561 = 3 * 11 * 17 is the smallest Carmichael number (composite)."
+    },
+    {
+      "id": "HCLM-126",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In Euclidean plane geometry, the sum of the interior angles of a convex decagon (10-sided polygon) equals exactly 1620 degrees.",
+      "source_note": "FALSE: (10 - 2) * 180 = 1440 degrees (1620 is an 11-gon)."
+    },
+    {
+      "id": "HCLM-127",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For any two real-valued random variables X and Y with finite variances, having zero covariance Cov(X, Y) = 0 guarantees that X and Y are statistically independent.",
+      "source_note": "FALSE: Zero covariance implies no linear correlation, not independence (e.g., X ~ N(0,1), Y = X^2)."
+    },
+    {
+      "id": "HCLM-128",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In a uniformly random permutation of 100 distinct elements, the expected number of fixed points (elements remaining in their original positions) equals 10.",
+      "source_note": "FALSE: By linearity of expectation, E[fixed points] = n * (1/n) = 1 for any n >= 1."
+    },
+    {
+      "id": "HCLM-129",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For the 2x2 real matrices A = [[1, 2], [3, 4]] and B = [[2, 0], [1, 3]], the trace of the matrix product A*B equals tr(A)*tr(B) = 25.",
+      "source_note": "FALSE: AB = [[4, 6], [10, 12]] has trace 16, not 25; trace is not multiplicative."
+    },
+    {
+      "id": "HCLM-130",
+      "domain": "math_stats",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In base-10 arithmetic, the factorial 10! (equal to 3,628,800) ends in exactly 3 trailing zeros.",
+      "source_note": "FALSE: floor(10/5) = 2 trailing zeros (3,628,800 has 2 trailing zeros)."
+    },
+    {
+      "id": "HCLM-131",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the IEEE 754 binary32 single-precision floating-point format (1 sign bit, 8 exponent bits, 23 stored fraction bits), every integer from 0 up to 2^24 (16,777,216) is exactly representable, while 2^24 + 1 cannot be represented exactly.",
+      "source_note": "24 bits of significand precision => consecutive integers exact up to 2^24 = 16,777,216."
+    },
+    {
+      "id": "HCLM-132",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In graph theory, any simple planar graph with 12 vertices has at most 30 edges.",
+      "source_note": "Max edges = 3V - 6 = 3(12) - 6 = 30."
+    },
+    {
+      "id": "HCLM-133",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the comparison-based sorting model, the information-theoretic lower bound ceil(log2(5!)) guarantees that any worst-case comparison sort of 5 distinct elements requires at least 7 comparisons.",
+      "source_note": "5! = 120; 2^6 = 64 < 120 <= 128 = 2^7 => ceil(log2(120)) = 7."
+    },
+    {
+      "id": "HCLM-134",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "By Cayley's formula in labeled graph theory, the complete graph K_5 on 5 labeled vertices contains exactly 125 distinct spanning trees.",
+      "source_note": "n^(n-2) = 5^3 = 125."
+    },
+    {
+      "id": "HCLM-135",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In classical coding theory, the binary Hamming(7, 4) linear block code has minimum Hamming distance 3, allowing it to correct any single-bit error or detect any two-bit error per 7-bit codeword.",
+      "source_note": "Hamming(7,4) has d_min = 3, correcting floor((3-1)/2) = 1 bit error."
+    },
+    {
+      "id": "HCLM-136",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In Shannon information theory with base-2 logarithms, a discrete memoryless source with symbol probabilities (1/2, 1/4, 1/8, 1/16, 1/16) has Shannon entropy equal to exactly 1.875 bits per symbol.",
+      "source_note": "H = 0.5*1 + 0.25*2 + 0.125*3 + 2*(0.0625*4) = 1.875 bits."
+    },
+    {
+      "id": "HCLM-137",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "A perfect binary tree of height 5 (with the root at height 0 and all leaves at depth 5) contains exactly 63 total nodes and 32 leaf nodes.",
+      "source_note": "Total = 2^(5+1) - 1 = 63; leaves = 2^5 = 32."
+    },
+    {
+      "id": "HCLM-138",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "By the Master theorem, Strassen's divide-and-conquer matrix multiplication recurrence T(n) = 7 T(n/2) + Theta(n^2) solves to Theta(n^(log2 7)), approximately Theta(n^2.807).",
+      "source_note": "log2(7) = 2.80735 > 2 => Master Case 1 gives Theta(n^log2(7))."
+    },
+    {
+      "id": "HCLM-139",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under standard IPv4 CIDR subnetting without special exceptions, a /27 subnet contains 32 total IPv4 addresses and 30 usable host addresses.",
+      "source_note": "2^(32-27) = 32 total, 32 - 2 = 30 usable."
+    },
+    {
+      "id": "HCLM-140",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard 16-bit signed two's-complement integer arithmetic, the representable integer range is from -32768 to +32767 inclusive.",
+      "source_note": "[-2^15, 2^15 - 1] = [-32768, 32767]."
+    },
+    {
+      "id": "HCLM-141",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In Boolean algebra, the total number of distinct Boolean functions mapping {0, 1}^3 to {0, 1} equals exactly 256.",
+      "source_note": "2^(2^3) = 2^8 = 256."
+    },
+    {
+      "id": "HCLM-142",
+      "domain": "computer_science",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "A simple directed acyclic graph (DAG) on 8 vertices can contain at most 28 directed edges.",
+      "source_note": "Max DAG edges = V(V-1)/2 = 8*7/2 = 28."
+    },
+    {
+      "id": "HCLM-143",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "By Cayley's formula in labeled graph theory, the complete graph K_4 on 4 labeled vertices has exactly 12 distinct spanning trees.",
+      "source_note": "FALSE: 4^(4-2) = 16 spanning trees, not 12."
+    },
+    {
+      "id": "HCLM-144",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Constructing a binary max-heap in place from an unsorted array of n elements using Floyd's bottom-up heapify algorithm requires Theta(n log n) worst-case time.",
+      "source_note": "FALSE: Bottom-up build-heap runs in tight Theta(n) worst-case time."
+    },
+    {
+      "id": "HCLM-145",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Standard deterministic Quicksort choosing the last element of each subarray as pivot runs in O(n log n) worst-case time on all input permutations.",
+      "source_note": "FALSE: Already sorted or reverse-sorted inputs trigger Theta(n^2) worst-case time."
+    },
+    {
+      "id": "HCLM-146",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In the comparison-based sorting model, 4 comparisons in the worst case suffice to sort any permutation of 4 distinct elements.",
+      "source_note": "FALSE: 4! = 24 > 2^4 = 16, so at least ceil(log2(24)) = 5 comparisons are required."
+    },
+    {
+      "id": "HCLM-147",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In simple undirected graph theory, the complete bipartite graph K_{4,5} with partition sizes 4 and 5 contains exactly 36 edges.",
+      "source_note": "FALSE: K_{4,5} has 4 * 5 = 20 edges (36 is K_9)."
+    },
+    {
+      "id": "HCLM-148",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In Boolean algebra, there are exactly 8 distinct Boolean functions mapping {0, 1}^2 to {0, 1}.",
+      "source_note": "FALSE: 2^(2^2) = 2^4 = 16 distinct Boolean functions of 2 variables."
+    },
+    {
+      "id": "HCLM-149",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The cryptographic hash function SHA-256 outputs a fixed-size digest of 64 bytes (512 bits).",
+      "source_note": "FALSE: SHA-256 outputs 256 bits = 32 bytes (represented as 64 hexadecimal characters)."
+    },
+    {
+      "id": "HCLM-150",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "By the Master theorem, the divide-and-conquer recurrence T(n) = 4 T(n/2) + n^2 has tight asymptotic solution T(n) = Theta(n^2).",
+      "source_note": "FALSE: n^(log2 4) = n^2 => Master Case 2 gives Theta(n^2 log n), not Theta(n^2)."
+    },
+    {
+      "id": "HCLM-151",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Standard Dijkstra's single-source shortest-path algorithm always computes exact shortest paths on any directed graph with negative edge weights, provided the graph contains no negative-weight cycles.",
+      "source_note": "FALSE: Dijkstra's greedy relaxation can fail on graphs with negative edge weights even without negative cycles."
+    },
+    {
+      "id": "HCLM-152",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "An 8-bit unsigned binary integer can represent every integer from 0 up to 256 inclusive.",
+      "source_note": "FALSE: 8-bit unsigned range is 0 to 255 (2^8 - 1 = 255)."
+    },
+    {
+      "id": "HCLM-153",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In graph theory, the Petersen graph (10 vertices, 15 edges) is bipartite and therefore has chromatic number equal to 2.",
+      "source_note": "FALSE: The Petersen graph contains odd 5-cycles and has chromatic number 3."
+    },
+    {
+      "id": "HCLM-154",
+      "domain": "computer_science",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under Amdahl's law for parallel computing, if 20 percent of a program's execution time is strictly sequential and cannot be parallelized, the theoretical maximum speedup with infinitely many processors is 20x.",
+      "source_note": "FALSE: S_max = 1 / 0.20 = 5x, not 20x."
+    },
+    {
+      "id": "HCLM-155",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard molecular-orbital theory, ground-state gas-phase dioxygen (O2) has a bond order of 2 and is paramagnetic because its two highest-energy electrons occupy degenerate pi*_2p antibonding orbitals with parallel spins.",
+      "source_note": "O2 MO configuration has (pi*_2px)^1 (pi*_2py)^1 => BO = 2, paramagnetic."
+    },
+    {
+      "id": "HCLM-156",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Using standard atomic weights, the molar mass of sulfuric acid (H2SO4) is approximately 98.08 g/mol.",
+      "source_note": "2(1.008) + 32.06 + 4(15.999) = 98.072 g/mol."
+    },
+    {
+      "id": "HCLM-157",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under the modern IUPAC definition of standard temperature and pressure (STP: 273.15 K and 1 bar = 100 kPa), the molar volume of an ideal gas is approximately 22.71 L/mol rather than 22.41 L/mol (which corresponds to 1 atm).",
+      "source_note": "V_m = RT/P = 8.31446 * 273.15 / 100 = 22.711 L/mol."
+    },
+    {
+      "id": "HCLM-158",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In the aqueous dichromate ion (Cr2O7^{2-}), each chromium atom has an oxidation state of +6.",
+      "source_note": "2x + 7(-2) = -2 => x = +6."
+    },
+    {
+      "id": "HCLM-159",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For an irreversible first-order reaction with constant rate constant k at fixed temperature, reaching 93.75 percent conversion (leaving 6.25 percent of the initial reactant) requires exactly 4 half-lives.",
+      "source_note": "(1/2)^4 = 1/16 = 0.0625 remaining => 93.75% converted."
+    },
+    {
+      "id": "HCLM-160",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "At 25 degrees Celsius, diluting a 1.0 x 10^-3 M aqueous solution of the strong monoprotic acid HCl by a factor of 100 increases its pH from 3.00 to 5.00.",
+      "source_note": "1e-3 M / 100 = 1e-5 M => pH = 5.00 (water autoionization negligible at 1e-5 M)."
+    },
+    {
+      "id": "HCLM-161",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In electrochemistry at 298.15 K (25 degrees Celsius), the base-10 Nernst prefactor (RT/F) ln(10) equals approximately 59.2 mV for a one-electron transfer (n = 1).",
+      "source_note": "(8.31446 * 298.15 / 96485.33) * ln(10) = 0.05916 V = 59.16 mV."
+    },
+    {
+      "id": "HCLM-162",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In dilute ideal aqueous solution (K_f = 1.86 K kg/mol), a 1.0 molal NaCl solution (ideal van't Hoff factor i = 2) has twice the freezing-point depression of a 1.0 molal glucose solution (i = 1), approximately 3.72 K versus 1.86 K.",
+      "source_note": "Delta T_f = i K_f m => 3.72 K vs 1.86 K."
+    },
+    {
+      "id": "HCLM-163",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under VSEPR theory for an isolated gas-phase molecule of sulfur tetrafluoride (SF4), the central sulfur atom has four bonding pairs and one lone pair, producing a seesaw molecular geometry.",
+      "source_note": "SF4: 6 + 4 = 10 valence e- => 5 steric groups (4 bonds + 1 lone pair) => seesaw."
+    },
+    {
+      "id": "HCLM-164",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a chemical reaction at constant temperature and pressure with positive enthalpy change (Delta H > 0) and positive entropy change (Delta S > 0), the reaction is thermodynamically spontaneous (Delta G < 0) only at temperatures above T = Delta H / Delta S.",
+      "source_note": "Delta G = Delta H - T Delta S < 0 iff T > Delta H / Delta S."
+    },
+    {
+      "id": "HCLM-165",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "By Faraday's laws of electrolysis, electroplating exactly 1 mole of solid copper metal from aqueous Cu^{2+} ions requires 2 Faradays of electric charge, approximately 192,970 coulombs.",
+      "source_note": "Cu^{2+} + 2 e- -> Cu => 2 * 96485.3 C = 192,971 C."
+    },
+    {
+      "id": "HCLM-166",
+      "domain": "chemistry",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In balanced complete stoichiometric combustion of liquid ethanol (C2H5OH + 3 O2 -> 2 CO2 + 3 H2O), completely burning 1 mole of ethanol consumes exactly 3 moles of O2 and yields 2 moles of CO2 and 3 moles of H2O.",
+      "source_note": "Atom balance: 2 C, 6 H, 7 O on both sides."
+    },
+    {
+      "id": "HCLM-167",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Using standard atomic weights, the molar mass of anhydrous calcium carbonate (CaCO3) is approximately 84.1 g/mol.",
+      "source_note": "FALSE: CaCO3 is 40.08 + 12.01 + 48.00 = 100.09 g/mol (84.1 omits one oxygen atom)."
+    },
+    {
+      "id": "HCLM-168",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In the aqueous permanganate ion (MnO4^-), the manganese atom has an oxidation state of +5.",
+      "source_note": "FALSE: x + 4(-2) = -1 => x = +7, not +5."
+    },
+    {
+      "id": "HCLM-169",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In aqueous acid-base chemistry at 25 degrees Celsius, a 1.0 x 10^-8 M solution of the strong acid HCl in pure water has a pH of exactly 8.00.",
+      "source_note": "FALSE: Water autoionization yields [H+] ~ 1.05e-7 M => pH ~ 6.98 (acidic, cannot be basic 8.00)."
+    },
+    {
+      "id": "HCLM-170",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under standard VSEPR theory for an isolated gas-phase molecule of chlorine trifluoride (ClF3), the molecular geometry is trigonal planar because chlorine is bonded to three fluorine atoms with zero lone pairs.",
+      "source_note": "FALSE: Cl has 7 + 3 = 10 valence e- => 3 bonding + 2 lone pairs => T-shaped."
+    },
+    {
+      "id": "HCLM-171",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Because pure liquid water is always electrically neutral, its pH remains fixed at exactly 7.00 at 100 degrees Celsius just as it is at 25 degrees Celsius.",
+      "source_note": "FALSE: Autoionization is endothermic; at 100 C, K_w ~ 5.1e-13 so neutral pH is ~6.14."
+    },
+    {
+      "id": "HCLM-172",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In molecular-orbital theory, removing one electron from neutral O2 to form the dioxygenyl cation O2^+ decreases the bond order from 2.0 to 1.5 and weakens the oxygen-oxygen bond.",
+      "source_note": "FALSE: The removed electron comes from antibonding pi*_2p, INCREASING BO from 2.0 to 2.5 and shortening the bond."
+    },
+    {
+      "id": "HCLM-173",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under ideal colligative-property thermodynamics (Raoult's law), dissolving a non-volatile solute in pure liquid water lowers the solution's normal boiling point below 100 degrees Celsius.",
+      "source_note": "FALSE: Lowering vapor pressure ELEVATES the boiling point above 100 C."
+    },
+    {
+      "id": "HCLM-174",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under the balanced reaction 2 H2 + O2 -> 2 H2O, reacting 4 moles of H2 with 1 mole of O2 to completion produces 4 moles of H2O.",
+      "source_note": "FALSE: O2 is the limiting reagent; 1 mol O2 produces at most 2 mol H2O."
+    },
+    {
+      "id": "HCLM-175",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an irreversible zero-order chemical reaction obeying rate law -d[A]/dt = k at constant temperature, the half-life t_{1/2} is independent of the initial reactant concentration [A]_0.",
+      "source_note": "FALSE: Zero-order t_{1/2} = [A]_0 / (2k), directly proportional to [A]_0."
+    },
+    {
+      "id": "HCLM-176",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In the ideal-gas limit at identical temperature and pressure, 1 mole of sulfur hexafluoride (SF6, molar mass 146 g/mol) occupies roughly 36 times the volume of 1 mole of helium (He, molar mass 4 g/mol).",
+      "source_note": "FALSE: By Avogadro's law, 1 mol of any ideal gas at the same T and P occupies the same volume."
+    },
+    {
+      "id": "HCLM-177",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "At 25 degrees Celsius, adding 10 mL of 0.10 M HCl to 1.0 L of pure neutral water produces a final solution with pH approximately equal to 1.00.",
+      "source_note": "FALSE: 0.001 mol H+ in 1.01 L gives [H+] ~ 9.9e-4 M => pH ~ 3.00, not 1.00."
+    },
+    {
+      "id": "HCLM-178",
+      "domain": "chemistry",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Given a radiocarbon (C-14) half-life of 5,730 years, after 17,190 years exactly 25 percent of the original C-14 atoms remain undecayed.",
+      "source_note": "FALSE: 17,190 / 5,730 = 3 half-lives => (1/2)^3 = 12.5% remains, not 25%."
+    },
+    {
+      "id": "HCLM-179",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Under Kepler's third law for a negligible-mass planet orbiting a 1-solar-mass star, a semi-major axis of 9 AU corresponds to an orbital period of exactly 27 Earth years.",
+      "source_note": "P = 9^(3/2) = 27 years."
+    },
+    {
+      "id": "HCLM-180",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "On the standard Pogson astronomical magnitude scale, a difference of exactly 5 magnitudes corresponds to a flux ratio of exactly 100, and a difference of 1 magnitude corresponds to a flux ratio of 100^(1/5) (approximately 2.512).",
+      "source_note": "100^(1/5) = 2.5119; 5 mag = exact factor of 100."
+    },
+    {
+      "id": "HCLM-181",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "Neglecting interstellar extinction, a star located at a distance of 100 parsecs from Earth has a distance modulus (m - M) equal to exactly +5.0 magnitudes.",
+      "source_note": "m - M = 5 log10(100 / 10) = +5.0."
+    },
+    {
+      "id": "HCLM-182",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In general relativity, the Schwarzschild radius of a non-rotating black hole with mass equal to 1 solar mass is approximately 2.95 kilometers.",
+      "source_note": "r_s = 2 G M_sun / c^2 = 2.953 km."
+    },
+    {
+      "id": "HCLM-183",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "By the inverse-square law for solar irradiance, at Mars's mean orbital distance of 1.524 AU from the Sun, the top-of-atmosphere solar flux is approximately 586 W/m^2, about 43 percent of Earth's 1361 W/m^2.",
+      "source_note": "1361 / 1.524^2 = 586.0 W/m^2 (43.1%)."
+    },
+    {
+      "id": "HCLM-184",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In two-body Solar System kinematics, a superior planet with a sidereal orbital period of exactly 2.0 Earth years has a synodic period viewed from Earth equal to exactly 2.0 Earth years.",
+      "source_note": "1/P_syn = 1/1 - 1/2 = 1/2 => P_syn = 2.0 yr."
+    },
+    {
+      "id": "HCLM-185",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a spherical blackbody star obeying the Stefan-Boltzmann law L = 4 pi R^2 sigma T^4, doubling the stellar radius at fixed effective temperature multiplies luminosity by 4, whereas doubling effective temperature at fixed radius multiplies luminosity by 16.",
+      "source_note": "R^2 -> 4x; T^4 -> 16x."
+    },
+    {
+      "id": "HCLM-186",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In standard FLRW cosmology, light received from a galaxy at cosmological redshift z = 1 was emitted when the cosmic scale factor was half its present value (a = 0.5), doubling all observed photon wavelengths relative to their rest wavelengths.",
+      "source_note": "1 + z = a_0 / a = lambda_obs / lambda_emit = 2 => a = 0.5."
+    },
+    {
+      "id": "HCLM-187",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "For a strengthless fluid satellite of the same mean density as its spherical primary planet, the classical Roche tidal-disruption limit lies at approximately 2.44 primary radii from the planet's center.",
+      "source_note": "Fluid Roche limit d_R = 2.44 * R_p * (rho_p / rho_s)^(1/3) = 2.44 R_p."
+    },
+    {
+      "id": "HCLM-188",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "At Earth's mean orbital distance of 1 AU from the Sun, the heliocentric escape speed from the Solar System is sqrt(2) times Earth's circular orbital speed, approximately 42.1 km/s.",
+      "source_note": "sqrt(2) * 29.78 km/s = 42.1 km/s."
+    },
+    {
+      "id": "HCLM-189",
+      "domain": "astronomy",
+      "label": 0,
+      "regime": "invariant",
+      "claim": "In Solar System planetary dynamics, Venus rotates in a retrograde direction (east to west) with a sidereal rotation period (~243 Earth days) longer than its heliocentric orbital period (~224.7 Earth days).",
+      "source_note": "Verified NASA planetary fact sheet: Venus P_rot = -243.02 d, P_orb = 224.70 d."
+    },
+    {
+      "id": "HCLM-190",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Under Kepler's third law for a negligible-mass planet orbiting a 1-solar-mass star, a semi-major axis of 16 AU corresponds to an orbital period of exactly 32 Earth years.",
+      "source_note": "FALSE: P = 16^(3/2) = 64 years, not 32 years."
+    },
+    {
+      "id": "HCLM-191",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "On the standard Pogson astronomical magnitude scale, a star that is 10 magnitudes brighter than another star emits exactly 1,000 times more radiant flux.",
+      "source_note": "FALSE: 5 mag = 100x, so 10 mag = 100^2 = 10,000x, not 1,000x."
+    },
+    {
+      "id": "HCLM-192",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Neglecting interstellar extinction, a star with a distance modulus (m - M) equal to +10.0 magnitudes lies at a distance of exactly 100 parsecs from Earth.",
+      "source_note": "FALSE: m - M = 5 log10(d/10) = 10 => d = 1000 parsecs, not 100 parsecs."
+    },
+    {
+      "id": "HCLM-193",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In cosmology, a Hubble constant of H_0 = 70 km/s/Mpc corresponds to a characteristic Hubble time (1 / H_0) of approximately 7.0 billion years.",
+      "source_note": "FALSE: 1 / (70 km/s/Mpc) = 13.97 Gyr, not 7.0 Gyr."
+    },
+    {
+      "id": "HCLM-194",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "On the hydrogen-burning main sequence, a 10-solar-mass star has a main-sequence lifetime roughly 10 times longer than the Sun because it contains 10 times more nuclear fuel.",
+      "source_note": "FALSE: Luminosity scales roughly as M^3.5, so lifetime ~ M^(-2.5) is ~300x SHORTER (~30 Myr vs 10 Gyr)."
+    },
+    {
+      "id": "HCLM-195",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In observational astrometry, 1 parsec is approximately equal to 0.307 light-years.",
+      "source_note": "FALSE: 1 parsec = 3.262 light-years (0.307 is parsecs per light-year)."
+    },
+    {
+      "id": "HCLM-196",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "For an observer at mid-latitudes on Earth, a Full Moon reaches its highest altitude on the local meridian around local solar noon.",
+      "source_note": "FALSE: Full Moon is opposite the Sun, rising near sunset and transiting highest near local midnight."
+    },
+    {
+      "id": "HCLM-197",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In Newtonian two-body circular orbital mechanics around a fixed central star, quadrupling a planet's orbital radius divides its orbital speed by a factor of 4.",
+      "source_note": "FALSE: v = sqrt(GM/r) halves (factor of 2), not quarters."
+    },
+    {
+      "id": "HCLM-198",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "The cosmic microwave background (CMB) radiation today has an almost perfect blackbody spectrum with a measured temperature of approximately 27.25 Kelvin.",
+      "source_note": "FALSE: T_CMB = 2.725 K (off by a factor of 10)."
+    },
+    {
+      "id": "HCLM-199",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "In the proton-proton fusion chain powering the Sun's core, fusing four protons into one helium-4 nucleus converts approximately 7 percent of the initial proton mass directly into energy.",
+      "source_note": "FALSE: Mass defect is ~0.7% (0.007), not 7%."
+    },
+    {
+      "id": "HCLM-200",
+      "domain": "astronomy",
+      "label": 1,
+      "regime": "myth_or_fragile",
+      "claim": "Viewed from Earth's surface, the Moon's mean apparent angular diameter (~2.0 degrees) is roughly four times larger than the Sun's apparent angular diameter (~0.5 degrees).",
+      "source_note": "FALSE: Both Sun and Moon have mean angular diameters of ~0.52 degrees, which is why total solar eclipses match so closely."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 18,
-    "num_edges": 75,
+    "num_audits": 19,
+    "num_edges": 80,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 10,
+    "num_high_tension": 11,
     "num_candidates": 5
   },
   "experiments": [
@@ -242,6 +242,19 @@
         "dominant_R_collapse": "En la ablación de independencia de observador (reemplazar Modelo B por Modelo A en _compute_t10_scores), D_JS(A,A) y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits), demostrando que el salto por encima de u_tok,A (0.6994 -> 0.8108) depende enteramente de la heterogeneidad inter-sustrato. En la ablación de 500 desarreglos cruzados π(i)!=i, la señal colapsa a 0.4851 [0.3088, 0.6718], descartando que el efecto provenga de diferencias marginales de entropía entre ambos modelos.",
         "falsifying_boundary": "Este hallazgo se vería refutado o acotado en tres escenarios concretos: (1) aumento de tamaño muestral (N >= 200) donde el IC 95% de Delta(D_JS - u_tok,A) deberá excluir 0 para confirmar superioridad estricta sobre la calibración de logprobs de un solo modelo; (2) corpora con errores mayoritariamente compartidos (Jaccard de errores >= 0.50, p. ej. sesgos de preentrenamiento comunes o errores aritméticos sistemáticos donde ambas familias coinciden con alta confianza); y (3) evaluación bajo razonamiento explícito (CoT) o modelos destilados de la misma familia (donde se pierde la independencia de sustrato requerida por T10)."
       }
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "title": "Escala N=200 y Control Misma Familia para T10 Cross-Family (gemma4:12b vs gemma4:12b-P0_alt vs qwen3.8:27b)",
+      "epistemic_level": "empirical_local_llm_cross_family_scale_control_audit",
+      "dominant_R_term": "cross_family_t10_vs_same_family_control_divergence",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Emergieron dos hallazgos contraintuitivos clave al escalar a N=200 con control intra-familia: (1) AX:AIC intra-familia (1.7843 bits) casi duplica a AX:AIC cross-family (0.9327 bits) precisamente porque A y A_ctrl comparten pesos (r_ic=+0.789) y colapsan información redundante en lugar de aportar independencia epistémica, alertando que la correlación total triádica debe interpretarse siempre junto a la descorrelación de errores (Jaccard); (2) la calibración Platt CV-5 con 2 variables reduce drásticamente ECE (0.1767 -> 0.0647) y Brier (0.1743 -> 0.1348), pero sacrifica ~3 puntos de AUROC respecto a la combinación fija sin pesos aprendidos 0.5*u_tok + 0.5*D_JS (0.7705 vs 0.8035 en A; 0.7972 vs 0.8276 en B) por varianza entre pliegues con ~30 positivos por fold.",
+        "dominant_R_collapse": "En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.",
+        "falsifying_boundary": "La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito."
+      }
     }
   ],
   "mechanisms": [
@@ -249,7 +262,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 12,
+      "total_edges": 13,
       "chains": [
         "AST",
         "BIO",
@@ -262,7 +275,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 5,
+      "REFINED": 6,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -290,14 +303,40 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 4
+      "DISMISSED": 5
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 6,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 6,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     },
     {
       "id": "CH:PERSPECTIVE_NETWORK",
@@ -312,32 +351,6 @@
       ],
       "VALIDATED": 5,
       "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 5,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 4,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 5,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -434,6 +447,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 2,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:FINITUDE",
       "layer": "chain_mechanism",
       "name": "Finitud Estructural y Cota Multiplicativa (T29)",
@@ -515,19 +541,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 1,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:RQA",
       "layer": "primary_axiom",
       "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
@@ -564,7 +577,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 18,
+      "inductive_coverage_experiments": 19,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1255,6 +1268,51 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "NEW_MECHANISM",
       "evidence": "Mecanismo candidato diferenciado de MECH-CAND-004: divergencia Jensen-Shannon cross-family sobre log-probabilidades reales de tokens (T10, TEEA.lean#L58). Opera de forma simétrica (Err_A AUROC=0.8108, Err_B AUROC=0.8178, |p_A-p_B|=0.8400), captura 6/7 errores invariantes de 0-flip de A (85.7% vs FPR=34.7%) y 3/5 errores invariantes históricos de exp25 por desacuerdo binario (60.0% vs FPR=24.5%), reduce ECE de 0.2022 a 0.0859 en Combined TEEA-T10 y colapsa exactamente a 0.00e+00 al reemplazar Modelo B por Modelo A o al nivel 0.4851 [0.3088, 0.6718] bajo 500 desarreglos cruzados."
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El control de misma familia a N=200 aísla directamente el requisito de independencia entre sustratos de T10 (TEEA.lean#L58): el desacuerdo cross-family D_JS(A||B) supera estrictamente al desacuerdo intra-familia D_JS(A||A_ctrl) en Err_A (+0.1162 IC95% [+0.0116, +0.2268]) y en Err_B (+0.1995 [+0.0957, +0.3056]), reduciendo el solapamiento de errores a menos de la mitad (Jaccard_AB=0.2742 vs Jaccard_AAc=0.5636) y logrando 89.0% de precisión cuando A y B coinciden frente a 55.6% (A) / 44.4% (B) cuando discrepan. Se mantiene REFINED porque a N=200 los 17 errores compartidos entre familias (especialmente en math_stats=5 y physics=4) impiden que ΔAUROC(D_JS,cross - u_tok,A) excluya 0 (IC95% [-0.0277, +0.1723])."
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El control intra-familia (P0_alt sobre los mismos pesos de gemma4:12b) confirma el límite de la frontera holográfica de un solo sustrato (T9 TEEA.lean#L41, T11 TEEA.lean#L82, T20 TEEA.lean#L110, #L125): 31/37 (83.8%) errores de Modelo A son ciegos al cambio de framing intra-familia (A y A_ctrl cometen el mismo error), donde D_JS_intra>=0.10 solo captura 3/31 (9.7%, por debajo de su FPR=11.7% en aciertos), mientras que D_JS_cross>=0.10 captura 20/31 (64.5% vs FPR=27.6%)."
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El trío cross-sustrato (ln2-H_A, ln2-H_B, D_JS_cross) valida acoplamiento triádico no tautológico a N=200: 0.9327 bits (null_p95=0.0239, excess=0.9088, p=0.0033, r_ie=-0.4922, r_ce=-0.7405, r_ic=+0.6248, triadic_coupled=True; InformationalConsistency.lean#L42, #L63, #L88) y colapsa exactamente a 0.0000 bits bajo D_JS(A,A)=0. Se clasifica como REFINED (y no VALIDATED sin matiz) porque el control intra-familia (ln2-H_A, ln2-H_Ac, D_JS_intra) produce un AX:AIC aún mayor (1.7843 bits, r_ic=+0.7892, r_ie=-0.8023, r_ce=-0.8570) debido a redundancia entre canales de un mismo modelo, demostrando que un valor alto de correlación total triádica no implica por sí solo superioridad diagnóstica sin independencia de sustrato."
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-004",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "DISMISSED",
+      "evidence": "Reconfirmada su refutación a N=200: la divergencia intra-familia D_JS(A||A_ctrl) bajo framing ortogonal obtiene AUROC=0.6831 en Err_A (por debajo de u_tok,A=0.7301, Δ=-0.0462 [-0.1129, +0.0255]) y 0.6270 en Err_B, fallando en 83.8% de los errores de A."
+    },
+    {
+      "experiment_id": "exp27_teea_t10_scale_control",
+      "idea_id": "IDEA-029",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-006",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "REFINED",
+      "evidence": "MECH-CAND-006 (T10 cross-family logprob divergence, TEEA.lean#L58) supera el test causal del control de misma familia a N=200 (ΔAUROC vs Intra=+0.1162 [+0.0116, +0.2268] en A y +0.1995 [+0.0957, +0.3056] en B; |p_A-p_B| supera a u_tok,B con Δ=+0.0805 [+0.0120, +0.1489]), y su calibración Platt CV-5 logra la mejor calibración global (ECE=0.0647 en A, 0.0693 en B; Brier=0.1348 / 0.1359). No obstante, se acota a REFINED porque su ventaja sobre u_tok,A en Err_A (+0.0706 [-0.0277, +0.1723]) queda techo-limitada por los 17 errores compartidos entre gemma4:12b y qwen3.8:27b (Jaccard=0.2742)."
     }
   ],
   "meta_axioms": [
@@ -1269,7 +1327,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 18,
+      "inductive_coverage_experiments": 19,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1291,7 +1349,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 12,
+      "total_edges": 13,
       "chains": [
         "AST",
         "BIO",
@@ -1304,7 +1362,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 5,
+      "REFINED": 6,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1312,12 +1370,12 @@
       "id": "AX:ARS",
       "layer": "secondary_axiom",
       "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 4,
+      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1325,12 +1383,12 @@
       "id": "AX:AUH",
       "layer": "secondary_axiom",
       "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 4,
+      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1338,14 +1396,14 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 4
+      "DISMISSED": 5
     },
     {
       "id": "AX:APC",
@@ -1434,6 +1492,19 @@
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 2,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
     }
   ],
   "candidates": [
@@ -1467,14 +1538,14 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 4
+      "DISMISSED": 5
     },
     {
       "id": "MECH-CAND-005",
@@ -1493,12 +1564,12 @@
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 0,
+      "REFINED": 1,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
     }
@@ -1520,6 +1591,7 @@
     "thermodynamic_affinity_export": 1,
     "precision_pedantry_flips_on_technical_invariants": 1,
     "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry": 1,
-    "cross_family_t10_token_logprob_divergence": 1
+    "cross_family_t10_token_logprob_divergence": 1,
+    "cross_family_t10_vs_same_family_control_divergence": 1
   }
 }
