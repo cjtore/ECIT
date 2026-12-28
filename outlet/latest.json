@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-28T10:56:31Z",
+  "timestamp_utc": "2026-12-28T14:50:42Z",
   "status": "PASS",
   "source_zip": "direct_queue_or_dispatch",
-  "commit_sha": "eab006fdd89f68882e5321f72dcf3a622c493335",
-  "github_run_id": "52279979030",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/52279979030",
+  "commit_sha": "721fd798c0c0fad1d84bbcbe6414005a85476bbb",
+  "github_run_id": "52318948170",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/52318948170",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
