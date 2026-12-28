@@ -6,7 +6,8 @@ Tomar un ítem `queued` aprobado de `knowledge/queue/<IDEA-ID>.json`, implementa
 ## Alcance y Permisos
 - **Rama obligatoria:** `agent/<idea-id>-<slug>` creada desde `origin/experiments` (o `origin/main` si están alineadas).
 - **Puede escribir en:** `experiments/`, `knowledge/audits/`, `knowledge/mechanisms_catalog.json` (solo para agregar nuevos `MECH-CAND-XXX`), `knowledge/wiki_ice_graph.json`, `knowledge/queue/<IDEA-ID>.json` (solo su propio archivo de idea), `examples/ICE_WIKI_GRAPH.md` y documentación del experimento.
-- **Prohibido tocar:** `formalization/ECIT/` (reservado a `lean_prover.md`) y `main`.
+- **Prohibido tocar:** `formalization/ECIT/` (reservado a `lean_prover.md`), `main` y los 3 artefactos derivados del grafo de mecanismos (`knowledge/mechanism_graph.json`, `docs/ECIT_MECHANISM_GRAPH.md`, `docs/ecit_mechanism_graph.html`).
+- **Artefactos derivados del grafo (regla anti-conflictos):** las ramas `agent/*` **NO deben commitear** `knowledge/mechanism_graph.json`, `docs/ECIT_MECHANISM_GRAPH.md` ni `docs/ecit_mechanism_graph.html` (evita 100% de conflictos entre PRs paralelos; `.github/workflows/rebuild-mechanism-graph.yml` los regenera automáticamente al mergear en `experiments`).
 
 ## Requisitos Técnicos del Experimento
 1. Soportar `--fast` (ejecución < 3 s para CI) y modo completo con semilla fija (`seed`).
@@ -38,8 +39,13 @@ python3 experiments/<script>.py --fast
 python3 experiments/<script>.py
 python3 scripts/validate_research_queue.py --strict
 python3 scripts/audit_ecit_kb.py --strict
-python3 scripts/build_mechanism_graph.py --strict
+python3 scripts/build_mechanism_graph.py --strict \
+  --json-out <tmp>/mechanism_graph.json \
+  --markdown-out <tmp>/ECIT_MECHANISM_GRAPH.md \
+  --html-out <tmp>/ecit_mechanism_graph.html
 python3 scripts/lint_github_math.py --strict
 python3 scripts/discover_ice_patterns.py --top 10
 ```
 Todos deben terminar con código de salida `0`.
+
+> **Nota sobre `<tmp>`:** usar un directorio temporal fuera de los archivos versionados (por ejemplo `/tmp` en Linux/macOS o `$env:TEMP` en Windows PowerShell) para no ensuciar `knowledge/mechanism_graph.json`, `docs/ECIT_MECHANISM_GRAPH.md` ni `docs/ecit_mechanism_graph.html`. Usar `--check` solo cuando corresponda validar sincronización contra `main`.

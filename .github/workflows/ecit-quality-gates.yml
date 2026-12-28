@@ -48,4 +48,11 @@ jobs:
       - name: Gate 4 — Atomic Research Queue & Mechanism Graph Integrity
         run: |
           python3 scripts/validate_research_queue.py --strict --next-ids
-          python3 scripts/build_mechanism_graph.py --strict --check
+          python3 scripts/build_mechanism_graph.py --strict \
+            --json-out /tmp/mechanism_graph.json \
+            --markdown-out /tmp/ECIT_MECHANISM_GRAPH.md \
+            --html-out /tmp/ecit_mechanism_graph.html
+
+      - name: Gate 4 (main) — Verify Committed Mechanism Graph Sync
+        if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+        run: python3 scripts/build_mechanism_graph.py --strict --check
