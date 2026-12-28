@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp27_teea_t10_scale_control",
+  "idea_id": "IDEA-029",
+  "chain_id": "TEEA",
+  "title": "Escala N=200 y Control Misma Familia para T10 Cross-Family (gemma4:12b vs gemma4:12b-P0_alt vs qwen3.8:27b)",
+  "epistemic_level": "empirical_local_llm_cross_family_scale_control_audit",
+  "ablation_summary": "Veredicto honesto REFINED sobre teea_hard_claims_v3 (N=200, 600/600 llamadas en llama-server Vulkan con parse_ok=100.0% y 0 floors en los 3 barridos): (1) Cross-Family T10 D_JS(A||B) supera de forma estadísticamente significativa al control de misma familia D_JS(A||A_ctrl) en errores de A (0.8000 vs 0.6831; ΔAUROC=+0.1162 IC95% [+0.0116, +0.2268]) y también frente a esa misma referencia D_JS(A||A_ctrl) en errores de B (0.8241 vs 0.6270; ΔAUROC=+0.1995 [+0.0957, +0.3056], acotando que B no contó con un B_ctrl propio), capturando 20/31 (64.5%) errores ciegos intra-familia de A con D_JS>=0.10 frente a solo 3/31 (9.7%) por D_JS_intra; (2) frente a la incertidumbre estática de token u_tok,A (0.7301), D_JS(A||B) gana +7.0 pts (ΔAUROC=+0.0706 [-0.0277, +0.1723]) y |p_A-p_B| gana +7.4 pts (+0.0744 [-0.0138, +0.1648]), pero ambos IC95% rozan 0 por 17 errores compartidos entre familias (Jaccard_AB=0.2742 vs Jaccard_AAc=0.5636); en la evaluación simétrica sobre Err_B, |p_A-p_B| (0.8339) y Combined raw (0.8276) sí excluyen 0 frente a u_tok,B (Δ=+0.0805 [+0.0120, +0.1489] y +0.0739 [+0.0140, +0.1377]); (3) la calibración Platt out-of-fold CV-5 reduce ECE en 63% en A (0.1767 -> 0.0647, Brier 0.1743 -> 0.1348) y eleva F1 en B a 0.5470. Las 3 ablaciones negativas pasan: D_JS(A,A) max_diff=0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits), permutación de etiquetas 0.4990 [0.3959, 0.5988], y 500 desarreglos cruzados 0.4806 [0.3863, 0.5837].",
+  "dominant_R_term": "cross_family_t10_vs_same_family_control_divergence",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "El control de misma familia a N=200 aísla directamente el requisito de independencia entre sustratos de T10 (TEEA.lean#L58): el desacuerdo cross-family D_JS(A||B) supera estrictamente al desacuerdo intra-familia D_JS(A||A_ctrl) en Err_A (+0.1162 IC95% [+0.0116, +0.2268]) y en Err_B (+0.1995 [+0.0957, +0.3056]), reduciendo el solapamiento de errores a menos de la mitad (Jaccard_AB=0.2742 vs Jaccard_AAc=0.5636) y logrando 89.0% de precisión cuando A y B coinciden frente a 55.6% (A) / 44.4% (B) cuando discrepan. Se mantiene REFINED porque a N=200 los 17 errores compartidos entre familias (especialmente en math_stats=5 y physics=4) impiden que ΔAUROC(D_JS,cross - u_tok,A) excluya 0 (IC95% [-0.0277, +0.1723])."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "El control intra-familia (P0_alt sobre los mismos pesos de gemma4:12b) confirma el límite de la frontera holográfica de un solo sustrato (T9 TEEA.lean#L41, T11 TEEA.lean#L82, T20 TEEA.lean#L110, #L125): 31/37 (83.8%) errores de Modelo A son ciegos al cambio de framing intra-familia (A y A_ctrl cometen el mismo error), donde D_JS_intra>=0.10 solo captura 3/31 (9.7%, por debajo de su FPR=11.7% en aciertos), mientras que D_JS_cross>=0.10 captura 20/31 (64.5% vs FPR=27.6%)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "El trío cross-sustrato (ln2-H_A, ln2-H_B, D_JS_cross) valida acoplamiento triádico no tautológico a N=200: 0.9327 bits (null_p95=0.0239, excess=0.9088, p=0.0033, r_ie=-0.4922, r_ce=-0.7405, r_ic=+0.6248, triadic_coupled=True; InformationalConsistency.lean#L42, #L63, #L88) y colapsa exactamente a 0.0000 bits bajo D_JS(A,A)=0. Se clasifica como REFINED (y no VALIDATED sin matiz) porque el control intra-familia (ln2-H_A, ln2-H_Ac, D_JS_intra) produce un AX:AIC aún mayor (1.7843 bits, r_ic=+0.7892, r_ie=-0.8023, r_ce=-0.8570) debido a redundancia entre canales de un mismo modelo, demostrando que un valor alto de correlación total triádica no implica por sí solo superioridad diagnóstica sin independencia de sustrato."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "DISMISSED",
+      "evidence": "Reconfirmada su refutación a N=200: la divergencia intra-familia D_JS(A||A_ctrl) bajo framing ortogonal obtiene AUROC=0.6831 en Err_A (por debajo de u_tok,A=0.7301, Δ=-0.0462 [-0.1129, +0.0255]) y 0.6270 en Err_B, fallando en 83.8% de los errores de A."
+    },
+    {
+      "mechanism_id": "MECH-CAND-006",
+      "status": "REFINED",
+      "evidence": "MECH-CAND-006 (T10 cross-family logprob divergence, TEEA.lean#L58) supera el test causal del control de misma familia a N=200 (ΔAUROC vs Intra=+0.1162 [+0.0116, +0.2268] en A y +0.1995 [+0.0957, +0.3056] en B; |p_A-p_B| supera a u_tok,B con Δ=+0.0805 [+0.0120, +0.1489]), y su calibración Platt CV-5 logra la mejor calibración global (ECE=0.0647 en A, 0.0693 en B; Brier=0.1348 / 0.1359). No obstante, se acota a REFINED porque su ventaja sobre u_tok,A en Err_A (+0.0706 [-0.0277, +0.1723]) queda techo-limitada por los 17 errores compartidos entre gemma4:12b y qwen3.8:27b (Jaccard=0.2742)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Emergieron dos hallazgos contraintuitivos clave al escalar a N=200 con control intra-familia: (1) AX:AIC intra-familia (1.7843 bits) casi duplica a AX:AIC cross-family (0.9327 bits) precisamente porque A y A_ctrl comparten pesos (r_ic=+0.789) y colapsan información redundante en lugar de aportar independencia epistémica, alertando que la correlación total triádica debe interpretarse siempre junto a la descorrelación de errores (Jaccard); (2) la calibración Platt CV-5 con 2 variables reduce drásticamente ECE (0.1767 -> 0.0647) y Brier (0.1743 -> 0.1348), pero sacrifica ~3 puntos de AUROC respecto a la combinación fija sin pesos aprendidos 0.5*u_tok + 0.5*D_JS (0.7705 vs 0.8035 en A; 0.7972 vs 0.8276 en B) por varianza entre pliegues con ~30 positivos por fold.",
+    "dominant_R_collapse": "En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.",
+    "falsifying_boundary": "La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito."
+  }
+}
