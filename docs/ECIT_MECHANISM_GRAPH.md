@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **19 experiments** across **22 cataloged mechanisms** (80 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
+Audited **20 experiments** across **22 cataloged mechanisms** (85 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -25,24 +25,25 @@ graph LR
     exp25_teea_local_llm_nonsaturated["IDEA-027 (TEEA)"]
     exp26_teea_cross_family_logprobs["IDEA-028 (TEEA)"]
     exp27_teea_t10_scale_control["IDEA-029 (TEEA)"]
+    exp28_hydrothermal_chemosynthesis_fec["IDEA-030 (BIO)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     MECH_CAND_004(("MECH-CAND-004"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
-    CH_CYCLICITY(("CH:CYCLICITY"))
     AX_APC(("AX:APC"))
+    CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
+    AX_ETA(("AX:ETA"))
     AX_TAU(("AX:TAU"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    AX_ETA(("AX:ETA"))
+    MECH_CAND_003(("MECH-CAND-003"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_FINITUDE(("CH:FINITUDE"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
-    MECH_CAND_003(("MECH-CAND-003"))
     MECH_CAND_005(("MECH-CAND-005"))
     AX_RQA(("AX:RQA"))
     AX_PCP(("AX:PCP"))
@@ -126,17 +127,22 @@ graph LR
     exp27_teea_t10_scale_control -.->|REFINED| AX_AIC
     exp27_teea_t10_scale_control -.->|DISMISSED| MECH_CAND_004
     exp27_teea_t10_scale_control -.->|REFINED| MECH_CAND_006
+    exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| MECH_CAND_003
+    exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| AX_ETA
+    exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_APC
+    exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_AIC
+    exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| CH_CONTEXT_COLLAPSE
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 6 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 7 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
-| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 3 | 0 | BIO, DIC, NEU, QBP |
+| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 4 | 0 | BIO, DIC, NEU, QBP |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
@@ -147,14 +153,14 @@ graph LR
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
-- **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=1, chains: AST)
+- **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=2, chains: AST, BIO)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
 - **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=1, chains: DIC)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=2, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 19 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 20 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -256,3 +262,8 @@ graph LR
 - **Unpredicted mechanism:** Emergieron dos hallazgos contraintuitivos clave al escalar a N=200 con control intra-familia: (1) AX:AIC intra-familia (1.7843 bits) casi duplica a AX:AIC cross-family (0.9327 bits) precisamente porque A y A_ctrl comparten pesos (r_ic=+0.789) y colapsan información redundante en lugar de aportar independencia epistémica, alertando que la correlación total triádica debe interpretarse siempre junto a la descorrelación de errores (Jaccard); (2) la calibración Platt CV-5 con 2 variables reduce drásticamente ECE (0.1767 -> 0.0647) y Brier (0.1743 -> 0.1348), pero sacrifica ~3 puntos de AUROC respecto a la combinación fija sin pesos aprendidos 0.5*u_tok + 0.5*D_JS (0.7705 vs 0.8035 en A; 0.7972 vs 0.8276 en B) por varianza entre pliegues con ~30 positivos por fold.
 - **Dominant R(t) collapse driver:** En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.
 - **Falsifying boundary:** La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito.
+
+### `IDEA-030` — Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (MECH-CAND-003 en 2do Dominio BIO/ECO)
+- **Unpredicted mechanism:** Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).
+- **Dominant R(t) collapse driver:** En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.
+- **Falsifying boundary:** El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S.

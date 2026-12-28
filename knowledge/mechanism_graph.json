@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 19,
-    "num_edges": 80,
+    "num_audits": 20,
+    "num_edges": 85,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 11,
@@ -255,6 +255,19 @@
         "dominant_R_collapse": "En la ablación T10 self (A vs A), D_JS y |p_A-p_A| colapsan exactamente a 0.00e+00 (AUROC=0.5000, AX:AIC=0.0000 bits); en los 500 desarreglos cruzados π(i)!=i, D_JS colapsa de 0.8000 a 0.4806 [0.3863, 0.5837] en A y de 0.8241 a 0.4837 [0.3906, 0.5727] en B; y en el control de misma familia (A vs A_ctrl), el desacuerdo cae a 0.6831 (peor que u_tok,A=0.7301), probando que el término crítico que gobierna el salto de +11.6 a +20.0 puntos de AUROC es la independencia de arquitectura/preentrenamiento entre familias.",
         "falsifying_boundary": "La superioridad de T10 cross-family se atenúa hasta perder significancia frente a u_tok cuando la fracción de errores compartidos entre familias sube hacia Jaccard >= 0.30 (aquí 0.2742 en N=200 frente a 0.1304 en N=60, impulsada por errores aritméticos/físicos sin CoT compartidos en math_stats y physics). Para demostrar superioridad estricta sobre u_tok en ambos modelos simultáneamente se requiere (a) un tercer sustrato/familia independiente (N_families >= 3) o (b) evaluación con CoT / verificación simbólica que reduzca los puntos ciegos compartidos por ausencia de cálculo explícito."
       }
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "title": "Quimiosíntesis Hidrotermal Abisal (H2S + 2 O2) y Ventana Habitable Acotada sin Irradiancia Solar (MECH-CAND-003 en 2do Dominio BIO/ECO)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "chemosynthetic_redox_fec_and_haldane_inhibition",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).",
+        "dominant_R_collapse": "En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.",
+        "falsifying_boundary": "El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S."
+      }
     }
   ],
   "mechanisms": [
@@ -262,7 +275,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "AST",
         "BIO",
@@ -275,7 +288,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -283,7 +296,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "AST",
         "BIO",
@@ -294,7 +307,7 @@
         "NEU",
         "QNT"
       ],
-      "VALIDATED": 9,
+      "VALIDATED": 10,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -355,6 +368,22 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:APC",
+      "layer": "primary_axiom",
+      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "total_edges": 5,
+      "chains": [
+        "BIO",
+        "DIC",
+        "NEU",
+        "QBP"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:CYCLICITY",
       "layer": "chain_mechanism",
       "name": "Ciclicidad y Auto-Replicación Generalizada",
@@ -371,22 +400,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:APC",
-      "layer": "primary_axiom",
-      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 4,
-      "chains": [
-        "BIO",
-        "DIC",
-        "NEU",
-        "QBP"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
@@ -399,6 +412,21 @@
       ],
       "VALIDATED": 3,
       "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 4,
+      "chains": [
+        "AST",
+        "BIO",
+        "CHM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -433,17 +461,17 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ETA",
-      "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 3,
+      "id": "MECH-CAND-003",
+      "layer": "candidate_mechanism",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
+      "total_edges": 2,
       "chains": [
         "AST",
-        "CHM"
+        "BIO"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 1,
       "REFINED": 0,
-      "NEW_MECHANISM": 0,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -515,19 +543,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-003",
-      "layer": "candidate_mechanism",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
-      "total_edges": 1,
-      "chains": [
-        "AST"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "MECH-CAND-005",
       "layer": "candidate_mechanism",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
@@ -577,7 +592,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 19,
+      "inductive_coverage_experiments": 20,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1313,6 +1328,51 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "REFINED",
       "evidence": "MECH-CAND-006 (T10 cross-family logprob divergence, TEEA.lean#L58) supera el test causal del control de misma familia a N=200 (ΔAUROC vs Intra=+0.1162 [+0.0116, +0.2268] en A y +0.1995 [+0.0957, +0.3056] en B; |p_A-p_B| supera a u_tok,B con Δ=+0.0805 [+0.0120, +0.1489]), y su calibración Platt CV-5 logra la mejor calibración global (ECE=0.0647 en A, 0.0693 en B; Brier=0.1348 / 0.1359). No obstante, se acota a REFINED porque su ventaja sobre u_tok,A en Err_A (+0.0706 [-0.0277, +0.1723]) queda techo-limitada por los 17 errores compartidos entre gemma4:12b y qwen3.8:27b (Jaccard=0.2742)."
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "mechanism_id": "MECH-CAND-003",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "VALIDATED",
+      "evidence": "2do dominio independiente (BIO/ECO, tras AST/HYD en exp20): la oxidación quimiosintética de H2S sustituye completamente a I_solar=0 y produce una ventana habitable acotada [0.00474, 1.6735] mM/d con isomorfismo estructural/topológico cross-domain contra exp20 (Europa mareal e en [0.00750, 0.02578]): ventana unimodal acotada con colapso bilateral, Spearman descriptivo r=0.8066, Pearson r=0.6109, IoU=0.5524 y picos normalizados xi_opt AST=0.526 vs BIO=0.633 (con perfiles de borde superior físicamente distintos: corte de espesor de hielo en AST vs inhibición Haldane + anoxia en BIO)."
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Balance termodinámico real de Gibbs (-DeltaG_rxn=721.415 kJ/mol en J_nom=0.11 mM/d), producción disipativa de entropía estrictamente positiva (sigma_diss=0.2324 J L^-1 d^-1 K^-1, eficiencia realizada 0.1199 <= eta_bio=0.12), conservación estequiométrica redox exacta W*=2S*-O* (error 0.0) y balance energético estacionario (error 1.78e-15)."
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "REFINED",
+      "evidence": "El modelo 0D bien mezclado opera estrictamente en el límite causal local asumido por PrimaryAxioms.lean#L90 (M_{k>=1}=0), con cierre exacto del balance de flujo local de sulfuro (residuo 2.87e-18) y convergencia Radau vs BDF (max_diff=2.24e-10). Sin embargo, un modelo 0D no somete a prueba las cotas multipolares espaciales no locales (PrimaryAxioms.lean#L99), por lo que el alcance validado aquí queda acotado al límite local."
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "En el punto estequiométrico de co-limitación redox (J_nom=0.11 mM/d), compute_triadic_aic_bits (200 surrogates) logra aic=0.7328 bits (null_p95=0.0954, excess=0.6373, p=0.0050, r_ie=0.619, r_ce=0.482, triadic_coupled=True) frente a 0.0000 bits en los 3 regímenes colapsados. Sin embargo, el dominio de validez se acota: en subregímenes saturados en un solo sustrato (O* >> K_O o cerca del pico plano Haldane d v_bio/dS ~ 0), una correlación por pares cae bajo el nulo circular pese a B* > 0, mostrando que el acoplamiento triádico AX:AIC requiere co-limitación activa."
+    },
+    {
+      "experiment_id": "exp28_hydrothermal_chemosynthesis_fec",
+      "idea_id": "IDEA-030",
+      "chain_id": "BIO",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Retirar la fuente sustituta (J=0), retirar el aceptor contextual abisal (O_amb=0) o exceder la frontera tóxica/anóxica (J=10.0 >> J_max) provoca extinción completa B*=0.000000 y FEC_chem=0.0."
     }
   ],
   "meta_axioms": [
@@ -1327,7 +1387,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 19,
+      "inductive_coverage_experiments": 20,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1349,7 +1409,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "AST",
         "BIO",
@@ -1362,7 +1422,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1409,7 +1469,7 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "BIO",
         "DIC",
@@ -1417,7 +1477,7 @@
         "QBP"
       ],
       "VALIDATED": 1,
-      "REFINED": 3,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1525,11 +1585,12 @@
       "id": "MECH-CAND-003",
       "layer": "candidate_mechanism",
       "name": "Sustitución de Fuente FEC Preservando Ventana Habitable",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
-        "AST"
+        "AST",
+        "BIO"
       ],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
@@ -1592,6 +1653,7 @@
     "precision_pedantry_flips_on_technical_invariants": 1,
     "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry": 1,
     "cross_family_t10_token_logprob_divergence": 1,
-    "cross_family_t10_vs_same_family_control_divergence": 1
+    "cross_family_t10_vs_same_family_control_divergence": 1,
+    "chemosynthetic_redox_fec_and_haldane_inhibition": 1
   }
 }
