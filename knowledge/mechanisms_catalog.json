@@ -181,6 +181,26 @@
       "description": "Mecanismo bi-dominio promovido desde MECH-CAND-003 (AST exp20 Europa/Encélado mareal e in [0.007498, 0.025777] + BIO exp28 quimiosíntesis hidrotermal abisal J_H2S in [0.004739, 1.673541] mM/d): al anular la fuente energética primaria canónica (u_1 = 0, I_solar = 0) con factor de gradiente/aceptor activo (eta_acc > 0), una fuente sustituta u_2 preserva la viabilidad triádica dentro de una ventana habitable acotada bilateral (u_min, u_max) con óptimo interior xi_opt in (0, 1), colapsando exactamente en régimen sub-umbral, sobrecarga/toxicidad y ablaciones de fuente o aceptor."
     },
     {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "status": "formalized",
+      "lean_layer": 18,
+      "lean_file": "formalization/ECIT/MixedConjunctiveGate.lean",
+      "promoted_from": "MECH-CAND-005",
+      "former_id": "MECH-CAND-005",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "source_doc": "formalization/ECIT/MixedConjunctiveGate.lean",
+      "lean_refs": [
+        "MixedConjunctiveGate.lean#L169",
+        "MixedConjunctiveGate.lean#L187",
+        "MixedConjunctiveGate.lean#L207",
+        "MixedConjunctiveGate.lean#L231",
+        "MixedConjunctiveGate.lean#L265",
+        "MixedConjunctiveGate.lean#L313"
+      ],
+      "description": "Mecanismo bi-dominio promovido desde MECH-CAND-005 (DIC exp11 Dictyostelium inanición BIO-N0 < 0.25 + película hídrica/cAMP HYD-N2 > 0.16 + IMM exp29 enjambre de neutrófilos déficit metabólico N < 0.32 + LTB4 difusivo L > 0.28, AND FPR 0.0% vs OR FPR 100.0%): la emergencia colectiva se dispara únicamente en el cuadrante mixto (N < N_crit ∧ L > L_crit) mediante G_AND(N, L) = g_def(N) * g_sig(L), suprimiendo falsas alarmas en tejido sano donde G_OR dispara, y resultando formalmente isomorfa a una compuerta conjuntiva positiva estándar bajo la involución de déficit Ñ = N_max - N."
+    },
+    {
       "id": "CH:SUBSUMPTION",
       "layer": "chain_mechanism",
       "name": "Subsunción Jerárquica de Cadenas (T30)",
@@ -244,14 +264,6 @@
         "TEEA.lean#L125"
       ],
       "description": "Resistencia frente a atajos espurios correlacionados (rho=0.9) donde ensambles estáticos colapsan pero la perturbación contextual activa separa invariancias."
-    },
-    {
-      "id": "MECH-CAND-005",
-      "layer": "candidate_mechanism",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
-      "source_doc": "experiments/physics_batch/exp11_dictyostelium_multiscale.py",
-      "lean_refs": [],
-      "description": "Emergencia de orden superior disparada cuando un recurso contextual cae por debajo de un umbral de escasez (BIO-N0 < C_min^starv) condicionada a que un segundo contexto habilitador permanezca por encima de su umbral (HYD-N2 > C_min^hyd)."
     },
     {
       "id": "MECH-CAND-006",

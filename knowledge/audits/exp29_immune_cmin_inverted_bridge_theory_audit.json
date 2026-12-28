@@ -8,9 +8,9 @@
   "dominant_R_term": "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay",
   "mechanism_verdicts": [
     {
-      "mechanism_id": "MECH-CAND-005",
+      "mechanism_id": "AX:MCG",
       "status": "VALIDATED",
-      "evidence": "Second independent biophysical domain (IMM, sterile-injury neutrophil swarming) confirming the structural isomorphism with DIC (exp11_dictyostelium_multiscale) across shared Tier-0 primitives PRIM:CELL_MEMBRANE_METABOLISM and PRIM:FICK_DIFFUSION_AQUEOUS. Across the 11x11 2D phase diagram (N_0, D_L), collective long-range swarming emerges exclusively in the mixed quadrant (N_0 < N_crit=0.32 AND D_L >= 0.25: TPR=100.0%, mean U_peak=4.9984, mean recruited=62.71%), while healthy tissue in the diffusive guard band (N_0 >= N_crit + 0.12, D_L >= 0.25) remains OFF (FPR=0.0%, max U_peak=1.6641) despite L > L_crit. Replacing strict mixed conjunction (AND) with an additive OR gate destroys autoimmune safety, raising healthy-tissue FPR from 0.0% to 100.0% (+100.0 pp). MECH-CAND-005 is now computationally corroborated across 2 independent biophysical PDE domains (DIC + IMM), meeting the bi-domain threshold for candidate Lean formalization."
+      "evidence": "Second independent biophysical domain (IMM, sterile-injury neutrophil swarming) confirming the structural isomorphism with DIC (exp11_dictyostelium_multiscale) across shared Tier-0 primitives PRIM:CELL_MEMBRANE_METABOLISM and PRIM:FICK_DIFFUSION_AQUEOUS. Across the 11x11 2D phase diagram (N_0, D_L), collective long-range swarming emerges exclusively in the mixed quadrant (N_0 < N_crit=0.32 AND D_L >= 0.25: TPR=100.0%, mean U_peak=4.9984, mean recruited=62.71%), while healthy tissue in the diffusive guard band (N_0 >= N_crit + 0.12, D_L >= 0.25) remains OFF (FPR=0.0%, max U_peak=1.6641) despite L > L_crit. Replacing strict mixed conjunction (AND) with an additive OR gate destroys autoimmune safety, raising healthy-tissue FPR from 0.0% to 100.0% (+100.0 pp). Promoted from MECH-CAND-005 to AX:MCG (Lean Capa 18, MixedConjunctiveGate.lean)."
     },
     {
       "mechanism_id": "AX:APC",
