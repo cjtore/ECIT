@@ -18,6 +18,19 @@ En su **versión 3**, el repositorio funciona como un **entorno abierto de verif
 4. **Experimentos epistémicos en LLMs:** **TEEA v2** (`IDEA-001`) y **Estrés Holográfico OOD + Cartografía de la Ignorancia** (`IDEA-003`), ejecutables directamente desde GitHub Actions.
 5. **Pipeline automatizado y contrato multi-agente (`incoming/` → CI → `outlet/`):** Procesamiento automático de paquetes `.zip`, cola de investigación *append-only* y reportes estructurados en `outlet/latest.md` y `outlet/physics_batch/SUMMARY.md`, listo para recibir experimentos de múltiples frameworks (GitHub Actions, Antigravity, DeepSeek Harness, etc.).
 
+## Mapa de versiones: Paper Zenodo vs. ECIT v4
+
+El paper fundacional publicado en Zenodo corresponde a la línea base **v3 (Capas 1–14)**; la extensión abierta **ECIT v4** en este repositorio (`main`) añade **4 nuevas capas formales en Lean 4 (Capas 15–18)** promovidas tras validación bi-dominio y auditoría adversarial, junto con el grafo bipartito de experimentos y falsaciones documentadas:
+
+| Dimensión | Paper Zenodo ([`10.5281/zenodo.15015350`](https://doi.org/10.5281/zenodo.15015350), v3) | Extensión abierta ECIT v4 (`main`) | Referencia |
+| :--- | :--- | :--- | :--- |
+| **Capas y teoremas Lean 4** | Capas 1–14 (`T1–T39`) | Capas 1–18 (**+Capas 15–18**, `T40–T61`) | [`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md) |
+| **Auditoría de axiomas** | `61` declaraciones (`0 sorryAx`, `0` custom) | **`95` declaraciones** (`0 sorryAx`, `0` custom) | [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean) |
+| **Base experimental y grafo** | Prototipos iniciales (`IDEA-001`–`IDEA-007`) | **22 experimentos auditados**, `94` aristas, `orphans=0` | [`docs/ECIT_MECHANISM_GRAPH.md`](docs/ECIT_MECHANISM_GRAPH.md) |
+| **Axiomas promovidos / métricas** | Núcleo v3 + `AX:AIC` heredado AM–GM | `AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG` + `AX:AIC` adimensional y arco empírico TEEA/T10 | [`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md) |
+
+> Ver detalles completos, separación epistémica (teoremas formales, simulaciones calibradas, evaluaciones en LLMs locales reales y proxies refutados) y guía de citación en **[`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md)**.
+
 ## Navegación Rápida
 
 - **Índice Maestro de Teoremas Lean 4 (T1–T39):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
