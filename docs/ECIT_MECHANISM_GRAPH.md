@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **21 experiments** across **22 cataloged mechanisms** (89 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
+Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 5 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -27,21 +27,22 @@ graph LR
     exp27_teea_t10_scale_control["IDEA-029 (TEEA)"]
     exp28_hydrothermal_chemosynthesis_fec["IDEA-030 (BIO)"]
     exp29_immune_cmin_inverted_bridge["IDEA-031 (IMM)"]
+    exp30_holographic_ood_boundary["IDEA-032 (TEEA)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
-    MECH_CAND_004(("MECH-CAND-004"))
-    AX_APC(("AX:APC"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
+    MECH_CAND_004(("MECH-CAND-004"))
+    AX_APC(("AX:APC"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_ETA(("AX:ETA"))
     AX_TAU(("AX:TAU"))
+    MECH_CAND_006(("MECH-CAND-006"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     MECH_CAND_003(("MECH-CAND-003"))
     MECH_CAND_005(("MECH-CAND-005"))
-    MECH_CAND_006(("MECH-CAND-006"))
     CH_FINITUDE(("CH:FINITUDE"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
@@ -137,23 +138,29 @@ graph LR
     exp29_immune_cmin_inverted_bridge -->|VALIDATED| AX_APC
     exp29_immune_cmin_inverted_bridge -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp29_immune_cmin_inverted_bridge -.->|REFINED| AX_AIC
+    exp30_holographic_ood_boundary -.->|REFINED| AX_ARS
+    exp30_holographic_ood_boundary -.->|REFINED| AX_AUH
+    exp30_holographic_ood_boundary -.->|REFINED| AX_AIC
+    exp30_holographic_ood_boundary -.->|REFINED| CH_CONTEXT_COLLAPSE
+    exp30_holographic_ood_boundary -.->|REFINED| MECH_CAND_006
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 8 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, TEEA |
-| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 5 | 0 | TEEA |
-| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 5 | 0 | TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 9 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, TEEA |
+| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 6 | 0 | TEEA |
+| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 6 | 0 | TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 2 | 4 | 0 | BIO, DIC, IMM, NEU, QBP |
+| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 2 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
 | `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 3 | 1 | 0 | IMM, QBP, QNT |
+| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 11 | 1 | 0 | AST, BIO, DIC, FOR, HYD, IMM, NEU, QNT, TEEA |
 | `CH:FINITUDE` (Finitud Estructural y Cota Multiplicativa (T29)) | chain_mechanism | 1 | 1 | 0 | HYD, IMM |
-| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 1 | 0 | TEEA |
 
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
@@ -161,11 +168,11 @@ graph LR
 - **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=2, chains: AST, BIO)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
 - **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=2, chains: DIC, IMM)
-- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=2, chains: TEEA)
+- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=3, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 21 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 22 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -277,3 +284,8 @@ graph LR
 - **Unpredicted mechanism:** Scale-invariance sensitivity of rank-normal AX:AIC in spatially extended PDEs: cumulative peak density U_peak(t) acts as a slow diffusive integrator (tau ~ L^2 / D_U) that lags rapid metabolic pulses and conflates local intra-core pileup (at D_L=0) with macroscopic diffusive swarming. Switching the emergence observable to instantaneous lesion-boundary recruitment flux dM_core/dt with a realistic physiological noise floor resolves both artifacts and exposes genuine conjunctive decoupling across all three ablations.
 - **Dominant R(t) collapse driver:** The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.
 - **Falsifying boundary:** Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue.
+
+### `IDEA-032` — Estrés Holográfico de Frontera OOD y Cartografía de la Ignorancia (legacy IDEA-003, gemma4:12b vs qwen3.8:27b)
+- **Unpredicted mechanism:** Emergió una ortogonalidad limpia entre dos ejes epistémicos distintos que IDEA-003 había colapsado en una sola hipótesis: (1) el estrés holográfico intra-modelo F(C_dV) responde a contingencia cultural (top-5: cult_01, cult_03, cult_04, cult_09, cult_05; Δμ=+0.3620 en A y +0.2278 en B), mientras (2) la divergencia cross-family T10 D_JS(A||B) bajo dV_2 se invierte (AUROC=0.1200 en cult>ont, p_two=0.0046) y señala vulnerabilidades genuinas de razonamiento/encuadre en leyes verdaderas (ont_08, ont_04, ont_07, ont_06), donde qwen3.8:27b exhibe incertidumbre calibrada/dudas bajo deformación extrema frente a la rigidez casi binaria de gemma4:12b.
+- **Dominant R(t) collapse driver:** En la ablación de deformación nula (dV_k=dV_0), F_A, F_B, F_mean y AX:AIC colapsan exactamente a 0.0 (max_diff=0.0, AUROC=0.5000). En los 500 desarreglos cruzados π(i)!=i sobre los 30 ítems, el AUROC de F_mean cae de 0.7000 a 0.3919 [0.1648, 0.63] y el estrés medio global casi se triplica (0.1544 -> 0.4412), probando que la señal depende del acoplamiento específico (claim_i, dV_k,i) y no de un sesgo global del prompt. Por contraste, el término fragile_myth quedó completamente ocioso (p(dV_0)=0.0000 en A, 0.0021 en B; F_mean=0.0080) debido a saturación en piso de mitos ya conocidos.
+- **Falsifying boundary:** Este resultado REFINED queda acotado a n=10 por categoría y a un dataset donde tanto fragile_myth (10/10) como 3/10 cultural_convention (cult_02, cult_06, cult_07) arrancan saturados en piso p(dV_0)~0. Una prueba de falsación definitiva requiere: (a) un panel emparejado en p(dV_0) ∈ [0.65, 0.95] con n>=30 por categoría (incluyendo mitos plausibles no saturados) para estrechar los IC95% del AUROC de Modelo B (hoy [0.40, 0.91]), (b) corregir el defecto semántico en ont_07 ('refrigerator cycle' vs eficiencia de motor térmico de Carnot) y simetrizar la polaridad contrafactual de los probes de gauge/T21, y (c) usar desarreglos estratificados por p(dV_0) junto a correlaciones parciales de AX:AIC que controlen el acoplamiento mecánico entre H_def y JSD(p0, p_def).

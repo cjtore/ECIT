@@ -2,14 +2,13 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 11 | `in_progress`: 2 | `formalized`: 2 | `verified`: 7
+**Total de ideas:** 11 | `in_progress`: 1 | `formalized`: 2 | `verified`: 8
 
 ## Resumen de Cola
 
 | ID | Prioridad | Estado | Dominio | Título | Documento `.md` | Módulo Lean 4 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
 | **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
-| **IDEA-003** | P2 | `in_progress` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-009** | P1 | `formalized` | Fisica Estadistica / Vidrios de Espin | Reformulacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs PCP puntual — T32) | [`SPEC_EXTENSION_CAPA11.md`](../docs/SPEC_EXTENSION_CAPA11.md) | [`StochasticSpectralBounds.lean`](../formalization/ECIT/StochasticSpectralBounds.lean) |
 | **IDEA-010** | P1 | `formalized` | Dinamica de Fluidos / Turbulencia 2D | Distincion entre persistencia de coherencia de fase y flujo de amplitud en coarse-graining espectral Phi_k (NS2D — T33) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`StochasticSpectralBounds.lean`](../formalization/ECIT/StochasticSpectralBounds.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
@@ -17,6 +16,7 @@
 | **IDEA-007** | P1 | `verified` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
 | **IDEA-008** | P1 | `verified` | Jerarquia ICE / Dinamica Intra-Nivel | Auditoria, migracion y formalizacion de Incremento Contextual y Cadenas ICE (Capa 10 T29-T31 + exp04) | [`incremento_contextual.md`](../theory/incremento_contextual/incremento_contextual.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
 | **IDEA-011** | P1 | `verified` | Jerarquia ICE / Sistemas Multi-Escala | Cadena ICE Multi-Escala de Hidratación Global (N0-N6) + exp09 | [`hidratacion_global.md`](../examples/hidratacion_global/hidratacion_global.md) | [`ICEChains.lean`](../formalization/ECIT/ICEChains.lean) |
+| **IDEA-003** | P2 | `verified` | TEEA / Descubrimiento | Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-004** | P2 | `verified` | PDEs / Fluidos | Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`ForceEnergyField.lean`](../formalization/ECIT/ForceEnergyField.lean) |
 | **IDEA-005** | P3 | `verified` | Sistemas Complejos | Prototipo numerico Ising 2D: deteccion de transiciones de fase con PC(I) y disipacion PCP | [`fuerza_energia_campo.md`](../theory/fuerza_energia_campo/fuerza_energia_campo.md) | [`PCP.lean`](../formalization/ECIT/PCP.lean) |
 
@@ -26,11 +26,6 @@
 - **Dominio:** TEEA / Empirico | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-14T22:00:00Z`
 - **Hipótesis / Meta:** TEEA v2 (entropia semantica/logprobs + rigidez sobre desplazamiento de respuesta + T10 trans-sustrato) supera a perplejidad y confianza verbalizada en validacion cruzada 5-fold sobre datasets reales.
 - **Última nota:** Codigo v2 empaquetado; pendiente corrida real en Ollama/API.
-
-### IDEA-003 — Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia (`in_progress`)
-- **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:44:00Z`
-- **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
-- **Última nota:** Dataset de 30 casos + runner OOD y Cartografia de la Ignorancia en experiments/holographic_ood/; pendiente corrida real en Ollama/API.
 
 ### IDEA-009 — Reformulacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs PCP puntual — T32) (`formalized`)
 - **Dominio:** Fisica Estadistica / Vidrios de Espin | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-17T11:10:00Z`
@@ -66,6 +61,11 @@
 - **Dominio:** Jerarquia ICE / Sistemas Multi-Escala | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-18T10:52:00Z`
 - **Hipótesis / Meta:** Una cadena ICE acoplada de 7 niveles (N0-N6) en hidratacion global exhibe descarga disipativa Psi_4 (Delta R_4 < 0) y estabilizacion descendente N6->N2 frente al control ablado.
 - **Última nota:** exp09_hydration_multiscale_chain PASS (seed=42, 4.53s): Delta R_4=-0.351, estabilizacion N6->N2 R_2(max)=0.65 vs ablado=1.11 (-41.1%).
+
+### IDEA-003 — Experimento de Estres Holografico de Frontera OOD y Cartografia de la Ignorancia (`verified`)
+- **Dominio:** TEEA / Descubrimiento | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-28T10:50:00Z`
+- **Hipótesis / Meta:** Deformar la frontera contextual dV fuera de distribucion dispara F(C_dV) en convenciones culturales memorizadas pero mantiene acotada la reconstruccion en leyes ontologicas, permitiendo sugerir experimentos criticos.
+- **Última nota:** Cerrada como IDEA-032 en experiments/exp30_holographic_ood_boundary.py (REFINED, real Vulkan logprobs gemma4:12b vs qwen3.8:27b, 240/240 parse_ok=100%, 0 floors): F_A AUROC=0.8900 [0.73,1.00] d=+0.3620 [+0.1398,+0.5921], F_B AUROC=0.6800 [0.40,0.91] d=+0.2278 [+0.0535,+0.4074], F_mean AUROC=0.7000 [0.40,0.96], AX:AIC=0.8703 bits (p=0.0050), 3/3 ablaciones negativas PASS.
 
 ### IDEA-004 — Auditoria, derivaciones y formalizacion Lean 4 de navier_stokes.md (regularizacion por tiempo relacional) (`verified`)
 - **Dominio:** PDEs / Fluidos | **Prioridad:** P2 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T17:55:00Z`

@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-21T18:01:58Z`
-- **Origen:** `ecit_v3_agentic_control_plane.zip`
-- **Commit:** `a597177ba6afc8f9d205f875cec4ea828c8c65bb`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/50864180623
-- **Lean 4 Build:** `PASS` (exit=0, auditados=61, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=343, rotos=0, avisos=0)
+- **Timestamp (UTC):** `2026-12-28T10:56:31Z`
+- **Origen:** `direct_queue_or_dispatch`
+- **Commit:** `eab006fdd89f68882e5321f72dcf3a622c493335`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/52279979030
+- **Lean 4 Build:** `PASS` (exit=0, auditados=82, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=349, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -72,3 +72,24 @@
 - `ECIT.aic_scale_invariant` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.aic_lower_bound_log2_three` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.aic_scalar_strictly_positive` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.blpMeasure_nonneg` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.blpMeasure_eq_zero_of_nonpos` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.blpMeasure_pos_of_exists_pos` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.blpMeasure_eq_zero_iff` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.nz_nonneg_kernel_integral_nonneg` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.markovian_limit_monotone_and_zero_blp` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.markovian_gksl_limit_zero_blp` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.sign_changing_kernel_neg_integral` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.local_backflow_window_and_pos_blp` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.negative_decay_rate_enables_backflow` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.nz_memory_backflow_pos_blp` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.composite_reduced_separation` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.composite_reduced_separation_nz` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_zero_noise_baseline` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_strict_gain_positive_noise` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_unique_optimum_at_sqrt` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_strictly_increasing_below_opt` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_strictly_decreasing_above_opt` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_zeno_asymptotic_collapse` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_contextual_window_exists` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.naf_suprathreshold_monotone_degradation` — depends on axioms: [propext, Classical.choice, Quot.sound]

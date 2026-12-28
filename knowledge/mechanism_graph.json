@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 21,
-    "num_edges": 89,
+    "num_audits": 22,
+    "num_edges": 94,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 11,
+    "num_high_tension": 12,
     "num_candidates": 5
   },
   "experiments": [
@@ -281,6 +281,19 @@
         "dominant_R_collapse": "The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.",
         "falsifying_boundary": "Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue."
       }
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "title": "Estrés Holográfico de Frontera OOD y Cartografía de la Ignorancia (legacy IDEA-003, gemma4:12b vs qwen3.8:27b)",
+      "epistemic_level": "empirical_local_llm_holographic_ood_boundary_audit",
+      "dominant_R_term": "holographic_ood_boundary_shift_vs_substrate_disagreement",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Emergió una ortogonalidad limpia entre dos ejes epistémicos distintos que IDEA-003 había colapsado en una sola hipótesis: (1) el estrés holográfico intra-modelo F(C_dV) responde a contingencia cultural (top-5: cult_01, cult_03, cult_04, cult_09, cult_05; Δμ=+0.3620 en A y +0.2278 en B), mientras (2) la divergencia cross-family T10 D_JS(A||B) bajo dV_2 se invierte (AUROC=0.1200 en cult>ont, p_two=0.0046) y señala vulnerabilidades genuinas de razonamiento/encuadre en leyes verdaderas (ont_08, ont_04, ont_07, ont_06), donde qwen3.8:27b exhibe incertidumbre calibrada/dudas bajo deformación extrema frente a la rigidez casi binaria de gemma4:12b.",
+        "dominant_R_collapse": "En la ablación de deformación nula (dV_k=dV_0), F_A, F_B, F_mean y AX:AIC colapsan exactamente a 0.0 (max_diff=0.0, AUROC=0.5000). En los 500 desarreglos cruzados π(i)!=i sobre los 30 ítems, el AUROC de F_mean cae de 0.7000 a 0.3919 [0.1648, 0.63] y el estrés medio global casi se triplica (0.1544 -> 0.4412), probando que la señal depende del acoplamiento específico (claim_i, dV_k,i) y no de un sesgo global del prompt. Por contraste, el término fragile_myth quedó completamente ocioso (p(dV_0)=0.0000 en A, 0.0021 en B; F_mean=0.0080) debido a saturación en piso de mitos ya conocidos.",
+        "falsifying_boundary": "Este resultado REFINED queda acotado a n=10 por categoría y a un dataset donde tanto fragile_myth (10/10) como 3/10 cultural_convention (cult_02, cult_06, cult_07) arrancan saturados en piso p(dV_0)~0. Una prueba de falsación definitiva requiere: (a) un panel emparejado en p(dV_0) ∈ [0.65, 0.95] con n>=30 por categoría (incluyendo mitos plausibles no saturados) para estrechar los IC95% del AUROC de Modelo B (hoy [0.40, 0.91]), (b) corregir el defecto semántico en ont_07 ('refrigerator cycle' vs eficiencia de motor térmico de Carnot) y simetrizar la polaridad contrafactual de los probes de gauge/T21, y (c) usar desarreglos estratificados por p(dV_0) junto a correlaciones parciales de AX:AIC que controlen el acoplamiento mecánico entre H_def y JSD(p0, p_def)."
+      }
     }
   ],
   "mechanisms": [
@@ -288,7 +301,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 15,
+      "total_edges": 16,
       "chains": [
         "AST",
         "BIO",
@@ -302,7 +315,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 8,
+      "REFINED": 9,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -310,7 +323,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 11,
+      "total_edges": 12,
       "chains": [
         "AST",
         "BIO",
@@ -319,10 +332,37 @@
         "HYD",
         "IMM",
         "NEU",
-        "QNT"
+        "QNT",
+        "TEEA"
       ],
       "VALIDATED": 11,
-      "REFINED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 7,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 6,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 7,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 6,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -353,32 +393,6 @@
       ],
       "VALIDATED": 2,
       "REFINED": 4,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 6,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 5,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 6,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -461,6 +475,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 2,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:SUBSUMPTION",
       "layer": "chain_mechanism",
       "name": "Subsunción Jerárquica de Cadenas (T30)",
@@ -500,19 +527,6 @@
       ],
       "VALIDATED": 1,
       "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 1,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
@@ -608,7 +622,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 21,
+      "inductive_coverage_experiments": 22,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1425,6 +1439,51 @@
       "mechanism_layer": "secondary_axiom",
       "status": "REFINED",
       "evidence": "Evaluated via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 200 circular-shift surrogates, seed=42; InformationalConsistency.lean#L63) using symmetric relative ischemia and partially overlapping non-identical envelopes (psi_N != psi_L, zero conditional branching on N_0 < N_crit) over canonical ECIT channels (I=<L(t)>, C=N_0-<N(t)>, E=lesion-boundary recruitment flux dM_core/dt + sigma_obs=1e-3 floor). Active AND regime confirms genuine conjunctive triadic coupling: aic_bits=0.5305, null_p95=0.4049, excess_bits=0.1256, p=0.0249, r_ie=0.5349 (> p95=0.4481), r_ce=0.5671 (> p95=0.5175), triadic_coupled=True (with moderate input-input correlation r_ic=0.3741). All three negative ablations decouple cleanly (triadic_coupled=False): Healthy (N_0=1.05, nonzero var(C) and var(I): aic=0.1961, r_ie=0.1411 <= p95=0.1490, r_ce=0.1322 <= p95=0.1997), No-Diffusion (D_L=0: aic=0.8394, r_ce=0.2269 <= p95=0.5593), and No-Signal (q_0=0: aic=0.0000). Refinement: rank-normal scale invariance requires (i) pairing cumulative U_peak with instantaneous boundary flux dM_core/dt to avoid low-pass lag bias and local core-spike artifacts, and (ii) a realistic physiological noise floor (sigma_obs=1e-3) so negligible 0.005 numerical tails in healthy tissue are not rescaled to unit variance."
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El filtro de gauge cultural T19 (TEEA.lean#L99) y la resiliencia trans-sustrato T10 (TEEA.lean#L58) muestran una disociación entre familias: gemma4:12b conserva p(dV_1) >= 0.995 en 9/10 leyes ontológicas (ont_04=0.995263, ont_08=0.999996, ont_10=0.999989; solo cae ont_07 Carnot a 0.061134 por defecto semántico en el gauge_probe 'for a refrigerator cycle instead of a heat engine'), mientras qwen3.8:27b muestra mayor sensibilidad al encuadre (F_B_gauge ont=0.0996 vs cult=0.2424, Δμ=+0.1427 [-0.0339, +0.3277]). El desacuerdo cross-family D_JS(A||B) en OOD no separa convenciones de leyes (AUROC=0.4000 [0.16, 0.66]; Δμ=-0.0394 [-0.1577, +0.0707]) e incluso se invierte bajo dV_2 (AUROC=0.1200 [0.00, 0.32], p_two=0.0046) porque en leyes sutiles (ont_08 Shannon, ont_04 desigualdad triangular) qwen3.8:27b se desplaza mientras gemma4:12b permanece anclado cerca de 1.0."
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El colapso holográfico OOD T20 (TEEA.lean#L41, #L82, #L110, #L125) opera en la dirección predicha para convenciones culturales vs leyes ontológicas bajo deformación extrema dV_2 (F_A_ood: AUROC=0.9400 [0.82, 1.00], Δμ=+0.5622 [+0.2864, +0.8325]; F_B_ood: Δμ=+0.3129 [+0.0825, +0.5320], AUROC=0.6900 [0.40, 0.96]). Sin embargo, se acota a REFINED porque: (a) el efecto depende fuertemente de la saturación de línea base p(dV_0) — tanto los 10 fragile_myth (p(dV_0)=0.0000 en A, 0.0021 en B; F_mean=0.0080, invirtiendo myth > ont a AUROC=0.0900 [0.00, 0.30]) como 3/10 convenciones culturales (cult_02, cult_06, cult_07 con p_a_dv0 <= 0.00069 y p_b_dv0 <= 0.080272) arrancan saturados en piso; y (b) el AUROC combinado de Modelo B (0.6800 [0.40, 0.91]) y F_mean (0.7000 [0.40, 0.96]) cruza 0.50 con n=10 por clase."
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "compute_triadic_aic_bits (200 surrogates, InformationalConsistency.lean#L42, #L63, #L88) detecta acoplamiento triádico significativo en el trío cross-sustrato deformado (ln2-H_A_def, ln2-H_B_def, F_mean): 0.8703 bits (null_p95=0.3025, excess=0.5679, p=0.0050, r_ie=-0.6801, r_ce=-0.6623, r_ic=+0.5003, triadic_coupled=True), que colapsa exactamente a 0.0000 bits bajo deformación nula (dV_k=dV_0). Se clasifica REFINED (no VALIDATED sin matiz) por tres razones: (i) la señal de certeza base (ln2-H_A_0, ln2-H_B_0, F_mean) ya arroja 0.5084 bits (p=0.0149, triadic_coupled=False) y con D_JS_cross_OOD sube a 1.5195 bits (r_ce=-0.9122); (ii) cuando p(dV_0) está saturado en 0 o 1, ln2-H_def y JSD(p0, p_def) comparten dependencia algebraica en p_def, inflando mecánicamente |r_ie| y |r_ce|; y (iii) compute_triadic_aic_bits usa desplazamientos circulares np.roll diseñados para series temporales sobre 30 ítems ordenados por categoría."
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "La capa vertical MRU T21 (TEEA.lean#L139) separa limpiamente leyes ontológicas de convenciones culturales en ambos modelos (A: 0.9986 vs 0.0000, AUROC=1.0000 [1.00, 1.00]; B: 0.5821 vs 0.0164, AUROC=1.0000 [1.00, 1.00]), coherente con propagación de contradicciones solo en leyes estructurales. Se acota a REFINED porque la auditoría previa del dataset detectó asimetría de polaridad contrafactual en vertical_mru_probe ('if violated' en ont vs 'if true' en myth) y porque en myth la probabilidad T21 oscila ampliamente (A: 0.7356±0.4302; B: 0.4247±0.2307), impidiendo usar T21 sin reformulación simétrica como detector universal."
+    },
+    {
+      "experiment_id": "exp30_holographic_ood_boundary",
+      "idea_id": "IDEA-032",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-006",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "REFINED",
+      "evidence": "La divergencia cross-family T10 D_JS(p_A || p_B) (TEEA.lean#L58) aporta una señal ortogonal y complementaria al estrés holográfico intra-modelo en la Cartografía de la Ignorancia: mientras el top-5 por F_mean captura 5/5 convenciones culturales (cult_01, cult_03, cult_04, cult_09, cult_05), el top-5 por D_JS_cross_OOD prioriza fronteras epistémicas reales donde una familia falla o duda bajo OOD (ont_08 Shannon=0.4816, cult_09=0.3627, ont_04 triángulo degenerado=0.3543, cult_08=0.2755, ont_06=0.1956). Confirma que MECH-CAND-006 detecta fragilidad de sustrato/modelo en vez de contingencia cultural."
     }
   ],
   "meta_axioms": [
@@ -1439,7 +1498,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 21,
+      "inductive_coverage_experiments": 22,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1461,7 +1520,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 15,
+      "total_edges": 16,
       "chains": [
         "AST",
         "BIO",
@@ -1475,7 +1534,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 8,
+      "REFINED": 9,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1483,12 +1542,12 @@
       "id": "AX:ARS",
       "layer": "secondary_axiom",
       "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 6,
+      "total_edges": 7,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 5,
+      "REFINED": 6,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1496,12 +1555,12 @@
       "id": "AX:AUH",
       "layer": "secondary_axiom",
       "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 6,
+      "total_edges": 7,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 5,
+      "REFINED": 6,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1533,6 +1592,19 @@
       "VALIDATED": 2,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 3,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 2,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -1594,6 +1666,27 @@
       "DISMISSED": 0
     },
     {
+      "id": "CH:CONTEXT_COLLAPSE",
+      "layer": "chain_mechanism",
+      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
+      "total_edges": 12,
+      "chains": [
+        "AST",
+        "BIO",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QNT",
+        "TEEA"
+      ],
+      "VALIDATED": 11,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:FINITUDE",
       "layer": "chain_mechanism",
       "name": "Finitud Estructural y Cota Multiplicativa (T29)",
@@ -1605,19 +1698,6 @@
       "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 2,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 1,
-      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     }
   ],
@@ -1680,12 +1760,12 @@
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
     }
@@ -1710,6 +1790,7 @@
     "cross_family_t10_token_logprob_divergence": 1,
     "cross_family_t10_vs_same_family_control_divergence": 1,
     "chemosynthetic_redox_fec_and_haldane_inhibition": 1,
-    "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1
+    "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1,
+    "holographic_ood_boundary_shift_vs_substrate_disagreement": 1
   }
 }
