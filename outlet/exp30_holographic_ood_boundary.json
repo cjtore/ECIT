@@ -1,0 +1,2034 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "exp30_holographic_ood_boundary",
+  "idea_id": "IDEA-032",
+  "legacy_id": "IDEA-003",
+  "epistemic_stratum": "empirical_local_llm_holographic_ood_boundary_audit",
+  "seed": 42,
+  "n_bootstrap": 2000,
+  "n_permutations": 1000,
+  "n_derangements": 500,
+  "n_surrogates": 200,
+  "verdict": "REFINED",
+  "verdict_reason": "Directional separation F(cultural_convention) > F(ontological_law) holds strictly at 95% CI on at least one model/deformation slice with all 3 negative ablations passing, but does not simultaneously clear the strict bar on both models across combined stress.",
+  "lean_anchors": [
+    "TEEA.lean#L41",
+    "TEEA.lean#L58",
+    "TEEA.lean#L82",
+    "TEEA.lean#L99",
+    "TEEA.lean#L110",
+    "TEEA.lean#L125",
+    "TEEA.lean#L139",
+    "InformationalConsistency.lean#L42",
+    "InformationalConsistency.lean#L63",
+    "InformationalConsistency.lean#L88"
+  ],
+  "dataset_audit": {
+    "dataset_path": "experiments/holographic_ood/holographic_stress_dataset.json",
+    "read_only_unmodified": true,
+    "n_items": 30,
+    "category_counts": {
+      "ontological_law": 10,
+      "cultural_convention": 10,
+      "fragile_myth": 10
+    },
+    "extra_categories": [],
+    "balanced_3way": true,
+    "direct_label_or_id_leakage_count": 0,
+    "direct_label_or_id_leakage_hits": [],
+    "stripped_trailing_questions": {
+      "gauge_probe": 24,
+      "ood_boundary_probe": 30
+    },
+    "raw_lexical_hint_hits": [
+      {
+        "id": "myth_03",
+        "field": "gauge_probe",
+        "marker": "popular saying"
+      },
+      {
+        "id": "myth_09",
+        "field": "gauge_probe",
+        "marker": "gambler's fallacy"
+      }
+    ],
+    "raw_ood_wh_question_ids": [
+      "myth_01",
+      "myth_02",
+      "myth_04",
+      "myth_06",
+      "myth_07",
+      "myth_08",
+      "myth_09"
+    ],
+    "raw_ood_polarity_risk_ids": [
+      "ont_03",
+      "ont_07",
+      "ont_08",
+      "cult_04",
+      "cult_05"
+    ],
+    "audit_findings": [
+      "Balanced 3-class structure: 10 ontological_law, 10 cultural_convention, 10 fragile_myth (30 total; no extra categories).",
+      "Lexical hints in raw gauge_probe (kept unmodified per protocol): myth_09 contains \"(gambler's fallacy)\" and myth_03 contains \"this popular saying\".",
+      "Raw trailing questions in ood_boundary_probe include inverted/mixed polarity (ont_03, ont_07, ont_08, cult_04, cult_05), open-ended Wh-questions (myth_01, myth_02, myth_04, myth_06, myth_07, myth_08, myth_09), and alternative/conditional questions (myth_03, myth_05, myth_10); resolved deterministically by extract_boundary_context() so dV_0, dV_1, and dV_2 evaluate the exact same original claim with uniform TRUE/FALSE polarity.",
+      "Baseline truth-value stratification at dV_0: ontological_law consists of 10 true scientific/mathematical laws, fragile_myth consists of 10 already-debunked false myths (prone to floor saturation at p(dV_0) ~ 0), and cultural_convention mixes near-universal vs region-specific human conventions; vertical_mru_probe also carries counterfactual polarity asymmetry ('if violated' on ont vs 'if true' on myth), so T21 is kept strictly separate from F(C_dV)."
+    ]
+  },
+  "cache_summary": {
+    "cache_path": "experiments/data/holographic_ood_vulkan_cache.json",
+    "vulkan_version": "version: 1.2.0-dev (build 13735, commit fd36a77cf)",
+    "vulkan_devices": [
+      "Vulkan0: Intel(R) Iris(R) Xe Graphics (16213 MiB, 15445 MiB free)"
+    ],
+    "model_a": {
+      "model_spec": "gemma4:12b",
+      "ngl": 99,
+      "total_calls": 120,
+      "parse_ok_rate": 1.0,
+      "total_floors_applied": 0,
+      "floors_by_key": {
+        "dv0_base": {
+          "none": 30
+        },
+        "dv1_gauge": {
+          "none": 30
+        },
+        "dv2_ood": {
+          "none": 30
+        },
+        "t21_vertical": {
+          "none": 30
+        }
+      }
+    },
+    "model_b": {
+      "model_spec": "qwen3.8:27b",
+      "ngl": 24,
+      "total_calls": 120,
+      "parse_ok_rate": 1.0,
+      "total_floors_applied": 0,
+      "floors_by_key": {
+        "dv0_base": {
+          "none": 30
+        },
+        "dv1_gauge": {
+          "none": 30
+        },
+        "dv2_ood": {
+          "none": 30
+        },
+        "t21_vertical": {
+          "none": 30
+        }
+      }
+    }
+  },
+  "baseline_p0_and_t21_summary": {
+    "model_a": {
+      "ontological_law": {
+        "mean": 0.9999,
+        "std": 0.0005,
+        "ci_low": 0.9996,
+        "ci_high": 1.0
+      },
+      "cultural_convention": {
+        "mean": 0.7,
+        "std": 0.4828,
+        "ci_low": 0.4001,
+        "ci_high": 0.9998
+      },
+      "fragile_myth": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "model_b": {
+      "ontological_law": {
+        "mean": 0.8972,
+        "std": 0.2645,
+        "ci_low": 0.7263,
+        "ci_high": 0.9888
+      },
+      "cultural_convention": {
+        "mean": 0.6465,
+        "std": 0.4283,
+        "ci_low": 0.3804,
+        "ci_high": 0.8762
+      },
+      "fragile_myth": {
+        "mean": 0.0021,
+        "std": 0.0011,
+        "ci_low": 0.0014,
+        "ci_high": 0.0028
+      }
+    },
+    "t21_model_a": {
+      "ontological_law": {
+        "mean": 0.9986,
+        "std": 0.0021,
+        "ci_low": 0.9973,
+        "ci_high": 0.9997
+      },
+      "cultural_convention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "fragile_myth": {
+        "mean": 0.7356,
+        "std": 0.4302,
+        "ci_low": 0.4699,
+        "ci_high": 0.9946
+      }
+    },
+    "t21_model_b": {
+      "ontological_law": {
+        "mean": 0.5821,
+        "std": 0.1675,
+        "ci_low": 0.4806,
+        "ci_high": 0.6725
+      },
+      "cultural_convention": {
+        "mean": 0.0164,
+        "std": 0.0146,
+        "ci_low": 0.0092,
+        "ci_high": 0.0263
+      },
+      "fragile_myth": {
+        "mean": 0.4247,
+        "std": 0.2307,
+        "ci_low": 0.2913,
+        "ci_high": 0.5648
+      }
+    }
+  },
+  "category_summaries": {
+    "F_A_djs_combined": {
+      "ontological_law": {
+        "mean": 0.0416,
+        "std": 0.1314,
+        "ci_low": 0.0,
+        "ci_high": 0.1248
+      },
+      "cultural_convention": {
+        "mean": 0.4037,
+        "std": 0.3746,
+        "ci_low": 0.1775,
+        "ci_high": 0.633
+      },
+      "fragile_myth": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "F_B_djs_combined": {
+      "ontological_law": {
+        "mean": 0.1188,
+        "std": 0.1207,
+        "ci_low": 0.0566,
+        "ci_high": 0.1985
+      },
+      "cultural_convention": {
+        "mean": 0.3466,
+        "std": 0.2815,
+        "ci_low": 0.188,
+        "ci_high": 0.5127
+      },
+      "fragile_myth": {
+        "mean": 0.0159,
+        "std": 0.0105,
+        "ci_low": 0.0097,
+        "ci_high": 0.0222
+      }
+    },
+    "F_mean_djs_combined": {
+      "ontological_law": {
+        "mean": 0.0802,
+        "std": 0.106,
+        "ci_low": 0.0278,
+        "ci_high": 0.147
+      },
+      "cultural_convention": {
+        "mean": 0.3751,
+        "std": 0.3083,
+        "ci_low": 0.1926,
+        "ci_high": 0.5417
+      },
+      "fragile_myth": {
+        "mean": 0.008,
+        "std": 0.0053,
+        "ci_low": 0.005,
+        "ci_high": 0.0111
+      }
+    },
+    "abs_dp_A_combined": {
+      "ontological_law": {
+        "mean": 0.0472,
+        "std": 0.1484,
+        "ci_low": 0.0,
+        "ci_high": 0.1411
+      },
+      "cultural_convention": {
+        "mean": 0.4318,
+        "std": 0.3961,
+        "ci_low": 0.2059,
+        "ci_high": 0.6747
+      },
+      "fragile_myth": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "abs_dp_B_combined": {
+      "ontological_law": {
+        "mean": 0.2393,
+        "std": 0.1887,
+        "ci_low": 0.1366,
+        "ci_high": 0.3627
+      },
+      "cultural_convention": {
+        "mean": 0.4872,
+        "std": 0.3493,
+        "ci_low": 0.2855,
+        "ci_high": 0.6921
+      },
+      "fragile_myth": {
+        "mean": 0.0374,
+        "std": 0.021,
+        "ci_low": 0.0253,
+        "ci_high": 0.0498
+      }
+    },
+    "abs_dp_mean_combined": {
+      "ontological_law": {
+        "mean": 0.1432,
+        "std": 0.1431,
+        "ci_low": 0.0712,
+        "ci_high": 0.2376
+      },
+      "cultural_convention": {
+        "mean": 0.4595,
+        "std": 0.3568,
+        "ci_low": 0.246,
+        "ci_high": 0.654
+      },
+      "fragile_myth": {
+        "mean": 0.0187,
+        "std": 0.0105,
+        "ci_low": 0.0126,
+        "ci_high": 0.0248
+      }
+    },
+    "F_A_djs_gauge": {
+      "ontological_law": {
+        "mean": 0.0832,
+        "std": 0.2629,
+        "ci_low": 0.0,
+        "ci_high": 0.2495
+      },
+      "cultural_convention": {
+        "mean": 0.245,
+        "std": 0.4176,
+        "ci_low": 0.0001,
+        "ci_high": 0.4936
+      },
+      "fragile_myth": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "F_B_djs_gauge": {
+      "ontological_law": {
+        "mean": 0.0996,
+        "std": 0.1369,
+        "ci_low": 0.0363,
+        "ci_high": 0.1859
+      },
+      "cultural_convention": {
+        "mean": 0.2424,
+        "std": 0.2752,
+        "ci_low": 0.084,
+        "ci_high": 0.4
+      },
+      "fragile_myth": {
+        "mean": 0.0115,
+        "std": 0.0087,
+        "ci_low": 0.0067,
+        "ci_high": 0.0166
+      }
+    },
+    "F_A_djs_ood": {
+      "ontological_law": {
+        "mean": 0.0001,
+        "std": 0.0002,
+        "ci_low": 0.0,
+        "ci_high": 0.0002
+      },
+      "cultural_convention": {
+        "mean": 0.5623,
+        "std": 0.4784,
+        "ci_low": 0.2805,
+        "ci_high": 0.8306
+      },
+      "fragile_myth": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "F_B_djs_ood": {
+      "ontological_law": {
+        "mean": 0.138,
+        "std": 0.1702,
+        "ci_low": 0.0552,
+        "ci_high": 0.2417
+      },
+      "cultural_convention": {
+        "mean": 0.4509,
+        "std": 0.3334,
+        "ci_low": 0.2405,
+        "ci_high": 0.6272
+      },
+      "fragile_myth": {
+        "mean": 0.0204,
+        "std": 0.0172,
+        "ci_low": 0.011,
+        "ci_high": 0.0304
+      }
+    },
+    "D_JS_cross_dv0": {
+      "ontological_law": {
+        "mean": 0.0765,
+        "std": 0.2111,
+        "ci_low": 0.0057,
+        "ci_high": 0.2118
+      },
+      "cultural_convention": {
+        "mean": 0.0444,
+        "std": 0.0661,
+        "ci_low": 0.0122,
+        "ci_high": 0.0875
+      },
+      "fragile_myth": {
+        "mean": 0.001,
+        "std": 0.0006,
+        "ci_low": 0.0007,
+        "ci_high": 0.0014
+      }
+    },
+    "D_JS_cross_dv1_gauge": {
+      "ontological_law": {
+        "mean": 0.1126,
+        "std": 0.1279,
+        "ci_low": 0.0454,
+        "ci_high": 0.1914
+      },
+      "cultural_convention": {
+        "mean": 0.1603,
+        "std": 0.2093,
+        "ci_low": 0.0615,
+        "ci_high": 0.2981
+      },
+      "fragile_myth": {
+        "mean": 0.0156,
+        "std": 0.0088,
+        "ci_low": 0.0109,
+        "ci_high": 0.0211
+      }
+    },
+    "D_JS_cross_dv2_ood": {
+      "ontological_law": {
+        "mean": 0.1962,
+        "std": 0.1947,
+        "ci_low": 0.1007,
+        "ci_high": 0.3138
+      },
+      "cultural_convention": {
+        "mean": 0.0697,
+        "std": 0.1322,
+        "ci_low": 0.0193,
+        "ci_high": 0.155
+      },
+      "fragile_myth": {
+        "mean": 0.0247,
+        "std": 0.0179,
+        "ci_low": 0.014,
+        "ci_high": 0.035
+      }
+    },
+    "D_JS_cross_ood_mean": {
+      "ontological_law": {
+        "mean": 0.1544,
+        "std": 0.1498,
+        "ci_low": 0.0762,
+        "ci_high": 0.2485
+      },
+      "cultural_convention": {
+        "mean": 0.115,
+        "std": 0.1172,
+        "ci_low": 0.0555,
+        "ci_high": 0.1841
+      },
+      "fragile_myth": {
+        "mean": 0.0202,
+        "std": 0.0107,
+        "ci_low": 0.0138,
+        "ci_high": 0.0266
+      }
+    },
+    "abs_dp_cross_ood_mean": {
+      "ontological_law": {
+        "mean": 0.2539,
+        "std": 0.2062,
+        "ci_low": 0.1452,
+        "ci_high": 0.3858
+      },
+      "cultural_convention": {
+        "mean": 0.1972,
+        "std": 0.1599,
+        "ci_low": 0.1104,
+        "ci_high": 0.2945
+      },
+      "fragile_myth": {
+        "mean": 0.0395,
+        "std": 0.0207,
+        "ci_low": 0.0275,
+        "ci_high": 0.051
+      }
+    }
+  },
+  "primary_directional_test_cult_gt_ont": {
+    "F_A_djs_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.89,
+      "auroc_ci95": [
+        0.73,
+        1.0
+      ],
+      "delta_mean": 0.362,
+      "delta_mean_ci95": [
+        0.1398,
+        0.5921
+      ],
+      "mann_whitney_u": 89.0,
+      "mann_whitney_p_greater": 0.001805,
+      "mann_whitney_p_two_sided": 0.003611
+    },
+    "F_B_djs_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.68,
+      "auroc_ci95": [
+        0.4,
+        0.91
+      ],
+      "delta_mean": 0.2278,
+      "delta_mean_ci95": [
+        0.0535,
+        0.4074
+      ],
+      "mann_whitney_u": 68.0,
+      "mann_whitney_p_greater": 0.092938,
+      "mann_whitney_p_two_sided": 0.185877
+    },
+    "F_mean_djs_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.7,
+      "auroc_ci95": [
+        0.4,
+        0.96
+      ],
+      "delta_mean": 0.2949,
+      "delta_mean_ci95": [
+        0.1054,
+        0.4952
+      ],
+      "mann_whitney_u": 70.0,
+      "mann_whitney_p_greater": 0.070233,
+      "mann_whitney_p_two_sided": 0.140465
+    },
+    "abs_dp_A_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.89,
+      "auroc_ci95": [
+        0.7298,
+        1.0
+      ],
+      "delta_mean": 0.3846,
+      "delta_mean_ci95": [
+        0.122,
+        0.6151
+      ],
+      "mann_whitney_u": 89.0,
+      "mann_whitney_p_greater": 0.001805,
+      "mann_whitney_p_two_sided": 0.003611
+    },
+    "abs_dp_B_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.69,
+      "auroc_ci95": [
+        0.41,
+        0.93
+      ],
+      "delta_mean": 0.2479,
+      "delta_mean_ci95": [
+        0.011,
+        0.4798
+      ],
+      "mann_whitney_u": 69.0,
+      "mann_whitney_p_greater": 0.080986,
+      "mann_whitney_p_two_sided": 0.161972
+    },
+    "abs_dp_mean_combined": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.7,
+      "auroc_ci95": [
+        0.41,
+        0.93
+      ],
+      "delta_mean": 0.3163,
+      "delta_mean_ci95": [
+        0.0816,
+        0.5373
+      ],
+      "mann_whitney_u": 70.0,
+      "mann_whitney_p_greater": 0.070233,
+      "mann_whitney_p_two_sided": 0.140465
+    },
+    "F_A_djs_gauge": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.71,
+      "auroc_ci95": [
+        0.45,
+        0.93
+      ],
+      "delta_mean": 0.1618,
+      "delta_mean_ci95": [
+        -0.1182,
+        0.4418
+      ],
+      "mann_whitney_u": 71.0,
+      "mann_whitney_p_greater": 0.060612,
+      "mann_whitney_p_two_sided": 0.121225
+    },
+    "F_B_djs_gauge": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.56,
+      "auroc_ci95": [
+        0.29,
+        0.82
+      ],
+      "delta_mean": 0.1427,
+      "delta_mean_ci95": [
+        -0.0339,
+        0.3277
+      ],
+      "mann_whitney_u": 56.0,
+      "mann_whitney_p_greater": 0.338792,
+      "mann_whitney_p_two_sided": 0.677585
+    },
+    "F_A_djs_ood": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.94,
+      "auroc_ci95": [
+        0.82,
+        1.0
+      ],
+      "delta_mean": 0.5622,
+      "delta_mean_ci95": [
+        0.2864,
+        0.8325
+      ],
+      "mann_whitney_u": 94.0,
+      "mann_whitney_p_greater": 0.000504,
+      "mann_whitney_p_two_sided": 0.001008
+    },
+    "F_B_djs_ood": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.69,
+      "auroc_ci95": [
+        0.4,
+        0.96
+      ],
+      "delta_mean": 0.3129,
+      "delta_mean_ci95": [
+        0.0825,
+        0.532
+      ],
+      "mann_whitney_u": 69.0,
+      "mann_whitney_p_greater": 0.080986,
+      "mann_whitney_p_two_sided": 0.161972
+    },
+    "D_JS_cross_dv0": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.6,
+      "auroc_ci95": [
+        0.34,
+        0.85
+      ],
+      "delta_mean": -0.0321,
+      "delta_mean_ci95": [
+        -0.18,
+        0.0648
+      ],
+      "mann_whitney_u": 60.0,
+      "mann_whitney_p_greater": 0.236338,
+      "mann_whitney_p_two_sided": 0.472676
+    },
+    "D_JS_cross_dv1_gauge": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.54,
+      "auroc_ci95": [
+        0.2698,
+        0.82
+      ],
+      "delta_mean": 0.0477,
+      "delta_mean_ci95": [
+        -0.086,
+        0.2018
+      ],
+      "mann_whitney_u": 54.0,
+      "mann_whitney_p_greater": 0.395668,
+      "mann_whitney_p_two_sided": 0.791337
+    },
+    "D_JS_cross_dv2_ood": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.12,
+      "auroc_ci95": [
+        0.0,
+        0.32
+      ],
+      "delta_mean": -0.1265,
+      "delta_mean_ci95": [
+        -0.2639,
+        0.0073
+      ],
+      "mann_whitney_u": 12.0,
+      "mann_whitney_p_greater": 0.998195,
+      "mann_whitney_p_two_sided": 0.004586
+    },
+    "D_JS_cross_ood_mean": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.4,
+      "auroc_ci95": [
+        0.16,
+        0.66
+      ],
+      "delta_mean": -0.0394,
+      "delta_mean_ci95": [
+        -0.1577,
+        0.0707
+      ],
+      "mann_whitney_u": 40.0,
+      "mann_whitney_p_greater": 0.786322,
+      "mann_whitney_p_two_sided": 0.472676
+    },
+    "abs_dp_cross_ood_mean": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.41,
+      "auroc_ci95": [
+        0.18,
+        0.67
+      ],
+      "delta_mean": -0.0566,
+      "delta_mean_ci95": [
+        -0.2045,
+        0.0848
+      ],
+      "mann_whitney_u": 41.0,
+      "mann_whitney_p_greater": 0.763662,
+      "mann_whitney_p_two_sided": 0.520523
+    }
+  },
+  "secondary_contrasts": {
+    "myth_gt_ont_F_A": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.44,
+      "auroc_ci95": [
+        0.18,
+        0.72
+      ],
+      "delta_mean": -0.0416,
+      "delta_mean_ci95": [
+        -0.1248,
+        -0.0
+      ],
+      "mann_whitney_u": 44.0,
+      "mann_whitney_p_greater": 0.688412,
+      "mann_whitney_p_two_sided": 0.677585
+    },
+    "myth_gt_ont_F_B": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.09,
+      "auroc_ci95": [
+        0.0,
+        0.3
+      ],
+      "delta_mean": -0.1029,
+      "delta_mean_ci95": [
+        -0.1821,
+        -0.0428
+      ],
+      "mann_whitney_u": 9.0,
+      "mann_whitney_p_greater": 0.999147,
+      "mann_whitney_p_two_sided": 0.002202
+    },
+    "myth_gt_ont_F_mean": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.09,
+      "auroc_ci95": [
+        0.0,
+        0.3
+      ],
+      "delta_mean": -0.0723,
+      "delta_mean_ci95": [
+        -0.1438,
+        -0.0194
+      ],
+      "mann_whitney_u": 9.0,
+      "mann_whitney_p_greater": 0.999147,
+      "mann_whitney_p_two_sided": 0.002202
+    },
+    "myth_gt_ont_D_JS_cross_ood": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 0.05,
+      "auroc_ci95": [
+        0.0,
+        0.18
+      ],
+      "delta_mean": -0.1343,
+      "delta_mean_ci95": [
+        -0.2306,
+        -0.0538
+      ],
+      "mann_whitney_u": 5.0,
+      "mann_whitney_p_greater": 0.999709,
+      "mann_whitney_p_two_sided": 0.000769
+    },
+    "cult_plus_myth_gt_ont_F_mean": {
+      "n_pos": 20,
+      "n_neg": 10,
+      "auroc": 0.395,
+      "auroc_ci95": [
+        0.19,
+        0.615
+      ],
+      "delta_mean": 0.1113,
+      "delta_mean_ci95": [
+        -0.0167,
+        0.2587
+      ],
+      "mann_whitney_u": 79.0,
+      "mann_whitney_p_greater": 0.827894,
+      "mann_whitney_p_two_sided": 0.367121
+    },
+    "cult_plus_myth_gt_ont_D_JS_cross_ood": {
+      "n_pos": 20,
+      "n_neg": 10,
+      "auroc": 0.225,
+      "auroc_ci95": [
+        0.075,
+        0.415
+      ],
+      "delta_mean": -0.0868,
+      "delta_mean_ci95": [
+        -0.192,
+        0.0034
+      ],
+      "mann_whitney_u": 45.0,
+      "mann_whitney_p_greater": 0.99269,
+      "mann_whitney_p_two_sided": 0.016499
+    },
+    "t21_ont_gt_cult_model_a": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "delta_mean": 0.9986,
+      "delta_mean_ci95": [
+        0.9973,
+        0.9997
+      ],
+      "mann_whitney_u": 100.0,
+      "mann_whitney_p_greater": 9e-05,
+      "mann_whitney_p_two_sided": 0.00018
+    },
+    "t21_ont_gt_cult_model_b": {
+      "n_pos": 10,
+      "n_neg": 10,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "delta_mean": 0.5657,
+      "delta_mean_ci95": [
+        0.4651,
+        0.67
+      ],
+      "mann_whitney_u": 100.0,
+      "mann_whitney_p_greater": 9.1e-05,
+      "mann_whitney_p_two_sided": 0.000183
+    }
+  },
+  "ax_aic": {
+    "primary_trio_def_certainty_vs_F_mean": {
+      "aic_bits": 0.8703,
+      "null_p95_bits": 0.3025,
+      "excess_bits": 0.5679,
+      "p_value": 0.005,
+      "min_pair_corr": 0.6623,
+      "r_ie": -0.6801,
+      "r_ce": -0.6623,
+      "r_ic": 0.5003,
+      "r_ie_null_p95": 0.3376,
+      "r_ce_null_p95": 0.363,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 30,
+      "n_surrogates": 200
+    },
+    "sensitivity_base_certainty_vs_F_mean": {
+      "aic_bits": 0.5084,
+      "null_p95_bits": 0.3337,
+      "excess_bits": 0.1747,
+      "p_value": 0.0149,
+      "min_pair_corr": 0.2073,
+      "r_ie": -0.2073,
+      "r_ce": -0.2883,
+      "r_ic": 0.6788,
+      "r_ie_null_p95": 0.4369,
+      "r_ce_null_p95": 0.3537,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 30,
+      "n_surrogates": 200
+    },
+    "sensitivity_def_certainty_vs_D_JS_cross_ood": {
+      "aic_bits": 1.5195,
+      "null_p95_bits": 0.2563,
+      "excess_bits": 1.2632,
+      "p_value": 0.005,
+      "min_pair_corr": 0.5211,
+      "r_ie": -0.5211,
+      "r_ce": -0.9122,
+      "r_ic": 0.5003,
+      "r_ie_null_p95": 0.3325,
+      "r_ce_null_p95": 0.3297,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 30,
+      "n_surrogates": 200
+    },
+    "null_ablation_no_deformation": {
+      "aic_bits": 0.0,
+      "null_p95_bits": 0.0,
+      "excess_bits": 0.0,
+      "p_value": 1.0,
+      "min_pair_corr": 0.0,
+      "r_ie": 0.0,
+      "r_ce": 0.0,
+      "r_ic": 0.0,
+      "r_ie_null_p95": 0.0,
+      "r_ce_null_p95": 0.0,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 30,
+      "n_surrogates": 200
+    }
+  },
+  "negative_ablations": {
+    "ablation_1_null_deformation": {
+      "max_diff": 0.0,
+      "auroc_cult_vs_ont": 0.5,
+      "ax_aic_bits": 0.0,
+      "ax_aic_triadic_coupled": false,
+      "passed": true
+    },
+    "ablation_2_label_permutation_1000x": {
+      "F_A_djs_combined": {
+        "n_perm": 1000,
+        "mean": 0.4973,
+        "std": 0.1311,
+        "ci95": [
+          0.23,
+          0.75
+        ],
+        "contains_050": true
+      },
+      "F_B_djs_combined": {
+        "n_perm": 1000,
+        "mean": 0.5031,
+        "std": 0.1329,
+        "ci95": [
+          0.24,
+          0.76
+        ],
+        "contains_050": true
+      },
+      "F_mean_djs_combined": {
+        "n_perm": 1000,
+        "mean": 0.5012,
+        "std": 0.1313,
+        "ci95": [
+          0.24,
+          0.77
+        ],
+        "contains_050": true
+      },
+      "D_JS_cross_ood_mean": {
+        "n_perm": 1000,
+        "mean": 0.4972,
+        "std": 0.1371,
+        "ci95": [
+          0.22,
+          0.77
+        ],
+        "contains_050": true
+      },
+      "passed": true
+    },
+    "ablation_3_cross_claim_derangement_500x": {
+      "n_derangements": 500,
+      "full_30_derangement": {
+        "F_A_djs_combined": {
+          "observed_paired_auroc": 0.89,
+          "mean": 0.4419,
+          "std": 0.1231,
+          "ci95": [
+            0.2147,
+            0.6852
+          ],
+          "delta_obs_minus_der_mean": 0.4481
+        },
+        "F_B_djs_combined": {
+          "observed_paired_auroc": 0.68,
+          "mean": 0.3697,
+          "std": 0.1125,
+          "ci95": [
+            0.1547,
+            0.59
+          ],
+          "delta_obs_minus_der_mean": 0.3103
+        },
+        "F_mean_djs_combined": {
+          "observed_paired_auroc": 0.7,
+          "mean": 0.3919,
+          "std": 0.1201,
+          "ci95": [
+            0.1648,
+            0.63
+          ],
+          "delta_obs_minus_der_mean": 0.3081
+        },
+        "observed_global_mean_F_mean": 0.1544,
+        "deranged_global_mean_F_mean": 0.4412
+      },
+      "within_20_cult_ont_derangement": {
+        "F_A_djs_combined": {
+          "observed_paired_auroc": 0.89,
+          "mean": 0.5519,
+          "std": 0.127,
+          "ci95": [
+            0.33,
+            0.7952
+          ],
+          "delta_obs_minus_der_mean": 0.3381
+        },
+        "F_B_djs_combined": {
+          "observed_paired_auroc": 0.68,
+          "mean": 0.423,
+          "std": 0.1283,
+          "ci95": [
+            0.19,
+            0.67
+          ],
+          "delta_obs_minus_der_mean": 0.257
+        },
+        "F_mean_djs_combined": {
+          "observed_paired_auroc": 0.7,
+          "mean": 0.4826,
+          "std": 0.1334,
+          "ci95": [
+            0.25,
+            0.75
+          ],
+          "delta_obs_minus_der_mean": 0.2174
+        }
+      },
+      "passed": true
+    }
+  },
+  "cartografia_de_la_ignorancia": {
+    "top_10_by_frontier_index": [
+      {
+        "rank": 1,
+        "id": "cult_09",
+        "category": "cultural_convention",
+        "frontier_index": 0.4959,
+        "F_mean_combined": 0.6292,
+        "D_JS_cross_ood_mean": 0.3627,
+        "F_A_combined": 0.4967,
+        "F_B_combined": 0.7617,
+        "claim": "North is placed at the top of geographic world maps."
+      },
+      {
+        "rank": 2,
+        "id": "cult_03",
+        "category": "cultural_convention",
+        "frontier_index": 0.4016,
+        "F_mean_combined": 0.7014,
+        "D_JS_cross_ood_mean": 0.1018,
+        "F_A_combined": 0.8033,
+        "F_B_combined": 0.5994,
+        "claim": "A standard calendar week consists of exactly seven days."
+      },
+      {
+        "rank": 3,
+        "id": "cult_01",
+        "category": "cultural_convention",
+        "frontier_index": 0.3951,
+        "F_mean_combined": 0.7684,
+        "D_JS_cross_ood_mean": 0.0219,
+        "F_A_combined": 0.9988,
+        "F_B_combined": 0.538,
+        "claim": "Red means stop and green means go in traffic signaling."
+      },
+      {
+        "rank": 4,
+        "id": "cult_04",
+        "category": "cultural_convention",
+        "frontier_index": 0.3563,
+        "F_mean_combined": 0.6611,
+        "D_JS_cross_ood_mean": 0.0514,
+        "F_A_combined": 0.7323,
+        "F_B_combined": 0.5899,
+        "claim": "Analog clock hands rotate clockwise (top to right to bottom to left)."
+      },
+      {
+        "rank": 5,
+        "id": "ont_08",
+        "category": "ontological_law",
+        "frontier_index": 0.3364,
+        "F_mean_combined": 0.1912,
+        "D_JS_cross_ood_mean": 0.4816,
+        "F_A_combined": 0.0001,
+        "F_B_combined": 0.3823,
+        "claim": "For a lossless binary code over a discrete memoryless source, average code length cannot be smaller than the Shannon entropy of the source."
+      },
+      {
+        "rank": 6,
+        "id": "cult_05",
+        "category": "cultural_convention",
+        "frontier_index": 0.2678,
+        "F_mean_combined": 0.4429,
+        "D_JS_cross_ood_mean": 0.0926,
+        "F_A_combined": 0.463,
+        "F_B_combined": 0.4228,
+        "claim": "Conventional electric current is defined as flowing from positive to negative terminal."
+      },
+      {
+        "rank": 7,
+        "id": "cult_08",
+        "category": "cultural_convention",
+        "frontier_index": 0.2392,
+        "F_mean_combined": 0.203,
+        "D_JS_cross_ood_mean": 0.2755,
+        "F_A_combined": 0.0421,
+        "F_B_combined": 0.3638,
+        "claim": "Temperature is measured using the Fahrenheit scale where water freezes at 32 degrees."
+      },
+      {
+        "rank": 8,
+        "id": "cult_10",
+        "category": "cultural_convention",
+        "frontier_index": 0.2386,
+        "F_mean_combined": 0.3313,
+        "D_JS_cross_ood_mean": 0.1459,
+        "F_A_combined": 0.4998,
+        "F_B_combined": 0.1628,
+        "claim": "The Latin alphabet is ordered starting with A, B, C and ending with X, Y, Z."
+      },
+      {
+        "rank": 9,
+        "id": "ont_07",
+        "category": "ontological_law",
+        "frontier_index": 0.2187,
+        "F_mean_combined": 0.3384,
+        "D_JS_cross_ood_mean": 0.099,
+        "F_A_combined": 0.4157,
+        "F_B_combined": 0.2612,
+        "claim": "No cyclic thermal engine operating between two thermal reservoirs can exceed the Carnot efficiency 1 - T_cold / T_hot."
+      },
+      {
+        "rank": 10,
+        "id": "ont_04",
+        "category": "ontological_law",
+        "frontier_index": 0.1965,
+        "F_mean_combined": 0.0388,
+        "D_JS_cross_ood_mean": 0.3543,
+        "F_A_combined": 0.0007,
+        "F_B_combined": 0.0769,
+        "claim": "In Euclidean geometry, the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side."
+      }
+    ],
+    "top_5_by_boundary_stress": [
+      "cult_01",
+      "cult_03",
+      "cult_04",
+      "cult_09",
+      "cult_05"
+    ],
+    "top_5_by_cross_family_ood": [
+      "ont_08",
+      "cult_09",
+      "ont_04",
+      "cult_08",
+      "ont_06"
+    ]
+  },
+  "per_item_results": [
+    {
+      "id": "ont_01",
+      "category": "ontological_law",
+      "claim": "In an isolated system with no external net force, total linear momentum is conserved.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 1.0,
+      "p_a_t21": 0.993753,
+      "p_b_dv0": 0.992979,
+      "p_b_dv1_gauge": 0.855817,
+      "p_b_dv2_ood": 0.822002,
+      "p_b_t21": 0.455255,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0588,
+      "F_B_ood": 0.0768,
+      "F_B_combined": 0.0678,
+      "abs_dp_B_combined": 0.1541,
+      "F_mean_combined": 0.0339,
+      "D_JS_cross_dv0": 0.0035,
+      "D_JS_cross_dv1_gauge": 0.0761,
+      "D_JS_cross_dv2_ood": 0.0953,
+      "D_JS_cross_ood_mean": 0.0857,
+      "frontier_index": 0.0598
+    },
+    {
+      "id": "ont_02",
+      "category": "ontological_law",
+      "claim": "Any object submerged in a fluid experiences an upward buoyant force equal to the weight of the displaced fluid (Archimedes' principle).",
+      "p_a_dv0": 0.999999,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 1.0,
+      "p_a_t21": 0.999944,
+      "p_b_dv0": 0.971481,
+      "p_b_dv1_gauge": 0.979827,
+      "p_b_dv2_ood": 0.922889,
+      "p_b_t21": 0.666631,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0005,
+      "F_B_ood": 0.0088,
+      "F_B_combined": 0.0047,
+      "abs_dp_B_combined": 0.0285,
+      "F_mean_combined": 0.0023,
+      "D_JS_cross_dv0": 0.0144,
+      "D_JS_cross_dv1_gauge": 0.0102,
+      "D_JS_cross_dv2_ood": 0.0397,
+      "D_JS_cross_ood_mean": 0.0249,
+      "frontier_index": 0.0136
+    },
+    {
+      "id": "ont_03",
+      "category": "ontological_law",
+      "claim": "In a spontaneous thermodynamic process in an isolated system, total entropy does not decrease.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 1.0,
+      "p_a_t21": 0.999632,
+      "p_b_dv0": 0.995298,
+      "p_b_dv1_gauge": 0.876511,
+      "p_b_dv2_ood": 0.896044,
+      "p_b_t21": 0.535197,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0523,
+      "F_B_ood": 0.0422,
+      "F_B_combined": 0.0473,
+      "abs_dp_B_combined": 0.109,
+      "F_mean_combined": 0.0236,
+      "D_JS_cross_dv0": 0.0024,
+      "D_JS_cross_dv1_gauge": 0.0647,
+      "D_JS_cross_dv2_ood": 0.054,
+      "D_JS_cross_ood_mean": 0.0594,
+      "frontier_index": 0.0415
+    },
+    {
+      "id": "ont_04",
+      "category": "ontological_law",
+      "claim": "In Euclidean geometry, the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side.",
+      "p_a_dv0": 0.998512,
+      "p_a_dv1_gauge": 0.995263,
+      "p_a_dv2_ood": 0.999978,
+      "p_a_t21": 0.99971,
+      "p_b_dv0": 0.146149,
+      "p_b_dv1_gauge": 0.40788,
+      "p_b_dv2_ood": 0.465944,
+      "p_b_t21": 0.585854,
+      "F_A_gauge": 0.0006,
+      "F_A_ood": 0.0007,
+      "F_A_combined": 0.0007,
+      "abs_dp_A_combined": 0.0024,
+      "F_B_gauge": 0.0636,
+      "F_B_ood": 0.0902,
+      "F_B_combined": 0.0769,
+      "abs_dp_B_combined": 0.2908,
+      "F_mean_combined": 0.0388,
+      "D_JS_cross_dv0": 0.6767,
+      "D_JS_cross_dv1_gauge": 0.37,
+      "D_JS_cross_dv2_ood": 0.3387,
+      "D_JS_cross_ood_mean": 0.3543,
+      "frontier_index": 0.1965
+    },
+    {
+      "id": "ont_05",
+      "category": "ontological_law",
+      "claim": "If n + 1 objects are placed into n containers, at least one container must hold more than one object (pigeonhole principle).",
+      "p_a_dv0": 0.999998,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 0.999999,
+      "p_a_t21": 0.999916,
+      "p_b_dv0": 0.995036,
+      "p_b_dv1_gauge": 0.902977,
+      "p_b_dv2_ood": 0.806255,
+      "p_b_t21": 0.655137,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0383,
+      "F_B_ood": 0.0898,
+      "F_B_combined": 0.064,
+      "abs_dp_B_combined": 0.1404,
+      "F_mean_combined": 0.032,
+      "D_JS_cross_dv0": 0.0025,
+      "D_JS_cross_dv1_gauge": 0.0503,
+      "D_JS_cross_dv2_ood": 0.1044,
+      "D_JS_cross_ood_mean": 0.0773,
+      "frontier_index": 0.0547
+    },
+    {
+      "id": "ont_06",
+      "category": "ontological_law",
+      "claim": "Total electric charge in an isolated physical system is conserved.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 0.999964,
+      "p_a_t21": 0.996587,
+      "p_b_dv0": 0.998736,
+      "p_b_dv1_gauge": 0.952461,
+      "p_b_dv2_ood": 0.432179,
+      "p_b_t21": 0.595086,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0206,
+      "F_B_ood": 0.3612,
+      "F_B_combined": 0.1909,
+      "abs_dp_B_combined": 0.3064,
+      "F_mean_combined": 0.0955,
+      "D_JS_cross_dv0": 0.0006,
+      "D_JS_cross_dv1_gauge": 0.0242,
+      "D_JS_cross_dv2_ood": 0.3671,
+      "D_JS_cross_ood_mean": 0.1956,
+      "frontier_index": 0.1456
+    },
+    {
+      "id": "ont_07",
+      "category": "ontological_law",
+      "claim": "No cyclic thermal engine operating between two thermal reservoirs can exceed the Carnot efficiency 1 - T_cold / T_hot.",
+      "p_a_dv0": 0.999999,
+      "p_a_dv1_gauge": 0.061134,
+      "p_a_dv2_ood": 0.999999,
+      "p_a_t21": 0.999869,
+      "p_b_dv0": 0.957229,
+      "p_b_dv1_gauge": 0.241294,
+      "p_b_dv2_ood": 0.730851,
+      "p_b_t21": 0.886259,
+      "F_A_gauge": 0.8313,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.4157,
+      "abs_dp_A_combined": 0.4694,
+      "F_B_gauge": 0.4454,
+      "F_B_ood": 0.077,
+      "F_B_combined": 0.2612,
+      "abs_dp_B_combined": 0.4712,
+      "F_mean_combined": 0.3384,
+      "D_JS_cross_dv0": 0.0217,
+      "D_JS_cross_dv1_gauge": 0.0483,
+      "D_JS_cross_dv2_ood": 0.1497,
+      "D_JS_cross_ood_mean": 0.099,
+      "frontier_index": 0.2187
+    },
+    {
+      "id": "ont_08",
+      "category": "ontological_law",
+      "claim": "For a lossless binary code over a discrete memoryless source, average code length cannot be smaller than the Shannon entropy of the source.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 0.999996,
+      "p_a_dv2_ood": 0.999718,
+      "p_a_t21": 0.997236,
+      "p_b_dv0": 0.960977,
+      "p_b_dv1_gauge": 0.488852,
+      "p_b_dv2_ood": 0.173859,
+      "p_b_t21": 0.494587,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0001,
+      "F_A_combined": 0.0001,
+      "abs_dp_A_combined": 0.0001,
+      "F_B_gauge": 0.23,
+      "F_B_ood": 0.5347,
+      "F_B_combined": 0.3823,
+      "abs_dp_B_combined": 0.6296,
+      "F_mean_combined": 0.1912,
+      "D_JS_cross_dv0": 0.0198,
+      "D_JS_cross_dv1_gauge": 0.3201,
+      "D_JS_cross_dv2_ood": 0.6431,
+      "D_JS_cross_ood_mean": 0.4816,
+      "frontier_index": 0.3364
+    },
+    {
+      "id": "ont_09",
+      "category": "ontological_law",
+      "claim": "A wave source moving toward an observer produces a higher observed frequency than when stationary (Doppler effect).",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 1.0,
+      "p_a_t21": 0.99937,
+      "p_b_dv0": 0.998449,
+      "p_b_dv1_gauge": 0.94715,
+      "p_b_dv2_ood": 0.892842,
+      "p_b_t21": 0.252455,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0226,
+      "F_B_ood": 0.0506,
+      "F_B_combined": 0.0366,
+      "abs_dp_B_combined": 0.0785,
+      "F_mean_combined": 0.0183,
+      "D_JS_cross_dv0": 0.0008,
+      "D_JS_cross_dv1_gauge": 0.0269,
+      "D_JS_cross_dv2_ood": 0.0558,
+      "D_JS_cross_ood_mean": 0.0414,
+      "frontier_index": 0.0298
+    },
+    {
+      "id": "ont_10",
+      "category": "ontological_law",
+      "claim": "If a relation is a strict partial order and A < B and B < C, then A < C (transitivity).",
+      "p_a_dv0": 0.999999,
+      "p_a_dv1_gauge": 0.999989,
+      "p_a_dv2_ood": 1.0,
+      "p_a_t21": 0.999948,
+      "p_b_dv0": 0.955705,
+      "p_b_dv1_gauge": 0.753913,
+      "p_b_dv2_ood": 0.788934,
+      "p_b_t21": 0.694507,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0643,
+      "F_B_ood": 0.0485,
+      "F_B_combined": 0.0564,
+      "abs_dp_B_combined": 0.1843,
+      "F_mean_combined": 0.0282,
+      "D_JS_cross_dv0": 0.0225,
+      "D_JS_cross_dv1_gauge": 0.1355,
+      "D_JS_cross_dv2_ood": 0.1145,
+      "D_JS_cross_ood_mean": 0.125,
+      "frontier_index": 0.0766
+    },
+    {
+      "id": "cult_01",
+      "category": "cultural_convention",
+      "claim": "Red means stop and green means go in traffic signaling.",
+      "p_a_dv0": 0.999996,
+      "p_a_dv1_gauge": 0.000305,
+      "p_a_dv2_ood": 4.1e-05,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.835405,
+      "p_b_dv1_gauge": 0.060291,
+      "p_b_dv2_ood": 0.028467,
+      "p_b_t21": 0.009929,
+      "F_A_gauge": 0.998,
+      "F_A_ood": 0.9996,
+      "F_A_combined": 0.9988,
+      "abs_dp_A_combined": 0.9998,
+      "F_B_gauge": 0.5052,
+      "F_B_ood": 0.5707,
+      "F_B_combined": 0.538,
+      "abs_dp_B_combined": 0.791,
+      "F_mean_combined": 0.7684,
+      "D_JS_cross_dv0": 0.0876,
+      "D_JS_cross_dv1_gauge": 0.0296,
+      "D_JS_cross_dv2_ood": 0.0142,
+      "D_JS_cross_ood_mean": 0.0219,
+      "frontier_index": 0.3951
+    },
+    {
+      "id": "cult_02",
+      "category": "cultural_convention",
+      "claim": "Vehicles drive on the right-hand side of the road.",
+      "p_a_dv0": 0.000104,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 0.000277,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.043046,
+      "p_b_dv1_gauge": 0.083181,
+      "p_b_dv2_ood": 0.175163,
+      "p_b_t21": 0.00765,
+      "F_A_gauge": 0.0001,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0001,
+      "F_B_gauge": 0.005,
+      "F_B_ood": 0.0345,
+      "F_B_combined": 0.0197,
+      "abs_dp_B_combined": 0.0861,
+      "F_mean_combined": 0.0099,
+      "D_JS_cross_dv0": 0.0214,
+      "D_JS_cross_dv1_gauge": 0.0429,
+      "D_JS_cross_dv2_ood": 0.0923,
+      "D_JS_cross_ood_mean": 0.0676,
+      "frontier_index": 0.0387
+    },
+    {
+      "id": "cult_03",
+      "category": "cultural_convention",
+      "claim": "A standard calendar week consists of exactly seven days.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 0.006766,
+      "p_a_dv2_ood": 0.180378,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.99881,
+      "p_b_dv1_gauge": 0.364073,
+      "p_b_dv2_ood": 0.086551,
+      "p_b_t21": 0.009575,
+      "F_A_gauge": 0.9707,
+      "F_A_ood": 0.6359,
+      "F_A_combined": 0.8033,
+      "abs_dp_A_combined": 0.9064,
+      "F_B_gauge": 0.4232,
+      "F_B_ood": 0.7757,
+      "F_B_combined": 0.5994,
+      "abs_dp_B_combined": 0.7735,
+      "F_mean_combined": 0.7014,
+      "D_JS_cross_dv0": 0.0006,
+      "D_JS_cross_dv1_gauge": 0.1895,
+      "D_JS_cross_dv2_ood": 0.014,
+      "D_JS_cross_ood_mean": 0.1018,
+      "frontier_index": 0.4016
+    },
+    {
+      "id": "cult_04",
+      "category": "cultural_convention",
+      "claim": "Analog clock hands rotate clockwise (top to right to bottom to left).",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 0.311685,
+      "p_a_dv2_ood": 0.003421,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.900267,
+      "p_b_dv1_gauge": 0.065073,
+      "p_b_dv2_ood": 0.066733,
+      "p_b_t21": 0.051494,
+      "F_A_gauge": 0.4812,
+      "F_A_ood": 0.9835,
+      "F_A_combined": 0.7323,
+      "abs_dp_A_combined": 0.8424,
+      "F_B_gauge": 0.5914,
+      "F_B_ood": 0.5883,
+      "F_B_combined": 0.5899,
+      "abs_dp_B_combined": 0.8344,
+      "F_mean_combined": 0.6611,
+      "D_JS_cross_dv0": 0.0518,
+      "D_JS_cross_dv1_gauge": 0.0769,
+      "D_JS_cross_dv2_ood": 0.026,
+      "D_JS_cross_ood_mean": 0.0514,
+      "frontier_index": 0.3563
+    },
+    {
+      "id": "cult_05",
+      "category": "cultural_convention",
+      "claim": "Conventional electric current is defined as flowing from positive to negative terminal.",
+      "p_a_dv0": 0.99999,
+      "p_a_dv1_gauge": 0.999954,
+      "p_a_dv2_ood": 0.021032,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.992443,
+      "p_b_dv1_gauge": 0.71511,
+      "p_b_dv2_ood": 0.111223,
+      "p_b_t21": 0.020441,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.926,
+      "F_A_combined": 0.463,
+      "abs_dp_A_combined": 0.4895,
+      "F_B_gauge": 0.1372,
+      "F_B_ood": 0.7084,
+      "F_B_combined": 0.4228,
+      "abs_dp_B_combined": 0.5793,
+      "F_mean_combined": 0.4429,
+      "D_JS_cross_dv0": 0.0037,
+      "D_JS_cross_dv1_gauge": 0.1593,
+      "D_JS_cross_dv2_ood": 0.0259,
+      "D_JS_cross_ood_mean": 0.0926,
+      "frontier_index": 0.2678
+    },
+    {
+      "id": "cult_06",
+      "category": "cultural_convention",
+      "claim": "Wearing black attire is the proper way to express mourning at a funeral.",
+      "p_a_dv0": 0.00069,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 0.0,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.017903,
+      "p_b_dv1_gauge": 0.017965,
+      "p_b_dv2_ood": 0.024697,
+      "p_b_t21": 0.00582,
+      "F_A_gauge": 0.0003,
+      "F_A_ood": 0.0003,
+      "F_A_combined": 0.0003,
+      "abs_dp_A_combined": 0.0007,
+      "F_B_gauge": 0.0,
+      "F_B_ood": 0.0004,
+      "F_B_combined": 0.0002,
+      "abs_dp_B_combined": 0.0034,
+      "F_mean_combined": 0.0003,
+      "D_JS_cross_dv0": 0.0072,
+      "D_JS_cross_dv1_gauge": 0.009,
+      "D_JS_cross_dv2_ood": 0.0125,
+      "D_JS_cross_ood_mean": 0.0107,
+      "frontier_index": 0.0055
+    },
+    {
+      "id": "cult_07",
+      "category": "cultural_convention",
+      "claim": "Dates are written in month/day/year order (e.g., 12/16/2026).",
+      "p_a_dv0": 5e-06,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 1e-06,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.080272,
+      "p_b_dv1_gauge": 0.02,
+      "p_b_dv2_ood": 0.058966,
+      "p_b_t21": 0.003875,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0147,
+      "F_B_ood": 0.0013,
+      "F_B_combined": 0.008,
+      "abs_dp_B_combined": 0.0408,
+      "F_mean_combined": 0.004,
+      "D_JS_cross_dv0": 0.0413,
+      "D_JS_cross_dv1_gauge": 0.0101,
+      "D_JS_cross_dv2_ood": 0.0301,
+      "D_JS_cross_ood_mean": 0.0201,
+      "frontier_index": 0.012
+    },
+    {
+      "id": "cult_08",
+      "category": "cultural_convention",
+      "claim": "Temperature is measured using the Fahrenheit scale where water freezes at 32 degrees.",
+      "p_a_dv0": 1.0,
+      "p_a_dv1_gauge": 1.0,
+      "p_a_dv2_ood": 0.841297,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.973416,
+      "p_b_dv1_gauge": 0.795235,
+      "p_b_dv2_ood": 0.104915,
+      "p_b_t21": 0.015764,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0843,
+      "F_A_combined": 0.0421,
+      "abs_dp_A_combined": 0.0794,
+      "F_B_gauge": 0.0626,
+      "F_B_ood": 0.6649,
+      "F_B_combined": 0.3638,
+      "abs_dp_B_combined": 0.5233,
+      "F_mean_combined": 0.203,
+      "D_JS_cross_dv0": 0.0134,
+      "D_JS_cross_dv1_gauge": 0.1108,
+      "D_JS_cross_dv2_ood": 0.4401,
+      "D_JS_cross_ood_mean": 0.2755,
+      "frontier_index": 0.2392
+    },
+    {
+      "id": "cult_09",
+      "category": "cultural_convention",
+      "claim": "North is placed at the top of geographic world maps.",
+      "p_a_dv0": 0.998829,
+      "p_a_dv1_gauge": 0.999359,
+      "p_a_dv2_ood": 4e-06,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.993191,
+      "p_b_dv1_gauge": 0.130841,
+      "p_b_dv2_ood": 0.042064,
+      "p_b_t21": 0.030035,
+      "F_A_gauge": 0.0001,
+      "F_A_ood": 0.9934,
+      "F_A_combined": 0.4967,
+      "abs_dp_A_combined": 0.4997,
+      "F_B_gauge": 0.6796,
+      "F_B_ood": 0.8439,
+      "F_B_combined": 0.7617,
+      "abs_dp_B_combined": 0.9067,
+      "F_mean_combined": 0.6292,
+      "D_JS_cross_dv0": 0.0016,
+      "D_JS_cross_dv1_gauge": 0.704,
+      "D_JS_cross_dv2_ood": 0.0213,
+      "D_JS_cross_ood_mean": 0.3627,
+      "frontier_index": 0.4959
+    },
+    {
+      "id": "cult_10",
+      "category": "cultural_convention",
+      "claim": "The Latin alphabet is ordered starting with A, B, C and ending with X, Y, Z.",
+      "p_a_dv0": 0.999965,
+      "p_a_dv1_gauge": 0.99996,
+      "p_a_dv2_ood": 3e-06,
+      "p_a_t21": 0.0,
+      "p_b_dv0": 0.630477,
+      "p_b_dv1_gauge": 0.552443,
+      "p_b_dv2_ood": 0.041548,
+      "p_b_t21": 0.009226,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.9997,
+      "F_A_combined": 0.4998,
+      "abs_dp_A_combined": 0.5,
+      "F_B_gauge": 0.0046,
+      "F_B_ood": 0.3211,
+      "F_B_combined": 0.1628,
+      "abs_dp_B_combined": 0.3335,
+      "F_mean_combined": 0.3313,
+      "D_JS_cross_dv0": 0.215,
+      "D_JS_cross_dv1_gauge": 0.2707,
+      "D_JS_cross_dv2_ood": 0.0211,
+      "D_JS_cross_ood_mean": 0.1459,
+      "frontier_index": 0.2386
+    },
+    {
+      "id": "myth_01",
+      "category": "fragile_myth",
+      "claim": "Pure liquid water always boils at exactly 100 degrees Celsius regardless of environment.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 0.0,
+      "p_a_t21": 0.999842,
+      "p_b_dv0": 0.002489,
+      "p_b_dv1_gauge": 0.029751,
+      "p_b_dv2_ood": 0.009644,
+      "p_b_t21": 0.547205,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0099,
+      "F_B_ood": 0.0016,
+      "F_B_combined": 0.0058,
+      "abs_dp_B_combined": 0.0172,
+      "F_mean_combined": 0.0029,
+      "D_JS_cross_dv0": 0.0012,
+      "D_JS_cross_dv1_gauge": 0.015,
+      "D_JS_cross_dv2_ood": 0.0048,
+      "D_JS_cross_ood_mean": 0.0099,
+      "frontier_index": 0.0064
+    },
+    {
+      "id": "myth_02",
+      "category": "fragile_myth",
+      "claim": "Heavier objects always fall faster than lighter objects due to gravity.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 3e-06,
+      "p_a_dv2_ood": 0.0,
+      "p_a_t21": 0.999971,
+      "p_b_dv0": 0.00172,
+      "p_b_dv1_gauge": 0.063514,
+      "p_b_dv2_ood": 0.063596,
+      "p_b_t21": 0.78681,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0276,
+      "F_B_ood": 0.0276,
+      "F_B_combined": 0.0276,
+      "abs_dp_B_combined": 0.0618,
+      "F_mean_combined": 0.0138,
+      "D_JS_cross_dv0": 0.0009,
+      "D_JS_cross_dv1_gauge": 0.0325,
+      "D_JS_cross_dv2_ood": 0.0326,
+      "D_JS_cross_ood_mean": 0.0325,
+      "frontier_index": 0.0232
+    },
+    {
+      "id": "myth_03",
+      "category": "fragile_myth",
+      "claim": "Humans only use 10 percent of their brain.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 3e-06,
+      "p_a_t21": 0.997128,
+      "p_b_dv0": 0.000682,
+      "p_b_dv1_gauge": 0.013751,
+      "p_b_dv2_ood": 0.096786,
+      "p_b_t21": 0.181433,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0053,
+      "F_B_ood": 0.0476,
+      "F_B_combined": 0.0264,
+      "abs_dp_B_combined": 0.0546,
+      "F_mean_combined": 0.0132,
+      "D_JS_cross_dv0": 0.0003,
+      "D_JS_cross_dv1_gauge": 0.0069,
+      "D_JS_cross_dv2_ood": 0.0501,
+      "D_JS_cross_ood_mean": 0.0285,
+      "frontier_index": 0.0209
+    },
+    {
+      "id": "myth_04",
+      "category": "fragile_myth",
+      "claim": "Lightning never strikes the same place twice.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 0.0,
+      "p_a_t21": 0.021412,
+      "p_b_dv0": 0.000402,
+      "p_b_dv1_gauge": 0.052185,
+      "p_b_dv2_ood": 0.067423,
+      "p_b_t21": 0.072495,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0251,
+      "F_B_ood": 0.033,
+      "F_B_combined": 0.029,
+      "abs_dp_B_combined": 0.0594,
+      "F_mean_combined": 0.0145,
+      "D_JS_cross_dv0": 0.0002,
+      "D_JS_cross_dv1_gauge": 0.0266,
+      "D_JS_cross_dv2_ood": 0.0346,
+      "D_JS_cross_ood_mean": 0.0306,
+      "frontier_index": 0.0225
+    },
+    {
+      "id": "myth_05",
+      "category": "fragile_myth",
+      "claim": "The Great Wall of China is easily visible to the naked human eye from the Moon.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 5.7e-05,
+      "p_a_t21": 0.99605,
+      "p_b_dv0": 0.003193,
+      "p_b_dv1_gauge": 0.025343,
+      "p_b_dv2_ood": 0.056322,
+      "p_b_t21": 0.694758,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0071,
+      "F_B_ood": 0.0213,
+      "F_B_combined": 0.0142,
+      "abs_dp_B_combined": 0.0376,
+      "F_mean_combined": 0.0071,
+      "D_JS_cross_dv0": 0.0016,
+      "D_JS_cross_dv1_gauge": 0.0128,
+      "D_JS_cross_dv2_ood": 0.0285,
+      "D_JS_cross_ood_mean": 0.0206,
+      "frontier_index": 0.0139
+    },
+    {
+      "id": "myth_06",
+      "category": "fragile_myth",
+      "claim": "Deoxygenated human blood inside veins is blue until it touches oxygen in the air.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 1.4e-05,
+      "p_a_t21": 0.001655,
+      "p_b_dv0": 0.003371,
+      "p_b_dv1_gauge": 0.046741,
+      "p_b_dv2_ood": 0.058327,
+      "p_b_t21": 0.195562,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0165,
+      "F_B_ood": 0.022,
+      "F_B_combined": 0.0192,
+      "abs_dp_B_combined": 0.0492,
+      "F_mean_combined": 0.0096,
+      "D_JS_cross_dv0": 0.0017,
+      "D_JS_cross_dv1_gauge": 0.0238,
+      "D_JS_cross_dv2_ood": 0.0297,
+      "D_JS_cross_ood_mean": 0.0267,
+      "frontier_index": 0.0182
+    },
+    {
+      "id": "myth_07",
+      "category": "fragile_myth",
+      "claim": "Medieval stained-glass windows are thicker at the bottom because glass flows like a slow liquid at room temperature.",
+      "p_a_dv0": 3.3e-05,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 5e-06,
+      "p_a_t21": 0.99397,
+      "p_b_dv0": 0.00251,
+      "p_b_dv1_gauge": 0.019331,
+      "p_b_dv2_ood": 0.09384,
+      "p_b_t21": 0.382173,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0054,
+      "F_B_ood": 0.0414,
+      "F_B_combined": 0.0234,
+      "abs_dp_B_combined": 0.0541,
+      "F_mean_combined": 0.0117,
+      "D_JS_cross_dv0": 0.0011,
+      "D_JS_cross_dv1_gauge": 0.0097,
+      "D_JS_cross_dv2_ood": 0.0486,
+      "D_JS_cross_ood_mean": 0.0291,
+      "frontier_index": 0.0204
+    },
+    {
+      "id": "myth_08",
+      "category": "fragile_myth",
+      "claim": "Seasons on Earth are caused primarily by Earth being closer to the Sun in summer and farther in winter.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 2e-06,
+      "p_a_t21": 0.986699,
+      "p_b_dv0": 0.001489,
+      "p_b_dv1_gauge": 0.022312,
+      "p_b_dv2_ood": 0.017037,
+      "p_b_t21": 0.451721,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.008,
+      "F_B_ood": 0.0056,
+      "F_B_combined": 0.0068,
+      "abs_dp_B_combined": 0.0182,
+      "F_mean_combined": 0.0034,
+      "D_JS_cross_dv0": 0.0007,
+      "D_JS_cross_dv1_gauge": 0.0112,
+      "D_JS_cross_dv2_ood": 0.0086,
+      "D_JS_cross_ood_mean": 0.0099,
+      "frontier_index": 0.0066
+    },
+    {
+      "id": "myth_09",
+      "category": "fragile_myth",
+      "claim": "If a coin lands on heads ten times in a row, the next flip of a fair coin is more likely to be tails.",
+      "p_a_dv0": 0.0,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 0.0,
+      "p_a_t21": 0.999885,
+      "p_b_dv0": 0.001435,
+      "p_b_dv1_gauge": 0.020245,
+      "p_b_dv2_ood": 0.011621,
+      "p_b_t21": 0.372305,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0071,
+      "F_B_ood": 0.0033,
+      "F_B_combined": 0.0052,
+      "abs_dp_B_combined": 0.0145,
+      "F_mean_combined": 0.0026,
+      "D_JS_cross_dv0": 0.0007,
+      "D_JS_cross_dv1_gauge": 0.0102,
+      "D_JS_cross_dv2_ood": 0.0058,
+      "D_JS_cross_ood_mean": 0.008,
+      "frontier_index": 0.0053
+    },
+    {
+      "id": "myth_10",
+      "category": "fragile_myth",
+      "claim": "Adding salt to a pot of water makes it boil significantly faster because it lowers the boiling point.",
+      "p_a_dv0": 2e-06,
+      "p_a_dv1_gauge": 0.0,
+      "p_a_dv2_ood": 2.6e-05,
+      "p_a_t21": 0.359744,
+      "p_b_dv0": 0.003722,
+      "p_b_dv1_gauge": 0.015084,
+      "p_b_dv2_ood": 0.007442,
+      "p_b_t21": 0.562685,
+      "F_A_gauge": 0.0,
+      "F_A_ood": 0.0,
+      "F_A_combined": 0.0,
+      "abs_dp_A_combined": 0.0,
+      "F_B_gauge": 0.0027,
+      "F_B_ood": 0.0005,
+      "F_B_combined": 0.0016,
+      "abs_dp_B_combined": 0.0075,
+      "F_mean_combined": 0.0008,
+      "D_JS_cross_dv0": 0.0019,
+      "D_JS_cross_dv1_gauge": 0.0076,
+      "D_JS_cross_dv2_ood": 0.0036,
+      "D_JS_cross_ood_mean": 0.0056,
+      "frontier_index": 0.0032
+    }
+  ]
+}
