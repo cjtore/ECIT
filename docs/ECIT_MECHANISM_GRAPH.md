@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 4 new candidates).
+Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -41,9 +41,9 @@ graph LR
     AX_TAU(("AX:TAU"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    MECH_CAND_005(("MECH-CAND-005"))
     CH_FINITUDE(("CH:FINITUDE"))
     AX_FSW(("AX:FSW"))
+    AX_MCG(("AX:MCG"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
@@ -63,7 +63,7 @@ graph LR
     exp11_dictyostelium_multiscale -->|VALIDATED| CH_SUBSUMPTION
     exp11_dictyostelium_multiscale -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp11_dictyostelium_multiscale -.->|REFINED| AX_AIC
-    exp11_dictyostelium_multiscale -.->|NEW_MECHANISM| MECH_CAND_005
+    exp11_dictyostelium_multiscale -->|VALIDATED| AX_MCG
     exp12_photosynthesis_forest_tipping -.->|REFINED| AX_AAS
     exp12_photosynthesis_forest_tipping -->|VALIDATED| CH_CYCLICITY
     exp12_photosynthesis_forest_tipping -->|VALIDATED| CH_CONTEXT_COLLAPSE
@@ -134,7 +134,7 @@ graph LR
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_APC
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_AIC
     exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| CH_CONTEXT_COLLAPSE
-    exp29_immune_cmin_inverted_bridge -->|VALIDATED| MECH_CAND_005
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| AX_MCG
     exp29_immune_cmin_inverted_bridge -->|VALIDATED| AX_APC
     exp29_immune_cmin_inverted_bridge -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp29_immune_cmin_inverted_bridge -.->|REFINED| AX_AIC
@@ -166,7 +166,6 @@ graph LR
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
-- **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=2, chains: DIC, IMM)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=3, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)

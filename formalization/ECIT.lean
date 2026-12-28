@@ -16,4 +16,5 @@ import ECIT.InformationalConsistency
 import ECIT.NonMarkovianMemory
 import ECIT.NoiseAssistedFacilitation
 import ECIT.FECSubstitution
+import ECIT.MixedConjunctiveGate
 import ECIT.Audit
