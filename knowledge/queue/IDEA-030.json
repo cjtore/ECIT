@@ -1,0 +1,85 @@
+{
+  "id": "IDEA-030",
+  "priority": 10,
+  "track": "frontier_break",
+  "title": "Abyssal Hydrothermal Vent Chemosynthesis FEC & Bounded Habitable Window (BIO/ECO 2nd Domain for MECH-CAND-003)",
+  "status": "in_review",
+  "verdict": "PASS",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-030-hydrothermal-fec",
+  "target_script": "experiments/exp28_hydrothermal_chemosynthesis_fec.py",
+  "target_chain": "BIO",
+  "primitives_triggered": [
+    "PRIM:REDOX_GRADIENT",
+    "PRIM:H2O_MOLECULE"
+  ],
+  "frontier_family": "extreme_energy_or_phase_regime",
+  "lean_anchors": [
+    "PrimaryAxioms.lean#L90",
+    "SecondaryAxioms.lean#L123",
+    "InformationalConsistency.lean#L63"
+  ],
+  "hypothesis": "In a strictly aphotic deep-sea hydrothermal mixing zone (I_solar = 0), coupled mass-balance and Gibbs free-energy ODEs for sessile chemolithoautotrophic sulfide oxidation (H2S + 2 O2 -> SO4^2- + 2 H+) with Haldane sulfide inhibition and abiotic O2 depletion generate a bounded habitable window J_H2S in [J_min, J_max] topologically isomorphic to Europa's tidal habitability window (exp20, AST), validating MECH-CAND-003 in a second independent domain (BIO/ECO).",
+  "mandatory_ablation": "Three negative ablations: (1) no FEC source substitution (I_solar = 0, J_H2S = 0 -> B* = 0 exact), (2) no electron acceptor (O_amb = 0 -> FEC_chem = 0, B* = 0 exact), and (3) toxic sulfide overload (J_H2S = 10.0 >> J_max -> Haldane inhibition + local anoxia -> B* = 0).",
+  "acceptance_criteria": [
+    "Non-circular coupled ODEs with real Gibbs free energy DeltaG_rxn, Haldane sulfide inhibition, abiotic oxidation, positive dissipative entropy production, and exact 2:1 redox stoichiometric conservation",
+    "Bounded aphotic habitable window [J_min, J_max] with direct runtime cross-domain superposition against experiments/exp20_tidal_europa_habitability.py (zero hardcoded numbers)",
+    "Independent stiff solver verification (Radau vs BDF < 1e-6), bit-for-bit reproducibility, AX:AIC (200 surrogates) triadic coupling inside window vs 0 in collapsed regimes, 3 negative ablations, --fast < 3.0 s, 4-panel PNG, theory audit JSON, all strict ECIT gates, and read-only Red-Team audit"
+  ],
+  "validation_summary": {
+    "epistemic_stratum": "calibrated_biogeochemical_ode_simulation_cross_domain_isomorphism",
+    "seed": 42,
+    "fast_runtime_s": 1.821,
+    "full_runtime_s": 16.457,
+    "i_solar_w_m2": 0.0,
+    "habitable_j_window_mm_d": [
+      0.004739,
+      1.673541
+    ],
+    "j_opt_mm_d": 0.19471,
+    "bio_window_width_decades": 2.548,
+    "b_peak_mm_c": 0.055261,
+    "fec_peak_j_l_d": 9.4046,
+    "nominal_j_mm_d": 0.11,
+    "nominal_s_star_mm": 0.004509,
+    "nominal_o_star_mm": 0.009018,
+    "nominal_b_star_mm_c": 0.053655,
+    "nominal_delta_g_avail_kj_mol": 721.415,
+    "nominal_fec_vol_j_l_d": 9.1253,
+    "ablation_1_j0_b_star": 0.0,
+    "ablation_2_no_o2_b_star": 0.0,
+    "ablation_3_overload_b_star": 0.0,
+    "ablation_3_overload_o_star_mm": 0.005423,
+    "ax_aic_habitable_bits": 0.732785,
+    "ax_aic_habitable_null_p95_bits": 0.095447,
+    "ax_aic_habitable_excess_bits": 0.637338,
+    "ax_aic_habitable_p_value": 0.004975,
+    "ax_aic_habitable_triadic_coupled": true,
+    "ax_aic_collapsed_bits": 0.0,
+    "exp20_europa_e_window": [
+      0.007498,
+      0.025777
+    ],
+    "cross_domain_spearman_r": 0.8066,
+    "cross_domain_pearson_r": 0.6109,
+    "cross_domain_active_window_iou": 0.5524,
+    "cross_domain_xi_opt_ast": 0.5263,
+    "cross_domain_xi_opt_bio": 0.6333,
+    "solver_radau_vs_bdf_max_diff": 2.242e-10,
+    "redox_stoichiometry_err": 0.0,
+    "energy_balance_err": 1.776e-15,
+    "sigma_diss_j_l_d_k": 0.232439,
+    "apc_local_flux_residual": 2.873e-18,
+    "bit_for_bit_repro_diff": 0.0,
+    "mech_cand_003_domains": [
+      "AST",
+      "BIO"
+    ],
+    "artifacts": [
+      "experiments/exp28_hydrothermal_chemosynthesis_fec.py",
+      "experiments/exp28_hydrothermal_chemosynthesis_fec.png",
+      "outlet/exp28_hydrothermal_chemosynthesis_fec.json",
+      "knowledge/audits/exp28_hydrothermal_chemosynthesis_fec_theory_audit.json"
+    ]
+  }
+}
