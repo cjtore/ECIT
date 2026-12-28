@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 20,
-    "num_edges": 85,
+    "num_audits": 21,
+    "num_edges": 89,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 11,
@@ -268,6 +268,19 @@
         "dominant_R_collapse": "En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.",
         "falsifying_boundary": "El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S."
       }
+    },
+    {
+      "experiment_id": "exp29_immune_cmin_inverted_bridge",
+      "idea_id": "IDEA-031",
+      "chain_id": "IMM",
+      "title": "Neutrophil Immune Swarming — Inverted C_min Conjunctive Gate (MECH-CAND-005) & Tier-0 Bridge DIC <-> IMM",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Scale-invariance sensitivity of rank-normal AX:AIC in spatially extended PDEs: cumulative peak density U_peak(t) acts as a slow diffusive integrator (tau ~ L^2 / D_U) that lags rapid metabolic pulses and conflates local intra-core pileup (at D_L=0) with macroscopic diffusive swarming. Switching the emergence observable to instantaneous lesion-boundary recruitment flux dM_core/dt with a realistic physiological noise floor resolves both artifacts and exposes genuine conjunctive decoupling across all three ablations.",
+        "dominant_R_collapse": "The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.",
+        "falsifying_boundary": "Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue."
+      }
     }
   ],
   "mechanisms": [
@@ -275,20 +288,21 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 14,
+      "total_edges": 15,
       "chains": [
         "AST",
         "BIO",
         "CHM",
         "DIC",
         "FOR",
+        "IMM",
         "NEU",
         "QBP",
         "QNT",
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 7,
+      "REFINED": 8,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -296,7 +310,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 10,
+      "total_edges": 11,
       "chains": [
         "AST",
         "BIO",
@@ -307,7 +321,7 @@
         "NEU",
         "QNT"
       ],
-      "VALIDATED": 10,
+      "VALIDATED": 11,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -324,6 +338,23 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
+    },
+    {
+      "id": "AX:APC",
+      "layer": "primary_axiom",
+      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "total_edges": 6,
+      "chains": [
+        "BIO",
+        "DIC",
+        "IMM",
+        "NEU",
+        "QBP"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     },
     {
       "id": "AX:ARS",
@@ -364,22 +395,6 @@
       ],
       "VALIDATED": 5,
       "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:APC",
-      "layer": "primary_axiom",
-      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 5,
-      "chains": [
-        "BIO",
-        "DIC",
-        "NEU",
-        "QBP"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -475,6 +490,20 @@
       "DISMISSED": 0
     },
     {
+      "id": "MECH-CAND-005",
+      "layer": "candidate_mechanism",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
+      "total_edges": 2,
+      "chains": [
+        "DIC",
+        "IMM"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 0,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
+    },
+    {
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
@@ -543,19 +572,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-005",
-      "layer": "candidate_mechanism",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
-      "total_edges": 1,
-      "chains": [
-        "DIC"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:RQA",
       "layer": "primary_axiom",
       "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
@@ -592,7 +608,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 20,
+      "inductive_coverage_experiments": 21,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1373,6 +1389,42 @@
       "mechanism_layer": "chain_mechanism",
       "status": "VALIDATED",
       "evidence": "Retirar la fuente sustituta (J=0), retirar el aceptor contextual abisal (O_amb=0) o exceder la frontera tóxica/anóxica (J=10.0 >> J_max) provoca extinción completa B*=0.000000 y FEC_chem=0.0."
+    },
+    {
+      "experiment_id": "exp29_immune_cmin_inverted_bridge",
+      "idea_id": "IDEA-031",
+      "chain_id": "IMM",
+      "mechanism_id": "MECH-CAND-005",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Second independent biophysical domain (IMM, sterile-injury neutrophil swarming) confirming the structural isomorphism with DIC (exp11_dictyostelium_multiscale) across shared Tier-0 primitives PRIM:CELL_MEMBRANE_METABOLISM and PRIM:FICK_DIFFUSION_AQUEOUS. Across the 11x11 2D phase diagram (N_0, D_L), collective long-range swarming emerges exclusively in the mixed quadrant (N_0 < N_crit=0.32 AND D_L >= 0.25: TPR=100.0%, mean U_peak=4.9984, mean recruited=62.71%), while healthy tissue in the diffusive guard band (N_0 >= N_crit + 0.12, D_L >= 0.25) remains OFF (FPR=0.0%, max U_peak=1.6641) despite L > L_crit. Replacing strict mixed conjunction (AND) with an additive OR gate destroys autoimmune safety, raising healthy-tissue FPR from 0.0% to 100.0% (+100.0 pp). MECH-CAND-005 is now computationally corroborated across 2 independent biophysical PDE domains (DIC + IMM), meeting the bi-domain threshold for candidate Lean formalization."
+    },
+    {
+      "experiment_id": "exp29_immune_cmin_inverted_bridge",
+      "idea_id": "IDEA-031",
+      "chain_id": "IMM",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Fickian chemoattractant diffusion (D_L * d^2L/dx^2, PRIM:FICK_DIFFUSION_AQUEOUS) coupled to autocatalytic LTB4 relay and Keller-Segel chemotactic flux (PrimaryAxioms.lean#L90, #L99) governs long-range neutrophil recruitment across the closed domain (recruited mass=72.83%, L_periph=0.6583). Setting D_L=0 eliminates peripheral LTB4 propagation (L_periph=0.0) and collapses long-range recruited mass by 87.55% (72.83% -> 9.07%), while q_0=0 collapses recruitment by 100.0%."
+    },
+    {
+      "experiment_id": "exp29_immune_cmin_inverted_bridge",
+      "idea_id": "IDEA-031",
+      "chain_id": "IMM",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Removing either half of the mixed C_min context destroys collective long-range swarming: restoring metabolic integrity above N_crit (N_0=0.80, N_min=0.7362) collapses excess U_peak by 99.88% (4.9991 -> 1.0049) even with L_peak=0.4573 > L_crit; removing Fickian diffusion (D_L=0) collapses long-range recruitment by 87.55%; removing chemoattractant (L=0) collapses swarming by 100.0%."
+    },
+    {
+      "experiment_id": "exp29_immune_cmin_inverted_bridge",
+      "idea_id": "IDEA-031",
+      "chain_id": "IMM",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Evaluated via dimensionless rank-normal compute_triadic_aic_bits (ecit_metrics.py, 200 circular-shift surrogates, seed=42; InformationalConsistency.lean#L63) using symmetric relative ischemia and partially overlapping non-identical envelopes (psi_N != psi_L, zero conditional branching on N_0 < N_crit) over canonical ECIT channels (I=<L(t)>, C=N_0-<N(t)>, E=lesion-boundary recruitment flux dM_core/dt + sigma_obs=1e-3 floor). Active AND regime confirms genuine conjunctive triadic coupling: aic_bits=0.5305, null_p95=0.4049, excess_bits=0.1256, p=0.0249, r_ie=0.5349 (> p95=0.4481), r_ce=0.5671 (> p95=0.5175), triadic_coupled=True (with moderate input-input correlation r_ic=0.3741). All three negative ablations decouple cleanly (triadic_coupled=False): Healthy (N_0=1.05, nonzero var(C) and var(I): aic=0.1961, r_ie=0.1411 <= p95=0.1490, r_ce=0.1322 <= p95=0.1997), No-Diffusion (D_L=0: aic=0.8394, r_ce=0.2269 <= p95=0.5593), and No-Signal (q_0=0: aic=0.0000). Refinement: rank-normal scale invariance requires (i) pairing cumulative U_peak with instantaneous boundary flux dM_core/dt to avoid low-pass lag bias and local core-spike artifacts, and (ii) a realistic physiological noise floor (sigma_obs=1e-3) so negligible 0.005 numerical tails in healthy tissue are not rescaled to unit variance."
     }
   ],
   "meta_axioms": [
@@ -1387,7 +1439,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 20,
+      "inductive_coverage_experiments": 21,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1409,20 +1461,21 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 14,
+      "total_edges": 15,
       "chains": [
         "AST",
         "BIO",
         "CHM",
         "DIC",
         "FOR",
+        "IMM",
         "NEU",
         "QBP",
         "QNT",
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 7,
+      "REFINED": 8,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1469,14 +1522,15 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "BIO",
         "DIC",
+        "IMM",
         "NEU",
         "QBP"
       ],
-      "VALIDATED": 1,
+      "VALIDATED": 2,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1612,11 +1666,12 @@
       "id": "MECH-CAND-005",
       "layer": "candidate_mechanism",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
-        "DIC"
+        "DIC",
+        "IMM"
       ],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
@@ -1654,6 +1709,7 @@
     "zero_cot_negation_blindness_and_sycophantic_authority_asymmetry": 1,
     "cross_family_t10_token_logprob_divergence": 1,
     "cross_family_t10_vs_same_family_control_divergence": 1,
-    "chemosynthetic_redox_fec_and_haldane_inhibition": 1
+    "chemosynthetic_redox_fec_and_haldane_inhibition": 1,
+    "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1
   }
 }

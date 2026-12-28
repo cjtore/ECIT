@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **20 experiments** across **22 cataloged mechanisms** (85 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
+Audited **21 experiments** across **22 cataloged mechanisms** (89 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 11 mechanisms under theoretical tension, 5 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -26,25 +26,26 @@ graph LR
     exp26_teea_cross_family_logprobs["IDEA-028 (TEEA)"]
     exp27_teea_t10_scale_control["IDEA-029 (TEEA)"]
     exp28_hydrothermal_chemosynthesis_fec["IDEA-030 (BIO)"]
+    exp29_immune_cmin_inverted_bridge["IDEA-031 (IMM)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     MECH_CAND_004(("MECH-CAND-004"))
+    AX_APC(("AX:APC"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
-    AX_APC(("AX:APC"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_ETA(("AX:ETA"))
     AX_TAU(("AX:TAU"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     MECH_CAND_003(("MECH-CAND-003"))
+    MECH_CAND_005(("MECH-CAND-005"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_FINITUDE(("CH:FINITUDE"))
     AX_NAF(("AX:NAF"))
     AX_NZM(("AX:NZM"))
     MECH_CAND_002(("MECH-CAND-002"))
-    MECH_CAND_005(("MECH-CAND-005"))
     AX_RQA(("AX:RQA"))
     AX_PCP(("AX:PCP"))
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_SUBSUMPTION
@@ -132,17 +133,21 @@ graph LR
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_APC
     exp28_hydrothermal_chemosynthesis_fec -.->|REFINED| AX_AIC
     exp28_hydrothermal_chemosynthesis_fec -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| MECH_CAND_005
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| AX_APC
+    exp29_immune_cmin_inverted_bridge -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp29_immune_cmin_inverted_bridge -.->|REFINED| AX_AIC
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 7 | 2 | AST, BIO, CHM, DIC, FOR, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 8 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 5 | 0 | TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
-| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 1 | 4 | 0 | BIO, DIC, NEU, QBP |
+| `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 2 | 4 | 0 | BIO, DIC, IMM, NEU, QBP |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
@@ -155,12 +160,12 @@ graph LR
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
 - **`MECH-CAND-003` — Sustitución de Fuente FEC Preservando Ventana Habitable** (edges=2, chains: AST, BIO)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
-- **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=1, chains: DIC)
+- **`MECH-CAND-005` — Compuerta Conjuntiva Mixta por Carencia y Presencia (C_min Invertido)** (edges=2, chains: DIC, IMM)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=2, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 20 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 21 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -267,3 +272,8 @@ graph LR
 - **Unpredicted mechanism:** Acoplamiento dual de cierre superior de ventana en BIO: la inhibición enzimática por toxicidad de sulfuro (Haldane S^2/K_I) y la anoxia local por oxidación abiótica/biológica (2 k_abio S O) cooperan para fijar J_max=1.6735 mM/d, un mecanismo molecular distinto al adelgazamiento de corteza de hielo en AST (exp20) que sin embargo produce la misma topología de ventana unimodal acotada (MECH-CAND-003).
 - **Dominant R(t) collapse driver:** En las ablaciones J=0 y O_amb=0, el flujo químico utilizable FEC_chem cae a cero exacto y la respiración basal m_maint domina la extinción exponencial de la biomasa sésil B(t). En J=10.0 >> J_max, la inhibición Haldane junto con el colapso de oxígeno disuelto (O*=0.0054 mM) reducen mu(S,O) por debajo de m_maint; el término de hacinamiento cuadrático gamma_B B^2 queda completamente ocioso en las tres ablaciones.
 - **Falsifying boundary:** El resultado (ventana acotada y co-limitación triádica) se refutaría o desplazaría drásticamente si: (1) se modela un gradiente espacial 1D/2D con biopelículas estratificadas donde microzonas óxicas y sulfídicas se separan espacialmente extendiendo J_max, (2) existen aceptores alternativos anaerobios (nitrato NO3- en lugar de O2) que invalidarían la ablación O_amb=0, o (3) al extender el modelo de biomasa sésil/adherida a régimen planctónico suspendido (-D*B), una tasa de dilución D > mu_max provocaría lavado hidrodinámico global (washout) para todo J_H2S.
+
+### `IDEA-031` — Neutrophil Immune Swarming — Inverted C_min Conjunctive Gate (MECH-CAND-005) & Tier-0 Bridge DIC <-> IMM
+- **Unpredicted mechanism:** Scale-invariance sensitivity of rank-normal AX:AIC in spatially extended PDEs: cumulative peak density U_peak(t) acts as a slow diffusive integrator (tau ~ L^2 / D_U) that lags rapid metabolic pulses and conflates local intra-core pileup (at D_L=0) with macroscopic diffusive swarming. Switching the emergence observable to instantaneous lesion-boundary recruitment flux dM_core/dt with a realistic physiological noise floor resolves both artifacts and exposes genuine conjunctive decoupling across all three ablations.
+- **Dominant R(t) collapse driver:** The multiplicative conjunction g_def(N) * g_sig(L) coupled to Fickian propagation D_L * nabla^2 L governs the collapse: lifting N > N_crit silences the gate (99.88% collapse) despite active L > L_crit, setting D_L = 0 blocks peripheral relay (87.55% recruitment collapse), and switching AND -> OR causes 100.0% autoimmune false alarms in healthy tissue; baseline random neutrophil motility D_U=0.035 remains dynamically idle for swarm nucleation.
+- **Falsifying boundary:** Strong enzymatic clearance of LTB4 (gamma_L >> alpha_relay * U_max) or interstitial crowding/subdiffusion (alpha < 1, exp19) that shrinks the Fickian reach ell_D below the inter-neutrophil spacing would suppress swarming inside the mixed quadrant; conversely, constitutive neutrophil priming (low Hill cooperativity n_H <= 1 or leaky basal g_def > 0.3 at N > N_crit) would erode the AND/OR safety separation and trigger false alarms in healthy tissue.
