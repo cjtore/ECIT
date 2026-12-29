@@ -27,7 +27,7 @@ El paper fundacional publicado en Zenodo corresponde a la línea base **v3 (Capa
 | **Capas y teoremas Lean 4** | Capas 1–14 (`T1–T39`) | Capas 1–18 (**+Capas 15–18**, `T40–T61`) | [`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md) |
 | **Auditoría de axiomas** | `61` declaraciones (`0 sorryAx`, `0` custom) | **`95` declaraciones** (`0 sorryAx`, `0` custom) | [`formalization/ECIT/Audit.lean`](formalization/ECIT/Audit.lean) |
 | **Base experimental y grafo** | Prototipos iniciales (`IDEA-001`–`IDEA-007`) | **22 experimentos auditados**, `94` aristas, `orphans=0` | [`docs/ECIT_MECHANISM_GRAPH.md`](docs/ECIT_MECHANISM_GRAPH.md) |
-| **Axiomas promovidos / métricas** | Núcleo v3 + `AX:AIC` heredado AM–GM | `AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG` + `AX:AIC` adimensional y arco empírico TEEA/T10 | [`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md) |
+| **Axiomas promovidos / métricas** | Núcleo v3 + `AX:AIC` heredado AM–GM | `AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG` + `AX:AIC` adimensional y arco empírico TEEA/T10 | [`theory/ecit_v4_secondary_axioms.md`](theory/ecit_v4_secondary_axioms.md) · [`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md) |
 
 > Ver detalles completos, separación epistémica (teoremas formales, simulaciones calibradas, evaluaciones en LLMs locales reales y proxies refutados) y guía de citación en **[`docs/ECIT_V4_ADDENDUM.md`](docs/ECIT_V4_ADDENDUM.md)**.
 
@@ -51,6 +51,7 @@ El paper fundacional publicado en Zenodo corresponde a la línea base **v3 (Capa
 ECIT/
 ├── formalization/              # Formalización Lean 4 + Mathlib (T1–T39, 14 capas, Audit.lean)
 ├── theory/                     # Desarrollos teóricos en Markdown
+│   ├── ecit_v4_secondary_axioms.md  # Axiomas secundarios ECIT v4 (Capas 15–18, T40–T61)
 │   ├── fuerza_energia_campo/   # Fuerza–Energía–Campo v2.0 (T6, T12–T13, T16–T18)
 │   ├── teea/                   # TEEA v2.0 y Destilación Ontológica (T7–T11, T19–T21)
 │   ├── navier_stokes/          # Navier–Stokes v2.1 (T22–T25, T33)
