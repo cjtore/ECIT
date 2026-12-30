@@ -126,7 +126,7 @@ Los teoremas probados establecen:
 **Puentes formales a capas fundacionales:**
 
 - Refina la hipótesis implícita de monotonicidad del acoplamiento ambiental en **Capa 12 (`AX:APC`)** cuando existen barreras subumbrales o estados oscuros.
-- Se enlaza formalmente con **Capa 17 (`AX:FSW`)** mediante [`T55` (`fsw_naf_interior_optimum_bridge`)](../formalization/ECIT/FECSubstitution.lean#L317), que proyecta el óptimo unimodal $`\gamma^* = \sqrt{b/d}`$ sobre la coordenada normalizada interior $`\xi_{\text{opt}} \in (0, 1)`$ de una ventana habitable acotada.
+- Se enlaza formalmente con **Capa 17 (`AX:FSW`)** mediante `T55` ([`fsw_naf_interior_optimum_bridge`](../formalization/ECIT/FECSubstitution.lean#L317)), que proyecta el óptimo unimodal $`\gamma^* = \sqrt{b/d}`$ sobre la coordenada normalizada interior $`\xi_{\text{opt}} \in (0, 1)`$ de una ventana habitable acotada.
 
 **Anclaje dual (Lean 4 + validación bi-dominio):**
 
@@ -171,8 +171,8 @@ Bajo la condición de capacidad sustituta suficiente $`F_{\min} < \eta_{\text{ac
 
 **Puentes formales a capas fundacionales:**
 
-- **Puente con Capa 16 (`AX:NAF`, [`T55` — `fsw_naf_interior_optimum_bridge`](../formalization/ECIT/FECSubstitution.lean#L317)):** si el óptimo unimodal $`\gamma^* = \sqrt{b/d}`$ de un perfil `p : NAFParams` cae en $`(u_{\min}, u_{\max})`$, su coordenada normalizada $`\xi_{\text{opt}} = (\gamma^* - u_{\min})/(u_{\max} - u_{\min}) \in (0, 1)`$ recupera $`\gamma^*`$ vía `fswWindowCoord` y realiza el máximo global único de `nafEfficiency p` en $`[u_{\min}, u_{\max}]`$.
-- **Puente con Capa 12 (`PrimaryAxioms` / `AX:APC`, [`T56` — `fsw_apc_local_limit_bridge`](../formalization/ECIT/FECSubstitution.lean#L349)):** invocando [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90), cuando $`M_0 = F_{\text{eff}}(u_1, u_2, \eta_{\text{acc}})`$ y $`M_k = 0`$ para todo $`k \ge 1`$ (límite causal local 0D), la serie multipolar $`\sum_{k=0}^{N} (-1)^k M_k`$ coincide exactamente con $`F_{\text{eff}}`$ y se anula bajo las ablaciones de fuente o aceptor.
+- **Puente con Capa 16 (`AX:NAF`, `T55` ([`fsw_naf_interior_optimum_bridge`](../formalization/ECIT/FECSubstitution.lean#L317))):** si el óptimo unimodal $`\gamma^* = \sqrt{b/d}`$ de un perfil `p : NAFParams` cae en $`(u_{\min}, u_{\max})`$, su coordenada normalizada $`\xi_{\text{opt}} = (\gamma^* - u_{\min})/(u_{\max} - u_{\min}) \in (0, 1)`$ recupera $`\gamma^*`$ vía `fswWindowCoord` y realiza el máximo global único de `nafEfficiency p` en $`[u_{\min}, u_{\max}]`$.
+- **Puente con Capa 12 (`PrimaryAxioms` / `AX:APC`, `T56` ([`fsw_apc_local_limit_bridge`](../formalization/ECIT/FECSubstitution.lean#L349))):** invocando [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90), cuando $`M_0 = F_{\text{eff}}(u_1, u_2, \eta_{\text{acc}})`$ y $`M_k = 0`$ para todo $`k \ge 1`$ (límite causal local 0D), la serie multipolar $`\sum_{k=0}^{N} (-1)^k M_k`$ coincide exactamente con $`F_{\text{eff}}`$ y se anula bajo las ablaciones de fuente o aceptor.
 
 **Anclaje dual (Lean 4 + validación bi-dominio):**
 
@@ -217,8 +217,8 @@ Los teoremas probados establecen:
 
 **Puentes formales a capas fundacionales:**
 
-- **Puente con Capa 1 (`Triad.lean`, `T5`) vía [`T59` (`inverted_cmin_duality_iso`)](../formalization/ECIT/MixedConjunctiveGate.lean#L231):** demuestra que la polaridad invertida de carencia no contradice la noción fundacional de contexto mínimo $`C_{\min}(E)`$ ([`Triad.lean#L94`](../formalization/ECIT/Triad.lean#L94)), sino que es exactamente su dual bajo la involución de déficit $`\tilde{N} = N_{\max} - N`$.
-- **Puente con Capa 12 (`PrimaryAxioms` / `AX:APC`, [`T61` — `mcg_apc_local_limit_bridge`](../formalization/ECIT/MixedConjunctiveGate.lean#L313)):** invocando [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90) con monopolo $`M_0 = G_{\text{AND}}(N, L)\cdot\Phi`$ ($`\Phi > 0`$) y $`M_k = 0`$ para $`k \ge 1`$, el flujo causal multipolar coincide con $`G_{\text{AND}}(N, L)\cdot\Phi`$, queda estrictamente bajo $`\theta_{\text{act}}\cdot\Phi`$ en cualquiera de las ablaciones ($`N \ge N_{\text{crit}} \vee L \le L_{\text{crit}}`$) y supera $`\theta_{\text{act}}\cdot\Phi`$ si y solo si el sistema opera en el cuadrante mixto activo.
+- **Puente con Capa 1 (`Triad.lean`, `T5`) vía `T59` ([`inverted_cmin_duality_iso`](../formalization/ECIT/MixedConjunctiveGate.lean#L231)):** demuestra que la polaridad invertida de carencia no contradice la noción fundacional de contexto mínimo $`C_{\min}(E)`$ ([`Triad.lean#L94`](../formalization/ECIT/Triad.lean#L94)), sino que es exactamente su dual bajo la involución de déficit $`\tilde{N} = N_{\max} - N`$.
+- **Puente con Capa 12 (`PrimaryAxioms` / `AX:APC`, `T61` ([`mcg_apc_local_limit_bridge`](../formalization/ECIT/MixedConjunctiveGate.lean#L313))):** invocando [`apc_classical_local_limit`](../formalization/ECIT/PrimaryAxioms.lean#L90) con monopolo $`M_0 = G_{\text{AND}}(N, L)\cdot\Phi`$ ($`\Phi > 0`$) y $`M_k = 0`$ para $`k \ge 1`$, el flujo causal multipolar coincide con $`G_{\text{AND}}(N, L)\cdot\Phi`$, queda estrictamente bajo $`\theta_{\text{act}}\cdot\Phi`$ en cualquiera de las ablaciones ($`N \ge N_{\text{crit}} \vee L \le L_{\text{crit}}`$) y supera $`\theta_{\text{act}}\cdot\Phi`$ si y solo si el sistema opera en el cuadrante mixto activo.
 
 **Anclaje dual (Lean 4 + validación bi-dominio):**
 
