@@ -1,0 +1,32 @@
+{
+  "id": "IDEA-035",
+  "exp_id": "exp33",
+  "priority": 3,
+  "track": "nonmetaphorical_reconceptualizations",
+  "title": "Track C: Reconceptualizaciones No Metafóricas tipo FEC (Ventana Bilateral T55, Dualidad Carencia-Presencia T59, Entorno E como Reservorio Temporal)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-035-nonmetaphorical-reconceptualizations",
+  "target_script": "experiments/exp33_nonmetaphorical_reconceptualizations.py",
+  "target_chain": "QNT/QBP/AST/BIO/IMM",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "NonMarkovianMemory.lean#L99",
+    "NonMarkovianMemory.lean#L128",
+    "NonMarkovianMemory.lean#L283",
+    "NonMarkovianMemory.lean#L303",
+    "NoiseAssistedFacilitation.lean#L129",
+    "FECSubstitution.lean#L201",
+    "FECSubstitution.lean#L317",
+    "MixedConjunctiveGate.lean#L207",
+    "MixedConjunctiveGate.lean#L231"
+  ],
+  "hypothesis": "The three structural reconceptualizations emerging from ECIT v4 Layers 15-18 — (1) Unified Bilateral Window (AX:NAF + AX:FSW via T55), (2) Deficit-Presence Duality (AX:MCG via T59 involution N_tilde = N_max - N), and (3) Environment E as Temporal Reservoir (AX:NZM contrasting GKSL vs passive heavy-tail memory N_BLP = 0 in exp19 vs active backflow N_BLP > 0 in exp18) — admit non-metaphorical operational definitions with sharp falsifiable invariants verifiable in exp33.",
+  "mandatory_ablation": "Three regime-breaking ablations (one per reconceptualization): (1) removing either lower barrier or upper overload bound destroys the Unified Bilateral Window invariance on normalized coordinate xi in (0, 1); (2) breaking involution symmetry via high basal leakage / low Hill cooperativity (n_H <= 1) erodes AND vs OR false-alarm separation in Deficit-Presence Duality; (3) flattening the memory kernel to GKSL collapses both active backflow (N_BLP -> 0) and passive heavy-tail threshold shift (Delta S_crit -> 0) in Environment E as Temporal Reservoir.",
+  "acceptance_criteria": [
+    "Produce a formal non-metaphorical theoretical note (in the operational style of theory/fuerza_energia_campo/) with explicit falsification criteria for all three reconceptualizations",
+    "Implement unified numerical verification suite experiments/exp33_nonmetaphorical_reconceptualizations.py testing: (1) T55 normalized bilateral window overlap and interior optimum uniqueness, (2) T59 exact involution equivalence and AND/OR separation under leakage sweep, and (3) tripartite separation of GKSL vs passive memory (N_BLP = 0, Delta S_crit > 0) vs active backflow (N_BLP > 0, monotone tau_{S+E})",
+    "All three regime-breaking falsification ablations pass cleanly and delimit the exact domain boundary where each reconceptualization fails",
+    "Pass --fast determinism, numerical convergence checks, multi-panel figure, theory audit JSON, and all strict ECIT KB/graph/queue/math gates"
+  ]
+}

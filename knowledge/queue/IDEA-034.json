@@ -1,0 +1,30 @@
+{
+  "id": "IDEA-034",
+  "exp_id": "exp32",
+  "priority": 2,
+  "track": "ascending_ice_multiscale_chain",
+  "title": "Track B: Cadenas ICE Ascendentes — Baja Complejidad (AX:NAF/AX:FSW/AX:MCG) hacia Fenómenos Macroscópicos (AX:ETA, AX:APC, AX:AIC, AX:PCP)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-034-ascending-ice-chain",
+  "target_script": "experiments/exp32_ascending_ice_multiscale_chain.py",
+  "target_chain": "BIO/HYD/DIC",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "Triad.lean#L94",
+    "PrimaryAxioms.lean#L90",
+    "PrimaryAxioms.lean#L99",
+    "InformationalConsistency.lean#L63",
+    "NoiseAssistedFacilitation.lean#L249",
+    "FECSubstitution.lean#L349",
+    "MixedConjunctiveGate.lean#L313"
+  ],
+  "hypothesis": "A complete multiscale ascending ICE chain initialized by a low-complexity mesoscale secondary mechanism (AX:NAF, AX:FSW, or AX:MCG) and coupled via an explicit coarse-graining operator Phi quantitatively subsumes into the macroscopic foundational axioms (AX:ETA persistence rate, AX:APC causal flux limit, AX:AIC dimensionless triadic coupling in bits, and AX:PCP contextual persistence cost), whereas disabling the mesoscale trigger or cutting inter-scale coupling collapses macroscopic emergence.",
+  "mandatory_ablation": "Three negative ablations: (1) mesoscale trigger inactivation (out-of-window noise/flux or healthy/zero-signal MCG gate) collapsing macroscopic emergence and AX:ETA; (2) inter-scale coarse-graining decoupling / surrogate permutation of the Phi bridge driving AX:AIC to the circular-shift null floor while preserving local marginals; (3) zero-dissipation / equilibrium control verifying AX:PCP and AX:APC baseline collapse.",
+  "acceptance_criteria": [
+    "Design and simulate a reproducible multiscale ascending ICE chain in experiments/exp32_ascending_ice_multiscale_chain.py starting from an explicit mesoscale mechanism (AX:NAF, AX:FSW, or AX:MCG) and ascending to macroscopic observables",
+    "Quantitatively measure subsumption across all four macroscopic foundational axioms: AX:ETA, AX:APC, AX:AIC (via compute_triadic_aic_bits with >= 200 circular-shift surrogates, p < 0.05 in active regime), and AX:PCP",
+    "All three negative ablations pass: mesoscale inactivation collapses macroscopic emergence >= 90%, inter-scale decoupling reduces AX:AIC to non-significant null floor, and equilibrium/zero-flux ablation collapses AX:PCP/AX:APC",
+    "Verify numerical convergence (timestep/mesh refinement < 1e-3), scale/unit invariance of AX:AIC, --fast reproducibility, multi-panel figure, theory audit JSON, and all strict ECIT quality gates"
+  ]
+}
