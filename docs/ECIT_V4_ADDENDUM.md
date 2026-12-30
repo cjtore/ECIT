@@ -38,6 +38,8 @@ Los nuevos axiomas secundarios incorporados en ECIT v4 (`AX:NZM`, `AX:NAF`, `AX:
 
 Todas las declaraciones listadas en la tabla siguiente son **teoremas formales** compilados en Lean 4 (`0 sorryAx`, `0` axiomas custom). Los experimentos asociados corresponden a **simulaciones numéricas calibradas** (`calibrated_simulation`) que motivan e instancian físicamente cada teorema, sin confundir validación numérica con demostración deductiva.
 
+> **Referencias teóricas canónicas en `theory/`:** para las declaraciones axiomáticas formales completas, el glosario literal EN/ES y el anclaje dual Lean 4 / auditorías bi-dominio, véase [`theory/ecit_v4_secondary_axioms.md`](../theory/ecit_v4_secondary_axioms.md); para su impacto sobre la dinámica de componentes $I$, $C$ y $E$ en cadenas, véase la Sección 7 de [`theory/cadenas_ice/cadenas_ice.md`](../theory/cadenas_ice/cadenas_ice.md).
+
 | Capa | Módulo Lean 4 | Axioma (origen) | Rango y conteo en `Audit.lean` | Puentes a capas fundacionales | Dominios independientes (`calibrated_simulation`) |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **15** | [`NonMarkovianMemory.lean`](../formalization/ECIT/NonMarkovianMemory.lean) | `AX:NZM` (brecha `IDEA-020`) | `T40–T43` (`13` declaraciones) | `RelationalTime.lean` (`relationalTime_strictMono`, `relationalTime_bounds`) | `exp18` (`QNT`, backflow BLP) + contraste `exp19` (`BIO`, subdifusión Caputo sin backflow) |
