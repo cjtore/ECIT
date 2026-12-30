@@ -1,0 +1,37 @@
+{
+  "id": "IDEA-033",
+  "exp_id": "exp31",
+  "priority": 1,
+  "track": "low_complexity_toy_models",
+  "title": "Track A: Baja Complejidad / Toy Models de los 4 Axiomas Secundarios ECIT v4 (AX:NZM, AX:NAF, AX:FSW, AX:MCG)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-033-secondary-axioms-toy-models",
+  "target_script": "experiments/exp31_secondary_axioms_toy_models.py",
+  "target_chain": "QNT/QBP/AST/IMM",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "NonMarkovianMemory.lean#L66",
+    "NonMarkovianMemory.lean#L283",
+    "NonMarkovianMemory.lean#L303",
+    "NoiseAssistedFacilitation.lean#L129",
+    "NoiseAssistedFacilitation.lean#L249",
+    "NoiseAssistedFacilitation.lean#L328",
+    "FECSubstitution.lean#L136",
+    "FECSubstitution.lean#L240",
+    "FECSubstitution.lean#L349",
+    "MixedConjunctiveGate.lean#L207",
+    "MixedConjunctiveGate.lean#L231",
+    "MixedConjunctiveGate.lean#L313",
+    "RelationalTime.lean#L80",
+    "PrimaryAxioms.lean#L90"
+  ],
+  "hypothesis": "Each of the four promoted ECIT v4 secondary axioms (AX:NZM, AX:NAF, AX:FSW, AX:MCG) admits an elementary 2-variable toy model solvable analytically by hand whose numerical simulation in a unified experiment (exp31) reproduces the exact theoretical signatures, collapses under each axiom's mandatory negative ablations, and exposes explicit quantitative bridges to the foundational axioms (AX:TAU, AX:APC, Triad C_min).",
+  "mandatory_ablation": "Four paired negative ablations (one per axiom): (1) AX:NZM flat Markovian GKSL limit K(u) >= 0 yielding exact N_BLP = 0.0; (2) AX:NAF suprathreshold / barrier-free regime (T50) reverting to strictly monotone noise degradation; (3) AX:FSW zero substitute source (u_2 = 0) and zero acceptor (eta_acc = 0) collapsing viability to exact 0.0; (4) AX:MCG healthy-substrate (N >= N_crit), zero-signal (L <= L_crit), and disjunctive OR-gate ablations quantifying false-positive separation.",
+  "acceptance_criteria": [
+    "Deliver an intuitive pedagogical guide plus unified reproducible script experiments/exp31_secondary_axioms_toy_models.py implementing minimal 2-variable models for AX:NZM, AX:NAF, AX:FSW, and AX:MCG",
+    "Analytical hand-verifiable formulas match numerical trajectories and optima within strict tolerance (< 1e-4) across all four toy models, including T43 composite relational time monotonicity, T46 unique optimum gamma* = sqrt(b/d), T51/T54 bilateral window, and T59 deficit involution",
+    "All four mandatory negative ablations pass with zero residual artifact (N_BLP = 0.0 in GKSL, monotone degradation in T50, V = 0.0 in FSW ablations, healthy FPR = 0% under AND vs > 80% under OR in MCG)",
+    "Explicitly demonstrate quantitative bridges to foundational axioms (AX:TAU via RelationalTime.lean, AX:APC via PrimaryAxioms.lean, and Triad C_min) plus --fast execution, 4-panel figure, theory audit JSON, and strict ECIT quality gates"
+  ]
+}
