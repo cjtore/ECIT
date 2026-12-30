@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-036",
+  "priority": 4,
+  "track": "scientific_landscape_inventory",
+  "title": "Track D: Inventario Científico Moderno y Mapa Epistémico (docs/ECIT_SCIENTIFIC_LANDSCAPE.md)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-036-scientific-landscape",
+  "target_script": "docs/ECIT_SCIENTIFIC_LANDSCAPE.md",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "Triad.lean#L49",
+    "MRU.lean#L71",
+    "NonMarkovianMemory.lean#L303",
+    "NoiseAssistedFacilitation.lean#L129",
+    "FECSubstitution.lean#L317",
+    "MixedConjunctiveGate.lean#L231"
+  ],
+  "hypothesis": "ECIT v4 can be mapped cleanly and auditably onto modern scientific frameworks by partitioning domains into (1) already-anchored frameworks backed by audited experiments and Lean 4 theorems (Open Quantum Systems, Non-Equilibrium Thermodynamics, Systems Biology/Immunology, Stochastic Neuroscience, Ecology/Habitability, AI Epistemology/TEEA), (2) frontier frameworks pending formal bridges (RG/EFT, Active Inference/FEP, Eco-Evolutionary Dynamics), and (3) explicit epistemic boundaries and refuted proxies, preventing metaphorical overclaiming.",
+  "mandatory_ablation": "Epistemic traceability audit: remove any unanchored metaphorical claim lacking an explicit Lean 4 theorem, audited experiment JSON, or peer-reviewed mathematical correspondence; require zero broken theorem hyperlinks (verify_theorem_links.py) and zero MathJax lint errors (lint_github_math.py --strict) while explicitly listing refuted proxies (MECH-CAND-004, AX:AIC on exp14) and non-claims.",
+  "acceptance_criteria": [
+    "Create docs/ECIT_SCIENTIFIC_LANDSCAPE.md covering all six already-anchored modern scientific frameworks with exact citations to audited experiments (exp09-exp30), knowledge/audits/ files, and Lean 4 layers (Layers 1-18)",
+    "Document the three frontier frameworks to map (RG/EFT linked to IDEA-037, Active Inference/FEP, and Eco-Evolutionary Dynamics) with concrete mathematical bridge criteria and falsification conditions",
+    "Include an explicit Epistemic Boundaries and Non-Claims section separating deductive Lean 4 theorems, calibrated simulations, empirical local-LLM benchmarks, and falsified proxies",
+    "Pass verify_theorem_links.py (broken=0), lint_github_math.py --strict (0 errors, 0 new warnings), audit_ecit_kb.py --strict, and validate_research_queue.py --strict --next-ids"
+  ]
+}
