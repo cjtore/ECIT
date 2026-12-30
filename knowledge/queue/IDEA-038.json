@@ -1,0 +1,29 @@
+{
+  "id": "IDEA-038",
+  "exp_id": "exp35",
+  "priority": 6,
+  "track": "predictive_framework_chemical_automation",
+  "title": "Track F: Automatización del Marco Predictivo sobre una Cola de Invariancias Químicas (exp35)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-038-chemical-predictive-pipeline",
+  "target_script": "experiments/exp35_chemical_predictive_pipeline.py",
+  "target_chain": "CHM",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "Triad.lean#L94",
+    "PrimaryAxioms.lean#L90",
+    "InformationalConsistency.lean#L63",
+    "NoiseAssistedFacilitation.lean#L249",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L265"
+  ],
+  "hypothesis": "Operationalizing the ECIT Predictive Framework (I -> PC(I) -> C_min -> E from paper/Spanish/ecit_first_paper_es.md) as a zero-dependency automated pipeline over a structured queue of chemical invariances (Delta G thermodynamic equilibria, acid-base Henderson-Hasselbalch buffers, substrate-inhibited enzyme/catalytic kinetics, autocatalytic oscillators, and phase/solubility boundaries) accurately predicts both the breakdown boundary dC and the dominant ECIT axiom (AX:FSW, AX:NAF, AX:MCG, AX:PCP, CH:CONTEXT_COLLAPSE) against analytical/numerical physical-chemistry ground truth.",
+  "mandatory_ablation": "Three negative ablations: (1) random permutation of chemical-invariance-to-context labels collapses dominant-axiom classification accuracy to chance level and degrades dC prediction error; (2) thermodynamic equilibrium / zero-driving control (Delta mu = 0, zero substrate, or trivial ionic strength) collapses non-equilibrium AX:PCP oscillator predictions and bilateral window false positives to zero; (3) removing critical-point Hessian/gradient detection PC(I) degrades boundary dC localization significantly relative to the full pipeline.",
+  "acceptance_criteria": [
+    "Implement zero-dependency automated predictive pipeline experiments/exp35_chemical_predictive_pipeline.py processing a structured queue of at least five chemical invariance families (Delta G equilibria, acid-base buffers, substrate-inhibited enzyme kinetics, autocatalytic oscillators, and phase boundaries)",
+    "Automatically predict breakdown boundary dC (via PC(I) and C_min) and dominant ECIT axiom (AX:FSW, AX:NAF, AX:MCG, AX:PCP, CH:CONTEXT_COLLAPSE) for each queued chemical system and benchmark quantitatively against physical-chemistry ground truth",
+    "All three negative ablations pass: label permutation drops classification to chance, equilibrium/zero-driving ablation yields zero false positives on non-equilibrium/window axioms, and removing PC(I) measurably degrades dC accuracy",
+    "Pass --fast determinism, numerical accuracy checks, multi-panel figure, theory audit JSON, and all strict ECIT KB/graph/queue/math/link gates"
+  ]
+}

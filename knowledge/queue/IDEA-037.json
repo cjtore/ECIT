@@ -1,0 +1,30 @@
+{
+  "id": "IDEA-037",
+  "exp_id": "exp34",
+  "priority": 5,
+  "track": "mru_rg_eft_bridge",
+  "title": "Track E: Puente AX:MRU <-> Grupo de Renormalización / Teorías Efectivas de Campos (exp34)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-037-mru-rg-eft-bridge",
+  "target_script": "experiments/exp34_mru_rg_eft_bridge.py",
+  "target_chain": "QNT/HYD/FOR",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "Triad.lean#L49",
+    "Triad.lean#L94",
+    "MRU.lean#L55",
+    "MRU.lean#L62",
+    "MRU.lean#L71",
+    "PrimaryAxioms.lean#L90",
+    "InformationalConsistency.lean#L63"
+  ],
+  "hypothesis": "Under an explicit low-complexity coarse-graining operator Phi (block-spin decimation or multi-scale coupled-ODE scale reduction), irrelevant microscopic degrees of freedom wash out exponentially across scale iterations while macroscopic effective invariants survive and obey the multilevel direct-sum structure of AX:MRU (T14a-T15), exhibiting statistically significant dimensionless triadic coupling under AX:AIC (compute_triadic_aic_bits).",
+  "mandatory_ablation": "Three negative ablations: (1) varying irrelevant microscopic couplings converges to the same macroscopic effective fixed point (wash-out invariance), whereas perturbing a relevant parameter shifts the macroscopic invariant; (2) destructive/shuffled coarse-graining permutation breaking spatial/scale locality destroys effective invariant convergence and collapses AX:AIC to the circular-shift null floor; (3) no-scale-separation control boundary demonstrates measurable breakdown of EFT reduction.",
+  "acceptance_criteria": [
+    "Deliver a formal bridge note linking AX:MRU (MRU.lean T14a-T15) and Triad Phi coarse-graining to Renormalization Group / Effective Field Theory relevance classification (irrelevant vs relevant/marginal modes)",
+    "Implement reproducible low-complexity numerical experiment experiments/exp34_mru_rg_eft_bridge.py (block-spin or multi-scale coupled ODEs) demonstrating quantitative wash-out of irrelevant microscopic perturbations (< 1e-2 residual after coarse-graining) and preservation of macroscopic effective invariants",
+    "Verify AX:AIC via compute_triadic_aic_bits (>= 200 circular-shift surrogates, p < 0.05 in active coarse-grained regime) and confirm collapse under shuffled-Phi ablation and breakdown in the no-scale-separation boundary",
+    "Pass --fast determinism, numerical convergence checks, multi-panel figure, theory audit JSON, and all strict ECIT quality gates"
+  ]
+}
