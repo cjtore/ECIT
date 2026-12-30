@@ -33,6 +33,7 @@ El paper fundacional publicado en Zenodo corresponde a la línea base **v3 (Capa
 
 ## Navegación Rápida
 
+- **Roadmap Estratégico ECIT v4 y Tablero de Olas Paralelas:** [`docs/ECIT_V4_ROADMAP.md`](docs/ECIT_V4_ROADMAP.md)
 - **Índice Maestro de Teoremas Lean 4 (T1–T39):** [`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)
 - **Especificación Formal del Núcleo ECIT:** [`SPEC_FORMAL.md`](SPEC_FORMAL.md) (anexos: [`docs/SPEC_EXTENSION_IDEA008.md`](docs/SPEC_EXTENSION_IDEA008.md), [`docs/SPEC_EXTENSION_CAPA11.md`](docs/SPEC_EXTENSION_CAPA11.md))
 - **Tablero de la Batería Física de Falsación:** [`outlet/physics_batch/SUMMARY.md`](outlet/physics_batch/SUMMARY.md)
