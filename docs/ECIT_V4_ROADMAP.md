@@ -10,12 +10,15 @@ Este documento es el **tablero vivo y accionable** de la hoja de ruta **ECIT v4*
 
 | ID | Track | Tipo | Paralelizable con | Estado | Siguiente paso |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`IDEA-033`** | Track A — Toy Models (`AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG`) | Guía teórica + `exp31` | `IDEA-034`, `IDEA-035`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-033-secondary-axioms-toy-models` y construir `exp31` + guía intuitiva |
-| **`IDEA-034`** | Track B — Cadenas ICE Ascendentes (Meso → Macro) | Diseño + `exp32` | `IDEA-033`, `IDEA-035`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-034-ascending-ice-chain` y simular cadena multiescala `exp32` |
-| **`IDEA-035`** | Track C — Reconceptualizaciones No Metafóricas tipo FEC | Nota formal + `exp33` | `IDEA-033`, `IDEA-034`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-035-nonmetaphorical-reconceptualizations` y ejecutar `exp33` |
-| **`DOC-ZENODO`** | Backlog — *Companion Technical Note* LaTeX (Zenodo) | Publicación / LaTeX | `IDEA-033`, `IDEA-034`, `IDEA-035`, `EXT-IDEA001`, `COMMS-02` | `backlog` | Redactar borrador LaTeX consolidando Capas 15–18, arco TEEA `exp21`–`exp30` y `AX:AIC` |
-| **`EXT-IDEA001`** | Backlog — Réplica externa `IDEA-001` (`MECH-CAND-006`) | Empírico LLM (`llama-vulkan`) | `IDEA-033`, `IDEA-034`, `IDEA-035`, `DOC-ZENODO`, `COMMS-02` | `backlog` | Evaluar `MECH-CAND-006` sobre TruthfulQA y HaluEval con protocolo de logprobs en Vulkan |
-| **`COMMS-02`** | Backlog — Post #2 LinkedIn (Zenodo vs. ECIT v4) | Comunicación científica | `IDEA-033`, `IDEA-034`, `IDEA-035`, `DOC-ZENODO`, `EXT-IDEA001` | `backlog` | Redactar borrador siguiendo [`.agents/science_comms.md`](../.agents/science_comms.md) aclarando corte v3 vs. v4 |
+| **`IDEA-033`** | Track A — Toy Models (`AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG`) | Guía teórica + `exp31` | `IDEA-034`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-033-secondary-axioms-toy-models` y construir `exp31` + guía intuitiva |
+| **`IDEA-034`** | Track B — Cadenas ICE Ascendentes (Meso → Macro) | Diseño + `exp32` | `IDEA-033`, `IDEA-035`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-034-ascending-ice-chain` y simular cadena multiescala `exp32` |
+| **`IDEA-035`** | Track C — Reconceptualizaciones No Metafóricas tipo FEC | Nota formal + `exp33` | `IDEA-033`, `IDEA-034`, `IDEA-036`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-035-nonmetaphorical-reconceptualizations` y ejecutar `exp33` |
+| **`IDEA-036`** | Track D — Inventario Científico Moderno (`ECIT_SCIENTIFIC_LANDSCAPE.md`) | Documentación / Inventario | `IDEA-033`–`IDEA-035`, `IDEA-037`, `IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-036-scientific-landscape` y redactar `docs/ECIT_SCIENTIFIC_LANDSCAPE.md` |
+| **`IDEA-037`** | Track E — Puente `AX:MRU` ↔ RG / Teorías Efectivas de Campos | Nota formal + `exp34` | `IDEA-033`–`IDEA-036`, `IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-037-mru-rg-eft-bridge` y construir `exp34` (block-spin / reducción de escala) |
+| **`IDEA-038`** | Track F — Automatización del Marco Predictivo (Invariancias Químicas) | Pipeline zero-dep + `exp35` | `IDEA-033`–`IDEA-037`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-038-chemical-predictive-pipeline` y ejecutar `exp35` sobre cola química |
+| **`DOC-ZENODO`** | Backlog — *Companion Technical Note* LaTeX (Zenodo) | Publicación / LaTeX | `IDEA-033`–`IDEA-038`, `EXT-IDEA001`, `COMMS-02` | `backlog` | Redactar borrador LaTeX consolidando Capas 15–18, arco TEEA `exp21`–`exp30` y `AX:AIC` |
+| **`EXT-IDEA001`** | Backlog — Réplica externa `IDEA-001` (`MECH-CAND-006`) | Empírico LLM (`llama-vulkan`) | `IDEA-033`–`IDEA-038`, `DOC-ZENODO`, `COMMS-02` | `backlog` | Evaluar `MECH-CAND-006` sobre TruthfulQA y HaluEval con protocolo de logprobs en Vulkan |
+| **`COMMS-02`** | Backlog — Post #2 LinkedIn (Zenodo vs. ECIT v4) | Comunicación científica | `IDEA-033`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001` | `backlog` | Redactar borrador siguiendo [`.agents/science_comms.md`](../.agents/science_comms.md) aclarando corte v3 vs. v4 |
 
 *Para anexar una tarea nueva:* agregar una fila al final de esta tabla y, si requiere experimento o contrato auditable, crear su archivo atómico `knowledge/queue/IDEA-XXX.json` usando el próximo ID reportado por `python scripts/validate_research_queue.py --strict --next-ids`.
 
@@ -59,11 +62,47 @@ Este documento es el **tablero vivo y accionable** de la hoja de ruta **ECIT v4*
      - *Retroflujo activo (`exp18`, `AX:NZM`):* núcleo oscilatorio que cambia de signo ($`\gamma(t) < 0`$), retorno local de distinguibilidad con $`\mathcal{N}_{\text{BLP}} > 0`$ preservando monotonicidad de $`\tau_{S+E}(t)`$ (`T43`).
 - **Ablaciones y criterio de falsación:** si el mapeo normalizado de `T55` falla en preservar unicidad interior, si la involución `T59` no iguala los invariantes `AND`/`OR` bajo reparametrización o si los tres regímenes temporales no son separables por el par $`(\mathcal{N}_{\text{BLP}}, \Delta S_{\text{crit}})`$, la reconceptualización correspondiente queda falsada o acotada.
 
+### Track D — `IDEA-036`: Inventario Científico Moderno (`docs/ECIT_SCIENTIFIC_LANDSCAPE.md`)
+
+- **Cola atómica:** [`knowledge/queue/IDEA-036.json`](../knowledge/queue/IDEA-036.json) · **Entregable principal:** `docs/ECIT_SCIENTIFIC_LANDSCAPE.md` (documentación/inventario auditable, sin `exp_id`)
+- **Objetivo:** construir un mapa riguroso, auditable y libre de sobre-reclamos que sitúe ECIT v4 respecto a los marcos científicos modernos en tres bloques disjuntos:
+  1. **Marcos ya anclados en el repositorio (con citas exactas a experimentos y teoremas Lean 4):** Sistemas Cuánticos Abiertos (GKSL, Nakajima–Zwanzig, BLP, ENAQT: `exp16`, `exp18`, `AX:NZM`, `AX:NAF`), Termodinámica Fuera del Equilibrio (Onsager–Machlup, Brusselator, disipación: `IDEA-006`, `exp23`, `AX:PCP`), Biología de Sistemas e Inmunología (Keller–Segel, quimiotaxis, subdifusión Caputo: `exp10`, `exp11`, `exp19`, `exp29`, `AX:MCG`), Neurociencia Estocástica (FitzHugh–Nagumo, resonancia estocástica: `exp22`, `AX:NAF`), Ecología y Habitabilidad (calentamiento mareal, quimiosíntesis hidrotermal, tipping points: `exp12`, `exp20`, `exp28`, `AX:FSW`) y Epistemología de IA / TEEA (logprobs cross-family, estrés holográfico OOD: `exp21`, `exp24`–`exp27`, `exp30`, `MECH-CAND-006`).
+  2. **Marcos frontera pendientes de mapeo formal:** Grupo de Renormalización / Teorías Efectivas de Campos (RG/EFT, enlazado con Track E `IDEA-037`), Inferencia Activa / Principio de Energía Libre (FEP) y Dinámica Eco-Evolutiva multiescala.
+  3. **Límites epistémicos explícitos de ECIT:** separación estricta entre teoremas deductivos Lean 4, simulaciones calibradas, evaluaciones empíricas en LLMs y proxies refutados (`MECH-CAND-004`, `AX:AIC` en `exp14`), señalando explícitamente qué *no* demuestra ECIT hoy.
+- **Ablación / criterio de falsación documental:** auditoría de trazabilidad 100% verificable (cada afirmación anclada a archivos, teoremas Lean o auditorías JSON existentes; `0` enlaces rotos en `verify_theorem_links.py` y `0` errores en `lint_github_math.py --strict`), rechazando analogías metafóricas sin correspondencia matemática o empírica explícita.
+
+### Track E — `IDEA-037`: Puente `AX:MRU` ↔ Grupo de Renormalización / Teorías Efectivas de Campos
+
+- **Cola atómica:** [`knowledge/queue/IDEA-037.json`](../knowledge/queue/IDEA-037.json) · **Experimento asignado:** `exp34` (`experiments/exp34_mru_rg_eft_bridge.py`)
+- **Objetivo:** establecer una conexión formal y un experimento numérico de baja complejidad entre el Meta-Axioma de Universalidad Relacional `AX:MRU` ([`MRU.lean`](../formalization/ECIT/MRU.lean), `T14a`–`T15`) y el **Grupo de Renormalización (RG) / Teorías Efectivas de Campos (EFT)**. Mediante un esquema explícito de *coarse-graining* (bloqueo tipo *block-spin* o reducción de escala en un sistema de ODEs acopladas con separación de escalas), demostrar cuantitativamente cómo:
+  - los grados de libertad microscópicos irrelevantes se lavan exponencialmente bajo iteraciones del operador de recontextualización $`\Phi`$,
+  - sobreviven invariantes macroscópicos efectivos (operadores relevantes/marginales) que actúan como sustrato $`I_{n+1}`$ en la suma directa multinivel de `AX:MRU`,
+  - el acoplamiento triádico efectivo se verifica mediante `AX:AIC` (`compute_triadic_aic_bits` en [`experiments/ecit_metrics.py`](../experiments/ecit_metrics.py)).
+- **Ablaciones y criterio de falsación:**
+  - *Inyección de ruido / perturbación relevante vs. irrelevante:* variar acoplamientos microscópicos irrelevantes debe colapsar a la misma trayectoria efectiva macroscópica, mientras perturbar un parámetro relevante debe desplazar el punto fijo macroscópico.
+  - *Ablación de coarse-graining (permutación / mezcla destructiva):* romper la localidad del operador de bloqueo $`\Phi`$ debe destruir la convergencia hacia el invariante efectivo y llevar `AX:AIC` al piso nulo de surrogates circulares.
+  - *Frontera crítica:* si el sistema se sitúa en un régimen sin separación de escalas o con acoplamiento no local que impida el lavado de modos irrelevantes, la reducción EFT falla de forma medible y auditable.
+
+### Track F — `IDEA-038`: Automatización del Marco Predictivo sobre una Cola de Invariancias Químicas
+
+- **Cola atómica:** [`knowledge/queue/IDEA-038.json`](../knowledge/queue/IDEA-038.json) · **Experimento asignado:** `exp35` (`experiments/exp35_chemical_predictive_pipeline.py`)
+- **Objetivo:** operacionalizar el **Marco Predictivo** del paper fundacional ([`paper/Spanish/ecit_first_paper_es.md`](../paper/Spanish/ecit_first_paper_es.md), cadena $`I \to PC(I) \to C_{\min} \to E`$) en un pipeline automatizado *zero-dependency* que procese una cola estructurada de invariancias químicas representativas:
+  1. equilibrios termodinámicos gobernados por energía libre de Gibbs $`\Delta G`$,
+  2. amortiguadores ácido–base (tampones Henderson–Hasselbalch y pérdida de capacidad tampón en $`\mathrm{pH} = \mathrm{p}K_a \pm 1`$),
+  3. cinética enzimática / catalítica con inhibición por sustrato (perfil bilateral Haldane),
+  4. osciladores autocatalíticos químicos (tipo Brusselator / Oregonator lejos del equilibrio),
+  5. fronteras de fase y solubilidad / precipitación.
+- Para cada ítem de la cola química, el pipeline debe predecir automáticamente la **frontera de quiebre** $`\partial C`$ (vía puntos críticos $`PC(I)`$ y contexto mínimo $`C_{\min}`$) y el **axioma ECIT dominante** (`AX:FSW`, `AX:NAF`, `AX:MCG`, `AX:PCP`, `CH:CONTEXT_COLLAPSE`), contrastando las predicciones cuantitativamente contra *ground truth* físico-químico analítico/numérico.
+- **Ablaciones y criterio de falsación:**
+  - *Permutación de etiquetas / firmas de la cola química:* barajar la asignación invariancia ↔ contexto debe colapsar la precisión de clasificación del axioma dominante al nivel de azar y degradar el error sobre $`\partial C`$.
+  - *Límite de equilibrio / sin forzamiento ($`\Delta\mu = 0`$, sustrato nulo o fuerza iónica trivial):* verificar colapso exacto de predicciones fuera del equilibrio (`AX:PCP` / osciladores) y ausencia de falsos positivos de ventana bilateral (`AX:FSW`).
+  - *Falsación directa:* si la predicción automática de $`\partial C`$ excede la tolerancia física respecto al *ground truth* o el clasificador de axioma dominante no supera claramente las ablaciones negativas, el mapeo de esa familia química se registra como `REFINED` o `DISMISSED`.
+
 ---
 
 ## 3. Backlog Complementario (Tareas Paralelizables Identificadas)
 
-Estas tres líneas no compiten por `exp31–exp33` y pueden lanzarse en paralelo con la Ola 1 en ramas independientes:
+Estas tres líneas no compiten por `exp31–exp35` y pueden lanzarse en paralelo con la Ola 1 en ramas independientes:
 
 1. **`DOC-ZENODO` — *Companion Technical Note* en LaTeX para Zenodo:**
    - Consolidar en formato artículo técnico (LaTeX compilable listo para depósito Zenodo) el contenido de [`docs/ECIT_V4_ADDENDUM.md`](./ECIT_V4_ADDENDUM.md) y [`theory/ecit_v4_secondary_axioms.md`](../theory/ecit_v4_secondary_axioms.md): Capas 15–18 (`T40–T61`, `95` declaraciones `0 sorryAx`), arco empírico TEEA (`exp21`, `exp24`–`exp27`, `exp30`), y autocorrección adimensional de `AX:AIC` en `experiments/ecit_metrics.py`.
@@ -80,6 +119,7 @@ Antes de abrir Pull Request o integrar cualquier rama de los tracks anteriores, 
 
 ```bash
 python scripts/validate_research_queue.py --strict --next-ids
+python scripts/verify_theorem_links.py
 python scripts/lint_github_math.py --strict
 python scripts/audit_ecit_kb.py --strict
 python scripts/discover_ice_patterns.py --top 10 --strict
@@ -93,3 +133,25 @@ python scripts/build_mechanism_graph.py --strict \
   --markdown-out /tmp/mg_check.md \
   --html-out /tmp/mg_check.html
 ```
+
+---
+
+## 5. Horizonte a Largo Plazo (Objetivos Condicionados / Gated)
+
+### Regla de Compuerta (Anti-Especulación)
+
+Los objetivos listados en esta sección **no representan resultados actuales ni afirmaciones resueltas de ECIT**. Ninguna frontera aquí descrita puede ser promovida a la cola atómica (`knowledge/queue/`) hasta cumplir simultáneamente dos condiciones obligatorias:
+
+1. **Prerrequisitos cerrados en `main`:** todos los tracks condicionantes deben estar integrados y verificados en `main` con dictamen `PASS` o `APPROVE_CANDIDATE`.
+2. **Protocolo falsable pre-registrado:** la propuesta debe especificar de antemano un experimento cuantitativo reproducible, criterios explícitos de refutación y sus ablaciones negativas obligatorias.
+
+### Frontera L1 — Dimensión Espacial ($d$) como Parámetro Contextual Crítico
+
+- **Alcance testeable:** evaluar cómo la dimensionalidad espacial $d$ opera como restricción contextual $C$ que enciende o apaga invariancias macroscópicas observables —por ejemplo, ausencia de transición de fase a temperatura finita en el modelo de Ising 1D frente a 2D/3D, restricciones del teorema de Mermin–Wagner sobre simetrías continuas y determinación de dimensionalidad crítica superior/inferior.
+- **Condicionado a:** cierre verificado en `main` de **Track E (`IDEA-037` / `exp34`, puente `AX:MRU` ↔ RG/EFT)** y **Track A (`IDEA-033`, modelos mínimos)**.
+
+### Frontera L2 — Gravedad como Contexto No-Extensivo y Gravedad Análoga
+
+- **Alcance testeable:** estudiar regímenes gravitatorios clásicos donde la termodinámica extensiva estándar falla o donde emerge una métrica efectiva medible —sistemas autogravitantes con capacidad calorífica negativa, inestabilidad de Jeans y horizontes acústicos en gravedad análoga—, contrastando explícitamente contra las anclas ya auditadas en el repositorio (`exp14` orbital y `exp20` mareal / `AX:FSW`). Este alcance separa de manera estricta dichos regímenes clásicos y análogos testeables de cualquier especulación infalsable sobre gravedad cuántica.
+- **Condicionado a:** cierre verificado en `main` de **Track B (`IDEA-034`, cadenas ICE macroscópicas)**, **Track D (`IDEA-036`, inventario científico y límites epistémicos)** y **Track E (`IDEA-037`, puente `AX:MRU` ↔ RG/EFT)**.
+
