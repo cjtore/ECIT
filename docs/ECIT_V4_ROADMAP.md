@@ -133,3 +133,25 @@ python scripts/build_mechanism_graph.py --strict \
   --markdown-out /tmp/mg_check.md \
   --html-out /tmp/mg_check.html
 ```
+
+---
+
+## 5. Horizonte a Largo Plazo (Objetivos Condicionados / Gated)
+
+### Regla de Compuerta (Anti-Especulación)
+
+Los objetivos listados en esta sección **no representan resultados actuales ni afirmaciones resueltas de ECIT**. Ninguna frontera aquí descrita puede ser promovida a la cola atómica (`knowledge/queue/`) hasta cumplir simultáneamente dos condiciones obligatorias:
+
+1. **Prerrequisitos cerrados en `main`:** todos los tracks condicionantes deben estar integrados y verificados en `main` con dictamen `PASS` o `APPROVE_CANDIDATE`.
+2. **Protocolo falsable pre-registrado:** la propuesta debe especificar de antemano un experimento cuantitativo reproducible, criterios explícitos de refutación y sus ablaciones negativas obligatorias.
+
+### Frontera L1 — Dimensión Espacial ($d$) como Parámetro Contextual Crítico
+
+- **Alcance testeable:** evaluar cómo la dimensionalidad espacial $d$ opera como restricción contextual $C$ que enciende o apaga invariancias macroscópicas observables —por ejemplo, ausencia de transición de fase a temperatura finita en el modelo de Ising 1D frente a 2D/3D, restricciones del teorema de Mermin–Wagner sobre simetrías continuas y determinación de dimensionalidad crítica superior/inferior.
+- **Condicionado a:** cierre verificado en `main` de **Track E (`IDEA-037` / `exp34`, puente `AX:MRU` ↔ RG/EFT)** y **Track A (`IDEA-033`, modelos mínimos)**.
+
+### Frontera L2 — Gravedad como Contexto No-Extensivo y Gravedad Análoga
+
+- **Alcance testeable:** estudiar regímenes gravitatorios clásicos donde la termodinámica extensiva estándar falla o donde emerge una métrica efectiva medible —sistemas autogravitantes con capacidad calorífica negativa, inestabilidad de Jeans y horizontes acústicos en gravedad análoga—, contrastando explícitamente contra las anclas ya auditadas en el repositorio (`exp14` orbital y `exp20` mareal / `AX:FSW`). Este alcance separa de manera estricta dichos regímenes clásicos y análogos testeables de cualquier especulación infalsable sobre gravedad cuántica.
+- **Condicionado a:** cierre verificado en `main` de **Track B (`IDEA-034`, cadenas ICE macroscópicas)**, **Track D (`IDEA-036`, inventario científico y límites epistémicos)** y **Track E (`IDEA-037`, puente `AX:MRU` ↔ RG/EFT)**.
+
