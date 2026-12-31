@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp43_political_approval_critical_points",
+  "idea_id": "IDEA-046",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Track N: Benchmark Histórico de Imagen Pública Política Real (Aprobación Presidencial EE. UU. 1953–2024 + Macro FRED CPIAUCSL/UNRATE/UMCSENT) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD",
+  "epistemic_level": "empirical_historical_benchmark",
+  "ablation_summary": "Honest REFUTED on 100% real public monthly U.S. Presidential Approval & FRED macroeconomic series (1953-02..2024-12, 863 months across 13 presidencies, SHA-256 e908d1d7..., 19 pre-registered mechanical >=15 pp sustained 3m collapse onsets: 12 train 1953-1989 -> 7 test 1989-2024) using unmodified frozen experiments/ecit_critical_detector.py v2 (seed=42, fsw_band_mode='rolling', strict causality max_abs_diff=0.0, scale invariance max_abs_diff=8.53e-14, --fast=2.575s < 3.0s, bit-for-bit JSON SHA-256 parity). Primary walk-forward duel (W=24m, pre=12m, post_excl=6m): univariate CSD_VAR decisively outperforms all ECIT detectors with AUROC=0.7445 [0.648, 0.828] (FPR@80=0.4357, TestFPR=0.1672, MedLead=12.0m, 16/19) and CSD_COMBO reaches 0.6523 [0.559, 0.733], whereas ECIT_TAU=0.5366 [0.434, 0.642] (FPR@80=1.0000), ECIT_CAL=0.4856 [0.380, 0.601] (FPR@80=1.0000), ECIT_OR=0.4773 [0.373, 0.586] (FPR@80=0.8213), and CSD_AR1=0.5432 [0.428, 0.635]. The negative verdict holds across all tested windows W in {20, 24, 30, 36}m (ECIT_TAU 0.517-0.559, ECIT_CAL 0.449-0.531 vs CSD_VAR 0.685-0.763), expanding vs rolling FSW (expanding ECIT_CAL=0.4536, ECIT_TAU=0.5182), and the 1978-2024 UMCSENT sub-period (564m, I=Misery Index, C=UMCSENT, E=Approval: ECIT_TAU=0.6089, ECIT_CAL=0.5821, ECIT_OR=0.5983 vs CSD_VAR=0.8363). Mandatory negative ablations expose the exact failure mechanism: (1) AND->OR fails on FPR (ECIT_CAL FPR@80=1.0000 vs ECIT_OR 0.8213, dFPR=-0.1787; TestFPR 1.0000 vs 0.8295) because Hill-4 AND zeroes out >20% of pre-collapse windows; (2) circular shift of E_t (shift=253m, |dAR1|=0.0035) barely moves mean AX:AIC (0.6701->0.6628 bits) or ECIT_CAL (0.4856->0.4650), showing baseline triadic bits are dominated by bivariate macro (CPI-UNRATE) coupling rather than approval locking, while dropping ECIT_TAU (0.5366->0.4764); (3) permuted surrogates yield chance (ECIT_CAL=0.4599, ECIT_TAU=0.4620) and time-reversed surrogates EXCEED forward real ECIT_CAL (0.5616 vs 0.4856), proving macro-political triadic coupling is reactive post-collapse rather than a pre-collapse early warning.",
+  "dominant_R_term": "exogenous_non_macro_political_shocks_and_univariate_approval_volatility",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "REFINED",
+      "evidence": "The macroeconomic-political ICE triad (I_t = FRED CPIAUCSL YoY inflation, C_t = FRED UNRATE unemployment, E_t = monthly U.S. Presidential Approval; and secondary 1978-2024 triad with Misery Index + UMCSENT) is causally incomplete for U.S. presidential legitimacy collapses: iconic collapses driven by exogenous political, war, or scandal shocks (Vietnam 1965-67, Watergate 1973, Iran-Contra 1986, post-9/11 decay 2002, Iraq/Katrina 2004-06) occur without prior macro-approval triadic locking, allowing univariate CSD_VAR on E_t alone (AUROC=0.7445 full, 0.8363 on 1978-2024) to decisively beat all triadic ECIT detectors."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "Strictly causal relational time (`relationalTime_strictMono` in RelationalTime.lean#L80) operates well above its activation threshold (stiffness_proxy=3038.99 >= 100.0): standalone relational speed v_rel(t) achieves genuine pre-collapse skill (AUROC=0.6474, FPR@80=0.5964, spiking to 3.09x before Watergate '73, 2.49x before Bush '90, 5.51x before Great Recession '10, and 2.10x before Inflation '22), and ECIT_TAU consistently beats calendar ECIT_CAL across every window W in {20, 24, 30, 36}m (+0.0509 at W=24, +0.1107 at W=36), both rolling and expanding FSW modes, and the 1978-2024 UMCSENT triad (0.6089 vs 0.5821). However, when gated inside Hill-4 AX:MCG with failing AX:AIC and AX:NZM, ECIT_TAU still falls far short of CSD_VAR (0.5366 vs 0.7445)."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "Causal bilateral excursion outside the rolling [q_0.10, q_0.90] viability band (`bilateral_habitable_window` in FECSubstitution.lean#L136) confirms the v2 rolling-band refinement against 70-year secular polarization drift (improving ECIT_CAL from 0.4536 expanding to 0.4856 rolling and ECIT_TAU from 0.5182 to 0.5366) and achieves standalone AUROC=0.5949, yet still trails univariate approval variance CSD_VAR (0.7445)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "DISMISSED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) fails as a pre-collapse trigger in real U.S. presidential approval (standalone trigger_sigma AUROC=0.4553, ax_aic_bits AUROC=0.4683). Circular-shifting E_t (shift=253m, |dAR1|=0.0035) leaves mean ax_aic_bits nearly unchanged (0.6701 -> 0.6628 bits), showing that baseline triadic bits reflect bivariate macro (CPI-UNRATE) co-movement rather than synchronous macro-approval locking, while time-reversed surrogates outperform forward real ECIT_CAL (0.5616 vs 0.4856), indicating reactive post-collapse co-evolution."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "DISMISSED",
+      "evidence": "The frozen Hill-4 conjunctive AND gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) fails both the primary benchmark (ECIT_CAL AUROC=0.4856) and the mandatory AND->OR ablation (ECIT_CAL FPR@80%TPR=1.0000 vs ECIT_OR 0.8213, dFPR=-0.1787; calibrated TestFPR=1.0000 vs 0.8295). Because many legitimacy collapses are non-macro shocks where trigger_sigma == 0, multiplying by Hill-4(trigger_sigma) zeroes out >20% of genuine pre-collapse months, forcing the calibrated 80%-TPR threshold to 0.0."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess over AR(1) exponential decay (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) is actively counterproductive at monthly political resolution (standalone AUROC=0.4276, FPR@80=1.0000). Strong monthly AR(1) persistence in presidential approval (rho_1=0.9483) suppresses real lag-2..5 excess below finite-window white-noise permutation bias (mean 0.0260 real vs 0.1370 permuted), dragging fragility_n_tilde down from ax_fsw (0.5949) to 0.5214."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Two domain-structural properties outside the frozen macro-triadic fold-bifurcation assumption: (1) Multi-cause exogenous shock heterogeneity — U.S. presidential legitimacy collapses arise from both economic shocks (1979 stagflation, 1982 Volcker recession, 1990-92 recession, 2022 inflation) and non-macro political/geopolitical shocks (Vietnam, Watergate, Iran-Contra, Iraq War, Katrina), so an unobserved political/scandal context channel C_pol is missing from (CPI, UNRATE, Approval); (2) Bivariate macro dominance in AX:AIC — strong CPI-UNRATE coupling generates ~0.66 bits of background total correlation even when E_t is circularly shifted by 21 years, masking weak or lagged macro-approval locking while univariate approval volatility (CSD_VAR = 0.7445) directly tracks rally-decay and pre-collapse turbulence regardless of shock origin.",
+    "dominant_R_collapse": "The failure of ECIT_CAL (0.4856) and ECIT_TAU (0.5366) is governed by the conjunctive multiplication of a below-chance AX:AIC trigger (0.4553) with an AX:NZM-diluted fragility term (ax_nzm=0.4276 dragging ax_fsw=0.5949 down to 0.5214), which collapses >20% of pre-collapse scores to exact zero (FPR@80=1.0000). Meanwhile, standalone relational speed v_rel(t) (AUROC=0.6474, stiffness_proxy=3038.99) and rolling AX:FSW (0.5949) were the only active ECIT signals, with AX:TAU consistently lifting ECIT_TAU above ECIT_CAL across all windows and sub-periods.",
+    "falsifying_boundary": "This refutation applies to the frozen domain-agnostic macro-only triad (CPI YoY, UNRATE, Approval) and (Misery Index, UMCSENT, Approval) at monthly resolution. A future test could overturn this negative verdict if (a) the context channel C_t incorporates an exogenous political-conflict / media-scandal / partisan-polarization observable (e.g., weekly Economic Policy Uncertainty, congressional polarization, or media negativity index) that closes the non-macro shock gap, and (b) higher-frequency (weekly) polling is used so AX:NZM is not suppressed by monthly AR(1)=0.95 persistence."
+  }
+}
