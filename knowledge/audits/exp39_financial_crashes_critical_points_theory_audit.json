@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp39_financial_crashes_critical_points",
+  "idea_id": "IDEA-042",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Track J: Historical Critical-Point Benchmark in Real Financial Markets (S&P 500 + VIX + BAA10Y Credit Spread, 1997-2025) — ECIT_TAU vs ECIT_CAL vs CSD",
+  "epistemic_level": "empirical_historical_benchmark",
+  "ablation_summary": "Honest REFINED verdict on frozen real daily US market data (N=7,236 common trading days, 1997-01-02 to 2025-12-31, zero synthetic data, frozen unmodified ecit_critical_detector.py, seed=42, --fast=1.909s, full=90.804s, strict causality max_abs_diff=0.0). At base window W=60 (pre_window=60d, train < 2010-01-04, test >= 2010-01-04), ECIT_TAU (AX:TAU relational clock) achieves the highest AUROC (0.6930, 95% block-bootstrap CI [0.5914, 0.7877]), lowest FPR@80%TPR (0.4571), and longest median lead time (60.0d, 4/4 crises) across all 6 detectors, beating ECIT_CAL (AUROC 0.6251, FPR@80%TPR 0.6179, MedLead 47.0d), ECIT_OR (0.5955 / 0.7487), CSD_VAR (0.6279 / 0.7493), CSD_COMBO (0.5382 / 0.8005), and CSD_AR1 (0.4340 / 0.8619). However, CSD_VAR achieves lower out-of-sample train-calibrated TestFPR (0.1890 vs 0.2260 for ECIT_TAU and 0.2388 for ECIT_CAL) and 0.0% alarm rate in calm bull controls (2013-2014, 2017), and ECIT_CAL edges ECIT_TAU at W=45 (0.6506 vs 0.6203) while ECIT_TAU leads at W=60 and W=75 (0.6749 vs 0.6366). All 3 mandatory negative ablations were executed: (1) AND->OR degrades ECIT_CAL AUROC by -0.0296 and worsens FPR@80%TPR by +0.1308 and TestFPR by +0.0762; (2) circular shift of E_t (shift=2131, preserving marginal AR(1) to 1e-6: 0.997041 vs 0.997040) collapses ECIT_TAU AUROC from 0.6930 to 0.3755 (ECIT_CAL 0.6251 to 0.3677) and drives FPR@80%TPR and TestFPR to 1.0000; (3) permuted surrogates collapse operational FPR@80%TPR and TestFPR to 1.0000 (threshold=0.0, massive zero-tie collapse) though rank-AUROC shows a 0.6560 finite-sample warm-up artifact, and time-reversal degrades ECIT_TAU FPR@80%TPR from 0.4571 to 0.7793 (TestFPR 0.2260 to 0.3601, MedLead 60.0d to 43.5d).",
+  "dominant_R_term": "triadic_coupling_and_relational_clock_acceleration",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "Relational clock acceleration (`relationalTime_strictMono` at RelationalTime.lean#L80) improves every primary metric over calendar clock ECIT_CAL at W=60 (AUROC 0.6930 vs 0.6251, FPR@80%TPR 0.4571 vs 0.6179, TestFPR 0.2260 vs 0.2388, MedLead 60.0d vs 47.0d) and leads AUROC at W=75 (0.6749 vs 0.6366), with v_rel peaking at 13.20x (COVID-19) and 6.18x (Bear 2022) and compressing W_tau from 76.2d (calm) to 30-33d. Classified REFINED because ECIT_CAL edges ECIT_TAU at W=45 (0.6506 vs 0.6203) and empirical v_rel_max_to_median_ratio=39.49 remains below the formal stiffness_ratio >= 100 threshold."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "REFINED",
+      "evidence": "The Hill conjunctive AND gate (`healthy_tissue_suppression` at MixedConjunctiveGate.lean#L169) outperforms additive ECIT_OR across all windows (at W=60: AUROC 0.6251 vs 0.5955, FPR@80%TPR 0.6179 vs 0.7487, TestFPR 0.2388 vs 0.3150) and cuts false alarms sharply relative to CSD_AR1 (TestFPR 0.7804) and CSD_COMBO (0.6567), including during 2011/2015/2018 stress episodes. Classified REFINED because univariate CSD_VAR still attains lower calibrated TestFPR (0.1890 vs 0.2260/0.2388) and 0.0% calm-bull alarms, trading off high-recall discrimination (FPR@80%TPR 0.7493 vs 0.4571)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "Triadic informational coupling (`aic_scale_invariant` at InformationalConsistency.lean#L63) is strictly necessary for ECIT discrimination: circularly shifting E_t by 2131 trading days preserves marginal AR(1) to 1e-6 (0.997041 vs 0.997040) yet collapses ECIT_TAU AUROC from 0.6930 to 0.3755 (ECIT_CAL 0.6251 to 0.3677) and drives FPR@80%TPR and TestFPR to 1.0000."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "Causal bilateral viability-band excursion (`bilateral_habitable_window` at FECSubstitution.lean#L136) supplies fragility buildup across secular credit/volatility regimes, but expanding-history causal_ecdf_positive exhibits zero-tie compression on stationary permuted surrogates (operational FPR@80%TPR collapses to 1.0000 at threshold=0.0 while rank-AUROC displays a 0.6560 finite-sample warm-up artifact), motivating future rolling-quantile or multi-draw surrogate evaluation."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "REFINED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` at NonMarkovianMemory.lean#L99) contributes to fragility_n_tilde and outperforms memoryless lag-1 CSD_AR1 (AUROC 0.4340), but time-reversal only partially degrades ECIT_TAU (AUROC 0.6930 to 0.6224, FPR@80%TPR 0.4571 to 0.7793) because symmetric volatility clustering in financial crashes partially survives reversal."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Sub-100 stiffness relational-clock gain paired with a variance-vs-conjunction operating-point tradeoff: even at v_rel_max_to_median_ratio=39.49 (< 100), AX:TAU adaptive window compression (76.2d calm -> 30-33d crisis) recovers +0.0679 AUROC and -16.1 pp FPR@80%TPR over fixed-calendar ECIT_CAL at W=60 by preventing stale pre-shock calm data from diluting rapid crash coupling (COVID-19, Bear 2022). Simultaneously, univariate CSD_VAR wins low-FPR calm-market specificity (0.0% alarms in 2013-2014 and 2017; TestFPR 0.1890) because realized drawdown variance stays near zero in bull markets whereas triadic coupling spikes during benign macro co-movements.",
+    "dominant_R_collapse": "Triadic cross-channel alignment (AX:AIC) governed the primary collapse: breaking synchronization between E_t and (I_t, C_t) via circular shift while preserving E_t's marginal AR(1)=0.997040 collapsed ECIT_TAU AUROC by -0.3175 (0.6930 -> 0.3755) and drove operational FPR to 100%. Replacing AND with OR (AX:MCG -> OR) degraded FPR@80%TPR by +13.1 pp and TestFPR by +7.6 pp. Conversely, single-lag CSD_AR1 was essentially idle/anti-predictive (AUROC 0.4340, TestFPR 0.7804) on non-stationary drawdown levels.",
+    "falsifying_boundary": "This result would be falsified if (1) tested on an alternative credit/equity universe (e.g., European Stoxx 50 + V2X + Euro HY-OAS or Japanese Nikkei + JGB spreads) where ECIT_TAU fails to beat CSD_VAR on AUROC and FPR@80%TPR, (2) evaluated against pure exogenous single-day flash crashes with zero prior credit/VIX buildup where no causal pre-window signal exists, or (3) tested across an ensemble of >=50 independent permuted surrogate draws where real ECIT_TAU AUROC fails to exceed the 95th percentile of the permuted null."
+  }
+}

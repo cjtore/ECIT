@@ -1,0 +1,1011 @@
+{
+  "experiment_id": "exp39_financial_crashes_critical_points",
+  "idea_id": "IDEA-042",
+  "track": "historical_critical_benchmark_markets",
+  "epistemic_level": "empirical_historical_benchmark",
+  "mode": "full",
+  "seed": 42,
+  "stride": 1,
+  "dataset": {
+    "path": "experiments/data/exp39_financial_crashes_real.json",
+    "file_sha256": "9c34b12576899273f0e92fef94f357bb3d7c91fdbfef7e814e351902a1f960f4",
+    "series_sha256": "724b37c51ce41c12239a41d848ea4dbb995fc5f74fe101dbc660da2148423d7e",
+    "date_start": "1997-01-02",
+    "date_end": "2025-12-31",
+    "n_rows_used": 7236,
+    "n_rows_total_frozen": 7236,
+    "downloaded_utc": "2026-12-31T18:55:13Z",
+    "sources": {
+      "sp500_close": {
+        "provider": "Yahoo Finance (^GSPC daily close)",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=852076800&period2=1767225600&interval=1d",
+        "raw_sha256": "b32778e0f8ccc26cf42ace7ca63ea07b95c21f509c7c24409582dc3b07ae2086",
+        "units": "index_points"
+      },
+      "vix_close": {
+        "provider": "FRED / CBOE Volatility Index (VIXCLS)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "raw_sha256": "9bb096fdfe20e256429a6b7af4aa7e2ebc21f77f1f0bcc249dfeda4de33ee041",
+        "units": "percent_annualized_vol"
+      },
+      "baa10y_spread": {
+        "provider": "FRED / Moodys Seasoned Baa Corporate Bond Yield Relative to 10-Year Treasury Constant Maturity (BAA10Y)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+        "raw_sha256": "df8b9d39c847eeda0a92bc7b6bc2feac5db117623c1789a77a3f570334c7b315",
+        "units": "percentage_points"
+      },
+      "t10y2y_spread": {
+        "provider": "FRED / 10-Year Treasury Constant Maturity Minus 2-Year Treasury Constant Maturity (T10Y2Y)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+        "raw_sha256": "c8f5e421bf6923cef3a48f144efb038da6e1ec12bbfb7423e5c4160f88d6d9d9",
+        "units": "percentage_points"
+      }
+    }
+  },
+  "triad_definition": {
+    "I_t": "Moody's Baa corporate credit spread over 10Y Treasury (FRED BAA10Y)",
+    "C_t": "CBOE VIX implied volatility (FRED VIXCLS)",
+    "E_t": "Strictly causal S&P 500 running drawdown from historical peak (Yahoo ^GSPC)"
+  },
+  "protocol": {
+    "detector_module": "experiments/ecit_critical_detector.py (frozen, unmodified)",
+    "window": 60,
+    "pre_window": 60,
+    "post_exclusion": 60,
+    "train_split_date": "2010-01-04",
+    "train_end_index": 3244,
+    "n_surrogates": 64,
+    "n_bootstrap": 500,
+    "block_size": 20,
+    "sensitivity_windows": [
+      45,
+      60,
+      75
+    ]
+  },
+  "crisis_events": [
+    {
+      "name": "Dot-com 2000-2001",
+      "target_date": "2001-03-12",
+      "date": "2001-03-12",
+      "index": 1046,
+      "sp500_close": 1180.16,
+      "vix_close": 30.32,
+      "baa10y_spread": 2.86,
+      "drawdown": 0.227371
+    },
+    {
+      "name": "GFC / Lehman 2008",
+      "target_date": "2008-09-15",
+      "date": "2008-09-15",
+      "index": 2920,
+      "sp500_close": 1192.7,
+      "vix_close": 31.7,
+      "baa10y_spread": 3.66,
+      "drawdown": 0.237964
+    },
+    {
+      "name": "COVID-19 2020",
+      "target_date": "2020-03-12",
+      "date": "2020-03-12",
+      "index": 5788,
+      "sp500_close": 2480.6399,
+      "vix_close": 75.47,
+      "baa10y_spread": 3.2,
+      "drawdown": 0.267416
+    },
+    {
+      "name": "Bear 2022",
+      "target_date": "2022-06-13",
+      "date": "2022-06-13",
+      "index": 6351,
+      "sp500_close": 3749.6299,
+      "vix_close": 34.02,
+      "baa10y_spread": 1.98,
+      "drawdown": 0.218267
+    }
+  ],
+  "strict_causality": {
+    "passed": 1,
+    "max_abs_diff": 0.0,
+    "t0": 350,
+    "per_channel_diff": {
+      "ECIT_TAU": 0.0,
+      "ECIT_CAL": 0.0,
+      "ECIT_OR": 0.0,
+      "CSD_AR1": 0.0,
+      "CSD_VAR": 0.0,
+      "CSD_COMBO": 0.0,
+      "tau_delta_tau": 0.0,
+      "tau_tau": 0.0,
+      "tau_v_rel": 0.0,
+      "tau_w_used": 0.0,
+      "tau_ax_aic_excess": 0.0,
+      "tau_ax_nzm": 0.0,
+      "tau_ax_fsw": 0.0
+    }
+  },
+  "detector_metrics": {
+    "ECIT_TAU": {
+      "auroc": 0.692972,
+      "auroc_ci95": [
+        0.591413,
+        0.787655
+      ],
+      "fpr_at_80_tpr": 0.45707,
+      "threshold_at_80_tpr": 0.081365,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.195845,
+      "test_fpr_calibrated": 0.226013,
+      "test_tpr_calibrated": 0.366667,
+      "median_lead_time": 60.0,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        59,
+        60,
+        60,
+        60
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    },
+    "ECIT_CAL": {
+      "auroc": 0.625145,
+      "auroc_ci95": [
+        0.466326,
+        0.754249
+      ],
+      "fpr_at_80_tpr": 0.617889,
+      "threshold_at_80_tpr": 0.021977,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.197675,
+      "test_fpr_calibrated": 0.238806,
+      "test_tpr_calibrated": 0.216667,
+      "median_lead_time": 47.0,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        58,
+        59,
+        13,
+        36
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    },
+    "ECIT_OR": {
+      "auroc": 0.59551,
+      "auroc_ci95": [
+        0.425086,
+        0.735417
+      ],
+      "fpr_at_80_tpr": 0.748693,
+      "threshold_at_80_tpr": 0.285334,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.467826,
+      "test_fpr_calibrated": 0.315032,
+      "test_tpr_calibrated": 0.441667,
+      "median_lead_time": 59.5,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        59,
+        60,
+        13,
+        60
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    },
+    "CSD_AR1": {
+      "auroc": 0.433973,
+      "auroc_ci95": [
+        0.301487,
+        0.589397
+      ],
+      "fpr_at_80_tpr": 0.861878,
+      "threshold_at_80_tpr": 0.784945,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.812087,
+      "test_fpr_calibrated": 0.780384,
+      "test_tpr_calibrated": 0.725,
+      "median_lead_time": 60.0,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    },
+    "CSD_VAR": {
+      "auroc": 0.627905,
+      "auroc_ci95": [
+        0.448792,
+        0.770133
+      ],
+      "fpr_at_80_tpr": 0.749291,
+      "threshold_at_80_tpr": 0.009316,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.047032,
+      "test_fpr_calibrated": 0.188966,
+      "test_tpr_calibrated": 0.366667,
+      "median_lead_time": 54.5,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        60,
+        49,
+        7,
+        60
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    },
+    "CSD_COMBO": {
+      "auroc": 0.538232,
+      "auroc_ci95": [
+        0.374235,
+        0.688015
+      ],
+      "fpr_at_80_tpr": 0.800508,
+      "threshold_at_80_tpr": 0.20359,
+      "train_end": 3244,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.284254,
+      "test_fpr_calibrated": 0.656716,
+      "test_tpr_calibrated": 0.683333,
+      "median_lead_time": 60.0,
+      "events_detected": 4,
+      "events_total": 4,
+      "lead_times": [
+        60,
+        60,
+        58,
+        60
+      ],
+      "n_eval_pos": 240,
+      "n_eval_neg": 6697
+    }
+  },
+  "false_alarm_episode_rates": {
+    "2011 Debt/Eurozone": {
+      "start_date": "2011-07-01",
+      "end_date": "2011-12-31",
+      "n_trading_days": 125,
+      "alarm_rate": {
+        "ECIT_TAU": 0.432,
+        "ECIT_CAL": 0.616,
+        "ECIT_OR": 0.672,
+        "CSD_AR1": 0.928,
+        "CSD_VAR": 0.392,
+        "CSD_COMBO": 0.936
+      }
+    },
+    "2015 China/Oil": {
+      "start_date": "2015-08-01",
+      "end_date": "2016-02-29",
+      "n_trading_days": 143,
+      "alarm_rate": {
+        "ECIT_TAU": 0.202797,
+        "ECIT_CAL": 0.097902,
+        "ECIT_OR": 0.27972,
+        "CSD_AR1": 0.867133,
+        "CSD_VAR": 0.608392,
+        "CSD_COMBO": 0.853147
+      }
+    },
+    "2018 Volmageddon/Q4": {
+      "start_date": "2018-02-01",
+      "end_date": "2018-12-31",
+      "n_trading_days": 228,
+      "alarm_rate": {
+        "ECIT_TAU": 0.307018,
+        "ECIT_CAL": 0.22807,
+        "ECIT_OR": 0.27193,
+        "CSD_AR1": 0.960526,
+        "CSD_VAR": 0.27193,
+        "CSD_COMBO": 0.942982
+      }
+    }
+  },
+  "calm_control_rates": {
+    "2013-2014 Calm Bull": {
+      "start_date": "2013-01-02",
+      "end_date": "2014-12-31",
+      "n_trading_days": 500,
+      "alarm_rate": {
+        "ECIT_TAU": 0.208,
+        "ECIT_CAL": 0.224,
+        "ECIT_OR": 0.296,
+        "CSD_AR1": 0.752,
+        "CSD_VAR": 0.0,
+        "CSD_COMBO": 0.506
+      }
+    },
+    "2017 Calm Bull": {
+      "start_date": "2017-01-03",
+      "end_date": "2017-12-29",
+      "n_trading_days": 249,
+      "alarm_rate": {
+        "ECIT_TAU": 0.068273,
+        "ECIT_CAL": 0.072289,
+        "ECIT_OR": 0.056225,
+        "CSD_AR1": 0.393574,
+        "CSD_VAR": 0.0,
+        "CSD_COMBO": 0.11245
+      }
+    }
+  },
+  "relational_velocity_analysis": {
+    "calm_v_rel_mean": 0.928858,
+    "calm_v_rel_median": 0.600046,
+    "calm_w_tau_mean": 76.20297,
+    "global_v_rel_max": 23.989464,
+    "global_v_rel_median": 0.607479,
+    "v_rel_max_to_median_ratio": 39.490213,
+    "v_rel_p95_to_p05_ratio": 19.12121,
+    "per_crisis": [
+      {
+        "name": "Dot-com 2000-2001",
+        "onset_date": "2001-03-12",
+        "pre_start_date": "2000-12-12",
+        "v_rel_mean": 0.864661,
+        "v_rel_p95": 1.767352,
+        "v_rel_max": 3.355594,
+        "w_tau_mean": 61.566667,
+        "w_tau_min": 55
+      },
+      {
+        "name": "GFC / Lehman 2008",
+        "onset_date": "2008-09-15",
+        "pre_start_date": "2008-06-19",
+        "v_rel_mean": 1.048742,
+        "v_rel_p95": 2.416314,
+        "v_rel_max": 2.91151,
+        "w_tau_mean": 63.516667,
+        "w_tau_min": 56
+      },
+      {
+        "name": "COVID-19 2020",
+        "onset_date": "2020-03-12",
+        "pre_start_date": "2019-12-13",
+        "v_rel_mean": 1.910502,
+        "v_rel_p95": 7.57911,
+        "v_rel_max": 13.202918,
+        "w_tau_mean": 70.383333,
+        "w_tau_min": 30
+      },
+      {
+        "name": "Bear 2022",
+        "onset_date": "2022-06-13",
+        "pre_start_date": "2022-03-17",
+        "v_rel_mean": 1.759484,
+        "v_rel_p95": 4.951193,
+        "v_rel_max": 6.17982,
+        "w_tau_mean": 33.15,
+        "w_tau_min": 30
+      }
+    ]
+  },
+  "ablations": {
+    "ablation_1_and_to_or": {
+      "and_auroc": 0.625145,
+      "or_auroc": 0.59551,
+      "delta_auroc_and_minus_or": 0.029635,
+      "and_fpr_at_80_tpr": 0.617889,
+      "or_fpr_at_80_tpr": 0.748693,
+      "delta_fpr_or_minus_and": 0.130805,
+      "and_test_fpr_calibrated": 0.238806,
+      "or_test_fpr_calibrated": 0.315032
+    },
+    "ablation_2_circular_shift_E": {
+      "shift": 2131,
+      "ar1_original": 0.997041,
+      "ar1_shifted": 0.99704,
+      "ar1_abs_diff": 1e-06,
+      "metrics": {
+        "ECIT_TAU": {
+          "auroc": 0.375474,
+          "auroc_ci95": [
+            0.280529,
+            0.517247
+          ],
+          "fpr_at_80_tpr": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.0,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_CAL": {
+          "auroc": 0.367695,
+          "auroc_ci95": [
+            0.267442,
+            0.491664
+          ],
+          "fpr_at_80_tpr": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.0,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_OR": {
+          "auroc": 0.296542,
+          "auroc_ci95": [
+            0.192127,
+            0.41671
+          ],
+          "fpr_at_80_tpr": 0.899507,
+          "threshold_at_80_tpr": 0.101599,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.096743,
+          "test_fpr_calibrated": 0.893923,
+          "test_tpr_calibrated": 0.808333,
+          "median_lead_time": 59.5,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            51,
+            59,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_AR1": {
+          "auroc": 0.418391,
+          "auroc_ci95": [
+            0.280541,
+            0.573095
+          ],
+          "fpr_at_80_tpr": 0.924294,
+          "threshold_at_80_tpr": 0.727902,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.707775,
+          "test_fpr_calibrated": 0.975213,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_VAR": {
+          "auroc": 0.403592,
+          "auroc_ci95": [
+            0.283297,
+            0.537509
+          ],
+          "fpr_at_80_tpr": 0.812005,
+          "threshold_at_80_tpr": 0.012286,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.027112,
+          "test_fpr_calibrated": 0.426173,
+          "test_tpr_calibrated": 0.108333,
+          "median_lead_time": 60.0,
+          "events_detected": 3,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            13
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_COMBO": {
+          "auroc": 0.415394,
+          "auroc_ci95": [
+            0.282629,
+            0.565475
+          ],
+          "fpr_at_80_tpr": 0.910258,
+          "threshold_at_80_tpr": 0.106045,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.097927,
+          "test_fpr_calibrated": 0.922708,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        }
+      }
+    },
+    "ablation_3_surrogates": {
+      "permuted": {
+        "ECIT_TAU": {
+          "auroc": 0.654574,
+          "auroc_ci95": [
+            0.546711,
+            0.781928
+          ],
+          "fpr_at_80_tpr": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.0,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_CAL": {
+          "auroc": 0.655963,
+          "auroc_ci95": [
+            0.548136,
+            0.784756
+          ],
+          "fpr_at_80_tpr": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.0,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_OR": {
+          "auroc": 0.635855,
+          "auroc_ci95": [
+            0.507098,
+            0.794044
+          ],
+          "fpr_at_80_tpr": 0.776915,
+          "threshold_at_80_tpr": 0.219053,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.219053,
+          "test_fpr_calibrated": 0.784382,
+          "test_tpr_calibrated": 0.8,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            54,
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_AR1": {
+          "auroc": 0.453079,
+          "auroc_ci95": [
+            0.322177,
+            0.59916
+          ],
+          "fpr_at_80_tpr": 0.814395,
+          "threshold_at_80_tpr": -0.135776,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": -0.090212,
+          "test_fpr_calibrated": 0.643923,
+          "test_tpr_calibrated": 0.516667,
+          "median_lead_time": 60.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            58,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_VAR": {
+          "auroc": 0.709604,
+          "auroc_ci95": [
+            0.603492,
+            0.807237
+          ],
+          "fpr_at_80_tpr": 0.444826,
+          "threshold_at_80_tpr": 1.011519,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 1.108241,
+          "test_fpr_calibrated": 0.305704,
+          "test_tpr_calibrated": 0.266667,
+          "median_lead_time": 60.0,
+          "events_detected": 3,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            38
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_COMBO": {
+          "auroc": 0.58964,
+          "auroc_ci95": [
+            0.44778,
+            0.728515
+          ],
+          "fpr_at_80_tpr": 0.648798,
+          "threshold_at_80_tpr": 0.300599,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.36911,
+          "test_fpr_calibrated": 0.592484,
+          "test_tpr_calibrated": 0.491667,
+          "median_lead_time": 60.0,
+          "events_detected": 3,
+          "events_total": 4,
+          "lead_times": [
+            60,
+            60,
+            60
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        }
+      },
+      "reversed": {
+        "ECIT_TAU": {
+          "auroc": 0.622421,
+          "auroc_ci95": [
+            0.465349,
+            0.783776
+          ],
+          "fpr_at_80_tpr": 0.779304,
+          "threshold_at_80_tpr": 0.001666,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.202597,
+          "test_fpr_calibrated": 0.360075,
+          "test_tpr_calibrated": 0.3,
+          "median_lead_time": 43.5,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            51,
+            60,
+            36,
+            9
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_CAL": {
+          "auroc": 0.546502,
+          "auroc_ci95": [
+            0.391628,
+            0.749338
+          ],
+          "fpr_at_80_tpr": 0.869344,
+          "threshold_at_80_tpr": 0.000125,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.172162,
+          "test_fpr_calibrated": 0.404851,
+          "test_tpr_calibrated": 0.1,
+          "median_lead_time": 28.5,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            47,
+            60,
+            9,
+            10
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "ECIT_OR": {
+          "auroc": 0.626858,
+          "auroc_ci95": [
+            0.470582,
+            0.799522
+          ],
+          "fpr_at_80_tpr": 0.598328,
+          "threshold_at_80_tpr": 0.362089,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.53665,
+          "test_fpr_calibrated": 0.35661,
+          "test_tpr_calibrated": 0.1,
+          "median_lead_time": 28.5,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            47,
+            60,
+            9,
+            10
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_AR1": {
+          "auroc": 0.640749,
+          "auroc_ci95": [
+            0.527999,
+            0.761217
+          ],
+          "fpr_at_80_tpr": 0.533224,
+          "threshold_at_80_tpr": 0.892608,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.929294,
+          "test_fpr_calibrated": 0.360874,
+          "test_tpr_calibrated": 0.375,
+          "median_lead_time": 55.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            47,
+            60,
+            60,
+            50
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_VAR": {
+          "auroc": 0.74082,
+          "auroc_ci95": [
+            0.628355,
+            0.866196
+          ],
+          "fpr_at_80_tpr": 0.495894,
+          "threshold_at_80_tpr": 0.047523,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.242056,
+          "test_fpr_calibrated": 0.022122,
+          "test_tpr_calibrated": 0.075,
+          "median_lead_time": 51.0,
+          "events_detected": 3,
+          "events_total": 4,
+          "lead_times": [
+            51,
+            60,
+            9
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        },
+        "CSD_COMBO": {
+          "auroc": 0.714231,
+          "auroc_ci95": [
+            0.624312,
+            0.809178
+          ],
+          "fpr_at_80_tpr": 0.491414,
+          "threshold_at_80_tpr": 0.398279,
+          "train_end": 3244,
+          "calibration_mode": "train_target_tpr",
+          "calibrated_threshold": 0.605296,
+          "test_fpr_calibrated": 0.254264,
+          "test_tpr_calibrated": 0.291667,
+          "median_lead_time": 54.0,
+          "events_detected": 4,
+          "events_total": 4,
+          "lead_times": [
+            48,
+            60,
+            60,
+            16
+          ],
+          "n_eval_pos": 240,
+          "n_eval_neg": 6697
+        }
+      }
+    }
+  },
+  "window_sensitivity": {
+    "W=45": {
+      "ECIT_TAU": {
+        "auroc": 0.620267,
+        "fpr_at_80_tpr": 0.686085,
+        "test_fpr_calibrated": 0.265192,
+        "median_lead_time": 59.5
+      },
+      "ECIT_CAL": {
+        "auroc": 0.650597,
+        "fpr_at_80_tpr": 0.554827,
+        "test_fpr_calibrated": 0.29451,
+        "median_lead_time": 60.0
+      },
+      "ECIT_OR": {
+        "auroc": 0.617888,
+        "fpr_at_80_tpr": 0.698004,
+        "test_fpr_calibrated": 0.371535,
+        "median_lead_time": 60.0
+      },
+      "CSD_AR1": {
+        "auroc": 0.431654,
+        "fpr_at_80_tpr": 0.862187,
+        "test_fpr_calibrated": 0.858209,
+        "median_lead_time": 60.0
+      },
+      "CSD_VAR": {
+        "auroc": 0.622851,
+        "fpr_at_80_tpr": 0.674315,
+        "test_fpr_calibrated": 0.238006,
+        "median_lead_time": 57.5
+      },
+      "CSD_COMBO": {
+        "auroc": 0.533988,
+        "fpr_at_80_tpr": 0.851162,
+        "test_fpr_calibrated": 0.743337,
+        "median_lead_time": 60.0
+      }
+    },
+    "W=60": {
+      "ECIT_TAU": {
+        "auroc": 0.692972,
+        "fpr_at_80_tpr": 0.45707,
+        "test_fpr_calibrated": 0.226013,
+        "median_lead_time": 60.0
+      },
+      "ECIT_CAL": {
+        "auroc": 0.625145,
+        "fpr_at_80_tpr": 0.617889,
+        "test_fpr_calibrated": 0.238806,
+        "median_lead_time": 47.0
+      },
+      "ECIT_OR": {
+        "auroc": 0.59551,
+        "fpr_at_80_tpr": 0.748693,
+        "test_fpr_calibrated": 0.315032,
+        "median_lead_time": 59.5
+      },
+      "CSD_AR1": {
+        "auroc": 0.433973,
+        "fpr_at_80_tpr": 0.861878,
+        "test_fpr_calibrated": 0.780384,
+        "median_lead_time": 60.0
+      },
+      "CSD_VAR": {
+        "auroc": 0.627905,
+        "fpr_at_80_tpr": 0.749291,
+        "test_fpr_calibrated": 0.188966,
+        "median_lead_time": 54.5
+      },
+      "CSD_COMBO": {
+        "auroc": 0.538232,
+        "fpr_at_80_tpr": 0.800508,
+        "test_fpr_calibrated": 0.656716,
+        "median_lead_time": 60.0
+      }
+    },
+    "W=75": {
+      "ECIT_TAU": {
+        "auroc": 0.674949,
+        "fpr_at_80_tpr": 0.527686,
+        "test_fpr_calibrated": 0.220416,
+        "median_lead_time": 60.0
+      },
+      "ECIT_CAL": {
+        "auroc": 0.636572,
+        "fpr_at_80_tpr": 0.509578,
+        "test_fpr_calibrated": 0.188166,
+        "median_lead_time": 44.5
+      },
+      "ECIT_OR": {
+        "auroc": 0.61348,
+        "fpr_at_80_tpr": 0.583508,
+        "test_fpr_calibrated": 0.227345,
+        "median_lead_time": 58.0
+      },
+      "CSD_AR1": {
+        "auroc": 0.466294,
+        "fpr_at_80_tpr": 0.814576,
+        "test_fpr_calibrated": 0.78758,
+        "median_lead_time": 60.0
+      },
+      "CSD_VAR": {
+        "auroc": 0.633617,
+        "fpr_at_80_tpr": 0.792128,
+        "test_fpr_calibrated": 0.1258,
+        "median_lead_time": 51.5
+      },
+      "CSD_COMBO": {
+        "auroc": 0.57468,
+        "fpr_at_80_tpr": 0.753966,
+        "test_fpr_calibrated": 0.619136,
+        "median_lead_time": 60.0
+      }
+    }
+  },
+  "verdict_summary": {
+    "verdict": "REFINED",
+    "causality_passed": 1,
+    "best_ecit_auroc_detector": "ECIT_TAU",
+    "best_ecit_auroc": 0.692972,
+    "best_csd_auroc_detector": "CSD_VAR",
+    "best_csd_auroc": 0.627905,
+    "delta_auroc_ecit_minus_csd": 0.065067,
+    "best_ecit_fpr80_detector": "ECIT_TAU",
+    "best_ecit_fpr80": 0.45707,
+    "best_csd_fpr80_detector": "CSD_VAR",
+    "best_csd_fpr80": 0.749291,
+    "delta_fpr80_csd_minus_ecit": 0.29222,
+    "best_ecit_test_fpr_calibrated": 0.226013,
+    "best_csd_test_fpr_calibrated": 0.188966,
+    "tau_beats_cal_auroc": 1,
+    "tau_beats_cal_fpr80": 1,
+    "tau_beats_cal_lead": 1,
+    "ablation_confirms_ecit": 0,
+    "shift_auroc_drop_cal": 0.25745,
+    "permuted_auroc_drop_cal": -0.030818
+  },
+  "runtime_s_observed": 90.8037
+}
