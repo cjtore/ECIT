@@ -4,10 +4,11 @@
   "priority": 12,
   "track": "historical_critical_benchmark_epidemics",
   "title": "Track L: Benchmark Histórico de Puntos Críticos en Epidemias Reales (OWID/CDC Multi-País Incidencia + Hospitalización/Positividad + Movilidad/Vacunación) — ECIT_TAU vs ECIT_CAL vs CSD (exp41)",
-  "status": "queued",
+  "status": "completed",
+  "verdict": "REFUTED",
   "assigned_playbook": ".agents/experiment_builder.md",
-  "branch": "agent/idea-044-epidemics-critical-benchmark",
-  "target_script": "experiments/exp41_epidemics_critical_benchmark.py",
+  "branch": "agent/idea-044-epidemic-waves",
+  "target_script": "experiments/exp41_epidemic_waves_critical_points.py",
   "target_chain": "CROSS_DOMAIN",
   "primitives_triggered": [],
   "lean_anchors": [
@@ -24,5 +25,93 @@
     "Versionar las series históricas reales multi-país de OWID/CDC (incidencia, hospitalización/positividad y movilidad/vacunación) en experiments/data/ con procedencia documentada, lista exacta de países/olas y checksum SHA-256 verificable",
     "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-ola con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, midiendo explícitamente si el tiempo relacional AX:TAU mejora Lead Time, AUROC o FPR frente al muestreo rígido por calendario",
     "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
-  ]
+  ],
+  "artifacts": {
+    "script": "experiments/exp41_epidemic_waves_critical_points.py",
+    "dataset": "experiments/data/exp41_epidemic_waves_real.json",
+    "dataset_series_sha256": "4c21236dfc7f51d13b49194336cfd77dd77362bd72dbbcd0e2af7aa2b5e958c8",
+    "results_json": "outlet/exp41_epidemic_waves_critical_points.json",
+    "results_json_sha256": "e0087d8386f2a1ef761744b71bda72fcc90e51841c315105814ef02f62ed7430",
+    "figure_png": "outlet/exp41_epidemic_waves_critical_points.png",
+    "theory_audit": "knowledge/audits/exp41_epidemic_waves_critical_points_theory_audit.json"
+  },
+  "results_summary": {
+    "seed": 42,
+    "countries": [
+      "USA",
+      "GBR",
+      "FRA",
+      "ITA"
+    ],
+    "total_waves": 25,
+    "strict_causality_max_abs_diff": 0.0,
+    "fast_runtime_seconds": 2.657,
+    "bit_for_bit_parity": true,
+    "aggregate_duel": {
+      "ECIT_TAU": {
+        "mean_auroc": 0.488455,
+        "fpr_at_80_tpr": 0.929459,
+        "test_fpr_calibrated": 0.539572,
+        "valley_fpr_calibrated": 0.627278,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "ECIT_CAL": {
+        "mean_auroc": 0.502752,
+        "fpr_at_80_tpr": 0.901316,
+        "test_fpr_calibrated": 0.748579,
+        "valley_fpr_calibrated": 0.777088,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "ECIT_OR": {
+        "mean_auroc": 0.509388,
+        "fpr_at_80_tpr": 0.759453,
+        "test_fpr_calibrated": 0.750782,
+        "valley_fpr_calibrated": 0.767247,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "CSD_AR1": {
+        "mean_auroc": 0.547094,
+        "fpr_at_80_tpr": 0.73345,
+        "test_fpr_calibrated": 0.822407,
+        "valley_fpr_calibrated": 0.783017,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "CSD_VAR": {
+        "mean_auroc": 0.335347,
+        "fpr_at_80_tpr": 0.940607,
+        "test_fpr_calibrated": 0.882715,
+        "valley_fpr_calibrated": 0.892766,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "CSD_COMBO": {
+        "mean_auroc": 0.432613,
+        "fpr_at_80_tpr": 0.867168,
+        "test_fpr_calibrated": 0.843446,
+        "valley_fpr_calibrated": 0.82761,
+        "pooled_median_lead_time_days": 21.0
+      },
+      "R_t": {
+        "mean_auroc": 0.568034,
+        "fpr_at_80_tpr": 0.671714,
+        "test_fpr_calibrated": 0.747073,
+        "valley_fpr_calibrated": 0.625203,
+        "pooled_median_lead_time_days": 21.0
+      }
+    },
+    "ablations": {
+      "and_to_or_delta_auroc": -0.006636,
+      "and_to_or_delta_fpr_or_minus_and": -0.141863,
+      "circular_shift_E_max_ar1_diff": 0.000268,
+      "circular_shift_E_ecit_tau_delta_auroc": -0.02528,
+      "circular_shift_E_ecit_cal_delta_auroc": -0.064638,
+      "surrogates_permuted_auroc_tau_cal": [
+        0.534573,
+        0.500273
+      ],
+      "surrogates_reversed_auroc_tau_cal": [
+        0.583062,
+        0.5755
+      ]
+    }
+  }
 }

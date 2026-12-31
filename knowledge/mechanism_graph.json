@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 30,
-    "num_edges": 144,
+    "num_audits": 33,
+    "num_edges": 160,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 18,
@@ -398,6 +398,45 @@
         "dominant_R_collapse": "Each macroscopic invariance collapsed specifically when its minimal statistical context boundary was broken: removing finite variance (sigma^2 < infinity -> alpha-stable heavy tails) drove KS(Z_300, N(0,1)) from 0.00998 to 0.4489 (Cauchy) and 0.2794 (Levy 1.5); removing spatial independence (Neyman-Scott clustering at identical mean density lambda=5.0) drove the Fano factor from 1.0280 to 2.1338 (chi2 p=2.13e-133); removing dynamical feedback or permuting channels in the coupled control collapsed AX:AIC excess from 1.2943 bits to 0.0000 bits.",
         "falsifying_boundary": "This demarcation would be falsified or require refinement in intermediate weakly dependent regimes where micro-micro coupling is nonzero (AX:AIC > 0, e.g., short-range Markov chains or weakly mixing processes satisfying alpha-mixing with finite variance) yet macroscopic sums still converge to a Gaussian CLT attractor with modified asymptotic variance (Green-Kubo long-run variance sigma_eff^2 != sigma^2), creating a hybrid zone where both AX:AIC > 0 and CLT Gaussianity coexist."
       }
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "title": "Track J: Historical Critical-Point Benchmark in Real Financial Markets (S&P 500 + VIX + BAA10Y Credit Spread, 1997-2025) — ECIT_TAU vs ECIT_CAL vs CSD",
+      "epistemic_level": "empirical_historical_benchmark",
+      "dominant_R_term": "triadic_coupling_and_relational_clock_acceleration",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Sub-100 stiffness relational-clock gain paired with a variance-vs-conjunction operating-point tradeoff: even at v_rel_max_to_median_ratio=39.49 (< 100), AX:TAU adaptive window compression (76.2d calm -> 30-33d crisis) recovers +0.0679 AUROC and -16.1 pp FPR@80%TPR over fixed-calendar ECIT_CAL at W=60 by preventing stale pre-shock calm data from diluting rapid crash coupling (COVID-19, Bear 2022). Simultaneously, univariate CSD_VAR wins low-FPR calm-market specificity (0.0% alarms in 2013-2014 and 2017; TestFPR 0.1890) because realized drawdown variance stays near zero in bull markets whereas triadic coupling spikes during benign macro co-movements.",
+        "dominant_R_collapse": "Triadic cross-channel alignment (AX:AIC) governed the primary collapse: breaking synchronization between E_t and (I_t, C_t) via circular shift while preserving E_t's marginal AR(1)=0.997040 collapsed ECIT_TAU AUROC by -0.3175 (0.6930 -> 0.3755) and drove operational FPR to 100%. Replacing AND with OR (AX:MCG -> OR) degraded FPR@80%TPR by +13.1 pp and TestFPR by +7.6 pp. Conversely, single-lag CSD_AR1 was essentially idle/anti-predictive (AUROC 0.4340, TestFPR 0.7804) on non-stationary drawdown levels.",
+        "falsifying_boundary": "This result would be falsified if (1) tested on an alternative credit/equity universe (e.g., European Stoxx 50 + V2X + Euro HY-OAS or Japanese Nikkei + JGB spreads) where ECIT_TAU fails to beat CSD_VAR on AUROC and FPR@80%TPR, (2) evaluated against pure exogenous single-day flash crashes with zero prior credit/VIX buildup where no causal pre-window signal exists, or (3) tested across an ensemble of >=50 independent permuted surrogate draws where real ECIT_TAU AUROC fails to exceed the 95th percentile of the permuted null."
+      }
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "title": "Track K: Benchmark Histórico de Puntos Críticos en Clima Real (NOAA CPC ENSO 1951–2025) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD",
+      "epistemic_level": "empirical_historical_benchmark",
+      "dominant_R_term": "triadic_ocean_atmosphere_coupling_AX_AIC_and_bilateral_excursion_AX_FSW",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Phase-shifted continuous Bjerknes coupling in a recharge-discharge oscillator: unlike rare fold bifurcations where AX:MCG AND-gating suppresses decoupled single-channel false alarms, equatorial Pacific ocean-atmosphere channels are persistently coupled at baseline (mean ax_aic_bits = 0.4482 bits), so fragility (AX:FSW) and coupling surges (AX:AIC) peak out of phase during the 12-month buildup, allowing additive OR-gating to outperform Hill-4 AND-gating.",
+        "dominant_R_collapse": "Triadic ocean-atmosphere coupling (AX:AIC) and bilateral excursion (AX:FSW) governed the entire pre-transition advantage and collapsed cleanly under circular shift of E_t (ECIT_CAL 0.6705 -> 0.5136) and permutation/time-reversal surrogates (0.5525 / 0.4382). Meanwhile, AX:NZM remained idle at monthly resolution (AUROC 0.5258) and AX:TAU operated below its stiffness_ratio >= 100.0 activation regime (stiffness_proxy = 30.32).",
+        "falsifying_boundary": "The positive ECIT > CSD margin would be falsified if evaluated at sub-monthly (daily/pentad) resolution with high-frequency Westerly Wind Bursts (where AX:TAU stiffness_ratio could exceed 100 and AX:NZM could activate, testing whether ECIT_TAU truly overtakes ECIT_CAL and ECIT_OR), or under non-stationary anthropogenic Pacific warming trends where fixed historical quantiles [q_0.10, q_0.90] in AX:FSW drift unless detrended causally."
+      }
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "title": "Track L: Historical Critical-Point Benchmark in Real Epidemics (OWID Multi-Country COVID-19 Waves, 2020-2022) — Frozen ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD vs Causal R_t",
+      "epistemic_level": "empirical_benchmark",
+      "dominant_R_term": "post_onset_clinical_lag_and_nonstationary_scale_saturation",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Two coupled domain-structural failure modes outside the frozen fold-bifurcation assumption: (1) Asymmetric causal lag inversion — clinical hospitalization I_t lags case incidence E_t by ~10-14 days and policy stringency C_t reacts step-wise after surges, causing triadic coupling AX:AIC and bilateral excursions AX:FSW to peak post-onset rather than pre-onset (directly diagnosed by time-reversed surrogates scoring 0.575-0.583 > real 0.488-0.503); (2) Multi-order-of-magnitude non-stationary scale shock (Omicron 10x-20x) that saturates expanding Welford standardization and [q10, q90] viability bands, blinding level-based detectors to subsequent 2022 waves.",
+        "dominant_R_collapse": "In the real multi-wave regime, the collapse of predictive power is governed by the mismatch between level-based fragility (AX:FSW + CSD_VAR, where CSD_VAR alone drops to AUROC=0.335 because pre-wave troughs have minimal variance) and delayed triadic locking (AX:AIC peaking after onset). In the AND->OR ablation, AX:MCG is counterproductive (dFPR_OR-AND=-0.142) because requiring simultaneous pre-wave fragility and triadic coupling misses waves emerging from low-incidence valleys; only circular shift of E_t isolates real (albeit post-onset) triadic alignment (-0.065 AUROC).",
+        "falsifying_boundary": "This refutation is specific to the frozen, level-based, domain-agnostic detector applied to lagging clinical/policy channels (hospitalization + stringency/vaccination + linear incidence) across multi-scale COVID-19 waves. A future non-frozen test could overturn this negative result if (a) channels are strictly leading indicators (e.g., wastewater viral RNA concentration, syndromic search/mobility leading incidence rather than lagging hospitalizations), and (b) observables are transformed to causal log-growth rates or locally detrended residuals so 10x variant shocks do not saturate expanding quantile bands."
+      }
     }
   ],
   "mechanisms": [
@@ -405,7 +444,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 23,
+      "total_edges": 26,
       "chains": [
         "AST",
         "BIO",
@@ -422,8 +461,8 @@
         "QNT/QBP/AST/IMM",
         "TEEA"
       ],
-      "VALIDATED": 6,
-      "REFINED": 15,
+      "VALIDATED": 8,
+      "REFINED": 16,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -453,6 +492,45 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 10,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 10,
+      "chains": [
+        "CROSS_DOMAIN",
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 2
+    },
+    {
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
@@ -469,6 +547,25 @@
       ],
       "VALIDATED": 4,
       "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 9,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 1
     },
@@ -499,41 +596,21 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:FSW",
+      "id": "AX:NZM",
       "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
       "total_edges": 7,
       "chains": [
-        "AST",
         "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 7,
-      "chains": [
-        "IMM",
-        "QBP",
+        "CROSS_DOMAIN",
         "QNT",
         "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
+        "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 5,
-      "REFINED": 1,
+      "VALIDATED": 3,
+      "REFINED": 2,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 1
+      "DISMISSED": 2
     },
     {
       "id": "MECH-CAND-004",
@@ -549,6 +626,42 @@
       "DISMISSED": 5
     },
     {
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
+      "total_edges": 6,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM"
+      ],
+      "VALIDATED": 6,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
+      "inductive_coverage_experiments": 33,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ]
+    },
+    {
       "id": "AX:ETA",
       "layer": "secondary_axiom",
       "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
@@ -559,24 +672,6 @@
         "BIO/HYD/DIC",
         "CHM",
         "TEEA"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MCG",
-      "layer": "secondary_axiom",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 6,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM",
-        "DIC",
-        "IMM",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 5,
       "REFINED": 1,
@@ -598,42 +693,6 @@
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 5,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM",
-        "CROSS_DOMAIN",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0,
-      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 30,
-      "inductive_coverage_chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "CROSS_DOMAIN",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ]
     },
     {
       "id": "AX:AAS",
@@ -708,22 +767,6 @@
         "DIC",
         "HYD",
         "IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:NZM",
-      "layer": "secondary_axiom",
-      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 4,
-      "chains": [
-        "BIO",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 3,
       "REFINED": 1,
@@ -2083,6 +2126,150 @@
       "mechanism_layer": "chain_mechanism",
       "status": "VALIDATED",
       "evidence": "Violating either component of C_min = {finite variance, independence} (TEEA.lean#L139) collapses the corresponding macroscopic invariance: Cauchy (alpha=1) and Levy (alpha=1.5) heavy-tail draws destroy Gaussian CLT convergence (KS_CLT(300)=0.4489 and 0.2794; empirical variance diverges to 2.46e7 for Cauchy) and redirect sums to non-Gaussian stable attractors (KS_stable=0.1268 and 0.0956); 2D Neyman-Scott clustering destroys Poisson invariance (Fano jumps from 1.0280 to 2.1338, 95% CI [1.9531, 2.3235], chi2 p=2.13e-133)."
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Relational clock acceleration (`relationalTime_strictMono` at RelationalTime.lean#L80) improves every primary metric over calendar clock ECIT_CAL at W=60 (AUROC 0.6930 vs 0.6251, FPR@80%TPR 0.4571 vs 0.6179, TestFPR 0.2260 vs 0.2388, MedLead 60.0d vs 47.0d) and leads AUROC at W=75 (0.6749 vs 0.6366), with v_rel peaking at 13.20x (COVID-19) and 6.18x (Bear 2022) and compressing W_tau from 76.2d (calm) to 30-33d. Classified REFINED because ECIT_CAL edges ECIT_TAU at W=45 (0.6506 vs 0.6203) and empirical v_rel_max_to_median_ratio=39.49 remains below the formal stiffness_ratio >= 100 threshold."
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "The Hill conjunctive AND gate (`healthy_tissue_suppression` at MixedConjunctiveGate.lean#L169) outperforms additive ECIT_OR across all windows (at W=60: AUROC 0.6251 vs 0.5955, FPR@80%TPR 0.6179 vs 0.7487, TestFPR 0.2388 vs 0.3150) and cuts false alarms sharply relative to CSD_AR1 (TestFPR 0.7804) and CSD_COMBO (0.6567), including during 2011/2015/2018 stress episodes. Classified REFINED because univariate CSD_VAR still attains lower calibrated TestFPR (0.1890 vs 0.2260/0.2388) and 0.0% calm-bull alarms, trading off high-recall discrimination (FPR@80%TPR 0.7493 vs 0.4571)."
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Triadic informational coupling (`aic_scale_invariant` at InformationalConsistency.lean#L63) is strictly necessary for ECIT discrimination: circularly shifting E_t by 2131 trading days preserves marginal AR(1) to 1e-6 (0.997041 vs 0.997040) yet collapses ECIT_TAU AUROC from 0.6930 to 0.3755 (ECIT_CAL 0.6251 to 0.3677) and drives FPR@80%TPR and TestFPR to 1.0000."
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Causal bilateral viability-band excursion (`bilateral_habitable_window` at FECSubstitution.lean#L136) supplies fragility buildup across secular credit/volatility regimes, but expanding-history causal_ecdf_positive exhibits zero-tie compression on stationary permuted surrogates (operational FPR@80%TPR collapses to 1.0000 at threshold=0.0 while rank-AUROC displays a 0.6560 finite-sample warm-up artifact), motivating future rolling-quantile or multi-draw surrogate evaluation."
+    },
+    {
+      "experiment_id": "exp39_financial_crashes_critical_points",
+      "idea_id": "IDEA-042",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` at NonMarkovianMemory.lean#L99) contributes to fragility_n_tilde and outperforms memoryless lag-1 CSD_AR1 (AUROC 0.4340), but time-reversal only partially degrades ECIT_TAU (AUROC 0.6930 to 0.6224, FPR@80%TPR 0.4571 to 0.7793) because symmetric volatility clustering in financial crashes partially survives reversal."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "The physical ICE triad decomposition (I_t = zonal SST anomaly gradient Nino 1+2 minus Nino 4, C_t = Standardized SOI Walker circulation, E_t = monthly Nino 3.4 SST anomaly) captures real Bjerknes ocean-atmosphere coupling across 75 years (900 months) of NOAA CPC observations, consistently outperforming univariate E_t CSD baselines across all windows W in {24, 30, 36, 48}m."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) is the primary driver of pre-transition skill on real ENSO: trigger_sigma alone achieves AUROC=0.6642 (FPR@80=0.5439), and circularly shifting E_t while preserving its AR(1) (|dAR1|=0.000254) drops mean ax_aic_bits from 0.4482 to 0.3041 bits and collapses ECIT_CAL AUROC from 0.6705 to 0.5136 (permuted: 0.0626 bits, AUROC=0.5525)."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Bilateral viability excursion outside the strictly causal [q_0.10, q_0.90] band (`bilateral_habitable_window` in FECSubstitution.lean#L136) captures both warm El Nino and cold La Nina excursions symmetrically, achieving standalone AUROC=0.6017 and driving fragility_n_tilde AUROC=0.6194."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Contrary to rare fold-bifurcation regimes with decoupled single-channel false-positive traps (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169), on real monthly ENSO the additive ECIT_OR gate outperforms the Hill-4 conjunctive AND gate ECIT_CAL (AUROC 0.6849 vs 0.6705; FPR@80%TPR 0.5043 vs 0.5835; calibrated TestFPR 0.5642 vs 0.7737). Refined boundary: in continuously coupled recharge-discharge oscillators where fragility (AX:FSW) and triadic locking (AX:AIC) are phase-shifted rather than sparse, a steep Hill-4 product suppresses early pre-transition months."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Strictly causal relational time (`relationalTime_strictMono` in RelationalTime.lean#L80) shows clear relational speed acceleration prior to major super-Ninos (pre_max v_rel = 2.66x before 1997-98 and 2.33x before 2023-24, where ECIT_TAU=0.767 vs ECIT_CAL=0.584) and marginally edges ECIT_CAL AUROC at W=36m (0.6751 vs 0.6705, +0.0046), but yields higher FPR@80%TPR (0.6420 vs 0.5835) and trails ECIT_CAL at W=24, 30, 48m. Measured stiffness_proxy = 30.32 < 100.0, directly confirming the ECIT corpus operational boundary (stiffness_ratio >= 100.0) that monthly band-limited climate oscillations are too smooth for large adaptive-clock gains."
+    },
+    {
+      "experiment_id": "exp40_climate_enso_critical_points",
+      "idea_id": "IDEA-043",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess over AR(1) decay (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) is effectively idle at monthly ENSO resolution (standalone AUROC=0.5258, FPR@80=0.8417) because monthly Nino 3.4 has strong lag-1 autocorrelation (rho_1=0.9527), leaving negligible excess above |rho_1|^k at lags 2..5 and falling below finite-window white-noise permutation bias (0.0502 vs 0.1187)."
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Although the strictly causal relational clock (`relationalTime_strictMono`, RelationalTime.lean#L80) activates strongly with high stiffness_ratio across all 4 countries (444.7 in GBR to 1448.3 in ITA), relational speed v_rel(t) is lower during 21-day pre-wave troughs (4-country median 0.42) than in inter-wave valleys (0.55), because abrupt jumps in ||z(t)-z(t-1)||_2 are dominated by post-onset surges and discrete OxCGRT stringency steps. Consequently, ECIT_TAU fails to improve over calendar ECIT_CAL on AUROC (0.488 vs 0.503) or FPR@80%TPR (0.929 vs 0.901), even though it yields the lowest calibrated TestFPR (0.540 vs 0.749) and ValFPR (0.627 vs 0.777) due to conservative post-Omicron score compression."
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "The frozen Hill conjunctive AND gate (`healthy_tissue_suppression`, MixedConjunctiveGate.lean#L169) fails the AND->OR ablation on real multi-wave COVID-19 data: ECIT_CAL underperforms ECIT_OR on both mean AUROC (0.503 vs 0.509, dAUROC=-0.007) and FPR@80%TPR (0.901 vs 0.759, dFPR_OR-AND=-0.142), with comparable calibrated TestFPR (0.749 vs 0.751). Multiplying fragility N_tilde(t) and triadic coupling sigma(t) suppresses pre-wave sensitivity when hospital burden I_t lags incidence E_t by 10-14 days and pre-wave incidence sits inside low-variance troughs."
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "The expanding causal bilateral excursion outside historical [q_0.10, q_0.90] (`bilateral_habitable_window`, FECSubstitution.lean#L136) exposes a critical non-stationary scale-saturation boundary on linear epidemiological levels: while pre-Omicron 2020 waves (--fast 210d slice) yielded ECIT_CAL AUROC=0.751, adding the 10x-20x Omicron peak (2021-12 to 2022-01) expands the historical Welford variance and quantile band so severely that subsequent 2022 waves (BA.2, BA.5, autumn) remain inside-band while post-peak declines trigger false excursions. Requires log-growth / locally detrended observables rather than raw linear levels."
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Scale invariance (`aic_scale_invariant`, InformationalConsistency.lean#L63) and strict causality (max_abs_diff == 0.0) hold exactly on all 4 real OWID triads, and circular-shifting E_t (preserving marginal AR(1) within 0.0003) degrades ECIT_CAL AUROC by -0.065 (0.503->0.438) and ECIT_TAU by -0.025 (0.488->0.463), confirming genuine triadic coupling among hospitalization, barrier context, and incidence. However, time-reversed surrogates achieve HIGHER AUROC (TAU=0.583, CAL=0.575) than forward real series (0.488, 0.503), showing that triadic informational locking in COVID-19 is predominantly a post-onset response signature rather than a pre-onset early warning."
+    },
+    {
+      "experiment_id": "exp41_epidemic_waves_critical_points",
+      "idea_id": "IDEA-044",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff`, NonMarkovianMemory.lean#L99) computed over raw incidence/hospitalization/stringency levels fails to anticipate epidemic wave onsets above chance when combined into ECIT_CAL (AUROC=0.503) or ECIT_TAU (0.488), underperforming both classical single-channel CSD_AR1 (0.547) and causal R_t (0.568), while permuted surrogates match the real-series baseline (TAU=0.535, CAL=0.500)."
     }
   ],
   "meta_axioms": [
@@ -2090,7 +2277,7 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
@@ -2098,12 +2285,12 @@
         "QNT",
         "QNT/QBP/AST/BIO/IMM"
       ],
-      "VALIDATED": 5,
+      "VALIDATED": 6,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 30,
+      "inductive_coverage_experiments": 33,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -2129,7 +2316,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 23,
+      "total_edges": 26,
       "chains": [
         "AST",
         "BIO",
@@ -2146,8 +2333,8 @@
         "QNT/QBP/AST/IMM",
         "TEEA"
       ],
-      "VALIDATED": 6,
-      "REFINED": 15,
+      "VALIDATED": 8,
+      "REFINED": 16,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -2198,6 +2385,45 @@
       "DISMISSED": 1
     },
     {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 10,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 10,
+      "chains": [
+        "CROSS_DOMAIN",
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 2
+    },
+    {
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
@@ -2209,6 +2435,42 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 9,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
+      "id": "AX:NZM",
+      "layer": "secondary_axiom",
+      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
+      "total_edges": 7,
+      "chains": [
+        "BIO",
+        "CROSS_DOMAIN",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 2
     },
     {
       "id": "CH:CONTEXT_COLLAPSE",
@@ -2236,25 +2498,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 7,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 3,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
@@ -2266,24 +2509,6 @@
       "REFINED": 3,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 7,
-      "chains": [
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 1
     },
     {
       "id": "AX:AAS",
@@ -2320,24 +2545,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:MCG",
-      "layer": "secondary_axiom",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 6,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM",
-        "DIC",
-        "IMM",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:NAF",
       "layer": "secondary_axiom",
       "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
@@ -2350,22 +2557,6 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:NZM",
-      "layer": "secondary_axiom",
-      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 4,
-      "chains": [
-        "BIO",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2501,6 +2692,9 @@
     "critical_point_hessian_and_context_polarity": 1,
     "cross_family_substrate_alignment_vs_framing_boundary_shift": 1,
     "verification_overload_vs_formal_substitution": 1,
-    "statistical_context_boundary_finite_variance_and_independence": 1
+    "statistical_context_boundary_finite_variance_and_independence": 1,
+    "triadic_coupling_and_relational_clock_acceleration": 1,
+    "triadic_ocean_atmosphere_coupling_AX_AIC_and_bilateral_excursion_AX_FSW": 1,
+    "post_onset_clinical_lag_and_nonstationary_scale_saturation": 1
   }
 }

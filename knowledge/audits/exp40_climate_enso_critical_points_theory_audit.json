@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp40_climate_enso_critical_points",
+  "idea_id": "IDEA-043",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Track K: Benchmark Histórico de Puntos Críticos en Clima Real (NOAA CPC ENSO 1951–2025) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD",
+  "epistemic_level": "empirical_historical_benchmark",
+  "ablation_summary": "Honest REFINED on 100% real public NOAA CPC monthly ocean-atmosphere series (1951-01..2025-12, 900 months, SHA-256 68e46d7b..., 17 official |ONI| >= 1.5 C strong ENSO onsets: 6 train 1951-1980 -> 11 test 1981-2025) using unmodified frozen experiments/ecit_critical_detector.py (seed=42, strict causality max_abs_diff=0.0, scale invariance max_abs_diff=5.68e-14, --fast=2.48s, bit-exact JSON SHA-256 parity). At canonical W=36m (pre=12m, post_excl=6m), all ECIT detectors beat all classical CSD baselines across every tested window W in {24, 30, 36, 48}m: ECIT_OR AUROC=0.6849 [0.573, 0.783] (FPR@80=0.5043), ECIT_TAU AUROC=0.6751 [0.558, 0.776] (FPR@80=0.6420), ECIT_CAL AUROC=0.6705 [0.552, 0.770] (FPR@80=0.5835) vs CSD_COMBO 0.6139 [0.477, 0.746] (FPR@80=0.7298), CSD_VAR 0.5698 [0.433, 0.699] (0.7676), CSD_AR1 0.5646 [0.439, 0.683] (0.7349). All 3 mandatory negative ablations confirm genuine ocean-atmosphere coupling and reveal honest domain boundaries: (1) AND->OR ablation shows ECIT_OR outperforms ECIT_CAL (dAUROC=-0.0144, dFPR@80=-0.0792, TestFPR 0.5642 vs 0.7737), refining AX:MCG; (2) circular shift of E_t (shift=265m, |dAR1|=0.000254) collapses mean AX:AIC from 0.4482 to 0.3041 bits and collapses ECIT_CAL AUROC from 0.6705 to 0.5136, ECIT_TAU to 0.5401, ECIT_OR to 0.5110; (3) permuted surrogates collapse AX:AIC to 0.0626 bits and ECIT_CAL to 0.5525, while time-reversed surrogates collapse ECIT_CAL to 0.4382 and ECIT_TAU to 0.4540 (< 0.50, proving causal pre-transition asymmetry).",
+  "dominant_R_term": "triadic_ocean_atmosphere_coupling_AX_AIC_and_bilateral_excursion_AX_FSW",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "The physical ICE triad decomposition (I_t = zonal SST anomaly gradient Nino 1+2 minus Nino 4, C_t = Standardized SOI Walker circulation, E_t = monthly Nino 3.4 SST anomaly) captures real Bjerknes ocean-atmosphere coupling across 75 years (900 months) of NOAA CPC observations, consistently outperforming univariate E_t CSD baselines across all windows W in {24, 30, 36, 48}m."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) is the primary driver of pre-transition skill on real ENSO: trigger_sigma alone achieves AUROC=0.6642 (FPR@80=0.5439), and circularly shifting E_t while preserving its AR(1) (|dAR1|=0.000254) drops mean ax_aic_bits from 0.4482 to 0.3041 bits and collapses ECIT_CAL AUROC from 0.6705 to 0.5136 (permuted: 0.0626 bits, AUROC=0.5525)."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "VALIDATED",
+      "evidence": "Bilateral viability excursion outside the strictly causal [q_0.10, q_0.90] band (`bilateral_habitable_window` in FECSubstitution.lean#L136) captures both warm El Nino and cold La Nina excursions symmetrically, achieving standalone AUROC=0.6017 and driving fragility_n_tilde AUROC=0.6194."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "REFINED",
+      "evidence": "Contrary to rare fold-bifurcation regimes with decoupled single-channel false-positive traps (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169), on real monthly ENSO the additive ECIT_OR gate outperforms the Hill-4 conjunctive AND gate ECIT_CAL (AUROC 0.6849 vs 0.6705; FPR@80%TPR 0.5043 vs 0.5835; calibrated TestFPR 0.5642 vs 0.7737). Refined boundary: in continuously coupled recharge-discharge oscillators where fragility (AX:FSW) and triadic locking (AX:AIC) are phase-shifted rather than sparse, a steep Hill-4 product suppresses early pre-transition months."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "Strictly causal relational time (`relationalTime_strictMono` in RelationalTime.lean#L80) shows clear relational speed acceleration prior to major super-Ninos (pre_max v_rel = 2.66x before 1997-98 and 2.33x before 2023-24, where ECIT_TAU=0.767 vs ECIT_CAL=0.584) and marginally edges ECIT_CAL AUROC at W=36m (0.6751 vs 0.6705, +0.0046), but yields higher FPR@80%TPR (0.6420 vs 0.5835) and trails ECIT_CAL at W=24, 30, 48m. Measured stiffness_proxy = 30.32 < 100.0, directly confirming the ECIT corpus operational boundary (stiffness_ratio >= 100.0) that monthly band-limited climate oscillations are too smooth for large adaptive-clock gains."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess over AR(1) decay (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) is effectively idle at monthly ENSO resolution (standalone AUROC=0.5258, FPR@80=0.8417) because monthly Nino 3.4 has strong lag-1 autocorrelation (rho_1=0.9527), leaving negligible excess above |rho_1|^k at lags 2..5 and falling below finite-window white-noise permutation bias (0.0502 vs 0.1187)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Phase-shifted continuous Bjerknes coupling in a recharge-discharge oscillator: unlike rare fold bifurcations where AX:MCG AND-gating suppresses decoupled single-channel false alarms, equatorial Pacific ocean-atmosphere channels are persistently coupled at baseline (mean ax_aic_bits = 0.4482 bits), so fragility (AX:FSW) and coupling surges (AX:AIC) peak out of phase during the 12-month buildup, allowing additive OR-gating to outperform Hill-4 AND-gating.",
+    "dominant_R_collapse": "Triadic ocean-atmosphere coupling (AX:AIC) and bilateral excursion (AX:FSW) governed the entire pre-transition advantage and collapsed cleanly under circular shift of E_t (ECIT_CAL 0.6705 -> 0.5136) and permutation/time-reversal surrogates (0.5525 / 0.4382). Meanwhile, AX:NZM remained idle at monthly resolution (AUROC 0.5258) and AX:TAU operated below its stiffness_ratio >= 100.0 activation regime (stiffness_proxy = 30.32).",
+    "falsifying_boundary": "The positive ECIT > CSD margin would be falsified if evaluated at sub-monthly (daily/pentad) resolution with high-frequency Westerly Wind Bursts (where AX:TAU stiffness_ratio could exceed 100 and AX:NZM could activate, testing whether ECIT_TAU truly overtakes ECIT_CAL and ECIT_OR), or under non-stationary anthropogenic Pacific warming trends where fixed historical quantiles [q_0.10, q_0.90] in AX:FSW drift unless detrended causally."
+  }
+}
