@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-28T14:50:42Z",
+  "timestamp_utc": "2026-12-31T23:22:38Z",
   "status": "PASS",
   "source_zip": "direct_queue_or_dispatch",
-  "commit_sha": "721fd798c0c0fad1d84bbcbe6414005a85476bbb",
-  "github_run_id": "52318948170",
-  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/52318948170",
+  "commit_sha": "168b8f7964afaf6804eb93a2f1b665180da85202",
+  "github_run_id": "53054561203",
+  "github_run_url": "https://github.com/cjtore/ECIT/actions/runs/53054561203",
   "checks": {
     "lean_build_ok": true,
     "lean_exit_code": 0,
@@ -13,7 +13,7 @@
     "ideas_queue_ok": true
   },
   "lean": {
-    "audited_count": 82,
+    "audited_count": 95,
     "audited_theorems": [
       {
         "theorem": "ECIT.relationalTime_strictMono",
@@ -342,6 +342,58 @@
       {
         "theorem": "ECIT.naf_suprathreshold_monotone_degradation",
         "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.bilateral_habitable_window",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.zero_source_collapse",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.zero_acceptor_collapse",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.fec_substitution_invariance",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.interior_optimum_exists",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.fsw_naf_interior_optimum_bridge",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.fsw_apc_local_limit_bridge",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.healthy_tissue_suppression",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.zero_signal_suppression",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.conjunctive_eliminates_false_alarm",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.inverted_cmin_duality_iso",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.mixed_quadrant_activation",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "theorem": "ECIT.mcg_apc_local_limit_bridge",
+        "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     ],
     "has_sorry_ax": false,
@@ -350,8 +402,8 @@
   },
   "theorem_links": {
     "ok": true,
-    "total_md_scanned": 52,
-    "total_lean_links_valid": 349,
+    "total_md_scanned": 58,
+    "total_lean_links_valid": 542,
     "broken_links_count": 0,
     "warnings_count": 0,
     "broken_links": [],
