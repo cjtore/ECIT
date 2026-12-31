@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-042",
+  "exp_id": "exp39",
+  "priority": 10,
+  "track": "historical_critical_benchmark_markets",
+  "title": "Track J: Benchmark Histórico de Puntos Críticos en Mercados Financieros Reales (S&P 500 + VIX + Crédito/Curva) — ECIT_TAU vs ECIT_CAL vs CSD (exp39)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-042-markets-critical-benchmark",
+  "target_script": "experiments/exp39_markets_critical_benchmark.py",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "RelationalTime.lean#L80",
+    "InformationalConsistency.lean#L63",
+    "NonMarkovianMemory.lean#L99",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L169"
+  ],
+  "hypothesis": "Evaluando la tríada real histórica de mercados financieros (I_t = spread de crédito/curva de tasas, C_t = volatilidad implícita VIX, E_t = drawdown/retornos realizados del S&P 500) bajo el detector causal walk-forward congelado experiments/ecit_critical_detector.py, la compuerta conjuntiva AX:MCG (ECIT_CAL) y su variante en tiempo relacional AX:TAU (ECIT_TAU) reducen la tasa de falsos positivos (FPR) y/o mejoran AUROC pre-crisis y Lead Time frente a los baselines clásicos de Critical Slowing Down (CSD_AR1, CSD_VAR, CSD_COMBO) sobre crashes históricos documentados (dot-com 2000, GFC 2008, COVID-19 2020, 2022), con veredicto honesto PASS / REFINED / REFUTED.",
+  "mandatory_ablation": "Tres ablaciones negativas deterministas obligatorias mediante experiments/ecit_critical_detector.py: (1) reemplazo de compuerta conjuntiva AND -> OR (ECIT_CAL vs ECIT_OR) midiendo degradación de FPR@80%TPR y FPR calibrado en split inicial train; (2) desplazamiento circular del canal E_t preservando su AR(1) marginal y rompiendo el acoplamiento triádico AX:AIC con (I_t, C_t); y (3) subrogados permutados y temporalmente reversos verificando colapso de AUROC y ventaja causal.",
+  "acceptance_criteria": [
+    "Importar y ejecutar experiments/ecit_critical_detector.py sin modificarlo (módulo congelado; 0 parámetros ad-hoc de dominio), verificando causalidad estricta (verify_strict_causality max_abs_diff == 0.0) sobre la tríada real",
+    "Versionar el dataset histórico real S&P 500 + VIX + spread de crédito/curva (FRED/CBOE/Stooq u otra fuente pública auditable) en experiments/data/ con metadatos de procedencia, fechas exactas de corte y checksum SHA-256 verificable",
+    "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-crisis con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, midiendo explícitamente si el reloj relacional AX:TAU mejora Lead Time, AUROC o FPR frente al muestreo rígido por calendario",
+    "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
+  ]
+}
