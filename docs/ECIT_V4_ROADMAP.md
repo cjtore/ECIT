@@ -10,15 +10,17 @@ Este documento es el **tablero vivo y accionable** de la hoja de ruta **ECIT v4*
 
 | ID | Track | Tipo | Paralelizable con | Estado | Siguiente paso |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`IDEA-033`** | Track A — Toy Models (`AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG`) | Guía teórica + `exp31` | `IDEA-034`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-033-secondary-axioms-toy-models` y construir `exp31` + guía intuitiva |
-| **`IDEA-034`** | Track B — Cadenas ICE Ascendentes (Meso → Macro) | Diseño + `exp32` | `IDEA-033`, `IDEA-035`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-034-ascending-ice-chain` y simular cadena multiescala `exp32` |
-| **`IDEA-035`** | Track C — Reconceptualizaciones No Metafóricas tipo FEC | Nota formal + `exp33` | `IDEA-033`, `IDEA-034`, `IDEA-036`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-035-nonmetaphorical-reconceptualizations` y ejecutar `exp33` |
-| **`IDEA-036`** | Track D — Inventario Científico Moderno (`ECIT_SCIENTIFIC_LANDSCAPE.md`) | Documentación / Inventario | `IDEA-033`–`IDEA-035`, `IDEA-037`, `IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-036-scientific-landscape` y redactar `docs/ECIT_SCIENTIFIC_LANDSCAPE.md` |
-| **`IDEA-037`** | Track E — Puente `AX:MRU` ↔ RG / Teorías Efectivas de Campos | Nota formal + `exp34` | `IDEA-033`–`IDEA-036`, `IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-037-mru-rg-eft-bridge` y construir `exp34` (block-spin / reducción de escala) |
-| **`IDEA-038`** | Track F — Automatización del Marco Predictivo (Invariancias Químicas) | Pipeline zero-dep + `exp35` | `IDEA-033`–`IDEA-037`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-038-chemical-predictive-pipeline` y ejecutar `exp35` sobre cola química |
-| **`DOC-ZENODO`** | Backlog — *Companion Technical Note* LaTeX (Zenodo) | Publicación / LaTeX | `IDEA-033`–`IDEA-038`, `EXT-IDEA001`, `COMMS-02` | `backlog` | Redactar borrador LaTeX consolidando Capas 15–18, arco TEEA `exp21`–`exp30` y `AX:AIC` |
-| **`EXT-IDEA001`** | Backlog — Réplica externa `IDEA-001` (`MECH-CAND-006`) | Empírico LLM (`llama-vulkan`) | `IDEA-033`–`IDEA-038`, `DOC-ZENODO`, `COMMS-02` | `backlog` | Evaluar `MECH-CAND-006` sobre TruthfulQA y HaluEval con protocolo de logprobs en Vulkan |
-| **`COMMS-02`** | Backlog — Post #2 LinkedIn (Zenodo vs. ECIT v4) | Comunicación científica | `IDEA-033`–`IDEA-038`, `DOC-ZENODO`, `EXT-IDEA001` | `backlog` | Redactar borrador siguiendo [`.agents/science_comms.md`](../.agents/science_comms.md) aclarando corte v3 vs. v4 |
+| **`IDEA-033`** | Track A — Toy Models (`AX:NZM`, `AX:NAF`, `AX:FSW`, `AX:MCG`) | Guía teórica + `exp31` | `IDEA-034`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-033-secondary-axioms-toy-models` y construir `exp31` + guía intuitiva |
+| **`IDEA-034`** | Track B — Cadenas ICE Ascendentes (Meso → Macro) | Diseño + `exp32` | `IDEA-033`, `IDEA-035`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-034-ascending-ice-chain` y simular cadena multiescala `exp32` |
+| **`IDEA-035`** | Track C — Reconceptualizaciones No Metafóricas tipo FEC | Nota formal + `exp33` | `IDEA-033`, `IDEA-034`, `IDEA-036`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-035-nonmetaphorical-reconceptualizations` y ejecutar `exp33` |
+| **`IDEA-036`** | Track D — Inventario Científico Moderno (`ECIT_SCIENTIFIC_LANDSCAPE.md`) | Documentación / Inventario | `IDEA-033`–`IDEA-035`, `IDEA-037`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-036-scientific-landscape` y redactar `docs/ECIT_SCIENTIFIC_LANDSCAPE.md` |
+| **`IDEA-037`** | Track E — Puente `AX:MRU` ↔ RG / Teorías Efectivas de Campos | Nota formal + `exp34` | `IDEA-033`–`IDEA-036`, `IDEA-038`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-037-mru-rg-eft-bridge` y construir `exp34` (block-spin / reducción de escala) |
+| **`IDEA-038`** | Track F — Automatización del Marco Predictivo (Invariancias Químicas) | Pipeline zero-dep + `exp35` | `IDEA-033`–`IDEA-037`, `IDEA-039`, `IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-038-chemical-predictive-pipeline` y ejecutar `exp35` sobre cola química |
+| **`IDEA-039`** | Track G — *Platonic Representation Hypothesis* ↔ TEEA (`T10` / `MECH-CAND-006`) | Empírico LLM + `exp36` | `IDEA-033`–`IDEA-038`, `IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-039-platonic-teea-bridge` y medir compromiso convergencia vs. $`\rho_{\text{err}}`$ (`exp36`) |
+| **`IDEA-040`** | Track H — Aceleración Epistémica y Brecha de Verificación (2024–2026) | Serie temporal + `exp37` | `IDEA-033`–`IDEA-039`, `DOC-ZENODO`, `EXT-IDEA001`, `COMMS-02` | `queued` | Lanzar rama `agent/idea-040-epistemic-acceleration-gap` y contrastar modelos vía AIC/BIC out-of-sample (`exp37`) |
+| **`DOC-ZENODO`** | Backlog — *Companion Technical Note* LaTeX (Zenodo) | Publicación / LaTeX | `IDEA-033`–`IDEA-040`, `EXT-IDEA001`, `COMMS-02` | `backlog` | Redactar borrador LaTeX consolidando Capas 15–18, arco TEEA `exp21`–`exp30` y `AX:AIC` |
+| **`EXT-IDEA001`** | Backlog — Réplica externa `IDEA-001` (`MECH-CAND-006`) | Empírico LLM (`llama-vulkan`) | `IDEA-033`–`IDEA-040`, `DOC-ZENODO`, `COMMS-02` | `backlog` | Evaluar `MECH-CAND-006` sobre TruthfulQA y HaluEval con protocolo de logprobs en Vulkan |
+| **`COMMS-02`** | Backlog — Post #2 LinkedIn (Zenodo vs. ECIT v4) | Comunicación científica | `IDEA-033`–`IDEA-040`, `DOC-ZENODO`, `EXT-IDEA001` | `backlog` | Redactar borrador siguiendo [`.agents/science_comms.md`](../.agents/science_comms.md) aclarando corte v3 vs. v4 |
 
 *Para anexar una tarea nueva:* agregar una fila al final de esta tabla y, si requiere experimento o contrato auditable, crear su archivo atómico `knowledge/queue/IDEA-XXX.json` usando el próximo ID reportado por `python scripts/validate_research_queue.py --strict --next-ids`.
 
@@ -98,11 +100,28 @@ Este documento es el **tablero vivo y accionable** de la hoja de ruta **ECIT v4*
   - *Límite de equilibrio / sin forzamiento ($`\Delta\mu = 0`$, sustrato nulo o fuerza iónica trivial):* verificar colapso exacto de predicciones fuera del equilibrio (`AX:PCP` / osciladores) y ausencia de falsos positivos de ventana bilateral (`AX:FSW`).
   - *Falsación directa:* si la predicción automática de $`\partial C`$ excede la tolerancia física respecto al *ground truth* o el clasificador de axioma dominante no supera claramente las ablaciones negativas, el mapeo de esa familia química se registra como `REFINED` o `DISMISSED`.
 
+### Track G — `IDEA-039`: *The Platonic Representation Hypothesis* ↔ TEEA (`T10` / `MECH-CAND-006`)
+
+- **Cola atómica:** [`knowledge/queue/IDEA-039.json`](../knowledge/queue/IDEA-039.json) · **Experimento asignado:** `exp36` (`experiments/exp36_platonic_teea_convergence.py`)
+- **Hipótesis:** articular la convergencia representacional entre arquitecturas distintas (Huh et al., 2024) con [`TEEA.lean`](../formalization/ECIT/TEEA.lean) (`T10`) y el mecanismo candidato `MECH-CAND-006`, midiendo cuantitativamente el compromiso estructural entre:
+  - **convergencia sobre invariancias ontológicas** (que eleva la precisión conjunta cuando modelos de distintas familias acuerdan), y
+  - **convergencia sobre atajos de entrenamiento compartidos** (que eleva la correlación de errores $`\rho_{\text{err}}`$ y erosiona la independencia cross-family detectada por `T10`).
+- **Ablación y criterio de falsación:** comparar la divergencia $`D_{\text{JS}}`$ y la correlación de errores $`\rho_{\text{err}}`$ entre pares de modelos de distinta escala y familia sobre afirmaciones ontológicas invariantes frente a trampas culturales y atajos de entrenamiento (integrando y extendiendo los protocolos de `exp27` y `exp30`), junto a ablaciones de control intra-familia, par idéntico ($`D_{\text{JS}}(A, A) = 0`$) y desarreglos cruzados.
+
+### Track H — `IDEA-040`: Dinámica de Aceleración Epistémica y Brecha de Verificación Humana (2024–2026) vía $`\phi, \psi, \mathcal{R}(t)`$
+
+- **Cola atómica:** [`knowledge/queue/IDEA-040.json`](../knowledge/queue/IDEA-040.json) · **Experimento asignado:** `exp37` (`experiments/exp37_epistemic_acceleration_gap.py`)
+- **Alcance riguroso:** reconstruir una serie temporal semanal/mensual auditable de los últimos 2 años (2024–2026) a partir de proxies públicos pre-registrados mapeados a la dinámica ECIT:
+  - $`\psi(t)`$: escalamiento de cómputo y frontera de capacidad generativa,
+  - $`\phi(t)`$: saturación de benchmarks y *throughput* de verificación formal / revisión por pares,
+  - $`\mathcal{R}(t)`$: brecha entre la tasa de novedades generadas y la capacidad humana de validación auditable.
+- **Criterio de falsación (anti-teleología):** contrastar formalmente mediante selección de modelos (AIC/BIC) y validación temporal *out-of-sample* las hipótesis de aceleración super-exponencial / singularidad frente a hipótesis nulas de saturación logística o regímenes acotados por cuellos de botella físicos y energéticos (`AX:FSW`, `AX:ETA`, `CH:CONTEXT_COLLAPSE`), incluyendo ablaciones de permutación temporal / bloques y sensibilidad a la elección de proxies.
+
 ---
 
 ## 3. Backlog Complementario (Tareas Paralelizables Identificadas)
 
-Estas tres líneas no compiten por `exp31–exp35` y pueden lanzarse en paralelo con la Ola 1 en ramas independientes:
+Estas tres líneas no compiten por `exp31–exp37` y pueden lanzarse en paralelo con la Ola 1 en ramas independientes:
 
 1. **`DOC-ZENODO` — *Companion Technical Note* en LaTeX para Zenodo:**
    - Consolidar en formato artículo técnico (LaTeX compilable listo para depósito Zenodo) el contenido de [`docs/ECIT_V4_ADDENDUM.md`](./ECIT_V4_ADDENDUM.md) y [`theory/ecit_v4_secondary_axioms.md`](../theory/ecit_v4_secondary_axioms.md): Capas 15–18 (`T40–T61`, `95` declaraciones `0 sorryAx`), arco empírico TEEA (`exp21`, `exp24`–`exp27`, `exp30`), y autocorrección adimensional de `AX:AIC` en `experiments/ecit_metrics.py`.
