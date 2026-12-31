@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **31 experiments** across **22 cataloged mechanisms** (150 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 18 mechanisms under theoretical tension, 3 new candidates).
+Audited **32 experiments** across **22 cataloged mechanisms** (155 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 18 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -36,22 +36,23 @@ graph LR
     exp36_platonic_teea_bridge["IDEA-039 (TEEA)"]
     exp37_ai_epistemic_acceleration["IDEA-040 (TEEA)"]
     exp38_statistical_emergence_iid_clt["IDEA-041 (CROSS_DOMAIN)"]
+    exp39_financial_crashes_critical_points["IDEA-042 (CROSS_DOMAIN)"]
     exp40_climate_enso_critical_points["IDEA-043 (CROSS_DOMAIN)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_APC(("AX:APC"))
-    AX_ARS(("AX:ARS"))
-    AX_AUH(("AX:AUH"))
     AX_FSW(("AX:FSW"))
     AX_TAU(("AX:TAU"))
+    AX_ARS(("AX:ARS"))
+    AX_AUH(("AX:AUH"))
     AX_MCG(("AX:MCG"))
     MECH_CAND_004(("MECH-CAND-004"))
     AX_MRU(("AX:MRU"))
     AX_ETA(("AX:ETA"))
+    AX_NZM(("AX:NZM"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_AAS(("AX:AAS"))
     AX_NAF(("AX:NAF"))
-    AX_NZM(("AX:NZM"))
     MECH_CAND_006(("MECH-CAND-006"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
@@ -203,6 +204,11 @@ graph LR
     exp38_statistical_emergence_iid_clt -.->|REFINED| AX_AIC
     exp38_statistical_emergence_iid_clt -.->|DISMISSED| AX_APC
     exp38_statistical_emergence_iid_clt -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp39_financial_crashes_critical_points -.->|REFINED| AX_TAU
+    exp39_financial_crashes_critical_points -.->|REFINED| AX_MCG
+    exp39_financial_crashes_critical_points -->|VALIDATED| AX_AIC
+    exp39_financial_crashes_critical_points -.->|REFINED| AX_FSW
+    exp39_financial_crashes_critical_points -.->|REFINED| AX_NZM
     exp40_climate_enso_critical_points -->|VALIDATED| AX_MRU
     exp40_climate_enso_critical_points -->|VALIDATED| AX_AIC
     exp40_climate_enso_critical_points -->|VALIDATED| AX_FSW
@@ -215,17 +221,17 @@ graph LR
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 7 | 15 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 15 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 7 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 7 | 0 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 3 | 1 | CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 15 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
-| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 3 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 2 | 1 | CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 3 | 0 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 1 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 3 | 0 | TEEA |
-| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 2 | 0 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 1 | 1 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
 | `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 4 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
@@ -242,7 +248,7 @@ graph LR
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 31 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 32 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -399,6 +405,11 @@ graph LR
 - **Unpredicted mechanism:** Two-class bifurcation of ECIT emergence: pure statistical emergence (ensemble aggregation under C = {independence, finite variance} acting as a renormalization-group fixed point with AX:AIC = 0 and no micro-micro force) versus dynamically coupled emergence (micro-micro feedback with AX:AIC > 0). Rather than contradicting ECIT, this shows that C_min can be purely statistical/distributional rather than dynamical, and that AX:AIC functions as an operational phase-boundary classifier between statistical and dynamical emergence.
 - **Dominant R(t) collapse driver:** Each macroscopic invariance collapsed specifically when its minimal statistical context boundary was broken: removing finite variance (sigma^2 < infinity -> alpha-stable heavy tails) drove KS(Z_300, N(0,1)) from 0.00998 to 0.4489 (Cauchy) and 0.2794 (Levy 1.5); removing spatial independence (Neyman-Scott clustering at identical mean density lambda=5.0) drove the Fano factor from 1.0280 to 2.1338 (chi2 p=2.13e-133); removing dynamical feedback or permuting channels in the coupled control collapsed AX:AIC excess from 1.2943 bits to 0.0000 bits.
 - **Falsifying boundary:** This demarcation would be falsified or require refinement in intermediate weakly dependent regimes where micro-micro coupling is nonzero (AX:AIC > 0, e.g., short-range Markov chains or weakly mixing processes satisfying alpha-mixing with finite variance) yet macroscopic sums still converge to a Gaussian CLT attractor with modified asymptotic variance (Green-Kubo long-run variance sigma_eff^2 != sigma^2), creating a hybrid zone where both AX:AIC > 0 and CLT Gaussianity coexist.
+
+### `IDEA-042` — Track J: Historical Critical-Point Benchmark in Real Financial Markets (S&P 500 + VIX + BAA10Y Credit Spread, 1997-2025) — ECIT_TAU vs ECIT_CAL vs CSD
+- **Unpredicted mechanism:** Sub-100 stiffness relational-clock gain paired with a variance-vs-conjunction operating-point tradeoff: even at v_rel_max_to_median_ratio=39.49 (< 100), AX:TAU adaptive window compression (76.2d calm -> 30-33d crisis) recovers +0.0679 AUROC and -16.1 pp FPR@80%TPR over fixed-calendar ECIT_CAL at W=60 by preventing stale pre-shock calm data from diluting rapid crash coupling (COVID-19, Bear 2022). Simultaneously, univariate CSD_VAR wins low-FPR calm-market specificity (0.0% alarms in 2013-2014 and 2017; TestFPR 0.1890) because realized drawdown variance stays near zero in bull markets whereas triadic coupling spikes during benign macro co-movements.
+- **Dominant R(t) collapse driver:** Triadic cross-channel alignment (AX:AIC) governed the primary collapse: breaking synchronization between E_t and (I_t, C_t) via circular shift while preserving E_t's marginal AR(1)=0.997040 collapsed ECIT_TAU AUROC by -0.3175 (0.6930 -> 0.3755) and drove operational FPR to 100%. Replacing AND with OR (AX:MCG -> OR) degraded FPR@80%TPR by +13.1 pp and TestFPR by +7.6 pp. Conversely, single-lag CSD_AR1 was essentially idle/anti-predictive (AUROC 0.4340, TestFPR 0.7804) on non-stationary drawdown levels.
+- **Falsifying boundary:** This result would be falsified if (1) tested on an alternative credit/equity universe (e.g., European Stoxx 50 + V2X + Euro HY-OAS or Japanese Nikkei + JGB spreads) where ECIT_TAU fails to beat CSD_VAR on AUROC and FPR@80%TPR, (2) evaluated against pure exogenous single-day flash crashes with zero prior credit/VIX buildup where no causal pre-window signal exists, or (3) tested across an ensemble of >=50 independent permuted surrogate draws where real ECIT_TAU AUROC fails to exceed the 95th percentile of the permuted null.
 
 ### `IDEA-043` — Track K: Benchmark Histórico de Puntos Críticos en Clima Real (NOAA CPC ENSO 1951–2025) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD
 - **Unpredicted mechanism:** Phase-shifted continuous Bjerknes coupling in a recharge-discharge oscillator: unlike rare fold bifurcations where AX:MCG AND-gating suppresses decoupled single-channel false alarms, equatorial Pacific ocean-atmosphere channels are persistently coupled at baseline (mean ax_aic_bits = 0.4482 bits), so fragility (AX:FSW) and coupling surges (AX:AIC) peak out of phase during the 12-month buildup, allowing additive OR-gating to outperform Hill-4 AND-gating.
