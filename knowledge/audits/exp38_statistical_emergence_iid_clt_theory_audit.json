@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp38_statistical_emergence_iid_clt",
+  "idea_id": "IDEA-041",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Track I: Pure Statistical Emergence from Memoryless i.i.d. Randomness (CLT, Poisson, Large Deviations) vs. Dynamically Coupled Emergence (AX:AIC Demarcation)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Honest PASS demarcating pure i.i.d. statistical emergence (AX:AIC ~ 0, triadic_coupled=False) from dynamically coupled emergence (AX:AIC > 0, triadic_coupled=True) at seed=42 (--fast=0.547s, full=2.571s, bit-for-bit parity=True). (1) Fair dice i.i.d. CLT across N in {1,2,5,10,30,100,300} decays with Berry-Esseen log-log slope=-0.4488 (R^2=0.9895, all KS strictly below Berry-Esseen bound), reaching KS(N=300)=0.00998 and KL(N=300)=0.00361 nats, with monotone Large Deviations rate function at N=30 and null micro-coupling (aic=0.0005 bits, excess=0.0, p=0.9055, triadic_coupled=False). (2) 2D uniform i.i.d. raindrops (32x32 grid, lambda=5.0) satisfy Poisson invariance with Fano=1.0280 (95% CI [0.9385, 1.1155] containing 1.0), chi2 p=0.3124, Exponential inter-arrival KS p=0.7651 (CV=0.9766), and null micro-coupling (aic=0.0025 bits, excess=0.0, p=0.2935, triadic_coupled=False). (3) Minimal coupled triadic control (same T=1000) yields aic=1.5239 bits (null_p95=0.2296, excess=1.2943, p=0.0050, triadic_coupled=True). All 3 mandatory context-breaking ablations pass: Ablation 1 (finite-variance violation) breaks Gaussian convergence for Cauchy alpha=1 (KS_CLT(300)=0.4489, KS_stable=0.1268, var=2.46e7) and Levy alpha=1.5 (KS_CLT(300)=0.2794, KS_stable=0.0956); Ablation 2 (2D Neyman-Scott spatial clustering) collapses Poisson invariance (Fano=2.1338, 95% CI [1.9531, 2.3235], chi2 p=2.13e-133); Ablation 3 (structural decoupling and permutation of the coupled control) collapses triadic_coupled from True to False (excess=0.0, p=0.8607 and p=0.1741).",
+  "dominant_R_term": "statistical_context_boundary_finite_variance_and_independence",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "The universal triad decomposition I -> C_min -> E (Triad.lean#L49, MRU.lean#L71) holds across both pure statistical emergence (where C_min = {independence, finite variance} governs the CLT Gaussian fixed point, Poisson law, and Cramer Large Deviations rate function) and dynamically coupled emergence (Exp 3 triadic recurrence), confirming strict contextual dependence of macroscopic invariances."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, InformationalConsistency.lean#L63) sharply separates dynamically coupled emergence (1.5239 bits, excess=1.2943, p=0.0050, triadic_coupled=True) from pure i.i.d. emergence (Dice: 0.0005 bits, p=0.9055; Rain: 0.0025 bits, p=0.2935; both excess=0.0, triadic_coupled=False) and both decoupled ablations (excess=0.0, p=0.8607 and p=0.1741). Classified REFINED because this proves AX:AIC > 0 is a discriminator of micro-micro dynamical coupling rather than a universal necessary condition for all macroscopic emergence: renormalization fixed points of memoryless i.i.d. ensembles exhibit falsable macroscopic emergence at AX:AIC = 0."
+    },
+    {
+      "mechanism_id": "AX:APC",
+      "status": "DISMISSED",
+      "evidence": "Local causal/multipole field propagation (PrimaryAxioms.lean#L90) is absent by construction in memoryless i.i.d. dice rolls and uniform 2D raindrops, yet rigid macroscopic laws (N(0,1), Poisson(lambda), Cramer LDP) still emerge. Classified DISMISSED as a prerequisite in the pure i.i.d. statistical emergence regime; dynamical coupling is unnecessary for RG-fixed-point statistical invariances and only enters when moving to coupled regimes (Exp 3 or Neyman-Scott clustering)."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Violating either component of C_min = {finite variance, independence} (TEEA.lean#L139) collapses the corresponding macroscopic invariance: Cauchy (alpha=1) and Levy (alpha=1.5) heavy-tail draws destroy Gaussian CLT convergence (KS_CLT(300)=0.4489 and 0.2794; empirical variance diverges to 2.46e7 for Cauchy) and redirect sums to non-Gaussian stable attractors (KS_stable=0.1268 and 0.0956); 2D Neyman-Scott clustering destroys Poisson invariance (Fano jumps from 1.0280 to 2.1338, 95% CI [1.9531, 2.3235], chi2 p=2.13e-133)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Two-class bifurcation of ECIT emergence: pure statistical emergence (ensemble aggregation under C = {independence, finite variance} acting as a renormalization-group fixed point with AX:AIC = 0 and no micro-micro force) versus dynamically coupled emergence (micro-micro feedback with AX:AIC > 0). Rather than contradicting ECIT, this shows that C_min can be purely statistical/distributional rather than dynamical, and that AX:AIC functions as an operational phase-boundary classifier between statistical and dynamical emergence.",
+    "dominant_R_collapse": "Each macroscopic invariance collapsed specifically when its minimal statistical context boundary was broken: removing finite variance (sigma^2 < infinity -> alpha-stable heavy tails) drove KS(Z_300, N(0,1)) from 0.00998 to 0.4489 (Cauchy) and 0.2794 (Levy 1.5); removing spatial independence (Neyman-Scott clustering at identical mean density lambda=5.0) drove the Fano factor from 1.0280 to 2.1338 (chi2 p=2.13e-133); removing dynamical feedback or permuting channels in the coupled control collapsed AX:AIC excess from 1.2943 bits to 0.0000 bits.",
+    "falsifying_boundary": "This demarcation would be falsified or require refinement in intermediate weakly dependent regimes where micro-micro coupling is nonzero (AX:AIC > 0, e.g., short-range Markov chains or weakly mixing processes satisfying alpha-mixing with finite variance) yet macroscopic sums still converge to a Gaussian CLT attractor with modified asymptotic variance (Green-Kubo long-run variance sigma_eff^2 != sigma^2), creating a hybrid zone where both AX:AIC > 0 and CLT Gaussianity coexist."
+  }
+}
