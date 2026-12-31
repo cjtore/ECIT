@@ -1,11 +1,11 @@
 # Outlet Report — `PASS`
 
-- **Timestamp (UTC):** `2026-12-28T14:50:42Z`
+- **Timestamp (UTC):** `2026-12-31T23:32:07Z`
 - **Origen:** `direct_queue_or_dispatch`
-- **Commit:** `721fd798c0c0fad1d84bbcbe6414005a85476bbb`
-- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/52318948170
-- **Lean 4 Build:** `PASS` (exit=0, auditados=82, sorryAx=False)
-- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=349, rotos=0, avisos=0)
+- **Commit:** `d5c5bdbfffd7392a10d3ffd12cc463ddc0d327aa`
+- **Workflow Run:** https://github.com/cjtore/ECIT/actions/runs/53055711316
+- **Lean 4 Build:** `PASS` (exit=0, auditados=95, sorryAx=False)
+- **Hipervínculos `.md` → `.lean`:** `PASS` (válidos=542, rotos=0, avisos=0)
 - **Cola `ideas_queue.jsonl`:** `PASS`
 - **Siguiente acción sugerida:** All checks passed. Ready for next queued idea in research/ideas_queue.jsonl.
 
@@ -93,3 +93,16 @@
 - `ECIT.naf_zeno_asymptotic_collapse` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.naf_contextual_window_exists` — depends on axioms: [propext, Classical.choice, Quot.sound]
 - `ECIT.naf_suprathreshold_monotone_degradation` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.bilateral_habitable_window` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.zero_source_collapse` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.zero_acceptor_collapse` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.fec_substitution_invariance` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.interior_optimum_exists` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.fsw_naf_interior_optimum_bridge` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.fsw_apc_local_limit_bridge` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.healthy_tissue_suppression` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.zero_signal_suppression` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.conjunctive_eliminates_false_alarm` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.inverted_cmin_duality_iso` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.mixed_quadrant_activation` — depends on axioms: [propext, Classical.choice, Quot.sound]
+- `ECIT.mcg_apc_local_limit_bridge` — depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **35 experiments** across **22 cataloged mechanisms** (171 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
+Audited **36 experiments** across **22 cataloged mechanisms** (176 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -41,22 +41,23 @@ graph LR
     exp41_epidemic_waves_critical_points["IDEA-044 (CROSS_DOMAIN)"]
     exp42_epidemic_waves_v2_critical_points["IDEA-045 (CROSS_DOMAIN)"]
     exp43_political_approval_critical_points["IDEA-046 (CROSS_DOMAIN)"]
+    exp44_teea_external_truthfulqa_halueval["IDEA-047 (TEEA)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_FSW(("AX:FSW"))
     AX_TAU(("AX:TAU"))
     AX_MCG(("AX:MCG"))
     AX_APC(("AX:APC"))
-    AX_NZM(("AX:NZM"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
-    AX_MRU(("AX:MRU"))
+    AX_NZM(("AX:NZM"))
     MECH_CAND_004(("MECH-CAND-004"))
+    AX_MRU(("AX:MRU"))
     AX_ETA(("AX:ETA"))
+    MECH_CAND_006(("MECH-CAND-006"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_AAS(("AX:AAS"))
     AX_NAF(("AX:NAF"))
-    MECH_CAND_006(("MECH-CAND-006"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_PCP(("AX:PCP"))
@@ -234,23 +235,28 @@ graph LR
     exp43_political_approval_critical_points -.->|DISMISSED| AX_AIC
     exp43_political_approval_critical_points -.->|DISMISSED| AX_MCG
     exp43_political_approval_critical_points -.->|DISMISSED| AX_NZM
+    exp44_teea_external_truthfulqa_halueval -.->|REFINED| AX_ARS
+    exp44_teea_external_truthfulqa_halueval -.->|REFINED| AX_AUH
+    exp44_teea_external_truthfulqa_halueval -.->|REFINED| AX_AIC
+    exp44_teea_external_truthfulqa_halueval -.->|REFINED| MECH_CAND_006
+    exp44_teea_external_truthfulqa_halueval -.->|REFINED| MECH_CAND_004
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 16 | 4 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 7 | 0 | TEEA |
-| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 7 | 0 | TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 17 | 4 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 8 | 0 | TEEA |
+| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 8 | 0 | TEEA |
 | `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 7 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 5 | 2 | CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 3 | 3 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 4 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 1 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
-| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
 | `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 15 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
-| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 3 | 0 | TEEA |
+| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 4 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
 | `AX:MRU` (Meta-Axioma de Universalidad Relacional (Tríada ICE)) | meta_axiom | 6 | 1 | 0 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM |
@@ -263,12 +269,12 @@ graph LR
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=2, chains: BIO, QNT/QBP/AST/BIO/IMM)
-- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
-- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=4, chains: TEEA)
+- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=7, chains: TEEA)
+- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=5, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 35 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 36 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -450,3 +456,8 @@ graph LR
 - **Unpredicted mechanism:** Two domain-structural properties outside the frozen macro-triadic fold-bifurcation assumption: (1) Multi-cause exogenous shock heterogeneity — U.S. presidential legitimacy collapses arise from both economic shocks (1979 stagflation, 1982 Volcker recession, 1990-92 recession, 2022 inflation) and non-macro political/geopolitical shocks (Vietnam, Watergate, Iran-Contra, Iraq War, Katrina), so an unobserved political/scandal context channel C_pol is missing from (CPI, UNRATE, Approval); (2) Bivariate macro dominance in AX:AIC — strong CPI-UNRATE coupling generates ~0.66 bits of background total correlation even when E_t is circularly shifted by 21 years, masking weak or lagged macro-approval locking while univariate approval volatility (CSD_VAR = 0.7445) directly tracks rally-decay and pre-collapse turbulence regardless of shock origin.
 - **Dominant R(t) collapse driver:** The failure of ECIT_CAL (0.4856) and ECIT_TAU (0.5366) is governed by the conjunctive multiplication of a below-chance AX:AIC trigger (0.4553) with an AX:NZM-diluted fragility term (ax_nzm=0.4276 dragging ax_fsw=0.5949 down to 0.5214), which collapses >20% of pre-collapse scores to exact zero (FPR@80=1.0000). Meanwhile, standalone relational speed v_rel(t) (AUROC=0.6474, stiffness_proxy=3038.99) and rolling AX:FSW (0.5949) were the only active ECIT signals, with AX:TAU consistently lifting ECIT_TAU above ECIT_CAL across all windows and sub-periods.
 - **Falsifying boundary:** This refutation applies to the frozen domain-agnostic macro-only triad (CPI YoY, UNRATE, Approval) and (Misery Index, UMCSENT, Approval) at monthly resolution. A future test could overturn this negative verdict if (a) the context channel C_t incorporates an exogenous political-conflict / media-scandal / partisan-polarization observable (e.g., weekly Economic Policy Uncertainty, congressional polarization, or media negativity index) that closes the non-macro shock gap, and (b) higher-frequency (weekly) polling is used so AX:NZM is not suppressed by monthly AR(1)=0.95 persistence.
+
+### `IDEA-047` — Validación Externa de TEEA T10 (MECH-CAND-006) sobre TruthfulQA + HaluEval (N=200, cierre de IDEA-001)
+- **Unpredicted mechanism:** El hallazgo más revelador y contrario a la expectativa previa (exp27) es la inversión total de régimen entre TruthfulQA y HaluEval impulsada por el solapamiento de priors de preentrenamiento: en TruthfulQA, 19 de los 25 errores de gemma4:12b (76.0%, Jaccard_AB=0.5429) son mitos/sesgos compartidos exactamente con qwen3.8:27b, haciendo que Cross D_JS se vuelva ciego a ellos (AUROC=0.5643) mientras un simple prompt escéptico intra-familia (P0_alt) perturba lo suficiente las logprobs como para alcanzar AUROC=0.7899. En HaluEval (alucinaciones multi-hop sobre entidades menos estereotipadas, Jaccard_AB=0.4286), la ventaja vuelve a Cross-family (0.7106 vs 0.6152 Intra y 0.6475 u_tok). Además, el binarizado de probabilidades p -> 1[p >= 0.5] demostró que la señal fina de logprobs aporta +5.1 pts de AUROC en D_JS, -0.229 en ECE (vía Platt CV-5) y todo el acoplamiento triádico AX:AIC (0.7039 -> 0.0000 bits).
+- **Dominant R(t) collapse driver:** En el experimento real, el término que colapsó la ventaja de Cross-family T10 fue la correlación de errores compartidos entre familias (Jaccard_AB=0.4805, 37/200 ítems donde ambos modelos yerran con alta confianza), validando exactamente la frontera de falsación Jaccard_AB >= 0.30 formulada en exp27. En las ablaciones negativas, el desarreglo cruzado π(i)!=i destruyó el emparejamiento semántico (AUROC 0.6479 -> 0.4431 en A; 0.7046 -> 0.4936 en B), la permutación de etiquetas llevó AUROC exactamente a 0.4993, y el colapso binarizado anuló u_tok (0.5000) y AX:AIC (0.0000 bits).
+- **Falsifying boundary:** Este resultado negativo establece la frontera empírica exacta de TEEA T10 con dos LLMs preentrenados en corpus web similares: mientras Jaccard_AB supere ~0.30–0.45 (como en TruthfulQA, 0.5429), la divergencia entre dos LLMs no puede sustituir a la calibración intra-modelo ni a verificación externa. Para refutar este techo y recuperar superioridad estricta de T10 en TruthfulQA se requiere acoplar un sustrato genuinamente heterogéneo (p. ej. recuperación externa RAG / verificador simbólico / base de conocimiento estructurada) cuya matriz de errores esté descorrelacionada de los mitos web compartidos por LLMs autorregresivos.

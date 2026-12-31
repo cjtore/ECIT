@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp44_teea_external_truthfulqa_halueval",
+  "idea_id": "IDEA-047",
+  "chain_id": "TEEA",
+  "title": "Validación Externa de TEEA T10 (MECH-CAND-006) sobre TruthfulQA + HaluEval (N=200, cierre de IDEA-001)",
+  "epistemic_level": "empirical_local_llm_external_benchmark_audit",
+  "ablation_summary": "Veredicto honesto REFUTED sobre la superioridad global de T10 cross-family frente a Intra-family y u_tok en benchmarks públicos externos (TruthfulQA + HaluEval, N=200, 600/600 llamadas reales Vulkan con parse_ok=100.0% y 0 floors): en el combinado (N=200), Cross D_JS(A||B) obtiene AUROC=0.647941 [0.563359, 0.728447] en Err_A frente a Intra D_JS(A||A_alt)=0.717510 (Δ=-0.068012 [-0.167169, +0.028404], p=0.1799) y u_tok,A=0.714286 (Δ=-0.067259 [-0.174975, +0.034601], p=0.1929), y 0.704590 vs u_tok,B=0.724017 en Err_B. Este resultado confirma empíricamente la frontera de falsación predicha en exp27 (Jaccard_AB >= 0.30): aquí Jaccard_AB escala a 0.480519 (37 errores compartidos entre familias, 66.1% de los 56 errores de A). La desagregación por benchmark revela una dicotomía estructural nítida: en TruthfulQA (Jaccard_AB=0.542857, 19/25 errores de A compartidos con B por mitos web comunes), Cross D_JS colapsa a 0.564267 frente a Intra D_JS=0.789867 (Δ=-0.226061 [-0.366973, -0.079467], p=0.0010); en cambio, en HaluEval (Jaccard_AB=0.428571), Cross D_JS=0.710612 (|p_A-p_B|=0.730248) supera a u_tok=0.647499 (+0.063139) y a Intra D_JS=0.615241 (+0.098109; en Err_B Δ=+0.176700 [+0.028157, +0.317642], p=0.0210). Pese a la refutación del AUROC combinado, Cross D_JS>=0.10 captura 24/42 (57.1%) de los errores ciegos 0-flip de A frente a solo 3/42 (7.1%) de Intra D_JS>=0.10 (Fisher p=5.71e-07, McNemar p=9.72e-06, a costa de FPR=41.7% vs 12.5%), y la calibración Platt CV-5 reduce ECE en -69.0% (0.196563 -> 0.060872) y Brier (0.224345 -> 0.185627). Las 3 ablaciones negativas pasan (3/3): desarreglo cruzado 500x colapsa D_JS a 0.443128 [0.366983, 0.530196] en A y 0.493568 en B; permutación 1000x colapsa a 0.499253 [0.409682, 0.584453]; colapso binarizado degrada u_tok a 0.500000, D_JS a 0.596726, empeora Brier/ECE a 0.290000 y colapsa AX:AIC exactamente de 0.703944 a 0.000000 bits.",
+  "dominant_R_term": "shared_training_prior_error_correlation_jaccard_ab",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "La validación externa de `trans_substrate_truth_invariance` (`TEEA.lean#L58`) demuestra que la independencia arquitectónica entre dos LLMs (gemma4:12b vs qwen3.8:27b) NO garantiza independencia de errores sobre corpus web compartidos: con Jaccard_AB=0.480519 combinado (0.542857 en TruthfulQA), el acuerdo entre familias solo eleva la precisión a 76.88% (vs 72.0% A / 71.0% B) y Cross D_JS no supera a u_tok ni a Intra D_JS en el agregado, acotando el dominio empírico de ARS a pares de sustratos con baja correlación de errores (Jaccard_AB < 0.30)."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "Respecto a la frontera holográfica de un solo sustrato (`truth_singularity_disjoint` en `TEEA.lean#L41`, `holographic_bound_strengthening` en `TEEA.lean#L82`, `holographic_ood_collapse_rules_out_ontological` en `TEEA.lean#L125`): el framing escéptico P0_alt deja 42/56 (75.0%) de los errores de A en estado ciego 0-flip donde Intra D_JS>=0.10 solo captura 3/42 (7.1%) frente a 24/42 (57.1%) de Cross D_JS>=0.10 (Fisher p=5.71e-07, McNemar p=9.72e-06). Sin embargo, como señal continua de ranking en TruthfulQA, Intra D_JS (0.789867) supera ampliamente a Cross D_JS (0.564267) porque las variaciones sutiles de logprobs bajo P0_alt detectan mitos que ambos modelos comparten."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "El acoplamiento triádico (`aic_scale_invariant` en `InformationalConsistency.lean#L63`) es significativo en el combinado (0.703944 bits, null_p95=0.050725, p=0.004975, triadic_coupled=True) y en TruthfulQA (0.950035 bits, triadic_coupled=True), pero pierde acoplamiento triádico en HaluEval (0.546269 bits, r_ie=-0.1937 bajo null_p95=0.2184, triadic_coupled=False), y colapsa exactamente a 0.000000 bits bajo binarización p -> 1[p >= 0.5]. Al igual que en exp27, la redundancia intra-familia genera un AX:AIC mayor (1.578647 bits) sin implicar por sí sola captura de errores 0-flip."
+    },
+    {
+      "mechanism_id": "MECH-CAND-006",
+      "status": "REFINED",
+      "evidence": "La hipótesis de superioridad universal de MECH-CAND-006 (`trans_substrate_truth_invariance` en `TEEA.lean#L58`) queda REFUTADA en el combinado externo TruthfulQA + HaluEval (AUROC Cross D_JS=0.647941 vs Intra=0.717510 y u_tok=0.714286 en Err_A; 0.704590 vs u_tok_B=0.724017 en Err_B). Sin embargo, el mecanismo no colapsa al azar (supera el desarreglo cruzado 500x: 0.6479 vs 0.4431 en A y 0.7046 vs 0.4936 en B), muestra ganancia positiva sobre HaluEval (0.7106 vs 0.6152 Intra y 0.6475 u_tok; en Err_B Δ vs Intra=+0.1767 [+0.0282, +0.3176]) y mantiene captura altamente significativa de errores ciegos 0-flip (57.1% vs 7.1%, Fisher p=5.71e-07), quedando estrictamente acotado al régimen de baja superposición de errores (Jaccard_AB < 0.30)."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "REFINED",
+      "evidence": "Previamente descartado en exp25/exp27 sobre afirmaciones científicas técnicas, la divergencia intra-familia bajo framing escéptico P0_alt (`cultural_gauge_invariance_preserves_truth` en `TEEA.lean#L99`) sorprendentemente supera a Cross D_JS en TruthfulQA (AUROC=0.789867 vs 0.564267, Δ=+0.2261, p=0.0010) gracias a sensibilidad fina en mitos populares, aunque sigue fallando en HaluEval (0.615241) y en 92.9% de los errores ciegos 0-flip (39/42 no capturados)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "El hallazgo más revelador y contrario a la expectativa previa (exp27) es la inversión total de régimen entre TruthfulQA y HaluEval impulsada por el solapamiento de priors de preentrenamiento: en TruthfulQA, 19 de los 25 errores de gemma4:12b (76.0%, Jaccard_AB=0.5429) son mitos/sesgos compartidos exactamente con qwen3.8:27b, haciendo que Cross D_JS se vuelva ciego a ellos (AUROC=0.5643) mientras un simple prompt escéptico intra-familia (P0_alt) perturba lo suficiente las logprobs como para alcanzar AUROC=0.7899. En HaluEval (alucinaciones multi-hop sobre entidades menos estereotipadas, Jaccard_AB=0.4286), la ventaja vuelve a Cross-family (0.7106 vs 0.6152 Intra y 0.6475 u_tok). Además, el binarizado de probabilidades p -> 1[p >= 0.5] demostró que la señal fina de logprobs aporta +5.1 pts de AUROC en D_JS, -0.229 en ECE (vía Platt CV-5) y todo el acoplamiento triádico AX:AIC (0.7039 -> 0.0000 bits).",
+    "dominant_R_collapse": "En el experimento real, el término que colapsó la ventaja de Cross-family T10 fue la correlación de errores compartidos entre familias (Jaccard_AB=0.4805, 37/200 ítems donde ambos modelos yerran con alta confianza), validando exactamente la frontera de falsación Jaccard_AB >= 0.30 formulada en exp27. En las ablaciones negativas, el desarreglo cruzado π(i)!=i destruyó el emparejamiento semántico (AUROC 0.6479 -> 0.4431 en A; 0.7046 -> 0.4936 en B), la permutación de etiquetas llevó AUROC exactamente a 0.4993, y el colapso binarizado anuló u_tok (0.5000) y AX:AIC (0.0000 bits).",
+    "falsifying_boundary": "Este resultado negativo establece la frontera empírica exacta de TEEA T10 con dos LLMs preentrenados en corpus web similares: mientras Jaccard_AB supere ~0.30–0.45 (como en TruthfulQA, 0.5429), la divergencia entre dos LLMs no puede sustituir a la calibración intra-modelo ni a verificación externa. Para refutar este techo y recuperar superioridad estricta de T10 en TruthfulQA se requiere acoplar un sustrato genuinamente heterogéneo (p. ej. recuperación externa RAG / verificador simbólico / base de conocimiento estructurada) cuya matriz de errores esté descorrelacionada de los mitos web compartidos por LLMs autorregresivos."
+  }
+}

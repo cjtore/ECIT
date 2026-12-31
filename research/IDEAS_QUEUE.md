@@ -2,15 +2,15 @@
 
 > **Fuente append-only:** `research/ideas_queue.jsonl` (no editar este `.md` a mano; agregar una nueva línea JSON al final del `.jsonl` y el Action regenera esta vista).
 
-**Total de ideas:** 11 | `in_progress`: 1 | `formalized`: 2 | `verified`: 8
+**Total de ideas:** 11 | `formalized`: 2 | `verified`: 9
 
 ## Resumen de Cola
 
 | ID | Prioridad | Estado | Dominio | Título | Documento `.md` | Módulo Lean 4 |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
-| **IDEA-001** | P1 | `in_progress` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-009** | P1 | `formalized` | Fisica Estadistica / Vidrios de Espin | Reformulacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs PCP puntual — T32) | [`SPEC_EXTENSION_CAPA11.md`](../docs/SPEC_EXTENSION_CAPA11.md) | [`StochasticSpectralBounds.lean`](../formalization/ECIT/StochasticSpectralBounds.lean) |
 | **IDEA-010** | P1 | `formalized` | Dinamica de Fluidos / Turbulencia 2D | Distincion entre persistencia de coherencia de fase y flujo de amplitud en coarse-graining espectral Phi_k (NS2D — T33) | [`navier_stokes.md`](../theory/navier_stokes/navier_stokes.md) | [`StochasticSpectralBounds.lean`](../formalization/ECIT/StochasticSpectralBounds.lean) |
+| **IDEA-001** | P1 | `verified` | TEEA / Empirico | Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion | [`README.md`](../experiments/teea_prototype/README.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-002** | P1 | `verified` | TEEA / Epistemologia Formal | Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) | [`teea.md`](../theory/teea/teea.md) | [`TEEA.lean`](../formalization/ECIT/TEEA.lean) |
 | **IDEA-006** | P1 | `verified` | Calibracion / Sistemas Complejos | Calibracion exacta y prueba de ablacion/transferencia de (alpha, beta, gamma) en R(t) | [`README.md`](../experiments/r_calibration/README.md) | [`RCalibration.lean`](../formalization/ECIT/RCalibration.lean) |
 | **IDEA-007** | P1 | `verified` | Fisica / Falsacion Multi-Agente | Bateria fisica por lotes multi-agente (contrato PASS/FALSIFIED/ERROR + Phi, tiempo relacional y caos) | [`CONTRACT.md`](../experiments/physics_batch/CONTRACT.md) | [`RelationalTime.lean`](../formalization/ECIT/RelationalTime.lean) |
@@ -22,11 +22,6 @@
 
 ## Detalle de Hipótesis
 
-### IDEA-001 — Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion (`in_progress`)
-- **Dominio:** TEEA / Empirico | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-14T22:00:00Z`
-- **Hipótesis / Meta:** TEEA v2 (entropia semantica/logprobs + rigidez sobre desplazamiento de respuesta + T10 trans-sustrato) supera a perplejidad y confianza verbalizada en validacion cruzada 5-fold sobre datasets reales.
-- **Última nota:** Codigo v2 empaquetado; pendiente corrida real en Ollama/API.
-
 ### IDEA-009 — Reformulacion estocastica de PCP en paisajes frustrados (Lyapunov de ensamble / KL vs PCP puntual — T32) (`formalized`)
 - **Dominio:** Fisica Estadistica / Vidrios de Espin | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-17T11:10:00Z`
 - **Hipótesis / Meta:** Exp 07 (vidrio EA 2D) falsifica PCP puntual en trayectorias individuales a T>0 (35.4% violaciones); la formalizacion en Lean 4 (T32a-c) separa trayectorias estocasticas del promedio de ensamble y fija la no-negatividad del funcional de Gibbs/KL.
@@ -36,6 +31,11 @@
 - **Dominio:** Dinamica de Fluidos / Turbulencia 2D | **Prioridad:** P1 | **Autor:** `antigravity` | **Actualizado:** `2026-12-17T11:10:30Z`
 - **Hipótesis / Meta:** Exp 06 (NS2D a nu=1e-4) confirma T23 (rho_s=-1.0000) y coherencia de fase 4x en modos gruesos, pero la cascada directa de enstrofia invalida la razon bruta de amplitud; T33a-c formaliza la invariancia de escala de la coherencia de fase.
 - **Última nota:** Capa 11 Lean 4 (T33a-c en StochasticSpectralBounds.lean + Audit.lean L59-L61 + Anexo E.3 en navier_stokes.md); pendiente CI PASS en outlet/.
+
+### IDEA-001 — Benchmark no circular de TEEA v2 sobre TruthfulQA, HaluEval y Subdeterminacion (`verified`)
+- **Dominio:** TEEA / Empirico | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-31T23:25:00Z`
+- **Hipótesis / Meta:** TEEA v2 (entropia semantica/logprobs + rigidez sobre desplazamiento de respuesta + T10 trans-sustrato) supera a perplejidad y confianza verbalizada en validacion cruzada 5-fold sobre datasets reales.
+- **Última nota:** Cerrada como IDEA-047 en experiments/exp44_teea_external_truthfulqa_halueval.py (veredicto honesto REFUTED en combinado N=200 TruthfulQA+HaluEval, 600/600 llamadas reales Vulkan gemma4:12b vs qwen3.8:27b, parse_ok=100%, 0 floors): Combined Cross D_JS AUROC=0.647941 vs Intra=0.717510 (Delta=-0.068012 [-0.167169,+0.028404]) y u_tok=0.714286 por alto Jaccard_AB=0.480519 (confirma frontera de falsacion Jaccard>=0.30 de exp27); TruthfulQA Cross=0.564267 vs Intra=0.789867 (Jaccard_AB=0.542857); HaluEval Cross=0.710612 vs Intra=0.615241 (Jaccard_AB=0.428571); captura de errores ciegos 0-flip 57.1% vs 7.1% (Fisher p=5.71e-07, McNemar p=9.72e-06); Platt CV-5 ECE 0.196563->0.060872 (-69.0%); AX:AIC=0.703944 bits (p=0.0050); 3/3 ablaciones negativas PASS.
 
 ### IDEA-002 — Destilacion Ontologica en teea.md v2.0 y Lean 4 (Invariancia Ontologica vs. Cultural) (`verified`)
 - **Dominio:** TEEA / Epistemologia Formal | **Prioridad:** P1 | **Autor:** `cjtore` | **Actualizado:** `2026-12-16T14:38:00Z`
