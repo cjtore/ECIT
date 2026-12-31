@@ -1,0 +1,283 @@
+{
+  "ablations": {
+    "ablation_1_temporal_permutation": {
+      "description": "Temporal permutation of observed series and independent channel permutation on coupled ODE innovations",
+      "original_logistic_holdout_rmse": 0.01868516476868603,
+      "original_logistic_r2": 0.9942080243206128,
+      "passed": true,
+      "permuted_aic": {
+        "aic_bits": 0.0040053991335887214,
+        "excess_bits": 0.0,
+        "min_pair_corr": 0.006119670736580506,
+        "n_samples": 259,
+        "n_surrogates": 200,
+        "null_p95_bits": 0.01943166433553104,
+        "p_value": 0.7512437810945274,
+        "r_ce": -0.07299125536584955,
+        "r_ce_null_p95": 0.1285768650525323,
+        "r_ic": -0.012679645908417853,
+        "r_ie": -0.006119670736580506,
+        "r_ie_null_p95": 0.08722207820740506,
+        "significant": false,
+        "triadic_coupled": false
+      },
+      "permuted_logistic_holdout_rmse": 0.4372971086624884,
+      "permuted_logistic_r2": -0.039711841490310595
+    },
+    "ablation_2_no_bottleneck": {
+      "ablation_2a_gap_reduction_pct": 34.641951194209554,
+      "ablation_2a_overload_off_R_final": 1.7853082660458386,
+      "ablation_2a_overload_off_R_min": 0.995,
+      "ablation_2a_overload_off_max_gap": 0.7501052448038892,
+      "ablation_2b_gap_reduction_pct": 89.19978889545031,
+      "ablation_2b_unconstrained_R_final": 2.157441292098681,
+      "ablation_2b_unconstrained_R_min": 0.995,
+      "ablation_2b_unconstrained_max_gap": 0.12395252218414132,
+      "baseline_R_final": 1.206506642693587,
+      "baseline_R_min": 0.9000551380689326,
+      "baseline_max_gap_delta_V": 1.1476861052458975,
+      "description": "Two-level bottleneck ablation on 27m-calibrated ODE: (2a) pure overload term disabled (lambda_deg=0 only, isolating R degradation); (2b) structural capacity ceiling also removed (unconstrained tracking)",
+      "passed": true
+    },
+    "ablation_3_no_formal_substitution": {
+      "R_collapse_pct_without_fsw": 42.49310954809465,
+      "baseline_R_final_with_fsw": 1.206506642693587,
+      "baseline_final_gap_delta_V": 0.9524756853781013,
+      "description": "Automated formal verification substitution disabled (AX:FSW eta_auto=0.0 only) on 27m-calibrated ODE (natural lb=0.0) under sustained 48-month acceleration",
+      "gap_increase_pct_without_fsw": 53.82627580473124,
+      "identified_eta_auto_27m": 0.26200246437284336,
+      "identified_lambda_deg_27m": 0.12346020669050865,
+      "no_fsw_R_final": 0.6938244533087622,
+      "no_fsw_final_gap_delta_V": 1.4651578747627223,
+      "passed": true
+    }
+  },
+  "anti_circularity_convex_control": {
+    "description": "Anti-circularity control on synthetic hyperbolic series y(t)=0.5+25*(45-t)^(-0.9)+N(0,0.015) verifying Model 1 flips to win both AIC and Holdout RMSE",
+    "hyperbolic_holdout_rmse": 0.0521149346682896,
+    "hyperbolic_train_aic": -99.61769623906181,
+    "hyperbolic_wins_both": true,
+    "logistic_holdout_rmse": 0.08366688708127713,
+    "logistic_train_aic": -99.52606044038897
+  },
+  "ax_aic_coupled_ode": {
+    "aic_bits": 2.893630547366143,
+    "excess_bits": 2.3973019891953786,
+    "min_pair_corr": 0.20694686226906295,
+    "n_samples": 259,
+    "n_surrogates": 200,
+    "null_p95_bits": 0.49632855817076416,
+    "p_value": 0.004975124378109453,
+    "r_ce": 0.9810388331267182,
+    "r_ce_null_p95": 0.6988689945612576,
+    "r_ic": -0.06943208340499124,
+    "r_ie": -0.20694686226906295,
+    "r_ie_null_p95": 0.15117062124382696,
+    "significant": true,
+    "triadic_coupled": true,
+    "unit_invariance_diff": 0.0,
+    "unit_invariant": true
+  },
+  "ax_aic_observed_monthly_diff": {
+    "aic_bits": 0.9271145394662057,
+    "excess_bits": 0.44147632572089185,
+    "min_pair_corr": 0.47048276650960585,
+    "n_samples": 26,
+    "n_surrogates": 200,
+    "null_p95_bits": 0.48563821374531385,
+    "p_value": 0.004975124378109453,
+    "r_ce": -0.7346325185065905,
+    "r_ce_null_p95": 0.36316340375802536,
+    "r_ic": -0.6317124336725635,
+    "r_ie": 0.47048276650960585,
+    "r_ie_null_p95": 0.37055247986150847,
+    "significant": true,
+    "triadic_coupled": true
+  },
+  "checks": {
+    "ablation_1_temporal_permutation_passed": true,
+    "ablation_2_no_bottleneck_passed": true,
+    "ablation_3_no_formal_substitution_passed": true,
+    "anti_circularity_convex_control_passed": true,
+    "ax_aic_coupled_significant": true,
+    "ax_aic_unit_invariant": true,
+    "bounded_or_coupled_beats_hyperbolic": true,
+    "dual_solver_radau_bdf_converged": true,
+    "lopo_sensitivity_robust": true
+  },
+  "counterfactual_27m_ode_calibration": {
+    "dual_solver_radau_vs_bdf_max_diff": 1.492464118957315e-08,
+    "note": "Fitted on full 27-month series with natural lb=0.0 (used only for counterfactual Ablations 2 & 3 and AX:AIC, NOT for train->holdout model selection)",
+    "params": {
+      "K_phi": 0.8948802419711551,
+      "K_psi": 2.66009829502329,
+      "K_v": 2.0,
+      "beta_psi": 0.34724572978086027,
+      "delta_psi": 0.05,
+      "eta_auto": 0.26200246437284336,
+      "kappa_R": 0.12,
+      "lambda_deg": 0.12346020669050865,
+      "psi_base": 1.0,
+      "r_phi": 0.15679390984040142
+    }
+  },
+  "dataset_meta": {
+    "dataset_id": "ai_epistemic_timeline_2024_2026",
+    "n_documented_anchors": 18,
+    "n_operational_interpolated": 9,
+    "n_points": 27,
+    "time_span": "2024-01 to 2026-03",
+    "version": "1.0.0"
+  },
+  "empirical_summary": {
+    "R_end": 0.94,
+    "R_min": 0.902,
+    "R_start": 0.995,
+    "delta_V_end": 1.1775000000000002,
+    "delta_V_max": 1.186,
+    "delta_V_start": 0.0050000000000000044,
+    "phi_end": 0.8570500000000001,
+    "phi_start": 0.27335,
+    "psi_end": 2.1175,
+    "psi_start": 1.0,
+    "unverified_share_end": 0.5560802833530106
+  },
+  "epistemic_level": "calibrated_simulation_on_curated_proxies",
+  "experiment_id": "exp37_ai_epistemic_acceleration",
+  "idea_id": "IDEA-040",
+  "mode": "full",
+  "model_selection": {
+    "coupled_ode_verification": {
+      "R_holdout_rmse": 0.07512922144832125,
+      "R_train_rmse": 0.012211079462395436,
+      "delta_aic": 7.890767428080238,
+      "delta_bic": 7.890767428080238,
+      "dual_solver_converged": true,
+      "dual_solver_radau_vs_bdf_max_diff": 4.802875319676048e-09,
+      "holdout_rmse": 0.029534015386433337,
+      "params": {
+        "K_phi": 0.9141512414446594,
+        "K_psi": 2.836236194130515,
+        "K_v": 2.0,
+        "beta_psi": 0.29808000282142905,
+        "delta_psi": 0.05,
+        "eta_auto": 2.0157713501863224e-16,
+        "kappa_R": 0.12,
+        "lambda_deg": 0.08119750568891329,
+        "psi_base": 1.0,
+        "r_phi": 0.15524291763555131
+      },
+      "phi_holdout_rmse": 0.018975143516168566,
+      "rolling_oos_rmse_h3": 0.03252906213519331,
+      "train": {
+        "aic": -72.76676098870725,
+        "aicc": -68.15137637332263,
+        "bic": -68.04456609287504,
+        "k_params": 4,
+        "n": 19,
+        "r2": 0.9912261386090123,
+        "rmse": 0.02740551000307591,
+        "rss": 0.01427017759204518
+      }
+    },
+    "holdout_split": "months 19..26 (2025-08..2026-03)",
+    "hyperbolic_singularity": {
+      "delta_aic": 8.441512086043431,
+      "delta_bic": 8.441512086043431,
+      "holdout_rmse": 0.21685861651519442,
+      "params": {
+        "A": 610.3149052102143,
+        "alpha": 0.7757600756536582,
+        "k_params": 4,
+        "t_c_months": 176.78835916363164,
+        "y0": -9.999998229972897
+      },
+      "rolling_oos_rmse_h3": 0.09533683873490986,
+      "train": {
+        "aic": -72.21601633074405,
+        "aicc": -67.60063171535944,
+        "bic": -67.49382143491185,
+        "k_params": 4,
+        "n": 19,
+        "r2": 0.9909680926767125,
+        "rmse": 0.027805598036735327,
+        "rss": 0.014689874361429493
+      }
+    },
+    "logistic_bounded": {
+      "delta_aic": 0.0,
+      "delta_bic": 0.0,
+      "holdout_rmse": 0.01868516476868603,
+      "params": {
+        "K_ceiling": 2.246595814581374,
+        "k_params": 4,
+        "r_growth": 0.14514915204283527,
+        "t0_inflection_months": 8.27708141364363,
+        "y_min": 0.6431361074065617
+      },
+      "rolling_oos_rmse_h3": 0.029213435971254104,
+      "train": {
+        "aic": -80.65752841678749,
+        "aicc": -76.04214380140287,
+        "bic": -75.93533352095528,
+        "k_params": 4,
+        "n": 19,
+        "r2": 0.9942080243206128,
+        "rmse": 0.022266700553937237,
+        "rss": 0.009420313117615469
+      }
+    },
+    "train_split": "months 0..18 (2024-01..2025-07)",
+    "winners": {
+      "aic_winner": "logistic_bounded",
+      "bic_winner": "logistic_bounded",
+      "holdout_rmse_winner": "logistic_bounded",
+      "hyperbolic_beaten_on_all_criteria": true,
+      "rolling_oos_winner": "logistic"
+    }
+  },
+  "seed": 42,
+  "sensitivity_leave_one_proxy_out": {
+    "hyperbolic_never_wins_aic": true,
+    "hyperbolic_never_wins_holdout": true,
+    "runs": {
+      "arxiv": {
+        "aic_winner": "logistic",
+        "holdout_rmse": {
+          "coupled_ode": 0.014077115320763198,
+          "hyperbolic": 0.24194127831798817,
+          "logistic": 0.03064358167681904
+        },
+        "holdout_winner": "coupled_ode"
+      },
+      "benchmarks": {
+        "aic_winner": "logistic",
+        "holdout_rmse": {
+          "coupled_ode": 0.07882163089018755,
+          "hyperbolic": 0.21685861651519442,
+          "logistic": 0.01868516476868603
+        },
+        "holdout_winner": "logistic"
+      },
+      "compute": {
+        "aic_winner": "logistic",
+        "holdout_rmse": {
+          "coupled_ode": 0.016892285893807965,
+          "hyperbolic": 0.21685861651519442,
+          "logistic": 0.01868516476868603
+        },
+        "holdout_winner": "coupled_ode"
+      },
+      "proposals": {
+        "aic_winner": "logistic",
+        "holdout_rmse": {
+          "coupled_ode": 0.04864345340227779,
+          "hyperbolic": 0.19422874685756944,
+          "logistic": 0.018868273965079115
+        },
+        "holdout_winner": "logistic"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

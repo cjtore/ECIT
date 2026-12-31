@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 27,
-    "num_edges": 123,
+    "num_audits": 30,
+    "num_edges": 144,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 16,
+    "num_high_tension": 18,
     "num_candidates": 3
   },
   "experiments": [
@@ -322,6 +322,19 @@
       }
     },
     {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "title": "Track C: Reconceptualizaciones Científicas No Metafóricas tipo FEC (Ventana Bilateral AX:FSW+AX:NAF, Dualidad Carencia-Presencia AX:MCG, Entorno E como Reservorio Temporal AX:NZM+AX:TAU)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "bilateral_window_bounds_conjunctive_cooperativity_and_memory_kernel_sign",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Three non-trivial structural constraints emerged during numerical falsification and Red-Team audit: (1) under matched zero-frequency damping (sum a_j/mu_j = 1/gamma_0), Laplace conservation forces integral_0^inf (D_pass - D_gksl) dt = 0 identically, proving that passive heavy-tail memory (MECH-CAND-002) must be diagnosed via tail-sensitive observables (survival time shift +7.7585, late-tail ratio 1694.5x) rather than total area; (2) under time-varying acceptor efficiency eta_acc(t), static-window normalization breaks cross-domain FSW collapse (NRMSE=0.3037) unless u_min(t) tracks eta_acc(t) instantaneously; and (3) rank-normal AX:AIC gives triadic_coupled=False (r_ie=0.0879 < null_p95=0.2862) on symmetric even-function traversal centered at xi=0.5 despite deterministic coupling.",
+        "dominant_R_collapse": "In Ablation 1, zeroing either the substitute source u_2 or the acceptor gradient eta_acc drove multiplicative FSW flux to exact 0.0 (100% collapse) while removing u_max eliminated the interior optimum. In Ablation 2, replacing multiplicative conjunction with disjunction or lowering Hill cooperativity to n_H=1 destroyed selectivity (OR FPR 100%, no-leakage TPR 52.5%, leakage=0.25 healthy FPR 51.5%). In Ablation 3, permuting cross-domain coordinates destroyed collapse (RMSE 2.52e-16 -> 0.4244) and triadic coupling (excess_bits 0.8035 -> 0.0), while flattening the memory kernel to GKSL erased both active backflow (0.6508 -> 0.0) and matched-damping passive survival shift (+7.7585 -> 0.0).",
+        "falsifying_boundary": "These three reconceptualizations would be falsified if: (a) a real substitute-source ecosystem exhibited non-convex multimodal viability windows that cannot be mapped monotonically onto a single interior optimum xi* in (0, 1); (b) a biological deficit-presence circuit achieved < 5% healthy-tissue FPR and > 90% active TPR with linear non-cooperative kinetics (n_H <= 1) and high basal leakage (>= 0.25) without an auxiliary threshold cascade; or (c) an overdamped strictly positive memory kernel K(u) >= 0 with D(s) >= 0 produced N_BLP > 0 (contradicting NonMarkovianMemory.lean#L128)."
+      }
+    },
+    {
       "experiment_id": "exp34_mru_renormalization_eft_bridge",
       "idea_id": "IDEA-037",
       "chain_id": "QNT",
@@ -348,6 +361,32 @@
       }
     },
     {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "title": "Puente empírico entre The Platonic Representation Hypothesis y TEEA (T10 / MECH-CAND-006) con log-probabilidades reales (gemma4:12b vs qwen3.8:27b)",
+      "epistemic_level": "empirical_local_llm_cross_family_alignment_benchmark",
+      "dominant_R_term": "cross_family_substrate_alignment_vs_framing_boundary_shift",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Emergió una disociación geométrica nítida entre dos fenómenos que la Hipótesis de Representación Platónica ingenua suele mezclar: (1) la convergencia platónica estática (alto CKA y bajo D_JS entre familias) es igual de alta en convenciones culturales compartidas S3 (CKA_prob=0.9628, D_JS=0.0369) que en invariantes físicos S1 (CKA_prob=0.9313, D_JS=0.0390), por lo que el alineamiento inter-modelo por sí solo no certifica anclaje ontológico; (2) es la combinación ortogonal de alineamiento cross-family (T10, que atrapa fallas técnicas S2 con AUROC=1.0000) junto con estrés de framing P1..P4 (T19/T20, que separa S3 de S1 con p=0.0225) la que desambigua leyes ontológicas de convenciones culturales y errores técnicos.",
+        "dominant_R_collapse": "En la Ablación 2 (500 desarreglos cruzados), CKA_logit colapsa de 0.7717 a 0.0446 y D_JS salta de 0.0791 a 0.2668, demostrando que el alineamiento platónico es específico de cada proposición y no un artefacto marginal. En la Ablación 3 (binarización de logprobs), AX:AIC colapsa exactamente de 0.6665 a 0.0000 bits, CKA_logit cae en -0.2477 (0.7717 -> 0.5240) y Brier_B empeora en +44.2% (0.1155 -> 0.1667). Por contraste, el mecanismo esperado de ilusiones platónicas compartidas en S4 quedó ocioso (0/8 errores compartidos) porque ambos modelos modernos ya memorizaron la refutación de mitos y paradojas clásicas.",
+        "falsifying_boundary": "Este resultado REFINED sería falsado o extendido decisivamente si: (a) se construye un estrato S4 de atajos verdaderamente OOD / post-corte temporal o ilusiones aritmético-combinatorias inéditas donde ambas familias exhiban rho_err > +0.50 con alta confianza (demostrando erosión real de T10 por convergencia platónica errónea), (b) se amplía el panel a n >= 30 por estrato y >= 3 familias independientes (incluyendo modelos de menor escala 3B-7B) para verificar si la convergencia cultural en S3 persiste a baja escala, o (c) se mide CKA directamente sobre activaciones internas (hidden states) además de vectores probabilísticos de framing P0..P4."
+      }
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "title": "Track H: Operational Analysis of AI Epistemic Acceleration (2024-2026) and the Human Verification Gap via phi(t), psi(t), and R(t)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "verification_overload_vs_formal_substitution",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Univariate-vs-mechanistic model trade-off and temporal identifiability lag: while the 3-state coupled ODE (Model 3, scored on psi with k=4 while using phi_train for r_phi and K_phi) is required to capture verification degradation R(t) and the AX:FSW collapse in Ablation 3, a parsimonious 4-parameter univariate bounded logistic curve (Model 2) achieves lower AIC (-80.66 vs -72.77) and lower holdout RMSE (0.0187 vs 0.0295) on psi(t) alone. Moreover, formal-verification efficacy eta_auto only becomes identifiable once the late-2025/2026 recovery segment enters the calibration window.",
+        "dominant_R_collapse": "Separating the two components of the verification bottleneck revealed that pure overload degradation (-lambda_deg * (Delta_V^2 / (1 + Delta_V^2)) * R) drives 100% of the drop in R(t) below baseline and 34.6% of peak Delta_V (Ablation 2a), whereas the remaining gap stems from structural human-pool lag (Ablation 2b, -89.2%). Under sustained 48-month acceleration, disabling automated formal verification substitution (Ablation 3, eta_auto=0) collapses R_final by 42.5% (1.2065 -> 0.6938). Meanwhile, relational-time stiffness reparameterization (AX:TAU) remained idle.",
+        "falsifying_boundary": "This conclusion (bounded logistic/coupled saturation beating finite-time singularity on curated operational proxies) would be falsified if (a) audited raw primary telemetry (e.g., exact arXiv/OpenReview submission logs, reviewer-load rejection audits, and Epoch AI compute logs replacing the operational proxies here) exhibits genuine super-exponential acceleration in 2026-2028 holdout windows where hyperbolic/power-law models beat logistic curves in out-of-sample RMSE (as demonstrated possible by our anti-circularity convex control), or (b) automated formal verification scales faster than output flux across non-formal empirical sciences, eliminating the verification gap without overload."
+      }
+    },
+    {
       "experiment_id": "exp38_statistical_emergence_iid_clt",
       "idea_id": "IDEA-041",
       "chain_id": "CROSS_DOMAIN",
@@ -366,7 +405,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 20,
+      "total_edges": 23,
       "chains": [
         "AST",
         "BIO",
@@ -379,11 +418,12 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM",
         "TEEA"
       ],
-      "VALIDATED": 5,
-      "REFINED": 13,
+      "VALIDATED": 6,
+      "REFINED": 15,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -391,7 +431,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 16,
+      "total_edges": 19,
       "chains": [
         "AST",
         "BIO",
@@ -404,10 +444,11 @@
         "IMM",
         "NEU",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "TEEA"
       ],
-      "VALIDATED": 13,
-      "REFINED": 3,
+      "VALIDATED": 15,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -435,12 +476,12 @@
       "id": "AX:ARS",
       "layer": "secondary_axiom",
       "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -448,14 +489,51 @@
       "id": "AX:AUH",
       "layer": "secondary_axiom",
       "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 7,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 7,
+      "chains": [
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
     },
     {
       "id": "MECH-CAND-004",
@@ -469,6 +547,41 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
+    },
+    {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 6,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     },
     {
       "id": "CH:PERSPECTIVE_NETWORK",
@@ -487,69 +600,86 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ETA",
-      "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 5,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 5,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MCG",
-      "layer": "secondary_axiom",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "total_edges": 5,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
-        "DIC",
-        "IMM",
-        "QNT/QBP/AST/IMM"
+        "CROSS_DOMAIN",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM"
       ],
       "VALIDATED": 5,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
+      "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
+      "inductive_coverage_experiments": 30,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ]
+    },
+    {
+      "id": "AX:AAS",
+      "layer": "secondary_axiom",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
+      "total_edges": 5,
+      "chains": [
+        "BIO",
+        "FOR",
+        "IMM",
+        "NEU",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
     {
-      "id": "AX:TAU",
+      "id": "AX:NAF",
       "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
+      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
       "total_edges": 5,
       "chains": [
-        "IMM",
+        "CHM",
+        "NEU",
         "QBP",
-        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 4,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 3,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -585,95 +715,17 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 4,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM",
-        "CROSS_DOMAIN",
-        "QNT"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0,
-      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 27,
-      "inductive_coverage_chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "CROSS_DOMAIN",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ]
-    },
-    {
-      "id": "AX:AAS",
-      "layer": "secondary_axiom",
-      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 4,
-      "chains": [
-        "BIO",
-        "FOR",
-        "IMM",
-        "NEU"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:NAF",
-      "layer": "secondary_axiom",
-      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
-      "total_edges": 4,
-      "chains": [
-        "CHM",
-        "NEU",
-        "QBP",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 3,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 2,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -682,14 +734,29 @@
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO/HYD/DIC",
-        "CHM"
+        "CHM",
+        "TEEA"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-002",
+      "layer": "candidate_mechanism",
+      "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
+      "total_edges": 2,
+      "chains": [
+        "BIO",
+        "QNT/QBP/AST/BIO/IMM"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -704,19 +771,6 @@
       "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-002",
-      "layer": "candidate_mechanism",
-      "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
-      "total_edges": 1,
-      "chains": [
-        "BIO"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 0,
-      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -1716,6 +1770,87 @@
       "evidence": "Cutting mesoscale spatial coupling (D=0) isolates the emitter and deficit patches so the local AX:MCG conjunction cannot fire across the domain, triggering vertical collapse (99.97% peak activity drop, 0.0% bulk recruitment, coherence 0.9999 -> 0.1000, subsumption error 28.5x higher)."
     },
     {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "All three reconceptualizations decompose cleanly into (I, C_min, E) across five distinct physical/biological domains (AST, BIO, QBP/NEU, DIC/IMM, QNT) and collapse onto parameter-free dimensionless structural manifolds without ad-hoc fitting parameters (Triad.lean#L49)."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Validated exact zero-fit-parameter static collapse of AST tidal and BIO hydrothermal onto 4*xi*(1-xi) (RMSE=1.82e-16, 1.67e-16; FECSubstitution.lean#L136, FECSubstitution.lean#L201), non-trivial dynamic timescale rescaling (raw physical time tau_AST=1.0 vs tau_BIO=2.5 breaks collapse at NRMSE=0.7722; dimensionless t_hat=t/tau_phys restores collapse at NRMSE=8.32e-10), and exact 0.0 collapse under source-off and acceptor-off ablations (FECSubstitution.lean#L168, FECSubstitution.lean#L183). Classified REFINED because dynamic ODE diagnostics prove that under time-varying acceptor efficiency eta_acc(t), holding u_min static breaks cross-domain collapse (static_umin_diagnostic_nrmse=0.3037) proportionally to the aspect ratio u_max/u_min (3.44 in AST vs 352.7 in BIO), requiring instantaneous u_min(t)=F_min/(eta_acc(t)*kappa_2)."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:NAF",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "QBP ENAQT and NEU stochastic resonance rational unimodal profiles project their unique optima gamma*=sqrt(b/d) (NoiseAssistedFacilitation.lean#L129) strictly inside the FSW window (xi_opt=0.0729 and 0.0670; FECSubstitution.lean#L317), exhibit exact Vieta log-window symmetry (err=4.11e-15), and degrade strictly monotonically in the suprathreshold ablation (NoiseAssistedFacilitation.lean#L328)."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Exact order-reversing involution N_tilde = N_max - N (MixedConjunctiveGate.lean#L231) collapses DIC and IMM onto the identical positive conjunctive gate (err=0.0) with 0.0% AND vs 100.0% OR healthy FPR (+100.0 pp; MixedConjunctiveGate.lean#L207) at n_H=8. Classified REFINED because the cooperativity/leakage sweep establishes two distinct breakdown boundaries: without basal leakage (eps_off=0.0), lowering cooperativity to n_H=1 leaves healthy FPR at 0.0% but erodes active-quadrant TPR from 100.0% to 52.5%; with basal leakage eps_off=0.25, healthy-tissue AND FPR rises to 34.3% at n_H=2 and 51.5% at n_H=1, delimiting n_H > 2 as a necessary operational condition for clean false-alarm suppression."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Exact ODEs (Radau vs BDF max diff=1.480e-07) at strictly matched zero-frequency damping (err=1.11e-16) cleanly separate GKSL (N_BLP=0.0; NonMarkovianMemory.lean#L99), passive positive heavy-tail memory (N_BLP=0.0, monotone; NonMarkovianMemory.lean#L128), and active sign-changing memory (N_BLP=0.6508; NonMarkovianMemory.lean#L283), while GKSL flattening collapses both N_BLP and survival threshold shift Delta S_crit to 0.0."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Dilated composite relational proper time tau_{S+E}(t) remains strictly monotone (all finite increments > 0) and bounded in [0, t] throughout every active backflow revival window where reduced distinguishability D_S(t) increases (NonMarkovianMemory.lean#L303)."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42, SI unit invariance diff=0.0; InformationalConsistency.lean#L63) yields excess=0.8035 bits (AST) and 0.8037 bits (BIO) at p=0.0050 (triadic_coupled=True) while collapsing to 0.0 excess bits (triadic_coupled=False) in source-off, acceptor-off, and cross-domain permutation ablations. Classified REFINED because empirical diagnostics prove two methodological guards: (1) monochromatic forcing inflates circular-shift nulls, requiring broadband multi-harmonic forcing; and (2) symmetric even-function traversal centered at xi=0.5 suppresses monotonic rank correlation r_ie=0.0879 (< null_p95=0.2862), yielding triadic_coupled=False despite deterministic coupling (persisted in symmetric_even_aic_diagnostic), requiring monotone-branch or distance-to-optimum observables."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "MECH-CAND-002",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "REFINED",
+      "evidence": "A completely monotone 4-mode Prony heavy-tail relaxation (Bernstein representation of K_pass > 0) matched to GKSL's exact zero-frequency damping rate gamma_0=0.60 (err=1.11e-16) achieves exact N_BLP=0.0 (monotone non-increasing) while shifting the survival threshold at theta=0.02 by Delta S_crit=+7.7585 and boosting late-tail persistence at T=20 by 1694.5x. Classified REFINED because Laplace identity (integral_0^inf (D_pass - D_gksl) dt = 0 at matched damping; finite-horizon diff=-0.0985) proves that total-area observables cannot detect matched-damping passive memory; tail-sensitive observables (survival crossing time or late-tail ratio) are strictly required."
+    },
+    {
+      "experiment_id": "exp33_fec_reconceptualizations",
+      "idea_id": "IDEA-035",
+      "chain_id": "QNT/QBP/AST/BIO/IMM",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "All three mandatory negative ablations — source/acceptor zeroing (100% persistence collapse), conjunctive/cooperativity breakdown (+100 pp OR false-alarm explosion / 52.5% TPR erosion without leakage / 51.5% leakage FPR at n_H=1), and cross-domain permutation + GKSL flattening (collapse RMSE 2.52e-16 -> 0.4244, AX:AIC triadic_coupled=False, N_BLP & dS_crit -> 0.0) — confirm sharp context-driven collapse."
+    },
+    {
       "experiment_id": "exp34_mru_renormalization_eft_bridge",
       "idea_id": "IDEA-037",
       "chain_id": "QNT",
@@ -1806,6 +1941,114 @@
       "evidence": "All 6 unilateral breakdown systems (CO2 and NH3 van der Waals EOS, ethanol-water Margules Raoult breakdown, Hexokinase Michaelis-Menten saturation, Fe(CN)6 diffusion-limited current, NaCl Debye-Huckel limiting law) achieved F1=1.00 and R^2_log10=0.999659. Classified REFINED because universal 50% persistence yields systematic 2.52%-2.53% offsets against van der Waals critical pressure Pc (where Zc=0.375) and a 12.06% offset on Debye-Huckel due to finite lower-domain truncation (mu_lo=0.0005 M), showing that smooth half-fidelity crossover and thermodynamic spinodal/critical singularities should be distinguished in future v4.1 boundary rules."
     },
     {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "La resiliencia trans-sustrato T10 (`trans_substrate_truth_invariance`, TEEA.lean#L58) y el filtro de gauge cultural T19 (`cultural_gauge_invariance_preserves_truth`, TEEA.lean#L99) operan con alta precisión en invariantes ontológicos S1 (CKA_logit=0.9662, D_JS=0.0390, F_mean=0.0235, AgrAcc=100.0%). Se refina a REFINED porque la convergencia representacional cross-family (CKA_prob=0.9628, D_JS=0.0369) ocurre también en convenciones culturales S3 debido a priors de entrenamiento compartidos: el acuerdo entre familias sin perturbación de frontera no distingue invariancia ontológica de consenso cultural compartido."
+    },
+    {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico de frontera T11/T20 (`holographic_bound_strengthening`, TEEA.lean#L82; `holographic_ood_collapse_rules_out_ontological`, TEEA.lean#L125) separa limpiamente las convenciones culturales de los invariantes ontológicos mediante la inestabilidad bajo desplazamientos de framing P1..P4 (F_mean: S3=0.1218 vs S1=0.0235; Delta F=+0.0983 [+0.0129, +0.1878], p_perm=0.0225; Spearman(-F, R_epist)=+0.4497, p_perm=0.0140). Se mantiene REFINED por el tamaño muestral moderado (n=8 por estrato) y porque en S4 (ilusiones clásicas ya conocidas) el estrés de framing permanece bajo (F_mean=0.0560) debido a saturación en piso p_TRUE~0."
+    },
+    {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-006",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "REFINED",
+      "evidence": "La divergencia cross-family de log-probabilidades D_JS(p_A || p_B) (`trans_substrate_truth_invariance`, TEEA.lean#L58) alcanza AUROC=1.0000 para detectar errores individuales (6/6 errores en S1+S2+S4, incluidos 4/8 en S2 y el error confiado de gemma4:12b en PLT-30 de S4 con p_A=0.9974 vs p_B=0.0220) y preserva independencia de errores (rho_err=-0.1348, 0/24 errores compartidos). Se clasifica REFINED porque la hipótesis de que S4 induciría ilusiones platónicas compartidas erosionando T10 no se observó en estos 8 mitos clásicos/atajos (0/8 compartidos en modelos 12B-27B modernos), y porque en S3 D_JS permanece bajo (0.0369) pese a la contingencia cultural."
+    },
+    {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "compute_triadic_aic_bits (`aic_scale_invariant`, InformationalConsistency.lean#L63; 200 surrogates, seed=42) sobre el trío no tautológico (I = certeza base de Modelo A ln2-H(p_A,P0), C = inestabilidad de framing F_B de Modelo B, E = divergencia cross-family D_JS(p_A,P0||p_B,P0)) detecta acoplamiento triádico significativo: 0.6665 bits (null_p95=0.1816, excess=0.4848 bits, p=0.0050, r_ie=-0.6156, r_ce=+0.5670, r_ic=-0.5052, triadic_coupled=True), colapsando exactamente a 0.0000 bits en la Ablación 3 de binarización de probabilidades."
+    },
+    {
+      "experiment_id": "exp36_platonic_teea_bridge",
+      "idea_id": "IDEA-039",
+      "chain_id": "TEEA",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "La pérdida de coherencia al deformar el contexto C_min (`vertical_propagation_singularity`, TEEA.lean#L139; `truth_singularity_disjoint`, TEEA.lean#L41) se manifiesta asimétricamente según el estrato: en S3 las perturbaciones P3/P4 disparan F_mean=0.1218 (5.2x respecto a S1=0.0235), confirmando fragilidad contextual, mientras que en S1 la estructura sobrevive casi intacta (F_A=0.0003, F_B=0.0468)."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AAS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Bounded logistic autoregulation (`aas_logistic_equilibria`, SecondaryAxioms.lean#L52) with K_ceiling=2.247 and r=0.145/mo wins Train AIC (-80.66), Train BIC (-75.94), Holdout RMSE (0.0187), and Rolling h=3 OOS RMSE (0.0292) on the curated operational psi(t) proxy, outperforming finite-time hyperbolic singularity by Delta_AIC=-8.44 and an 11.6x reduction in holdout error."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:PCP",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Physically and energetically bounded saturation (`eta_pcp_order_creation_bound`, SecondaryAxioms.lean#L111) is preferred over unbounded finite-time singularity across both Model 2 (Logistic) and Model 3 (Coupled ODE) on all four selection metrics and 4/4 leave-one-proxy-out proxy-drop controls, while the anti-circularity convex control confirms Model 1 wins when true dynamics are hyperbolic."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Bounded energetic/resource limits (`eta_classical_thermodynamic_limit`, SecondaryAxioms.lean#L102) govern the saturating compute/benchmark proxy phi(t) (0.273 -> 0.857) and output flux ceiling in the coupled ODE, preventing singular blow-up."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Unverified output overhang Delta_V(t) = max(0, psi - R) grows from 0.005 to 1.178 (55.6% unverified share by 2026-03 on curated proxies), driving institutional verification degradation (`vertical_propagation_singularity`, TEEA.lean#L139) from R=0.995 to R_min=0.902 (observed) and 0.9001 (27m ODE). Purely turning off overload degradation (Ablation 2a, lambda_deg=0 only) eliminates R(t) decay (R_min=0.9950) and reduces max Delta_V by 34.6% (1.1477 -> 0.7501), while also removing the structural capacity ceiling (Ablation 2b) cuts max Delta_V by 89.2%."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Automated formal verification substitution (`bilateral_habitable_window`, FECSubstitution.lean#L136) is naturally identified at eta_auto=0.262 on the full 27-month series under lb=0.0; setting eta_auto=0 in Ablation 3 collapses 48-month R_final by 42.5% (1.2065 -> 0.6938) and widens final Delta_V by +53.8% (0.9525 -> 1.4652). Classified REFINED because (a) on the shorter 19-month training split alone (prior to the late-2025/2026 recovery of R(t)), eta_auto is not yet identifiable from zero due to collinearity with slow human-pool growth kappa_R, and (b) formal verification (Lean 4 / TEEA) only substitutes the formally checkable subset of scientific output rather than open-ended empirical claims."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Rank-normal `compute_triadic_aic_bits` (`aic_scale_invariant`, InformationalConsistency.lean#L63; 200 surrogates, seed=42, unit_invariance_diff=0.0) detects strong triadic coupling on detrended coupled-ODE fluctuations (2.8936 bits, null_p95=0.4963, excess=2.3973, p=0.0050, triadic_coupled=True) and observed monthly innovations (0.9271 bits, excess=0.4415, p=0.0050), collapsing to null under Ablation 1 temporal permutation (0.0040 bits, excess=0.0, p=0.7512). Classified REFINED because raw monotone trends confound circular-shift nulls, requiring detrended or innovation channels to isolate dynamical coupling from shared secular drift."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Regularized relational time (`relationalTime_strictMono`, RelationalTime.lean#L80, activated when stiffness_ratio >= 100) is unnecessary in this monthly 2024-2026 proxy regime: Radau and BDF converge to max_diff=4.80e-09 without time reparameterization, and finite-time hyperbolic singularity is rejected by AIC/BIC and out-of-sample validation."
+    },
+    {
       "experiment_id": "exp38_statistical_emergence_iid_clt",
       "idea_id": "IDEA-041",
       "chain_id": "CROSS_DOMAIN",
@@ -1847,19 +2090,20 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
         "CROSS_DOMAIN",
-        "QNT"
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM"
       ],
-      "VALIDATED": 4,
+      "VALIDATED": 5,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 27,
+      "inductive_coverage_experiments": 30,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1873,6 +2117,7 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM",
         "TEEA"
       ]
@@ -1884,7 +2129,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 20,
+      "total_edges": 23,
       "chains": [
         "AST",
         "BIO",
@@ -1897,11 +2142,12 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM",
         "TEEA"
       ],
-      "VALIDATED": 5,
-      "REFINED": 13,
+      "VALIDATED": 6,
+      "REFINED": 15,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1909,12 +2155,12 @@
       "id": "AX:ARS",
       "layer": "secondary_axiom",
       "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1922,12 +2168,12 @@
       "id": "AX:AUH",
       "layer": "secondary_axiom",
       "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1968,7 +2214,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 16,
+      "total_edges": 19,
       "chains": [
         "AST",
         "BIO",
@@ -1981,9 +2227,29 @@
         "IMM",
         "NEU",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "TEEA"
       ],
-      "VALIDATED": 13,
+      "VALIDATED": 15,
+      "REFINED": 4,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 7,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1992,27 +2258,46 @@
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 7,
+      "chains": [
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
     },
     {
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "BIO",
         "FOR",
         "IMM",
-        "NEU"
+        "NEU",
+        "TEEA"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2021,31 +2306,33 @@
       "id": "AX:ETA",
       "layer": "secondary_axiom",
       "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 5,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 6,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 4,
+      "VALIDATED": 5,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2054,14 +2341,15 @@
       "id": "AX:NAF",
       "layer": "secondary_axiom",
       "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "CHM",
         "NEU",
         "QBP",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2070,13 +2358,14 @@
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO",
         "QNT",
+        "QNT/QBP/AST/BIO/IMM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2085,28 +2374,13 @@
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO/HYD/DIC",
-        "CHM"
+        "CHM",
+        "TEEA"
       ],
-      "VALIDATED": 2,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 5,
-      "chains": [
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 4,
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2140,6 +2414,20 @@
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
+    },
+    {
+      "id": "MECH-CAND-002",
+      "layer": "candidate_mechanism",
+      "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
+      "total_edges": 2,
+      "chains": [
+        "BIO",
+        "QNT/QBP/AST/BIO/IMM"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 0
     }
   ],
   "candidates": [
@@ -2147,12 +2435,13 @@
       "id": "MECH-CAND-002",
       "layer": "candidate_mechanism",
       "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
-        "BIO"
+        "BIO",
+        "QNT/QBP/AST/BIO/IMM"
       ],
       "VALIDATED": 0,
-      "REFINED": 0,
+      "REFINED": 1,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
@@ -2173,12 +2462,12 @@
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
     }
@@ -2207,8 +2496,11 @@
     "holographic_ood_boundary_shift_vs_substrate_disagreement": 1,
     "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1,
     "mesoscale_diffusive_homogenization_and_mixed_conjunctive_fsw_gate": 1,
+    "bilateral_window_bounds_conjunctive_cooperativity_and_memory_kernel_sign": 1,
     "spatial_dimensionality_and_microscopic_coupling": 1,
     "critical_point_hessian_and_context_polarity": 1,
+    "cross_family_substrate_alignment_vs_framing_boundary_shift": 1,
+    "verification_overload_vs_formal_substitution": 1,
     "statistical_context_boundary_finite_variance_and_independence": 1
   }
 }

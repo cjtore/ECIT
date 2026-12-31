@@ -1,0 +1,61 @@
+{
+  "experiment_id": "exp33_fec_reconceptualizations",
+  "idea_id": "IDEA-035",
+  "chain_id": "QNT/QBP/AST/BIO/IMM",
+  "title": "Track C: Reconceptualizaciones Científicas No Metafóricas tipo FEC (Ventana Bilateral AX:FSW+AX:NAF, Dualidad Carencia-Presencia AX:MCG, Entorno E como Reservorio Temporal AX:NZM+AX:TAU)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Honest PASS across three non-metaphorical FEC-style reconceptualizations with zero ad-hoc fitting parameters (seed=42, --fast=2.635s, full=9.824s, bit-for-bit SHA-256=078b4671bca54617ef6454f4958c3920053a1a87af01c3c98eca95087220e58c, Radau vs BDF max discrepancy=1.480e-07 < 1e-6). (1) Unified Bilateral Window: AST tidal (tau_phys=1.0, u_max/u_min=3.44) and BIO hydrothermal (tau_phys=2.5, u_max/u_min=352.7) collapse onto universal 4*xi*(1-xi) at RMSE=1.82e-16 / 1.67e-16; in raw physical time t, distinct relaxation timescales break dynamic collapse (NRMSE=0.7722), whereas dimensionless rescaling t_hat=t/tau_phys restores exact ODE collapse (NRMSE=8.32e-10; static-u_min diagnostic NRMSE=0.3037). QBP ENAQT and NEU stochastic resonance obey exact Vieta log-window symmetry (err=4.11e-15) with interior bridge optima xi_opt=0.0729 / 0.0670; active AX:AIC yields excess=0.8035 bits (AST) and 0.8037 bits (BIO) at p=0.0050 (triadic_coupled=True, SI unit invariance diff=0.0). (2) Deficit-Presence Duality: DIC and IMM collapse identically (involution_err=0.0, collapse_err=0.0) onto the positive conjunctive Hill gate with 0.0% AND vs 100.0% OR healthy-tissue FPR (+100.0 pp gap) at n_H=8. (3) Environment E as Temporal Reservoir: exact tripartite separation at strictly matched zero-frequency damping (err=1.11e-16, Laplace area diff=-0.0985): GKSL (N_BLP=0.0, dS_crit=0.0), Passive Heavy-Tail (N_BLP=0.0, survival threshold shift dS_crit=+7.7585 at theta=0.02, late-tail ratio=1694.5x, monotone), and Active Backflow (N_BLP=0.6508, strictly monotone dilated tau_{S+E}). All 3 mandatory negative ablations pass: (Abl1) source-off/acceptor-off collapse viability & ODE persistence to 0.0 (triadic_coupled=False) and bound removal destroys interior optimality; (Abl2) AND->OR triggers +100.0 pp false-alarm explosion, n_H=1 without leakage erodes active TPR to 52.5%, and n_H=1 with leakage=0.25 degrades healthy AND FPR to 51.5%; (Abl3) cross-domain permutation blows up collapse RMSE from 2.52e-16 to 0.4244 and drives AX:AIC to 0.0 excess bits (triadic_coupled=False), while GKSL flattening collapses N_BLP and dS_crit by 100% to 0.0.",
+  "dominant_R_term": "bilateral_window_bounds_conjunctive_cooperativity_and_memory_kernel_sign",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "All three reconceptualizations decompose cleanly into (I, C_min, E) across five distinct physical/biological domains (AST, BIO, QBP/NEU, DIC/IMM, QNT) and collapse onto parameter-free dimensionless structural manifolds without ad-hoc fitting parameters (Triad.lean#L49)."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "Validated exact zero-fit-parameter static collapse of AST tidal and BIO hydrothermal onto 4*xi*(1-xi) (RMSE=1.82e-16, 1.67e-16; FECSubstitution.lean#L136, FECSubstitution.lean#L201), non-trivial dynamic timescale rescaling (raw physical time tau_AST=1.0 vs tau_BIO=2.5 breaks collapse at NRMSE=0.7722; dimensionless t_hat=t/tau_phys restores collapse at NRMSE=8.32e-10), and exact 0.0 collapse under source-off and acceptor-off ablations (FECSubstitution.lean#L168, FECSubstitution.lean#L183). Classified REFINED because dynamic ODE diagnostics prove that under time-varying acceptor efficiency eta_acc(t), holding u_min static breaks cross-domain collapse (static_umin_diagnostic_nrmse=0.3037) proportionally to the aspect ratio u_max/u_min (3.44 in AST vs 352.7 in BIO), requiring instantaneous u_min(t)=F_min/(eta_acc(t)*kappa_2)."
+    },
+    {
+      "mechanism_id": "AX:NAF",
+      "status": "VALIDATED",
+      "evidence": "QBP ENAQT and NEU stochastic resonance rational unimodal profiles project their unique optima gamma*=sqrt(b/d) (NoiseAssistedFacilitation.lean#L129) strictly inside the FSW window (xi_opt=0.0729 and 0.0670; FECSubstitution.lean#L317), exhibit exact Vieta log-window symmetry (err=4.11e-15), and degrade strictly monotonically in the suprathreshold ablation (NoiseAssistedFacilitation.lean#L328)."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "REFINED",
+      "evidence": "Exact order-reversing involution N_tilde = N_max - N (MixedConjunctiveGate.lean#L231) collapses DIC and IMM onto the identical positive conjunctive gate (err=0.0) with 0.0% AND vs 100.0% OR healthy FPR (+100.0 pp; MixedConjunctiveGate.lean#L207) at n_H=8. Classified REFINED because the cooperativity/leakage sweep establishes two distinct breakdown boundaries: without basal leakage (eps_off=0.0), lowering cooperativity to n_H=1 leaves healthy FPR at 0.0% but erodes active-quadrant TPR from 100.0% to 52.5%; with basal leakage eps_off=0.25, healthy-tissue AND FPR rises to 34.3% at n_H=2 and 51.5% at n_H=1, delimiting n_H > 2 as a necessary operational condition for clean false-alarm suppression."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "VALIDATED",
+      "evidence": "Exact ODEs (Radau vs BDF max diff=1.480e-07) at strictly matched zero-frequency damping (err=1.11e-16) cleanly separate GKSL (N_BLP=0.0; NonMarkovianMemory.lean#L99), passive positive heavy-tail memory (N_BLP=0.0, monotone; NonMarkovianMemory.lean#L128), and active sign-changing memory (N_BLP=0.6508; NonMarkovianMemory.lean#L283), while GKSL flattening collapses both N_BLP and survival threshold shift Delta S_crit to 0.0."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "VALIDATED",
+      "evidence": "Dilated composite relational proper time tau_{S+E}(t) remains strictly monotone (all finite increments > 0) and bounded in [0, t] throughout every active backflow revival window where reduced distinguishability D_S(t) increases (NonMarkovianMemory.lean#L303)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42, SI unit invariance diff=0.0; InformationalConsistency.lean#L63) yields excess=0.8035 bits (AST) and 0.8037 bits (BIO) at p=0.0050 (triadic_coupled=True) while collapsing to 0.0 excess bits (triadic_coupled=False) in source-off, acceptor-off, and cross-domain permutation ablations. Classified REFINED because empirical diagnostics prove two methodological guards: (1) monochromatic forcing inflates circular-shift nulls, requiring broadband multi-harmonic forcing; and (2) symmetric even-function traversal centered at xi=0.5 suppresses monotonic rank correlation r_ie=0.0879 (< null_p95=0.2862), yielding triadic_coupled=False despite deterministic coupling (persisted in symmetric_even_aic_diagnostic), requiring monotone-branch or distance-to-optimum observables."
+    },
+    {
+      "mechanism_id": "MECH-CAND-002",
+      "status": "REFINED",
+      "evidence": "A completely monotone 4-mode Prony heavy-tail relaxation (Bernstein representation of K_pass > 0) matched to GKSL's exact zero-frequency damping rate gamma_0=0.60 (err=1.11e-16) achieves exact N_BLP=0.0 (monotone non-increasing) while shifting the survival threshold at theta=0.02 by Delta S_crit=+7.7585 and boosting late-tail persistence at T=20 by 1694.5x. Classified REFINED because Laplace identity (integral_0^inf (D_pass - D_gksl) dt = 0 at matched damping; finite-horizon diff=-0.0985) proves that total-area observables cannot detect matched-damping passive memory; tail-sensitive observables (survival crossing time or late-tail ratio) are strictly required."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "All three mandatory negative ablations — source/acceptor zeroing (100% persistence collapse), conjunctive/cooperativity breakdown (+100 pp OR false-alarm explosion / 52.5% TPR erosion without leakage / 51.5% leakage FPR at n_H=1), and cross-domain permutation + GKSL flattening (collapse RMSE 2.52e-16 -> 0.4244, AX:AIC triadic_coupled=False, N_BLP & dS_crit -> 0.0) — confirm sharp context-driven collapse."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Three non-trivial structural constraints emerged during numerical falsification and Red-Team audit: (1) under matched zero-frequency damping (sum a_j/mu_j = 1/gamma_0), Laplace conservation forces integral_0^inf (D_pass - D_gksl) dt = 0 identically, proving that passive heavy-tail memory (MECH-CAND-002) must be diagnosed via tail-sensitive observables (survival time shift +7.7585, late-tail ratio 1694.5x) rather than total area; (2) under time-varying acceptor efficiency eta_acc(t), static-window normalization breaks cross-domain FSW collapse (NRMSE=0.3037) unless u_min(t) tracks eta_acc(t) instantaneously; and (3) rank-normal AX:AIC gives triadic_coupled=False (r_ie=0.0879 < null_p95=0.2862) on symmetric even-function traversal centered at xi=0.5 despite deterministic coupling.",
+    "dominant_R_collapse": "In Ablation 1, zeroing either the substitute source u_2 or the acceptor gradient eta_acc drove multiplicative FSW flux to exact 0.0 (100% collapse) while removing u_max eliminated the interior optimum. In Ablation 2, replacing multiplicative conjunction with disjunction or lowering Hill cooperativity to n_H=1 destroyed selectivity (OR FPR 100%, no-leakage TPR 52.5%, leakage=0.25 healthy FPR 51.5%). In Ablation 3, permuting cross-domain coordinates destroyed collapse (RMSE 2.52e-16 -> 0.4244) and triadic coupling (excess_bits 0.8035 -> 0.0), while flattening the memory kernel to GKSL erased both active backflow (0.6508 -> 0.0) and matched-damping passive survival shift (+7.7585 -> 0.0).",
+    "falsifying_boundary": "These three reconceptualizations would be falsified if: (a) a real substitute-source ecosystem exhibited non-convex multimodal viability windows that cannot be mapped monotonically onto a single interior optimum xi* in (0, 1); (b) a biological deficit-presence circuit achieved < 5% healthy-tissue FPR and > 90% active TPR with linear non-cooperative kinetics (n_H <= 1) and high basal leakage (>= 0.25) without an auxiliary threshold cascade; or (c) an overdamped strictly positive memory kernel K(u) >= 0 with D(s) >= 0 produced N_BLP > 0 (contradicting NonMarkovianMemory.lean#L128)."
+  }
+}

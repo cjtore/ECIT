@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp36_platonic_teea_bridge",
+  "idea_id": "IDEA-039",
+  "chain_id": "TEEA",
+  "title": "Puente empírico entre The Platonic Representation Hypothesis y TEEA (T10 / MECH-CAND-006) con log-probabilidades reales (gemma4:12b vs qwen3.8:27b)",
+  "epistemic_level": "empirical_local_llm_cross_family_alignment_benchmark",
+  "ablation_summary": "Veredicto honesto REFINED sobre 32 ítems estratificados x 5 perturbaciones de framing P0..P4 (320/320 llamadas Vulkan reales: gemma4:12b -ngl 99 y qwen3.8:27b -ngl 24, parse_ok=100.0%, 0 floors en ambos modelos): (1) La alineación representacional platónica global entre familias es robusta y colapsa bajo 500 desarreglos cruzados pi(i)!=i (CKA_logit=0.7717 [0.6451, 0.8836] vs nulo 0.0446; CKA_prob=0.6974 [0.5490, 0.8580] vs nulo 0.0493; coseno firmado=0.6737 vs nulo 0.0579; k-NN mutuo k=5=0.4313 vs nulo 0.1586; D_JS sube de 0.0791 a 0.2668); (2) bifurcación clave respecto a R_epist: la inestabilidad de framing intra-modelo F_mean escala significativamente con R_epist (S1=0.0235 < S2=0.0614 < S3=0.1218; Spearman(-F, R_epist)=+0.4497, p_perm=0.0140; Delta F(S3-S1)=+0.0983 [+0.0129, +0.1878], p_perm=0.0225), mientras la divergencia cross-family D_JS(A||B) NO escala monótonamente hacia S3 (S1=0.0390, S2=0.1586, S3=0.0369; Delta D_JS(S3-S1)=-0.0021, p_perm=0.5032) porque ambas familias convergen sobre los mismos priors culturales en S3 (CKA_prob=0.9628) y divergen principalmente en hechos técnicos difíciles S2 (CKA_prob=0.3297); (3) sobre los 24 ítems con verdad objetiva (S1+S2+S4), las ilusiones platónicas compartidas fueron 0/24 (0.0%; errores compartidos=0/24, rho_err=-0.1348 [-0.2582, 0.0000], AgrAcc=100.0%), y los 6/6 errores individuales fueron detectados por D_JS(A||B) con AUROC=1.0000; (4) las 3 ablaciones negativas y el control de identidad pasan 4/4: Control 0 auto-par D_JS(A,A)=0.0 / CKA=1.0; Ablación 1 permutación de estratos (1000x) -> Spearman nulo=-0.0049; Ablación 2 desarreglos cruzados (500x) -> CKA_logit cae de 0.7717 a 0.0446; Ablación 3 colapso binarizado -> CKA_logit cae de 0.7717 a 0.5240, u_tok único colapsa de 11 a 1, Brier_B empeora de 0.1155 a 0.1667 y AX:AIC colapsa exactamente de 0.6665 a 0.0000 bits.",
+  "dominant_R_term": "cross_family_substrate_alignment_vs_framing_boundary_shift",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "La resiliencia trans-sustrato T10 (`trans_substrate_truth_invariance`, TEEA.lean#L58) y el filtro de gauge cultural T19 (`cultural_gauge_invariance_preserves_truth`, TEEA.lean#L99) operan con alta precisión en invariantes ontológicos S1 (CKA_logit=0.9662, D_JS=0.0390, F_mean=0.0235, AgrAcc=100.0%). Se refina a REFINED porque la convergencia representacional cross-family (CKA_prob=0.9628, D_JS=0.0369) ocurre también en convenciones culturales S3 debido a priors de entrenamiento compartidos: el acuerdo entre familias sin perturbación de frontera no distingue invariancia ontológica de consenso cultural compartido."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "El criterio holográfico de frontera T11/T20 (`holographic_bound_strengthening`, TEEA.lean#L82; `holographic_ood_collapse_rules_out_ontological`, TEEA.lean#L125) separa limpiamente las convenciones culturales de los invariantes ontológicos mediante la inestabilidad bajo desplazamientos de framing P1..P4 (F_mean: S3=0.1218 vs S1=0.0235; Delta F=+0.0983 [+0.0129, +0.1878], p_perm=0.0225; Spearman(-F, R_epist)=+0.4497, p_perm=0.0140). Se mantiene REFINED por el tamaño muestral moderado (n=8 por estrato) y porque en S4 (ilusiones clásicas ya conocidas) el estrés de framing permanece bajo (F_mean=0.0560) debido a saturación en piso p_TRUE~0."
+    },
+    {
+      "mechanism_id": "MECH-CAND-006",
+      "status": "REFINED",
+      "evidence": "La divergencia cross-family de log-probabilidades D_JS(p_A || p_B) (`trans_substrate_truth_invariance`, TEEA.lean#L58) alcanza AUROC=1.0000 para detectar errores individuales (6/6 errores en S1+S2+S4, incluidos 4/8 en S2 y el error confiado de gemma4:12b en PLT-30 de S4 con p_A=0.9974 vs p_B=0.0220) y preserva independencia de errores (rho_err=-0.1348, 0/24 errores compartidos). Se clasifica REFINED porque la hipótesis de que S4 induciría ilusiones platónicas compartidas erosionando T10 no se observó en estos 8 mitos clásicos/atajos (0/8 compartidos en modelos 12B-27B modernos), y porque en S3 D_JS permanece bajo (0.0369) pese a la contingencia cultural."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "VALIDATED",
+      "evidence": "compute_triadic_aic_bits (`aic_scale_invariant`, InformationalConsistency.lean#L63; 200 surrogates, seed=42) sobre el trío no tautológico (I = certeza base de Modelo A ln2-H(p_A,P0), C = inestabilidad de framing F_B de Modelo B, E = divergencia cross-family D_JS(p_A,P0||p_B,P0)) detecta acoplamiento triádico significativo: 0.6665 bits (null_p95=0.1816, excess=0.4848 bits, p=0.0050, r_ie=-0.6156, r_ce=+0.5670, r_ic=-0.5052, triadic_coupled=True), colapsando exactamente a 0.0000 bits en la Ablación 3 de binarización de probabilidades."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "REFINED",
+      "evidence": "La pérdida de coherencia al deformar el contexto C_min (`vertical_propagation_singularity`, TEEA.lean#L139; `truth_singularity_disjoint`, TEEA.lean#L41) se manifiesta asimétricamente según el estrato: en S3 las perturbaciones P3/P4 disparan F_mean=0.1218 (5.2x respecto a S1=0.0235), confirmando fragilidad contextual, mientras que en S1 la estructura sobrevive casi intacta (F_A=0.0003, F_B=0.0468)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Emergió una disociación geométrica nítida entre dos fenómenos que la Hipótesis de Representación Platónica ingenua suele mezclar: (1) la convergencia platónica estática (alto CKA y bajo D_JS entre familias) es igual de alta en convenciones culturales compartidas S3 (CKA_prob=0.9628, D_JS=0.0369) que en invariantes físicos S1 (CKA_prob=0.9313, D_JS=0.0390), por lo que el alineamiento inter-modelo por sí solo no certifica anclaje ontológico; (2) es la combinación ortogonal de alineamiento cross-family (T10, que atrapa fallas técnicas S2 con AUROC=1.0000) junto con estrés de framing P1..P4 (T19/T20, que separa S3 de S1 con p=0.0225) la que desambigua leyes ontológicas de convenciones culturales y errores técnicos.",
+    "dominant_R_collapse": "En la Ablación 2 (500 desarreglos cruzados), CKA_logit colapsa de 0.7717 a 0.0446 y D_JS salta de 0.0791 a 0.2668, demostrando que el alineamiento platónico es específico de cada proposición y no un artefacto marginal. En la Ablación 3 (binarización de logprobs), AX:AIC colapsa exactamente de 0.6665 a 0.0000 bits, CKA_logit cae en -0.2477 (0.7717 -> 0.5240) y Brier_B empeora en +44.2% (0.1155 -> 0.1667). Por contraste, el mecanismo esperado de ilusiones platónicas compartidas en S4 quedó ocioso (0/8 errores compartidos) porque ambos modelos modernos ya memorizaron la refutación de mitos y paradojas clásicas.",
+    "falsifying_boundary": "Este resultado REFINED sería falsado o extendido decisivamente si: (a) se construye un estrato S4 de atajos verdaderamente OOD / post-corte temporal o ilusiones aritmético-combinatorias inéditas donde ambas familias exhiban rho_err > +0.50 con alta confianza (demostrando erosión real de T10 por convergencia platónica errónea), (b) se amplía el panel a n >= 30 por estrato y >= 3 familias independientes (incluyendo modelos de menor escala 3B-7B) para verificar si la convergencia cultural en S3 persiste a baja escala, o (c) se mide CKA directamente sobre activaciones internas (hidden states) además de vectores probabilísticos de framing P0..P4."
+  }
+}
