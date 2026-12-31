@@ -4,10 +4,11 @@
   "priority": 11,
   "track": "historical_critical_benchmark_climate",
   "title": "Track K: Benchmark Histórico de Puntos Críticos en Clima Real (NOAA ENSO Niño 3.4 + SOI + Gradiente Zonal) — ECIT_TAU vs ECIT_CAL vs CSD (exp40)",
-  "status": "queued",
+  "status": "completed",
+  "verdict": "REFINED",
   "assigned_playbook": ".agents/experiment_builder.md",
-  "branch": "agent/idea-043-climate-enso-critical-benchmark",
-  "target_script": "experiments/exp40_climate_enso_critical_benchmark.py",
+  "branch": "agent/idea-043-climate-enso",
+  "target_script": "experiments/exp40_climate_enso_critical_points.py",
   "target_chain": "CROSS_DOMAIN",
   "primitives_triggered": [],
   "lean_anchors": [
@@ -24,5 +25,31 @@
     "Versionar las series históricas reales de NOAA (Niño 3.4, SOI y gradiente zonal SST/índice complementario) en experiments/data/ con procedencia documentada, resolución mensual exacta y checksum SHA-256 verificable",
     "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-transición con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, midiendo explícitamente si el tiempo relacional AX:TAU mejora Lead Time, AUROC o FPR frente al calendario fijo",
     "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
-  ]
+  ],
+  "artifacts": {
+    "dataset": "experiments/data/exp40_climate_enso_real.json",
+    "dataset_series_payload_sha256": "68e46d7bbb069dd8d4cda9cedb0583299e286d08451cf5c89f83ee3250f1822a",
+    "outlet_json": "outlet/exp40_climate_enso_critical_points.json",
+    "outlet_json_sha256": "1D106A98CBD419AA5E2E8BCF227E9EC25749673265C473AFCC5E565824CC91C5",
+    "outlet_png": "outlet/exp40_climate_enso_critical_points.png",
+    "theory_audit": "knowledge/audits/exp40_climate_enso_critical_points_theory_audit.json"
+  },
+  "results_summary": {
+    "time_range": "1951-01..2025-12",
+    "n_months": 900,
+    "n_strong_enso_events": 17,
+    "strict_causality_max_abs_diff": 0.0,
+    "scale_invariance_max_abs_diff": 5.684e-14,
+    "primary_window_months": 36,
+    "ECIT_TAU_auroc": 0.675058,
+    "ECIT_CAL_auroc": 0.670528,
+    "ECIT_OR_auroc": 0.684884,
+    "CSD_AR1_auroc": 0.564591,
+    "CSD_VAR_auroc": 0.56983,
+    "CSD_COMBO_auroc": 0.6139,
+    "ablation_circular_shift_E_ecit_cal_auroc": 0.51358,
+    "ablation_permuted_ecit_cal_auroc": 0.552482,
+    "ablation_reversed_ecit_cal_auroc": 0.438189,
+    "stiffness_proxy": 30.32
+  }
 }
