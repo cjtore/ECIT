@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-039",
+  "exp_id": "exp36",
+  "priority": 7,
+  "track": "platonic_teea_convergence",
+  "title": "Track G: The Platonic Representation Hypothesis <-> TEEA (T10 / MECH-CAND-006) — Convergencia Ontológica vs. Atajos Compartidos (exp36)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-039-platonic-teea-bridge",
+  "target_script": "experiments/exp36_platonic_teea_convergence.py",
+  "target_chain": "TEEA",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "TEEA.lean#L41",
+    "TEEA.lean#L58",
+    "TEEA.lean#L82",
+    "TEEA.lean#L139",
+    "InformationalConsistency.lean#L63"
+  ],
+  "hypothesis": "Articulating the Platonic Representation Hypothesis (Huh et al., 2024) with TEEA.lean (T10) and MECH-CAND-006 reveals a measurable trade-off across model scales and families: representational convergence on ontological invariants raises agreement accuracy, whereas convergence on shared training shortcuts raises correlated error rate rho_err and erodes cross-family T10 independence.",
+  "mandatory_ablation": "Compare Jensen-Shannon divergence D_JS and error correlation rho_err across cross-family/cross-scale model pairs on ontological invariants versus cultural traps/training shortcuts (building on exp27 and exp30), alongside three negative controls: (1) self-pair identity D_JS(A, A) = 0; (2) same-family control pair baseline; and (3) 500x cross-claim derangements destroying claim-level alignment.",
+  "acceptance_criteria": [
+    "Implement reproducible empirical benchmark experiments/exp36_platonic_teea_convergence.py measuring D_JS, agreement accuracy, and error correlation rho_err across distinct model scales/families on stratified ontological invariants vs. cultural/shortcut traps (integrating exp27 and exp30 protocols)",
+    "Quantify the trade-off between ontological convergence gain and shortcut-driven rho_err erosion with B >= 2000 stratified bootstrap 95% confidence intervals",
+    "Pass all three negative ablations (self-pair D_JS = 0.0, same-family control comparison, and 500x cross-claim derangements dropping discrimination to chance) plus AX:AIC via compute_triadic_aic_bits",
+    "Deliver --fast deterministic replay, multi-panel figure, theory audit JSON, and pass all strict ECIT KB/graph/queue/math/link gates"
+  ]
+}

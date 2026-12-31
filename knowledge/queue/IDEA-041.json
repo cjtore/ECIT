@@ -1,0 +1,27 @@
+{
+  "id": "IDEA-041",
+  "exp_id": "exp38",
+  "priority": 9,
+  "track": "iid_statistical_emergence",
+  "title": "Track I: Emergencia Estadística desde Azar Puro i.i.d. (TCL, Poisson y Grandes Desviaciones vs. Acoplamiento Dinámico) (exp38)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-041-iid-statistical-emergence",
+  "target_script": "experiments/exp38_iid_statistical_emergence.py",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "Triad.lean#L49",
+    "MRU.lean#L71",
+    "InformationalConsistency.lean#L63",
+    "PrimaryAxioms.lean#L90"
+  ],
+  "hypothesis": "Pure memoryless i.i.d. random events (fair/biased dice rolls, Poisson raindrop impacts) converge to exact macroscopic statistical invariances (Central Limit Theorem, Poisson law, and Large Deviations rate functions) as a renormalization fixed point under context C (independence + finite variance) while exhibiting AX:AIC = 0 between micro-events, formally demarcating pure statistical emergence from dynamically coupled emergence (AX:AIC > 0).",
+  "mandatory_ablation": "Two context-breaking ablations plus coupled contrast: (1) finite-variance violation (Cauchy / Levy heavy-tailed draws) collapses convergence to the Gaussian CLT fixed point; (2) independence violation (Markov correlation / temporal clustering) collapses Poisson statistics (Fano factor != 1) and turns on measurable triadic coupling under AX:AIC; (3) dynamically coupled baseline confirms sharp separation between pure statistical emergence (AX:AIC ~ 0) and coupled emergence (AX:AIC > 0).",
+  "acceptance_criteria": [
+    "Implement reproducible simulation suite experiments/exp38_iid_statistical_emergence.py covering i.i.d. CLT aggregation, Poisson impact counts, and empirical Large Deviations rate-function convergence under finite-variance independent context C",
+    "Verify via compute_triadic_aic_bits (>= 200 circular-shift surrogates) that micro-event streams in pure i.i.d. emergence remain at AX:AIC null floor (p >= 0.05) in contrast to a dynamically coupled reference (AX:AIC > 0, p < 0.05)",
+    "Both context-breaking ablations pass: Cauchy/Levy heavy-tail draws break Gaussian CLT convergence (KS distance and tail excess), and Markov/clustered arrivals break Poisson Fano=1 invariance while elevating coupling",
+    "Deliver --fast deterministic execution, multi-panel figure, theory audit JSON, and pass all strict ECIT KB/graph/queue/math/link gates"
+  ]
+}
