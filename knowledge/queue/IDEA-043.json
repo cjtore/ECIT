@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-043",
+  "exp_id": "exp40",
+  "priority": 11,
+  "track": "historical_critical_benchmark_climate",
+  "title": "Track K: Benchmark Histórico de Puntos Críticos en Clima Real (NOAA ENSO Niño 3.4 + SOI + Gradiente Zonal) — ECIT_TAU vs ECIT_CAL vs CSD (exp40)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-043-climate-enso-critical-benchmark",
+  "target_script": "experiments/exp40_climate_enso_critical_benchmark.py",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "RelationalTime.lean#L80",
+    "InformationalConsistency.lean#L63",
+    "NonMarkovianMemory.lean#L99",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L169"
+  ],
+  "hypothesis": "Evaluando la tríada climática histórica real de acoplamiento océano-atmósfera en el Pacífico ecuatorial (I_t = gradiente zonal SST/termoclina Niño 4 - Niño 1+2 o equivalente NOAA, C_t = Índice de Oscilación del Sur SOI, E_t = anomalía SST Niño 3.4 / ONI) con el módulo congelado experiments/ecit_critical_detector.py, el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs CSD evalúa si las señales ECIT (AX:AIC, AX:NZM, AX:FSW, AX:MCG) y el reloj relacional AX:TAU superan a CSD clásico (CSD_AR1, CSD_VAR, CSD_COMBO) en AUROC pre-transición, FPR y Lead Time sobre eventos fuertes históricos de El Niño/La Niña (1982–83, 1997–98, 2015–16, 2023–24), con veredicto honesto PASS / REFINED / REFUTED.",
+  "mandatory_ablation": "Tres ablaciones negativas deterministas obligatorias mediante experiments/ecit_critical_detector.py: (1) reemplazo de compuerta conjuntiva AND -> OR (ECIT_CAL vs ECIT_OR) midiendo degradación de FPR@80%TPR y FPR calibrado en split inicial train; (2) desplazamiento circular del canal E_t (Niño 3.4) preservando su AR(1) marginal y rompiendo el acoplamiento triádico océano-atmósfera AX:AIC con (I_t, C_t); y (3) subrogados permutados y temporalmente reversos verificando colapso de memoria no-markoviana y ventaja pre-transición.",
+  "acceptance_criteria": [
+    "Importar y ejecutar experiments/ecit_critical_detector.py sin modificarlo (módulo congelado; 0 parámetros ad-hoc de dominio), verificando causalidad estricta (verify_strict_causality max_abs_diff == 0.0) sobre la tríada climática real",
+    "Versionar las series históricas reales de NOAA (Niño 3.4, SOI y gradiente zonal SST/índice complementario) en experiments/data/ con procedencia documentada, resolución mensual exacta y checksum SHA-256 verificable",
+    "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-transición con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, midiendo explícitamente si el tiempo relacional AX:TAU mejora Lead Time, AUROC o FPR frente al calendario fijo",
+    "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
+  ]
+}
