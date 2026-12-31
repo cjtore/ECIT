@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-040",
+  "exp_id": "exp37",
+  "priority": 8,
+  "track": "epistemic_acceleration_dynamics",
+  "title": "Track H: Dinámica de Aceleración Epistémica y Brecha de Verificación Humana (2024-2026) vía phi, psi, R(t) (exp37)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-040-epistemic-acceleration-gap",
+  "target_script": "experiments/exp37_epistemic_acceleration_gap.py",
+  "target_chain": "TEEA",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "RelationalTime.lean#L80",
+    "PrimaryAxioms.lean#L90",
+    "FECSubstitution.lean#L136",
+    "InformationalConsistency.lean#L63",
+    "TEEA.lean#L139"
+  ],
+  "hypothesis": "Reconstructing an auditable 2024-2026 weekly/monthly time series from pre-registered public proxies — psi(t) (compute scaling and capability frontier), phi(t) (benchmark saturation and formal/peer verification throughput), and R(t) (gap between generated novelty rate and human validation capacity) — enables rigorous anti-teleological model selection via AIC/BIC and out-of-sample temporal validation between super-exponential/singularity acceleration and logistic-saturation or physically bounded regimes (AX:FSW, AX:ETA, CH:CONTEXT_COLLAPSE).",
+  "mandatory_ablation": "Three negative and sensitivity ablations: (1) block/circular temporal permutation surrogates destroying lead-lag coupling between psi(t), phi(t), and R(t) (collapsing AX:AIC to null floor); (2) out-of-sample temporal holdout comparing super-exponential vs. logistic/bounded null models under AIC/BIC; and (3) leave-one-proxy-out sensitivity audit verifying that conclusions are not driven by a single benchmark or publication source.",
+  "acceptance_criteria": [
+    "Assemble an auditable, versioned 2024-2026 weekly/monthly dataset of pre-registered public proxies for psi(t), phi(t), and R(t) with explicit provenance and zero synthetic teleological extrapolation",
+    "Implement reproducible analysis script experiments/exp37_epistemic_acceleration_gap.py formally comparing super-exponential/singularity vs. logistic saturation and physically/energetically bounded models (AX:FSW, AX:ETA, CH:CONTEXT_COLLAPSE) using AIC, BIC, and strict out-of-sample rolling temporal validation",
+    "Pass all three ablations (temporal permutation surrogates collapsing AX:AIC via compute_triadic_aic_bits, out-of-sample null model comparison, and leave-one-proxy-out robustness check) and honestly report REFINED or DISMISSED if super-exponential acceleration fails to beat bounded/logistic nulls",
+    "Deliver --fast deterministic execution, multi-panel figure, theory audit JSON, and pass all strict ECIT KB/graph/queue/math/link gates"
+  ]
+}
