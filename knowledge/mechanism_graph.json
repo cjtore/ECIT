@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 23,
-    "num_edges": 100,
+    "num_audits": 24,
+    "num_edges": 106,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 13,
+    "num_high_tension": 14,
     "num_candidates": 3
   },
   "experiments": [
@@ -307,6 +307,19 @@
         "dominant_R_collapse": "Each axiom's structural gate dominates its collapse while baseline decay/dissipation remains dynamically idle: coherent exchange ratio 2g/lam in AX:NZM (overdamped K>0 collapses N_BLP to 0 despite tau_mem=0.4), detuning barrier Delta and dephasing window in AX:NAF (Delta=0 eliminates facilitation), bilateral surplus-vs-overload balance in AX:FSW, and multiplicative conjunction g_def(N)*g_sig(L) in AX:MCG.",
         "falsifying_boundary": "In AX:NZM, adding Markovian dephasing gamma_phi > 2*Omega would damp oscillations before the first zero-crossing and suppress N_BLP to 0; in AX:NAF, non-Markovian colored dephasing could shift gamma* away from |Delta|; in AX:FSW, nonlinear allometric maintenance F_min(B) could break midpoint symmetry xi_opt=0.5; in AX:MCG, low Hill cooperativity (n <= 2) would erode the AND/OR healthy false-alarm gap."
       }
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "title": "Track F: Automated ECIT Predictive Framework over Curated Chemistry Invariances Queue (N=30, 5 Mechanisms)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "critical_point_hessian_and_context_polarity",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Geometric degeneracy between AX:NAF and AX:FSW in 1D PC(I) space: while Lean T55 proved an interior-optimum bridge between Capa 16 and Capa 17, automating classification over real chemical laws revealed that 1D response curves I(C) alone cannot separate stochastic/mixing facilitation (AX:NAF) from deterministic stability windows (AX:FSW) without an explicit physical-context observable distinguishing fluctuation intensity from deterministic state/flux.",
+        "dominant_R_collapse": "Removing PC(I) critical-point/Jacobian detection and observable context features (Ablation 2) drove Macro-F1 from 1.0000 down to 0.0667 (context-only zeroing dropped Macro-F1 to 0.2333 with 0 AX:PCP, 0 AX:MCG, and 0 AX:NAF predictions) and inflated boundary MedRE by >60,000x (0.0010% -> 63.11%). Cross-pairing derangements (Ablation 3, 500x) collapsed R^2_log10 from 0.9999 to -1.0751, confirming boundary accuracy depends on system-specific PC(I) localization rather than domain-scale coincidence.",
+        "falsifying_boundary": "This benchmark operates on clean, noise-free analytical/ODE chemical forward models over 30 curated textbook systems. The framework would be falsified or forced into REFINED on (a) experimental/noisy spectroscopic or kinetic data where finite-difference Hessians amplify measurement noise without regularization, (b) coupled multi-mechanism chemical systems (e.g., an autocatalytic oscillator embedded inside a substrate-inhibited thermal window where AX:PCP and AX:FSW coexist simultaneously), or (c) high-dimensional reaction networks (dim(C) >= 3) with non-Hopf chaotic or saddle-node bifurcations."
+      }
     }
   ],
   "mechanisms": [
@@ -337,10 +350,11 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 12,
+      "total_edges": 13,
       "chains": [
         "AST",
         "BIO",
+        "CHM",
         "DIC",
         "FOR",
         "HYD",
@@ -350,7 +364,7 @@
         "TEEA"
       ],
       "VALIDATED": 11,
-      "REFINED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -490,6 +504,54 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 4,
+      "chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 4,
+      "chains": [
+        "CHM",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:NAF",
+      "layer": "secondary_axiom",
+      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
+      "total_edges": 4,
+      "chains": [
+        "CHM",
+        "NEU",
+        "QBP",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
@@ -511,51 +573,6 @@
         "DIC",
         "HYD",
         "IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 3,
-      "chains": [
-        "AST",
-        "BIO",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 2,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MCG",
-      "layer": "secondary_axiom",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 3,
-      "chains": [
-        "DIC",
-        "IMM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:NAF",
-      "layer": "secondary_axiom",
-      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
-      "total_edges": 3,
-      "chains": [
-        "NEU",
-        "QBP",
-        "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 3,
       "REFINED": 0,
@@ -592,6 +609,19 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:PCP",
+      "layer": "secondary_axiom",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "total_edges": 2,
+      "chains": [
+        "CHM"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "MECH-CAND-002",
       "layer": "candidate_mechanism",
       "name": "Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)",
@@ -605,43 +635,19 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:RQA",
-      "layer": "primary_axiom",
-      "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
-      "total_edges": 1,
-      "chains": [
-        "QNT"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:PCP",
-      "layer": "secondary_axiom",
-      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "total_edges": 1,
       "chains": [
         "CHM"
       ],
-      "VALIDATED": 0,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 23,
+      "inductive_coverage_experiments": 24,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -656,6 +662,19 @@
         "QNT/QBP/AST/IMM",
         "TEEA"
       ]
+    },
+    {
+      "id": "AX:RQA",
+      "layer": "primary_axiom",
+      "name": "Relacionalidad Cuántica y Conmutador Contextual (RQA)",
+      "total_edges": 1,
+      "chains": [
+        "QNT"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     }
   ],
   "edges": [
@@ -1558,6 +1577,60 @@
       "mechanism_layer": "secondary_axiom",
       "status": "REFINED",
       "evidence": "Dimensionless rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42) confirms significant triadic coupling in all 4 active models (excess_bits: NZM=1.644, NAF=2.167, FSW=2.050, MCG=1.237; all p=0.0050, triadic_coupled=True) and clean decoupling (triadic_coupled=False, excess_bits=0.0) in all tested ablations. Refinement: in minimal 1-2 variable toy models, rank-normal scale invariance requires avoiding algebraically 1-channel-collinear observables (using |x*y| instead of -g*y in NZM) and including a realistic observation floor (sigma_obs=1e-3 in MCG) so negligible 1e-4 off-state tails are not rescaled to unit variance."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "The universal triad decomposition I -> PC(I) -> C_min -> E (Triad.lean#L94) operationalized cleanly without ML training across 30 heterogeneous physical-chemical systems spanning 5 orders of magnitude in breakdown boundary dC (0.056 to 465.0), achieving R^2_log10=0.999908 and Macro-F1=1.0000 with zero label leakage."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "All 6 bilateral chemical stability windows (acetic/phosphate Henderson-Hasselbalch buffers, Haber-Bosch kinetic-thermodynamic window, Myoglobin Gibbs-Helmholtz cold/heat denaturation, Haldane substrate inhibition, Trypsin Arrhenius-denaturation) were detected via interior peak grad_C I = 0, H < 0 and bilateral collapse (F1=1.00, MedRE=1.00%, R^2_log10=0.999866), with honest non-zero residuals (2.86%-4.07%) where universal 50% persistence differs from the textbook pKa +/- 1 convention."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:PCP",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "All 6 open far-from-equilibrium oscillators (Brusselator A=1, A=2, Sel'kov, Schnakenberg, Oregonator BZ, Gray-Scott CSTR) were identified via numerical finite-difference Jacobian Hopf bifurcation Re(lambda_max)=0 with Im(lambda)!=0 (F1=1.00, MedRE=6.1e-8, R^2_log10=1.000000) and collapsed to exactly 0 false positives under the equilibrium/zero-driving ablation (Delta_mu/RT=0)."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "All 6 two-variable chemical deficiency-plus-signal gates (stainless steel pitting corrosion, PFK-1 ATP/AMP, Lac operon glucose/IPTG, inhibitor-gated catalysis, O2-quenched photopolymerization, inhibitor-film acid dissolution) were separated via opposite-sign 2D partial derivatives and >3x conjunctive quadrant suppression (MixedConjunctiveGate.lean#L265; F1=1.00, MedRE=5.6e-6), collapsing to 0 predictions under context ablation."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "AX:NAF",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "All 6 fluctuation/mixing-assisted systems (Kramers turnover, cellulose mixing vs shear, sonocrystallization, Schlogl stochastic resonance, turbulent micro-mixing, Marcus PCET) achieved F1=1.00 and MedRE=9.1e-6 under full ECIT inference (NoiseAssistedFacilitation.lean#L249). Classified REFINED because Ablation 2 proves that 1D PC(I) curve geometry alone is topologically isomorphic to AX:FSW (mirroring Lean theorem T55 fsw_naf_interior_optimum_bridge in FECSubstitution.lean#L317); distinguishing AX:NAF from AX:FSW strictly requires the physical context observable identifying whether C is stochastic/mixing intensity under a barrier rather than a deterministic state/flux."
+    },
+    {
+      "experiment_id": "exp35_chemistry_predictive_framework",
+      "idea_id": "IDEA-038",
+      "chain_id": "CHM",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "All 6 unilateral breakdown systems (CO2 and NH3 van der Waals EOS, ethanol-water Margules Raoult breakdown, Hexokinase Michaelis-Menten saturation, Fe(CN)6 diffusion-limited current, NaCl Debye-Huckel limiting law) achieved F1=1.00 and R^2_log10=0.999659. Classified REFINED because universal 50% persistence yields systematic 2.52%-2.53% offsets against van der Waals critical pressure Pc (where Zc=0.375) and a 12.06% offset on Debye-Huckel due to finite lower-domain truncation (mu_lo=0.0005 M), showing that smooth half-fidelity crossover and thermodynamic spinodal/critical singularities should be distinguished in future v4.1 boundary rules."
     }
   ],
   "meta_axioms": [
@@ -1565,14 +1638,16 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 0,
-      "chains": [],
-      "VALIDATED": 0,
+      "total_edges": 1,
+      "chains": [
+        "CHM"
+      ],
+      "VALIDATED": 1,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 23,
+      "inductive_coverage_experiments": 24,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1671,6 +1746,28 @@
       "DISMISSED": 0
     },
     {
+      "id": "CH:CONTEXT_COLLAPSE",
+      "layer": "chain_mechanism",
+      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
+      "total_edges": 13,
+      "chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QNT",
+        "TEEA"
+      ],
+      "VALIDATED": 11,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
@@ -1703,13 +1800,30 @@
       "id": "AX:FSW",
       "layer": "secondary_axiom",
       "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "AST",
         "BIO",
+        "CHM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:NAF",
+      "layer": "secondary_axiom",
+      "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
+      "total_edges": 4,
+      "chains": [
+        "CHM",
+        "NEU",
+        "QBP",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1733,11 +1847,11 @@
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
         "CHM"
       ],
-      "VALIDATED": 0,
+      "VALIDATED": 1,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1754,27 +1868,6 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "CH:CONTEXT_COLLAPSE",
-      "layer": "chain_mechanism",
-      "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 12,
-      "chains": [
-        "AST",
-        "BIO",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QNT",
-        "TEEA"
-      ],
-      "VALIDATED": 11,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1857,6 +1950,7 @@
     "chemosynthetic_redox_fec_and_haldane_inhibition": 1,
     "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1,
     "holographic_ood_boundary_shift_vs_substrate_disagreement": 1,
-    "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1
+    "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1,
+    "critical_point_hessian_and_context_polarity": 1
   }
 }
