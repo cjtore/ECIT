@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **28 experiments** across **22 cataloged mechanisms** (130 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 16 mechanisms under theoretical tension, 3 new candidates).
+Audited **29 experiments** across **22 cataloged mechanisms** (139 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 18 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -30,6 +30,7 @@ graph LR
     exp30_holographic_ood_boundary["IDEA-032 (TEEA)"]
     exp31_v4_axioms_toy_models["IDEA-033 (QNT/QBP/AST/IMM)"]
     exp32_bottom_up_macro_ice_chain["IDEA-034 (BIO/HYD/DIC)"]
+    exp33_fec_reconceptualizations["IDEA-035 (QNT/QBP/AST/BIO/IMM)"]
     exp34_mru_renormalization_eft_bridge["IDEA-037 (QNT)"]
     exp35_chemistry_predictive_framework["IDEA-038 (CHM)"]
     exp37_ai_epistemic_acceleration["IDEA-040 (TEEA)"]
@@ -39,22 +40,22 @@ graph LR
     AX_APC(("AX:APC"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
-    MECH_CAND_004(("MECH-CAND-004"))
-    AX_ETA(("AX:ETA"))
     AX_FSW(("AX:FSW"))
     AX_TAU(("AX:TAU"))
-    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
-    AX_AAS(("AX:AAS"))
+    MECH_CAND_004(("MECH-CAND-004"))
+    AX_ETA(("AX:ETA"))
     AX_MCG(("AX:MCG"))
+    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
+    AX_MRU(("AX:MRU"))
+    AX_AAS(("AX:AAS"))
+    AX_NAF(("AX:NAF"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    AX_MRU(("AX:MRU"))
-    AX_NAF(("AX:NAF"))
+    AX_NZM(("AX:NZM"))
     AX_PCP(("AX:PCP"))
     MECH_CAND_006(("MECH-CAND-006"))
-    AX_NZM(("AX:NZM"))
-    CH_FINITUDE(("CH:FINITUDE"))
     MECH_CAND_002(("MECH-CAND-002"))
+    CH_FINITUDE(("CH:FINITUDE"))
     AX_RQA(("AX:RQA"))
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_SUBSUMPTION
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_CYCLICITY
@@ -165,6 +166,15 @@ graph LR
     exp32_bottom_up_macro_ice_chain -->|VALIDATED| AX_APC
     exp32_bottom_up_macro_ice_chain -.->|REFINED| AX_AIC
     exp32_bottom_up_macro_ice_chain -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp33_fec_reconceptualizations -->|VALIDATED| AX_MRU
+    exp33_fec_reconceptualizations -.->|REFINED| AX_FSW
+    exp33_fec_reconceptualizations -->|VALIDATED| AX_NAF
+    exp33_fec_reconceptualizations -.->|REFINED| AX_MCG
+    exp33_fec_reconceptualizations -->|VALIDATED| AX_NZM
+    exp33_fec_reconceptualizations -->|VALIDATED| AX_TAU
+    exp33_fec_reconceptualizations -.->|REFINED| AX_AIC
+    exp33_fec_reconceptualizations -.->|REFINED| MECH_CAND_002
+    exp33_fec_reconceptualizations -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp34_mru_renormalization_eft_bridge -->|VALIDATED| AX_MRU
     exp34_mru_renormalization_eft_bridge -.->|REFINED| AX_AIC
     exp34_mru_renormalization_eft_bridge -->|VALIDATED| AX_APC
@@ -192,32 +202,34 @@ graph LR
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 14 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/IMM, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 15 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 6 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 6 | 0 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
-| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 14 | 3 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, TEEA |
-| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 4 | 2 | 0 | AST, BIO, BIO/HYD/DIC, CHM, QNT/QBP/AST/IMM, TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 4 | 1 | 1 | IMM, QBP, QNT, QNT/QBP/AST/IMM, TEEA |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 4 | 3 | 0 | AST, BIO, BIO/HYD/DIC, CHM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 15 | 3 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 1 | 1 | IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 2 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
-| `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 3 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/IMM |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 2 | 1 | 0 | BIO, QNT, QNT/QBP/AST/IMM |
+| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 1 | 0 | BIO/HYD/DIC, CHM, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 4 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 1 | 0 | BIO, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 3 | 1 | 0 | BIO/HYD/DIC, CHM, TEEA |
 | `CH:FINITUDE` (Finitud Estructural y Cota Multiplicativa (T29)) | chain_mechanism | 1 | 1 | 0 | HYD, IMM |
 | `CH:SUBSUMPTION` (Subsunción Jerárquica de Cadenas (T30)) | chain_mechanism | 3 | 1 | 0 | BIO/HYD/DIC, DIC, HYD, IMM |
+| `MECH-CAND-002` (Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)) | candidate_mechanism | 0 | 1 | 0 | BIO, QNT/QBP/AST/BIO/IMM |
 
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
-- **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=1, chains: BIO)
+- **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=2, chains: BIO, QNT/QBP/AST/BIO/IMM)
 - **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=6, chains: TEEA)
 - **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=3, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 28 audited experiments across 14 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 29 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -344,6 +356,11 @@ graph LR
 - **Unpredicted mechanism:** Two unpredicted multiscale diagnostic subtleties emerged during verification: (1) passive exogenous diffusive dissipation (4.57 units from diffusing focal signal L_i) persists even when active emergent dissipation collapses to exact 0.0 in Gate/FSW-OFF ablations, requiring decomposition of AX:ETA into active-cycle vs passive-transport entropy production; and (2) under shared exogenous forcing psi(t), total-correlation excess_bits remains ~0.9 bits from pairwise (I,C) synchrony even when E is fully decoupled (r_min~0.01), proving that full triadic_coupled gating is essential.
 - **Dominant R(t) collapse driver:** Mesoscale diffusive transport (D) and the multiplicative local gate (AX:MCG x AX:FSW) jointly govern vertical collapse: setting D=0 prevents spatially separated signal and deficit fields from overlapping (99.97% collapse), and setting Gate=OFF or u_2=0 causes 100.0% collapse, whereas baseline linear decay rates (r_N, gamma_L, mu_A) remain dynamically idle during healthy homeostasis.
 - **Falsifying boundary:** This bottom-up subsumption result would be falsified if (a) mesoscale diffusion were slow relative to local reaction kinetics (D_scale < 0.15, where Jensen/Reynolds nonlinear gate fluctuations drive subsumption NRMSE > 10% and break 3-ODE closure), (b) microscopic heterogeneity in N_crit or u_2 exceeded the AX:FSW window width so that mean-field parameters no longer predict bimodal patch survival, or (c) Hill cooperativity dropped to n <= 2 where the healthy AND vs OR macroscopic false-alarm gap erodes.
+
+### `IDEA-035` — Track C: Reconceptualizaciones Científicas No Metafóricas tipo FEC (Ventana Bilateral AX:FSW+AX:NAF, Dualidad Carencia-Presencia AX:MCG, Entorno E como Reservorio Temporal AX:NZM+AX:TAU)
+- **Unpredicted mechanism:** Three non-trivial structural constraints emerged during numerical falsification and Red-Team audit: (1) under matched zero-frequency damping (sum a_j/mu_j = 1/gamma_0), Laplace conservation forces integral_0^inf (D_pass - D_gksl) dt = 0 identically, proving that passive heavy-tail memory (MECH-CAND-002) must be diagnosed via tail-sensitive observables (survival time shift +7.7585, late-tail ratio 1694.5x) rather than total area; (2) under time-varying acceptor efficiency eta_acc(t), static-window normalization breaks cross-domain FSW collapse (NRMSE=0.3037) unless u_min(t) tracks eta_acc(t) instantaneously; and (3) rank-normal AX:AIC gives triadic_coupled=False (r_ie=0.0879 < null_p95=0.2862) on symmetric even-function traversal centered at xi=0.5 despite deterministic coupling.
+- **Dominant R(t) collapse driver:** In Ablation 1, zeroing either the substitute source u_2 or the acceptor gradient eta_acc drove multiplicative FSW flux to exact 0.0 (100% collapse) while removing u_max eliminated the interior optimum. In Ablation 2, replacing multiplicative conjunction with disjunction or lowering Hill cooperativity to n_H=1 destroyed selectivity (OR FPR 100%, no-leakage TPR 52.5%, leakage=0.25 healthy FPR 51.5%). In Ablation 3, permuting cross-domain coordinates destroyed collapse (RMSE 2.52e-16 -> 0.4244) and triadic coupling (excess_bits 0.8035 -> 0.0), while flattening the memory kernel to GKSL erased both active backflow (0.6508 -> 0.0) and matched-damping passive survival shift (+7.7585 -> 0.0).
+- **Falsifying boundary:** These three reconceptualizations would be falsified if: (a) a real substitute-source ecosystem exhibited non-convex multimodal viability windows that cannot be mapped monotonically onto a single interior optimum xi* in (0, 1); (b) a biological deficit-presence circuit achieved < 5% healthy-tissue FPR and > 90% active TPR with linear non-cooperative kinetics (n_H <= 1) and high basal leakage (>= 0.25) without an auxiliary threshold cascade; or (c) an overdamped strictly positive memory kernel K(u) >= 0 with D(s) >= 0 produced N_BLP > 0 (contradicting NonMarkovianMemory.lean#L128).
 
 ### `IDEA-037` — Track E: Puente AX:MRU <-> Grupo de Renormalización / Teorías Efectivas de Campos (exp34)
 - **Unpredicted mechanism:** Relevant-direction amplification of finite-size Tc estimation error under block-spin RG: when evaluating K_eff(b) at a slightly noisy finite-size Tc_est on small lattices (L=16, b=4 -> 4x4 spins), the relevant thermal RG eigenvalue lambda_T = b^(1/nu) = b amplifies residual delta_t = (Tc_est - Tc)/Tc linearly with b, competing with the exponential contraction of the irrelevant J2 mode. Separating relevant drift from irrelevant wash-out requires either larger lattices (L=32, where |dK_eff| contracts monotonically 0.0923 -> 0.0240 -> 0.0047 -> 0.0011) or evaluating strictly on the critical manifold via the Binder crossing U4*.
