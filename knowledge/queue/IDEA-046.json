@@ -4,7 +4,8 @@
   "priority": 14,
   "track": "historical_critical_benchmark_political_approval",
   "title": "Track N: Benchmark Histórico de Imagen Pública Política Real (Aprobación Presidencial EE. UU. Gallup/UCSB + Macro FRED CPIAUCSL/UNRATE/UMCSENT) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD (exp43)",
-  "status": "queued",
+  "status": "completed",
+  "verdict": "REFUTED",
   "assigned_playbook": ".agents/experiment_builder.md",
   "branch": "agent/idea-046-political-approval",
   "target_script": "experiments/exp43_political_approval_critical_points.py",
@@ -24,5 +25,42 @@
     "Versionar exclusivamente datos públicos reales congelados (aprobación presidencial mensual Gallup/UCSB American Presidency Project + series FRED CPIAUCSL, UNRATE y UMCSENT) en experiments/data/ con URL de procedencia, rango temporal exacto, definición mecánica sin tuning de eventos de colapso y checksum SHA-256 verificable",
     "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-colapso con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, evaluando explícitamente si el reloj relacional AX:TAU mejora el desempeño frente al calendario fijo y CSD",
     "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
-  ]
+  ],
+  "artifacts": {
+    "script": "experiments/exp43_political_approval_critical_points.py",
+    "dataset": "experiments/data/exp43_political_approval_real.json",
+    "dataset_series_payload_sha256": "e908d1d71f8303db431ec97791d8eed0f368559e91e0fe5426f72c0db4ebbb7b",
+    "outlet_json": "outlet/exp43_political_approval_critical_points.json",
+    "outlet_json_lf_sha256": "c8f21be6bac84e92656fc9c98f099904b492f0f3eeb691730e3985e58c930d1c",
+    "outlet_png": "outlet/exp43_political_approval_critical_points.png",
+    "theory_audit": "knowledge/audits/exp43_political_approval_critical_points_theory_audit.json"
+  },
+  "results_summary": {
+    "time_range": "1953-02..2024-12",
+    "n_months": 863,
+    "n_presidencies": 13,
+    "n_collapse_events": 19,
+    "strict_causality_max_abs_diff": 0.0,
+    "scale_invariance_max_abs_diff": 8.526513e-14,
+    "primary_window_months": 24,
+    "fsw_band_mode": "rolling",
+    "ECIT_TAU_auroc": 0.536576,
+    "ECIT_CAL_auroc": 0.485631,
+    "ECIT_OR_auroc": 0.477269,
+    "CSD_AR1_auroc": 0.543234,
+    "CSD_VAR_auroc": 0.744478,
+    "CSD_COMBO_auroc": 0.652329,
+    "v_rel_standalone_auroc": 0.647397,
+    "ax_fsw_standalone_auroc": 0.594858,
+    "ablation_and_to_or_delta_auroc": 0.008362,
+    "ablation_and_to_or_delta_fpr": -0.178715,
+    "ablation_circular_shift_E_ecit_cal_auroc": 0.464978,
+    "ablation_circular_shift_E_ecit_tau_auroc": 0.476406,
+    "ablation_permuted_ecit_cal_auroc": 0.459927,
+    "ablation_reversed_ecit_cal_auroc": 0.561558,
+    "umcsent_1978_2024_ecit_tau_auroc": 0.608932,
+    "umcsent_1978_2024_ecit_cal_auroc": 0.582084,
+    "umcsent_1978_2024_csd_var_auroc": 0.836322,
+    "stiffness_proxy": 3038.99
+  }
 }
