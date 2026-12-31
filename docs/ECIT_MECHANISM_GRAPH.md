@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **32 experiments** across **22 cataloged mechanisms** (155 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 18 mechanisms under theoretical tension, 3 new candidates).
+Audited **33 experiments** across **22 cataloged mechanisms** (160 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 18 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -38,18 +38,19 @@ graph LR
     exp38_statistical_emergence_iid_clt["IDEA-041 (CROSS_DOMAIN)"]
     exp39_financial_crashes_critical_points["IDEA-042 (CROSS_DOMAIN)"]
     exp40_climate_enso_critical_points["IDEA-043 (CROSS_DOMAIN)"]
+    exp41_epidemic_waves_critical_points["IDEA-044 (CROSS_DOMAIN)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
-    AX_APC(("AX:APC"))
     AX_FSW(("AX:FSW"))
     AX_TAU(("AX:TAU"))
+    AX_APC(("AX:APC"))
+    AX_MCG(("AX:MCG"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
-    AX_MCG(("AX:MCG"))
+    AX_NZM(("AX:NZM"))
     MECH_CAND_004(("MECH-CAND-004"))
     AX_MRU(("AX:MRU"))
     AX_ETA(("AX:ETA"))
-    AX_NZM(("AX:NZM"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_AAS(("AX:AAS"))
     AX_NAF(("AX:NAF"))
@@ -215,22 +216,27 @@ graph LR
     exp40_climate_enso_critical_points -.->|REFINED| AX_MCG
     exp40_climate_enso_critical_points -.->|REFINED| AX_TAU
     exp40_climate_enso_critical_points -.->|DISMISSED| AX_NZM
+    exp41_epidemic_waves_critical_points -.->|DISMISSED| AX_TAU
+    exp41_epidemic_waves_critical_points -.->|DISMISSED| AX_MCG
+    exp41_epidemic_waves_critical_points -.->|REFINED| AX_FSW
+    exp41_epidemic_waves_critical_points -.->|REFINED| AX_AIC
+    exp41_epidemic_waves_critical_points -.->|DISMISSED| AX_NZM
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 15 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 16 | 2 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 7 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 7 | 0 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 5 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 3 | 2 | CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
-| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 3 | 1 | CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 3 | 1 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 2 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 15 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
-| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 3 | 0 | BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 1 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 3 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
@@ -248,7 +254,7 @@ graph LR
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 32 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 33 audited experiments across 15 chains: AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -415,3 +421,8 @@ graph LR
 - **Unpredicted mechanism:** Phase-shifted continuous Bjerknes coupling in a recharge-discharge oscillator: unlike rare fold bifurcations where AX:MCG AND-gating suppresses decoupled single-channel false alarms, equatorial Pacific ocean-atmosphere channels are persistently coupled at baseline (mean ax_aic_bits = 0.4482 bits), so fragility (AX:FSW) and coupling surges (AX:AIC) peak out of phase during the 12-month buildup, allowing additive OR-gating to outperform Hill-4 AND-gating.
 - **Dominant R(t) collapse driver:** Triadic ocean-atmosphere coupling (AX:AIC) and bilateral excursion (AX:FSW) governed the entire pre-transition advantage and collapsed cleanly under circular shift of E_t (ECIT_CAL 0.6705 -> 0.5136) and permutation/time-reversal surrogates (0.5525 / 0.4382). Meanwhile, AX:NZM remained idle at monthly resolution (AUROC 0.5258) and AX:TAU operated below its stiffness_ratio >= 100.0 activation regime (stiffness_proxy = 30.32).
 - **Falsifying boundary:** The positive ECIT > CSD margin would be falsified if evaluated at sub-monthly (daily/pentad) resolution with high-frequency Westerly Wind Bursts (where AX:TAU stiffness_ratio could exceed 100 and AX:NZM could activate, testing whether ECIT_TAU truly overtakes ECIT_CAL and ECIT_OR), or under non-stationary anthropogenic Pacific warming trends where fixed historical quantiles [q_0.10, q_0.90] in AX:FSW drift unless detrended causally.
+
+### `IDEA-044` — Track L: Historical Critical-Point Benchmark in Real Epidemics (OWID Multi-Country COVID-19 Waves, 2020-2022) — Frozen ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD vs Causal R_t
+- **Unpredicted mechanism:** Two coupled domain-structural failure modes outside the frozen fold-bifurcation assumption: (1) Asymmetric causal lag inversion — clinical hospitalization I_t lags case incidence E_t by ~10-14 days and policy stringency C_t reacts step-wise after surges, causing triadic coupling AX:AIC and bilateral excursions AX:FSW to peak post-onset rather than pre-onset (directly diagnosed by time-reversed surrogates scoring 0.575-0.583 > real 0.488-0.503); (2) Multi-order-of-magnitude non-stationary scale shock (Omicron 10x-20x) that saturates expanding Welford standardization and [q10, q90] viability bands, blinding level-based detectors to subsequent 2022 waves.
+- **Dominant R(t) collapse driver:** In the real multi-wave regime, the collapse of predictive power is governed by the mismatch between level-based fragility (AX:FSW + CSD_VAR, where CSD_VAR alone drops to AUROC=0.335 because pre-wave troughs have minimal variance) and delayed triadic locking (AX:AIC peaking after onset). In the AND->OR ablation, AX:MCG is counterproductive (dFPR_OR-AND=-0.142) because requiring simultaneous pre-wave fragility and triadic coupling misses waves emerging from low-incidence valleys; only circular shift of E_t isolates real (albeit post-onset) triadic alignment (-0.065 AUROC).
+- **Falsifying boundary:** This refutation is specific to the frozen, level-based, domain-agnostic detector applied to lagging clinical/policy channels (hospitalization + stringency/vaccination + linear incidence) across multi-scale COVID-19 waves. A future non-frozen test could overturn this negative result if (a) channels are strictly leading indicators (e.g., wastewater viral RNA concentration, syndromic search/mobility leading incidence rather than lagging hospitalizations), and (b) observables are transformed to causal log-growth rates or locally detrended residuals so 10x variant shocks do not saturate expanding quantile bands.
