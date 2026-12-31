@@ -3,7 +3,7 @@
   "priority": 4,
   "track": "scientific_landscape_inventory",
   "title": "Track D: Inventario Científico Moderno y Mapa Epistémico (docs/ECIT_SCIENTIFIC_LANDSCAPE.md)",
-  "status": "queued",
+  "status": "completed",
   "assigned_playbook": ".agents/experiment_builder.md",
   "branch": "agent/idea-036-scientific-landscape",
   "target_script": "docs/ECIT_SCIENTIFIC_LANDSCAPE.md",
