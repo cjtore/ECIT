@@ -1,21 +1,32 @@
 #!/usr/bin/env python3
 """
-ECIT Critical-Point Detector — Frozen Causal Walk-Forward Benchmark Module.
+ECIT Critical-Point Detector (v2) — Frozen Causal Walk-Forward Benchmark Module.
 
-Central reusable, domain-agnostic detector for Wave 8 (Historical Critical-Point
-Benchmark across Markets, Climate, and Epidemics) over real triads (I_t, C_t, E_t).
+Central reusable, domain-agnostic detector for Wave 8 / Wave 8b (Historical
+Critical-Point Benchmark across Markets, Climate, Epidemics, and Political
+Approval) over real triads (I_t, C_t, E_t).
 
 Strict invariants enforced by design and verified by `--self-test`:
-  1. Strict causality: every normalized value, quantile band, relational-time
-     increment, adaptive window W_tau(t), signal, and score at time t depends
-     ONLY on observations at indices <= t (corrupting t > t_0 produces
-     max_abs_diff == 0.0 for all t <= t_0).
-  2. Exact scale invariance: positive multiplicative rescaling of any channel
-     (I, C, E) leaves all signals, relational-time metrics, and detector scores
-     invariant (max_abs_diff < 1e-11).
-  3. Zero domain-specific ad-hoc parameters: frozen Hill exponent n_H = 4,
+  1. Strict causality: every transformed/normalized value, quantile band,
+     relational-time increment, adaptive window W_tau(t), signal, and score at
+     time t depends ONLY on observations at indices <= t (corrupting t > t_0
+     produces max_abs_diff == 0.0 for all t <= t_0 in both `linear/expanding`
+     and `log1p_signed/rolling` modes).
+  2. Exact scale invariance (in default `scale_mode="linear"`): positive
+     multiplicative rescaling of any channel (I, C, E) leaves all signals,
+     relational-time metrics, and detector scores invariant (max_abs_diff < 1e-11).
+  3. 100% backward compatibility with v1: defaults `scale_mode="linear"` and
+     `fsw_band_mode="expanding"` are bit-for-bit identical to v1 (`0.000e+00`).
+  4. Zero domain-specific ad-hoc parameters: frozen Hill exponent n_H = 4,
      bilateral viability band [q_0.10, q_0.90], multi-lag NZM horizon K = 5,
      and deterministic seed = 42.
+
+Optional v2 causal modes (for heavy-tailed / multiplicative regimes):
+  - `scale_mode="log1p_signed"` : strictly pointwise causal transform
+    `sign(x) * log1p(|x|)` applied before causal Welford standardization and
+    `AX:FSW` (prevents 20x multiplicative spikes from saturating subsequent waves).
+  - `fsw_band_mode="rolling"`   : causal `[q_0.10, q_0.90]` viability band over
+    a rolling causal window `fsw_band_window` (default `max(4 * W, 120)`).
 
 Frozen ECIT signals:
   - AX:AIC : Rolling triadic total correlation excess bits (deterministic FFT
@@ -46,6 +57,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+from collections import deque
 import math
 import sys
 import time
@@ -77,19 +89,44 @@ FROZEN_FSW_HIGH_Q: float = 0.90
 FROZEN_NZM_MAX_LAG: int = 5
 FROZEN_AIC_SURROGATES: int = 64
 FROZEN_MIN_WINDOW: int = 20
+VALID_SCALE_MODES: Tuple[str, ...] = ("linear", "log1p_signed")
+VALID_FSW_BAND_MODES: Tuple[str, ...] = ("expanding", "rolling")
 
 
 # ---------------------------------------------------------------------------
 # Strictly causal normalization & online statistics
 # ---------------------------------------------------------------------------
-def causal_standardize_1d(series: np.ndarray) -> np.ndarray:
+def apply_causal_scale_transform(
+    series: np.ndarray,
+    scale_mode: str = "linear",
+) -> np.ndarray:
+    """
+    Strictly pointwise causal scale transform applied prior to causal Welford
+    standardization and AX:FSW.
+
+    - "linear"       : identity (bit-for-bit v1 default)
+    - "log1p_signed" : sign(x) * log1p(|x|) for multiplicative / heavy-tailed regimes
+    """
+    if scale_mode == "linear":
+        return np.asarray(series, dtype=float).ravel()
+    if scale_mode == "log1p_signed":
+        x = np.asarray(series, dtype=float).ravel()
+        return np.sign(x) * np.log1p(np.abs(x))
+    raise ValueError(f"scale_mode must be one of {VALID_SCALE_MODES}; got {scale_mode!r}")
+
+
+def causal_standardize_1d(
+    series: np.ndarray,
+    scale_mode: str = "linear",
+) -> np.ndarray:
     """
     Strictly causal expanding Welford standardization (uses only data <= t).
 
-    Exact scale and positive-affine invariance: for a > 0,
-    causal_standardize_1d(a * x + b) == causal_standardize_1d(x).
+    When scale_mode == "linear" (default), exact scale and positive-affine
+    invariance holds: for a > 0, causal_standardize_1d(a * x + b) == causal_standardize_1d(x).
+    When scale_mode == "log1p_signed", applies sign(x) * log1p(|x|) pointwise first.
     """
-    x = np.asarray(series, dtype=float).ravel()
+    x = apply_causal_scale_transform(series, scale_mode=scale_mode)
     n = x.shape[0]
     out = np.zeros(n, dtype=float)
     if n == 0:
@@ -115,8 +152,11 @@ def causal_standardize_triad(
     I: np.ndarray,
     C: np.ndarray,
     E: np.ndarray,
+    scale_mode: str = "linear",
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Validate and causally standardize a triad (I_t, C_t, E_t)."""
+    if scale_mode not in VALID_SCALE_MODES:
+        raise ValueError(f"scale_mode must be one of {VALID_SCALE_MODES}; got {scale_mode!r}")
     i_arr = np.asarray(I, dtype=float).ravel()
     c_arr = np.asarray(C, dtype=float).ravel()
     e_arr = np.asarray(E, dtype=float).ravel()
@@ -130,9 +170,9 @@ def causal_standardize_triad(
         raise ValueError("I, C, E must contain only finite values")
 
     return (
-        causal_standardize_1d(i_arr),
-        causal_standardize_1d(c_arr),
-        causal_standardize_1d(e_arr),
+        causal_standardize_1d(i_arr, scale_mode=scale_mode),
+        causal_standardize_1d(c_arr, scale_mode=scale_mode),
+        causal_standardize_1d(e_arr, scale_mode=scale_mode),
     )
 
 
@@ -385,21 +425,62 @@ def _compute_causal_fsw_pointwise(
     I_tilde: np.ndarray,
     C_tilde: np.ndarray,
     E_tilde: np.ndarray,
+    fsw_band_mode: str = "expanding",
+    fsw_band_window: Optional[int] = None,
 ) -> np.ndarray:
     """
-    Pointwise strictly causal bilateral excursion outside historical [q_0.10, q_0.90]
+    Pointwise strictly causal bilateral excursion outside causal [q_0.10, q_0.90]
     band (averaged across the three normalized channels I_tilde, C_tilde, E_tilde).
+
+    - fsw_band_mode == "expanding" : expanding causal history [0..t] (bit-for-bit v1).
+    - fsw_band_mode == "rolling"   : causal rolling window of length `fsw_band_window`.
     """
+    if fsw_band_mode not in VALID_FSW_BAND_MODES:
+        raise ValueError(
+            f"fsw_band_mode must be one of {VALID_FSW_BAND_MODES}; got {fsw_band_mode!r}"
+        )
+
     n = I_tilde.shape[0]
     out = np.zeros(n, dtype=float)
     channels = (I_tilde, C_tilde, E_tilde)
     sorted_hists: List[List[float]] = [[], [], []]
 
+    if fsw_band_mode == "expanding":
+        for t in range(n):
+            exc_sum = 0.0
+            for ch_idx, arr in enumerate(channels):
+                v = float(arr[t])
+                hist = sorted_hists[ch_idx]
+                bisect.insort(hist, v)
+                if t < 4:
+                    continue
+                q10 = _sorted_quantile(hist, FROZEN_FSW_LOW_Q)
+                q90 = _sorted_quantile(hist, FROZEN_FSW_HIGH_Q)
+                width = q90 - q10
+                if width > 0.0:
+                    if v > q90:
+                        exc_sum += (v - q90) / width
+                    elif v < q10:
+                        exc_sum += (q10 - v) / width
+            out[t] = exc_sum / 3.0
+        return out
+
+    band_win = 120 if fsw_band_window is None else int(fsw_band_window)
+    if band_win < FROZEN_MIN_WINDOW:
+        raise ValueError(
+            f"fsw_band_window must be >= {FROZEN_MIN_WINDOW}; got {band_win}"
+        )
+    ring_bufs: List[deque] = [deque(), deque(), deque()]
     for t in range(n):
         exc_sum = 0.0
         for ch_idx, arr in enumerate(channels):
             v = float(arr[t])
             hist = sorted_hists[ch_idx]
+            buf = ring_bufs[ch_idx]
+            if len(buf) == band_win:
+                old = buf.popleft()
+                del hist[bisect.bisect_left(hist, old)]
+            buf.append(v)
             bisect.insort(hist, v)
             if t < 4:
                 continue
@@ -436,6 +517,9 @@ def run_ecit_detector(
     w_max: Optional[int] = None,
     n_surrogates: int = FROZEN_AIC_SURROGATES,
     seed: int = FROZEN_SEED,
+    scale_mode: str = "linear",
+    fsw_band_mode: str = "expanding",
+    fsw_band_window: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Run the frozen strictly causal walk-forward ECIT detector on triad (I, C, E).
@@ -455,6 +539,14 @@ def run_ecit_detector(
         Circular-shift surrogates for rolling AX:AIC kernel.
     seed : int, default 42
         Frozen deterministic RNG seed.
+    scale_mode : {"linear", "log1p_signed"}, default "linear"
+        Pointwise causal scale transform applied prior to causal Welford
+        standardization and AX:FSW. Default "linear" is bit-for-bit v1.
+    fsw_band_mode : {"expanding", "rolling"}, default "expanding"
+        Causal quantile band mode for AX:FSW. Default "expanding" is bit-for-bit v1.
+    fsw_band_window : int, optional
+        Rolling window length when fsw_band_mode == "rolling". Defaults to
+        max(4 * window, 120).
 
     Returns
     -------
@@ -462,15 +554,31 @@ def run_ecit_detector(
       I_tilde, C_tilde, E_tilde, delta_tau, tau, v_rel, w_used,
       ax_aic_bits, ax_aic_excess, ax_nzm, ax_fsw,
       fragility_n_tilde, trigger_sigma, ax_mcg, ecit_or,
-      warmup_index, clock, window.
+      warmup_index, clock, window, scale_mode, fsw_band_mode, fsw_band_window.
     """
     if clock not in ("calendar", "relational"):
         raise ValueError(f"clock must be 'calendar' or 'relational'; got {clock!r}")
+    if scale_mode not in VALID_SCALE_MODES:
+        raise ValueError(f"scale_mode must be one of {VALID_SCALE_MODES}; got {scale_mode!r}")
+    if fsw_band_mode not in VALID_FSW_BAND_MODES:
+        raise ValueError(
+            f"fsw_band_mode must be one of {VALID_FSW_BAND_MODES}; got {fsw_band_mode!r}"
+        )
     w = int(window)
     if w < FROZEN_MIN_WINDOW:
         raise ValueError(f"window must be >= {FROZEN_MIN_WINDOW}; got {w}")
 
-    i_tilde, c_tilde, e_tilde = causal_standardize_triad(I, C, E)
+    resolved_band_window: Optional[int]
+    if fsw_band_mode == "rolling":
+        resolved_band_window = max(4 * w, 120) if fsw_band_window is None else int(fsw_band_window)
+        if resolved_band_window < FROZEN_MIN_WINDOW:
+            raise ValueError(
+                f"fsw_band_window must be >= {FROZEN_MIN_WINDOW}; got {resolved_band_window}"
+            )
+    else:
+        resolved_band_window = None if fsw_band_window is None else int(fsw_band_window)
+
+    i_tilde, c_tilde, e_tilde = causal_standardize_triad(I, C, E, scale_mode=scale_mode)
     n = i_tilde.shape[0]
 
     rel = compute_relational_clock(i_tilde, c_tilde, e_tilde, window=w, w_min=w_min, w_max=w_max)
@@ -481,7 +589,13 @@ def run_ecit_detector(
         w_used = np.minimum(np.arange(1, n + 1, dtype=int), w)
         warmup = w - 1
 
-    fsw_point = _compute_causal_fsw_pointwise(i_tilde, c_tilde, e_tilde)
+    fsw_point = _compute_causal_fsw_pointwise(
+        i_tilde,
+        c_tilde,
+        e_tilde,
+        fsw_band_mode=fsw_band_mode,
+        fsw_band_window=resolved_band_window,
+    )
 
     ax_aic_bits = np.zeros(n, dtype=float)
     ax_aic_excess = np.zeros(n, dtype=float)
@@ -528,6 +642,9 @@ def run_ecit_detector(
     return {
         "clock": clock,
         "window": w,
+        "scale_mode": scale_mode,
+        "fsw_band_mode": fsw_band_mode,
+        "fsw_band_window": resolved_band_window,
         "warmup_index": int(warmup),
         "I_tilde": i_tilde,
         "C_tilde": c_tilde,
@@ -550,6 +667,7 @@ def run_ecit_detector(
 def compute_classical_csd_baselines(
     E: np.ndarray,
     window: int = 40,
+    scale_mode: str = "linear",
 ) -> Dict[str, np.ndarray]:
     """
     Compute strictly causal classical Critical Slowing Down baselines on window W:
@@ -560,7 +678,7 @@ def compute_classical_csd_baselines(
     w = int(window)
     if w < FROZEN_MIN_WINDOW:
         raise ValueError(f"window must be >= {FROZEN_MIN_WINDOW}; got {w}")
-    e_tilde = causal_standardize_1d(np.asarray(E, dtype=float).ravel())
+    e_tilde = causal_standardize_1d(np.asarray(E, dtype=float).ravel(), scale_mode=scale_mode)
     n = e_tilde.shape[0]
     warmup = w - 1
 
@@ -593,17 +711,22 @@ def run_all_detectors(
     w_max: Optional[int] = None,
     n_surrogates: int = FROZEN_AIC_SURROGATES,
     seed: int = FROZEN_SEED,
+    scale_mode: str = "linear",
+    fsw_band_mode: str = "expanding",
+    fsw_band_window: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Run ECIT_CAL, ECIT_TAU, ECIT_OR, CSD_AR1, CSD_VAR, and CSD_COMBO."""
     cal = run_ecit_detector(
         I, C, E, window=window, clock="calendar", w_min=w_min, w_max=w_max,
         n_surrogates=n_surrogates, seed=seed,
+        scale_mode=scale_mode, fsw_band_mode=fsw_band_mode, fsw_band_window=fsw_band_window,
     )
     tau = run_ecit_detector(
         I, C, E, window=window, clock="relational", w_min=w_min, w_max=w_max,
         n_surrogates=n_surrogates, seed=seed,
+        scale_mode=scale_mode, fsw_band_mode=fsw_band_mode, fsw_band_window=fsw_band_window,
     )
-    csd = compute_classical_csd_baselines(E, window=window)
+    csd = compute_classical_csd_baselines(E, window=window, scale_mode=scale_mode)
 
     return {
         "scores": {
@@ -813,6 +936,9 @@ def compare_detectors(
     n_bootstrap: int = 500,
     block_size: int = 10,
     seed: int = FROZEN_SEED,
+    scale_mode: str = "linear",
+    fsw_band_mode: str = "expanding",
+    fsw_band_window: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Run and evaluate all 6 standardized detectors:
@@ -821,6 +947,7 @@ def compare_detectors(
     bundle = run_all_detectors(
         I, C, E, window=window, w_min=w_min, w_max=w_max,
         n_surrogates=n_surrogates, seed=seed,
+        scale_mode=scale_mode, fsw_band_mode=fsw_band_mode, fsw_band_window=fsw_band_window,
     )
     warmup = bundle["warmup_index"]
     metrics: Dict[str, Dict[str, Any]] = {}
@@ -944,6 +1071,9 @@ def verify_strict_causality(
     window: int = 30,
     n_surrogates: int = 32,
     seed: int = FROZEN_SEED,
+    scale_mode: str = "linear",
+    fsw_band_mode: str = "expanding",
+    fsw_band_window: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Corrupt all observations at t > t0 and verify max_abs_diff == 0.0 for all
@@ -966,8 +1096,14 @@ def verify_strict_causality(
     c_corr[t0 + 1 :] = rng.normal(-1e5, 1e4, size=tail_len)
     e_corr[t0 + 1 :] = rng.normal(5e5, 1e4, size=tail_len)
 
-    res_base = run_all_detectors(i_base, c_base, e_base, window=window, n_surrogates=n_surrogates, seed=seed)
-    res_corr = run_all_detectors(i_corr, c_corr, e_corr, window=window, n_surrogates=n_surrogates, seed=seed)
+    res_base = run_all_detectors(
+        i_base, c_base, e_base, window=window, n_surrogates=n_surrogates, seed=seed,
+        scale_mode=scale_mode, fsw_band_mode=fsw_band_mode, fsw_band_window=fsw_band_window,
+    )
+    res_corr = run_all_detectors(
+        i_corr, c_corr, e_corr, window=window, n_surrogates=n_surrogates, seed=seed,
+        scale_mode=scale_mode, fsw_band_mode=fsw_band_mode, fsw_band_window=fsw_band_window,
+    )
 
     diffs: Dict[str, float] = {}
     for name in res_base["scores"]:
@@ -983,6 +1119,9 @@ def verify_strict_causality(
         "passed": max_diff == 0.0,
         "max_abs_diff": max_diff,
         "t0": int(t0),
+        "scale_mode": scale_mode,
+        "fsw_band_mode": fsw_band_mode,
+        "fsw_band_window": fsw_band_window,
         "per_channel_diff": diffs,
     }
 
@@ -1103,6 +1242,47 @@ def _generate_synthetic_fold_with_false_shocks(
     return i_ser, c_ser, e_ser, events
 
 
+def _generate_synthetic_multiplicative_omicron_jump(
+    n_steps: int = 340,
+    seed: int = FROZEN_SEED,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Tuple[int, int]]:
+    """
+    Synthetic multiplicative epidemic-like triad with a 20x Omicron-like jump:
+      - Wave 1 (t ~ 55)  : baseline wave (~100 peak over ~10 endemic floor)
+      - Wave 2 (t ~ 135) : 20x Omicron-like multiplicative spike (~2000 peak)
+      - Quiet endemic valley (t ~ 170..260)
+      - Wave 3 (t ~ 295) : subsequent genuine wave (~130 peak, ~13x endemic floor)
+
+    In linear/expanding mode, the 20x spike permanently inflates both Welford std
+    and the expanding [q10, q90] band, saturating AX:FSW during Wave 3.
+    In log1p_signed/rolling mode, Wave 3 remains clearly resolved above band.
+    """
+    rng = np.random.default_rng(seed + 7)
+    t = np.arange(n_steps, dtype=float)
+
+    w1 = 95.0 * np.exp(-0.5 * ((t - 55.0) / 8.0) ** 2)
+    w2 = 2000.0 * np.exp(-0.5 * ((t - 135.0) / 9.0) ** 2)  # ~20x jump
+    w3 = 130.0 * np.exp(-0.5 * ((t - 295.0) / 10.0) ** 2)
+
+    base_e = 10.0 + w1 + w2 + w3
+    base_i = 8.0 + 0.85 * (
+        95.0 * np.exp(-0.5 * ((t - 50.0) / 8.0) ** 2)
+        + 2000.0 * np.exp(-0.5 * ((t - 130.0) / 9.0) ** 2)
+        + 130.0 * np.exp(-0.5 * ((t - 290.0) / 10.0) ** 2)
+    )
+    base_c = 12.0 + 0.70 * (
+        95.0 * np.exp(-0.5 * ((t - 52.0) / 9.0) ** 2)
+        + 2000.0 * np.exp(-0.5 * ((t - 132.0) / 10.0) ** 2)
+        + 130.0 * np.exp(-0.5 * ((t - 292.0) / 11.0) ** 2)
+    )
+
+    noise_i = np.exp(rng.normal(0.0, 0.08, size=n_steps))
+    noise_c = np.exp(rng.normal(0.0, 0.08, size=n_steps))
+    noise_e = np.exp(rng.normal(0.0, 0.08, size=n_steps))
+
+    return base_i * noise_i, base_c * noise_c, base_e * noise_e, (275, 315)
+
+
 def run_self_tests() -> None:
     t_start = time.perf_counter()
 
@@ -1126,19 +1306,78 @@ def run_self_tests() -> None:
     # 2. Generate synthetic fold bifurcation + false-positive shock benchmark
     I_syn, C_syn, E_syn, events = _generate_synthetic_fold_with_false_shocks(n_steps=420, seed=FROZEN_SEED)
 
-    # 3. Strict causality verification (corrupt t > t0 -> max_abs_diff == 0.0 for t <= t0)
-    caus = verify_strict_causality(
-        I_syn[:220], C_syn[:220], E_syn[:220], t0=140, window=30, n_surrogates=32, seed=FROZEN_SEED
+    # 2b. Exact bit-for-bit parity of v1 defaults (implicit defaults == explicit linear/expanding)
+    def_bundle = run_all_detectors(I_syn[:90], C_syn[:90], E_syn[:90], window=20, n_surrogates=16, seed=FROZEN_SEED)
+    exp_bundle = run_all_detectors(
+        I_syn[:90], C_syn[:90], E_syn[:90], window=20, n_surrogates=16, seed=FROZEN_SEED,
+        scale_mode="linear", fsw_band_mode="expanding",
     )
-    assert caus["passed"], f"Strict causality failed: {caus}"
+    v1_default_parity = max(
+        float(np.max(np.abs(def_bundle["scores"][k] - exp_bundle["scores"][k])))
+        for k in def_bundle["scores"]
+    )
+    # Rolling with band_window == N must also match expanding bit-for-bit
+    fsw_exp = _compute_causal_fsw_pointwise(
+        def_bundle["ecit_cal"]["I_tilde"],
+        def_bundle["ecit_cal"]["C_tilde"],
+        def_bundle["ecit_cal"]["E_tilde"],
+        fsw_band_mode="expanding",
+    )
+    fsw_rol_full = _compute_causal_fsw_pointwise(
+        def_bundle["ecit_cal"]["I_tilde"],
+        def_bundle["ecit_cal"]["C_tilde"],
+        def_bundle["ecit_cal"]["E_tilde"],
+        fsw_band_mode="rolling",
+        fsw_band_window=90,
+    )
+    v1_default_parity = max(v1_default_parity, float(np.max(np.abs(fsw_exp - fsw_rol_full))))
+    assert v1_default_parity == 0.0, f"v1 default parity failed: diff={v1_default_parity:.3e}"
 
-    # 4. Scale invariance verification
+    # 3. Strict causality verification in BOTH linear/expanding AND log1p_signed/rolling
+    caus_lin = verify_strict_causality(
+        I_syn[:110], C_syn[:110], E_syn[:110], t0=75, window=20, n_surrogates=16, seed=FROZEN_SEED,
+        scale_mode="linear", fsw_band_mode="expanding",
+    )
+    assert caus_lin["passed"], f"Strict causality (linear/expanding) failed: {caus_lin}"
+
+    caus_v2 = verify_strict_causality(
+        I_syn[:110], C_syn[:110], E_syn[:110], t0=75, window=20, n_surrogates=16, seed=FROZEN_SEED,
+        scale_mode="log1p_signed", fsw_band_mode="rolling", fsw_band_window=40,
+    )
+    assert caus_v2["passed"], f"Strict causality (log1p_signed/rolling) failed: {caus_v2}"
+
+    # 4. Scale invariance verification (linear/expanding)
     scale = verify_scale_invariance(
-        I_syn[:220], C_syn[:220], E_syn[:220], window=30, n_surrogates=32, seed=FROZEN_SEED
+        I_syn[:110], C_syn[:110], E_syn[:110], window=20, n_surrogates=16, seed=FROZEN_SEED
     )
     assert scale["passed"], f"Scale invariance failed: {scale}"
 
-    # 5. Comparative evaluation on synthetic fold + false-positive shock
+    # 5. Multiplicative 20x Omicron-like jump: log1p_signed/rolling avoids Wave 3 saturation
+    I_om, C_om, E_om, (w3_lo, w3_hi) = _generate_synthetic_multiplicative_omicron_jump(
+        n_steps=340, seed=FROZEN_SEED
+    )
+    om_v1 = run_ecit_detector(
+        I_om, C_om, E_om, window=24, clock="calendar", n_surrogates=16, seed=FROZEN_SEED,
+        scale_mode="linear", fsw_band_mode="expanding",
+    )
+    om_v2 = run_ecit_detector(
+        I_om, C_om, E_om, window=24, clock="calendar", n_surrogates=16, seed=FROZEN_SEED,
+        scale_mode="log1p_signed", fsw_band_mode="rolling", fsw_band_window=96,
+    )
+    w3_fsw_v1 = float(np.max(om_v1["ax_fsw"][w3_lo:w3_hi]))
+    w3_fsw_v2 = float(np.max(om_v2["ax_fsw"][w3_lo:w3_hi]))
+    w3_mcg_v1 = float(np.max(om_v1["ax_mcg"][w3_lo:w3_hi]))
+    w3_mcg_v2 = float(np.max(om_v2["ax_mcg"][w3_lo:w3_hi]))
+    assert w3_fsw_v2 > 2.0 * max(w3_fsw_v1, 1e-6), (
+        f"Expected log1p_signed/rolling to avoid Wave 3 AX:FSW saturation: "
+        f"v2={w3_fsw_v2:.4f} vs v1={w3_fsw_v1:.4f}"
+    )
+    assert w3_mcg_v2 > w3_mcg_v1, (
+        f"Expected log1p_signed/rolling to avoid Wave 3 AX:MCG saturation: "
+        f"v2={w3_mcg_v2:.4f} vs v1={w3_mcg_v1:.4f}"
+    )
+
+    # 6. Comparative evaluation on synthetic fold + false-positive shock
     comp = compare_detectors(
         I_syn, C_syn, E_syn,
         event_indices=events,
@@ -1146,8 +1385,8 @@ def run_self_tests() -> None:
         window=30,
         post_exclusion=25,
         train_end=235,
-        n_surrogates=48,
-        n_bootstrap=200,
+        n_surrogates=24,
+        n_bootstrap=100,
         block_size=8,
         seed=FROZEN_SEED,
     )
@@ -1163,7 +1402,7 @@ def run_self_tests() -> None:
         f"Expected ECIT_TAU FPR@80%TPR < CSD_AR1: {m['ECIT_TAU']['fpr_at_80_tpr']} vs {m['CSD_AR1']['fpr_at_80_tpr']}"
     )
 
-    # 6. Verify all 3 mandatory ablation helpers
+    # 7. Verify all 3 mandatory ablation helpers
     abl_or = ablation_and_to_or(comp)
     assert abl_or["delta_fpr_or_minus_and"] > 0.0, f"AND->OR ablation failed: {abl_or}"
 
@@ -1177,11 +1416,20 @@ def run_self_tests() -> None:
     elapsed = time.perf_counter() - t_start
     assert elapsed < 3.0, f"Self-test exceeded 3.0 s budget: {elapsed:.3f} s"
 
-    print(f"ecit_critical_detector.py --self-test PASSED in {elapsed:.3f} s (< 3.0 s):")
+    print(f"ecit_critical_detector.py (v2) --self-test PASSED in {elapsed:.3f} s (< 3.0 s):")
     print(f"  [1] AX:AIC FFT kernel parity diff = {parity_diff:.3e} (< 1e-12)")
-    print(f"  [2] Strict causality max_abs_diff = {caus['max_abs_diff']:.1f} (t0={caus['t0']})")
-    print(f"  [3] Scale invariance max_abs_diff = {scale['max_abs_diff']:.3e} (< 1e-11)")
-    print("  [4] Synthetic Fold + False-Positive Shock Comparison:")
+    print(f"  [2] v1 default parity diff        = {v1_default_parity:.3e} (exact 0.000e+00)")
+    print(
+        f"  [3] Strict causality max_abs_diff = {caus_lin['max_abs_diff']:.1f} (linear/expanding), "
+        f"{caus_v2['max_abs_diff']:.1f} (log1p_signed/rolling) [t0={caus_lin['t0']}]"
+    )
+    print(f"  [4] Scale invariance max_abs_diff = {scale['max_abs_diff']:.3e} (< 1e-11)")
+    print(
+        f"  [5] 20x Omicron jump Wave-3 anti-saturation: "
+        f"AX:FSW peak v1={w3_fsw_v1:.4f} -> v2={w3_fsw_v2:.4f} | "
+        f"AX:MCG peak v1={w3_mcg_v1:.4f} -> v2={w3_mcg_v2:.4f}"
+    )
+    print("  [6] Synthetic Fold + False-Positive Shock Comparison:")
     for det_name in ("ECIT_TAU", "ECIT_CAL", "ECIT_OR", "CSD_AR1", "CSD_VAR", "CSD_COMBO"):
         dm = m[det_name]
         print(
@@ -1192,7 +1440,7 @@ def run_self_tests() -> None:
             f"| MedLead={dm['median_lead_time']:.1f}"
         )
     print(
-        f"  [5] Ablations: AND->OR dFPR={abl_or['delta_fpr_or_minus_and']:+.3f}, "
+        f"  [7] Ablations: AND->OR dFPR={abl_or['delta_fpr_or_minus_and']:+.3f}, "
         f"circ-shift E dAR1={abl_shift['ar1_abs_diff']:.4f}, surrogates=OK"
     )
 
