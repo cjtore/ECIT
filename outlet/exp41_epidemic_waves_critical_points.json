@@ -1,0 +1,1619 @@
+{
+  "aggregate_ablations": {
+    "ablation_and_to_or": {
+      "mean_and_auroc": 0.502752,
+      "mean_and_fpr_at_80_tpr": 0.901316,
+      "mean_and_test_fpr_calibrated": 0.748579,
+      "mean_delta_auroc_and_minus_or": -0.006636,
+      "mean_delta_fpr_or_minus_and": -0.141863,
+      "mean_or_auroc": 0.509388,
+      "mean_or_fpr_at_80_tpr": 0.759453,
+      "mean_or_test_fpr_calibrated": 0.750782
+    },
+    "ablation_circular_shift_E": {
+      "max_ar1_abs_diff": 0.000268,
+      "mean_ecit_cal_auroc_orig": 0.502752,
+      "mean_ecit_cal_auroc_shifted": 0.438113,
+      "mean_ecit_cal_delta_auroc": -0.064638,
+      "mean_ecit_tau_auroc_orig": 0.488455,
+      "mean_ecit_tau_auroc_shifted": 0.463175,
+      "mean_ecit_tau_delta_auroc": -0.02528
+    },
+    "ablation_surrogates": {
+      "permuted_mean_ecit_cal_auroc": 0.500273,
+      "permuted_mean_ecit_tau_auroc": 0.534573,
+      "reversed_mean_ecit_cal_auroc": 0.5755,
+      "reversed_mean_ecit_tau_auroc": 0.583062
+    }
+  },
+  "aggregate_metrics": {
+    "CSD_AR1": {
+      "events_detected_total": 25,
+      "events_total": 25,
+      "mean_auroc": 0.547094,
+      "mean_auroc_ci95_hi": 0.682431,
+      "mean_auroc_ci95_lo": 0.424147,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.73345,
+      "mean_test_fpr_calibrated": 0.822407,
+      "mean_test_tpr_calibrated": 0.874008,
+      "mean_valley_fpr_calibrated": 0.783017,
+      "pooled_median_lead_time": 21.0
+    },
+    "CSD_COMBO": {
+      "events_detected_total": 25,
+      "events_total": 25,
+      "mean_auroc": 0.432613,
+      "mean_auroc_ci95_hi": 0.587058,
+      "mean_auroc_ci95_lo": 0.275881,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.867168,
+      "mean_test_fpr_calibrated": 0.843446,
+      "mean_test_tpr_calibrated": 0.782143,
+      "mean_valley_fpr_calibrated": 0.82761,
+      "pooled_median_lead_time": 21.0
+    },
+    "CSD_VAR": {
+      "events_detected_total": 23,
+      "events_total": 25,
+      "mean_auroc": 0.335347,
+      "mean_auroc_ci95_hi": 0.507826,
+      "mean_auroc_ci95_lo": 0.183114,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.940607,
+      "mean_test_fpr_calibrated": 0.882715,
+      "mean_test_tpr_calibrated": 0.727778,
+      "mean_valley_fpr_calibrated": 0.892766,
+      "pooled_median_lead_time": 21.0
+    },
+    "ECIT_CAL": {
+      "events_detected_total": 25,
+      "events_total": 25,
+      "mean_auroc": 0.502752,
+      "mean_auroc_ci95_hi": 0.61193,
+      "mean_auroc_ci95_lo": 0.399598,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.901316,
+      "mean_test_fpr_calibrated": 0.748579,
+      "mean_test_tpr_calibrated": 0.779762,
+      "mean_valley_fpr_calibrated": 0.777088,
+      "pooled_median_lead_time": 21.0
+    },
+    "ECIT_OR": {
+      "events_detected_total": 25,
+      "events_total": 25,
+      "mean_auroc": 0.509388,
+      "mean_auroc_ci95_hi": 0.639455,
+      "mean_auroc_ci95_lo": 0.381038,
+      "mean_country_median_lead_time": 19.875,
+      "mean_fpr_at_80_tpr": 0.759453,
+      "mean_test_fpr_calibrated": 0.750782,
+      "mean_test_tpr_calibrated": 0.76369,
+      "mean_valley_fpr_calibrated": 0.767247,
+      "pooled_median_lead_time": 21.0
+    },
+    "ECIT_TAU": {
+      "events_detected_total": 24,
+      "events_total": 25,
+      "mean_auroc": 0.488455,
+      "mean_auroc_ci95_hi": 0.610697,
+      "mean_auroc_ci95_lo": 0.36947,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.929459,
+      "mean_test_fpr_calibrated": 0.539572,
+      "mean_test_tpr_calibrated": 0.532937,
+      "mean_valley_fpr_calibrated": 0.627278,
+      "pooled_median_lead_time": 21.0
+    },
+    "R_t": {
+      "events_detected_total": 25,
+      "events_total": 25,
+      "mean_auroc": 0.568034,
+      "mean_auroc_ci95_hi": 0.701752,
+      "mean_auroc_ci95_lo": 0.43028,
+      "mean_country_median_lead_time": 21.0,
+      "mean_fpr_at_80_tpr": 0.671714,
+      "mean_test_fpr_calibrated": 0.747073,
+      "mean_test_tpr_calibrated": 0.914484,
+      "mean_valley_fpr_calibrated": 0.625203,
+      "pooled_median_lead_time": 21.0
+    }
+  },
+  "dataset": {
+    "countries": [
+      "USA",
+      "GBR",
+      "FRA",
+      "ITA"
+    ],
+    "download_date_utc": "2026-12-31T20:00:30Z",
+    "path": "experiments/data/exp41_epidemic_waves_real.json",
+    "series_sha256": "4c21236dfc7f51d13b49194336cfd77dd77362bd72dbbcd0e2af7aa2b5e958c8",
+    "source": "Our World in Data (OWID) COVID-19 Dataset (GitHub public repository)",
+    "source_url": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv"
+  },
+  "experiment_id": "exp41_epidemic_waves_critical_points",
+  "idea_id": "IDEA-044",
+  "mode": "full",
+  "per_country": {
+    "FRA": {
+      "ablations": {
+        "ablation_and_to_or": {
+          "and_auroc": 0.438362,
+          "and_fpr_at_80_tpr": 1.0,
+          "and_test_fpr_calibrated": 0.668942,
+          "delta_auroc_and_minus_or": -0.045139,
+          "delta_fpr_or_minus_and": -0.205607,
+          "or_auroc": 0.483501,
+          "or_fpr_at_80_tpr": 0.794393,
+          "or_test_fpr_calibrated": 0.897611
+        },
+        "ablation_circular_shift_E": {
+          "ar1_abs_diff": 0.000268,
+          "ar1_original": 0.991483,
+          "ar1_shifted": 0.991215,
+          "ecit_cal_auroc_orig": 0.438362,
+          "ecit_cal_auroc_shifted": 0.438863,
+          "ecit_cal_delta_auroc": 0.000501,
+          "ecit_cal_fpr80_shifted": 1.0,
+          "ecit_tau_auroc_orig": 0.436823,
+          "ecit_tau_auroc_shifted": 0.466455,
+          "ecit_tau_delta_auroc": 0.029632,
+          "shift": 295
+        },
+        "ablation_surrogates": {
+          "permuted": {
+            "ecit_cal_auroc": 0.458894,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.480474,
+            "ecit_tau_fpr80": 1.0
+          },
+          "reversed": {
+            "ecit_cal_auroc": 0.524296,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.570622,
+            "ecit_tau_fpr80": 0.744548
+          }
+        }
+      },
+      "end_date": "2022-12-31",
+      "iso_code": "FRA",
+      "location": "France",
+      "metrics": {
+        "CSD_AR1": {
+          "auroc": 0.553377,
+          "auroc_ci95": [
+            0.453202,
+            0.65729
+          ],
+          "calibrated_threshold": 0.817669,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 8,
+          "events_total": 8,
+          "fpr_at_80_tpr": 0.690031,
+          "lead_times": [
+            21,
+            9,
+            21,
+            21,
+            21,
+            21,
+            21,
+            19
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.911263,
+          "test_tpr_calibrated": 0.952381,
+          "threshold_at_80_tpr": 0.852008,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.828715
+        },
+        "CSD_COMBO": {
+          "auroc": 0.399129,
+          "auroc_ci95": [
+            0.280943,
+            0.503659
+          ],
+          "calibrated_threshold": 0.486667,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 8,
+          "events_total": 8,
+          "fpr_at_80_tpr": 0.859813,
+          "lead_times": [
+            21,
+            10,
+            21,
+            8,
+            21,
+            21,
+            21,
+            13
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.740614,
+          "test_tpr_calibrated": 0.438095,
+          "threshold_at_80_tpr": 0.322148,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.649874
+        },
+        "CSD_VAR": {
+          "auroc": 0.332721,
+          "auroc_ci95": [
+            0.217841,
+            0.458767
+          ],
+          "calibrated_threshold": 0.03827,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 8,
+          "fpr_at_80_tpr": 0.915888,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            12
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.761092,
+          "test_tpr_calibrated": 0.419048,
+          "threshold_at_80_tpr": 0.008045,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.710327
+        },
+        "ECIT_CAL": {
+          "auroc": 0.438362,
+          "auroc_ci95": [
+            0.336908,
+            0.528338
+          ],
+          "calibrated_threshold": 0.0,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 8,
+          "events_total": 8,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            17,
+            18,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.668942,
+          "test_tpr_calibrated": 0.619048,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.677582
+        },
+        "ECIT_OR": {
+          "auroc": 0.483501,
+          "auroc_ci95": [
+            0.351854,
+            0.603658
+          ],
+          "calibrated_threshold": 0.220632,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 8,
+          "events_total": 8,
+          "fpr_at_80_tpr": 0.794393,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            9
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.897611,
+          "test_tpr_calibrated": 0.828571,
+          "threshold_at_80_tpr": 0.24379,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.801008
+        },
+        "ECIT_TAU": {
+          "auroc": 0.436823,
+          "auroc_ci95": [
+            0.328218,
+            0.531775
+          ],
+          "calibrated_threshold": 0.005085,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 8,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.68942,
+          "test_tpr_calibrated": 0.6,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.70529
+        },
+        "R_t": {
+          "auroc": 0.421757,
+          "auroc_ci95": [
+            0.292001,
+            0.548497
+          ],
+          "calibrated_threshold": 0.713069,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 8,
+          "events_total": 8,
+          "fpr_at_80_tpr": 0.872274,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            19,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 642,
+          "n_eval_pos": 168,
+          "test_fpr_calibrated": 0.955631,
+          "test_tpr_calibrated": 0.971429,
+          "threshold_at_80_tpr": 0.778026,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.904282
+        }
+      },
+      "n_days": 1005,
+      "n_valley_days": 397,
+      "n_waves": 8,
+      "start_date": "2020-04-01",
+      "train_end_date": "2021-08-16",
+      "train_end_index": 502,
+      "v_rel_diagnostics": {
+        "per_wave_onset_v_rel": [
+          3.4098,
+          3.4703,
+          0.7226,
+          1.2855,
+          1.8104,
+          0.6772,
+          1.0255,
+          1.1554
+        ],
+        "stiffness_ratio_max_over_p05": 1149.732614,
+        "v_rel_max": 106.754595,
+        "v_rel_onset_mean": 1.694585,
+        "v_rel_p05": 0.092852,
+        "v_rel_p50": 0.585294,
+        "v_rel_p95": 8.19925,
+        "v_rel_pre_wave_mean": 0.815639,
+        "v_rel_pre_wave_median": 0.428359,
+        "v_rel_valley_mean": 1.542449,
+        "v_rel_valley_median": 0.511102
+      },
+      "wave_onsets": [
+        {
+          "cases_per_million": 12.37,
+          "date": "2020-07-26",
+          "index": 116,
+          "peak_45d_cases_per_million": 111.56
+        },
+        {
+          "cases_per_million": 258.16,
+          "date": "2020-10-11",
+          "index": 193,
+          "peak_45d_cases_per_million": 739.0
+        },
+        {
+          "cases_per_million": 30.91,
+          "date": "2021-07-04",
+          "index": 459,
+          "peak_45d_cases_per_million": 335.44
+        },
+        {
+          "cases_per_million": 147.49,
+          "date": "2021-11-14",
+          "index": 592,
+          "peak_45d_cases_per_million": 1155.13
+        },
+        {
+          "cases_per_million": 1303.12,
+          "date": "2022-03-20",
+          "index": 718,
+          "peak_45d_cases_per_million": 2132.18
+        },
+        {
+          "cases_per_million": 329.09,
+          "date": "2022-06-05",
+          "index": 795,
+          "peak_45d_cases_per_million": 2009.08
+        },
+        {
+          "cases_per_million": 419.73,
+          "date": "2022-09-18",
+          "index": 900,
+          "peak_45d_cases_per_million": 871.39
+        },
+        {
+          "cases_per_million": 492.71,
+          "date": "2022-11-20",
+          "index": 963,
+          "peak_45d_cases_per_million": 954.97
+        }
+      ]
+    },
+    "GBR": {
+      "ablations": {
+        "ablation_and_to_or": {
+          "and_auroc": 0.48979,
+          "and_fpr_at_80_tpr": 1.0,
+          "and_test_fpr_calibrated": 1.0,
+          "delta_auroc_and_minus_or": -0.006985,
+          "delta_fpr_or_minus_and": -0.236915,
+          "or_auroc": 0.496775,
+          "or_fpr_at_80_tpr": 0.763085,
+          "or_test_fpr_calibrated": 0.755968
+        },
+        "ablation_circular_shift_E": {
+          "ar1_abs_diff": 1e-05,
+          "ar1_original": 0.990341,
+          "ar1_shifted": 0.990332,
+          "ecit_cal_auroc_orig": 0.48979,
+          "ecit_cal_auroc_shifted": 0.49038,
+          "ecit_cal_delta_auroc": 0.00059,
+          "ecit_cal_fpr80_shifted": 1.0,
+          "ecit_tau_auroc_orig": 0.463149,
+          "ecit_tau_auroc_shifted": 0.565066,
+          "ecit_tau_delta_auroc": 0.101917,
+          "shift": 295
+        },
+        "ablation_surrogates": {
+          "permuted": {
+            "ecit_cal_auroc": 0.701616,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.702097,
+            "ecit_tau_fpr80": 1.0
+          },
+          "reversed": {
+            "ecit_cal_auroc": 0.628744,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.66143,
+            "ecit_tau_fpr80": 0.590909
+          }
+        }
+      },
+      "end_date": "2022-12-31",
+      "iso_code": "GBR",
+      "location": "United Kingdom",
+      "metrics": {
+        "CSD_AR1": {
+          "auroc": 0.557676,
+          "auroc_ci95": [
+            0.417255,
+            0.729917
+          ],
+          "calibrated_threshold": 0.854803,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 0.786501,
+          "lead_times": [
+            21,
+            21,
+            9,
+            17,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.816976,
+          "test_tpr_calibrated": 0.793651,
+          "threshold_at_80_tpr": 0.854803,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.779412
+        },
+        "CSD_COMBO": {
+          "auroc": 0.358395,
+          "auroc_ci95": [
+            0.206723,
+            0.507078
+          ],
+          "calibrated_threshold": 0.135309,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 0.911846,
+          "lead_times": [
+            21,
+            21,
+            9,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.954907,
+          "test_tpr_calibrated": 0.857143,
+          "threshold_at_80_tpr": 0.179487,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.926471
+        },
+        "CSD_VAR": {
+          "auroc": 0.255772,
+          "auroc_ci95": [
+            0.122044,
+            0.392593
+          ],
+          "calibrated_threshold": 0.000109,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 0.983471,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.97878,
+          "test_tpr_calibrated": 0.873016,
+          "threshold_at_80_tpr": 0.000188,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.995798
+        },
+        "ECIT_CAL": {
+          "auroc": 0.48979,
+          "auroc_ci95": [
+            0.426091,
+            0.566374
+          ],
+          "calibrated_threshold": 0.0,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 502,
+          "valley_fpr_calibrated": 1.0
+        },
+        "ECIT_OR": {
+          "auroc": 0.496775,
+          "auroc_ci95": [
+            0.406329,
+            0.611912
+          ],
+          "calibrated_threshold": 0.083628,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 0.763085,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            17
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.755968,
+          "test_tpr_calibrated": 0.857143,
+          "threshold_at_80_tpr": 0.149482,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.80042
+        },
+        "ECIT_TAU": {
+          "auroc": 0.463149,
+          "auroc_ci95": [
+            0.352822,
+            0.607036
+          ],
+          "calibrated_threshold": 0.000454,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            8
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.538462,
+          "test_tpr_calibrated": 0.460317,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.655462
+        },
+        "R_t": {
+          "auroc": 0.573145,
+          "auroc_ci95": [
+            0.46097,
+            0.693287
+          ],
+          "calibrated_threshold": 0.898144,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 6,
+          "events_total": 6,
+          "fpr_at_80_tpr": 0.595041,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            17,
+            20
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 726,
+          "n_eval_pos": 126,
+          "test_fpr_calibrated": 0.596817,
+          "test_tpr_calibrated": 0.793651,
+          "threshold_at_80_tpr": 0.898144,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.384454
+        }
+      },
+      "n_days": 1005,
+      "n_valley_days": 476,
+      "n_waves": 6,
+      "start_date": "2020-04-01",
+      "train_end_date": "2021-08-16",
+      "train_end_index": 502,
+      "v_rel_diagnostics": {
+        "per_wave_onset_v_rel": [
+          2.4177,
+          2.3351,
+          0.6662,
+          9.7445,
+          0.7403,
+          0.8256
+        ],
+        "stiffness_ratio_max_over_p05": 444.676609,
+        "v_rel_max": 48.003491,
+        "v_rel_onset_mean": 2.788225,
+        "v_rel_p05": 0.107951,
+        "v_rel_p50": 0.622358,
+        "v_rel_p95": 8.189613,
+        "v_rel_pre_wave_mean": 0.81602,
+        "v_rel_pre_wave_median": 0.373218,
+        "v_rel_valley_mean": 1.49736,
+        "v_rel_valley_median": 0.644285
+      },
+      "wave_onsets": [
+        {
+          "cases_per_million": 32.53,
+          "date": "2020-09-06",
+          "index": 158,
+          "peak_45d_cases_per_million": 251.6
+        },
+        {
+          "cases_per_million": 290.18,
+          "date": "2020-12-13",
+          "index": 256,
+          "peak_45d_cases_per_million": 885.64
+        },
+        {
+          "cases_per_million": 46.89,
+          "date": "2021-05-30",
+          "index": 424,
+          "peak_45d_cases_per_million": 472.66
+        },
+        {
+          "cases_per_million": 1270.52,
+          "date": "2021-12-19",
+          "index": 627,
+          "peak_45d_cases_per_million": 2766.51
+        },
+        {
+          "cases_per_million": 155.79,
+          "date": "2022-06-12",
+          "index": 802,
+          "peak_45d_cases_per_million": 409.89
+        },
+        {
+          "cases_per_million": 89.48,
+          "date": "2022-09-25",
+          "index": 907,
+          "peak_45d_cases_per_million": 141.43
+        }
+      ]
+    },
+    "ITA": {
+      "ablations": {
+        "ablation_and_to_or": {
+          "and_auroc": 0.63326,
+          "and_fpr_at_80_tpr": 0.605263,
+          "and_test_fpr_calibrated": 0.325373,
+          "delta_auroc_and_minus_or": -0.050324,
+          "delta_fpr_or_minus_and": -0.05117,
+          "or_auroc": 0.683584,
+          "or_fpr_at_80_tpr": 0.554094,
+          "or_test_fpr_calibrated": 0.546269
+        },
+        "ablation_circular_shift_E": {
+          "ar1_abs_diff": 8.3e-05,
+          "ar1_original": 0.99222,
+          "ar1_shifted": 0.992137,
+          "ecit_cal_auroc_orig": 0.63326,
+          "ecit_cal_auroc_shifted": 0.462724,
+          "ecit_cal_delta_auroc": -0.170535,
+          "ecit_cal_fpr80_shifted": 1.0,
+          "ecit_tau_auroc_orig": 0.545809,
+          "ecit_tau_auroc_shifted": 0.462227,
+          "ecit_tau_delta_auroc": -0.083582,
+          "shift": 295
+        },
+        "ablation_surrogates": {
+          "permuted": {
+            "ecit_cal_auroc": 0.373374,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.399103,
+            "ecit_tau_fpr80": 1.0
+          },
+          "reversed": {
+            "ecit_cal_auroc": 0.572692,
+            "ecit_cal_fpr80": 0.748538,
+            "ecit_tau_auroc": 0.55289,
+            "ecit_tau_fpr80": 0.657895
+          }
+        }
+      },
+      "end_date": "2022-12-31",
+      "iso_code": "ITA",
+      "location": "Italy",
+      "metrics": {
+        "CSD_AR1": {
+          "auroc": 0.635597,
+          "auroc_ci95": [
+            0.531903,
+            0.735583
+          ],
+          "calibrated_threshold": 0.903019,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.589181,
+          "lead_times": [
+            21,
+            19,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.692537,
+          "test_tpr_calibrated": 0.964286,
+          "threshold_at_80_tpr": 0.920808,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.661538
+        },
+        "CSD_COMBO": {
+          "auroc": 0.554288,
+          "auroc_ci95": [
+            0.409238,
+            0.689609
+          ],
+          "calibrated_threshold": 0.288551,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.780702,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.78209,
+          "test_tpr_calibrated": 0.97619,
+          "threshold_at_80_tpr": 0.332266,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.801923
+        },
+        "CSD_VAR": {
+          "auroc": 0.408432,
+          "auroc_ci95": [
+            0.258608,
+            0.580704
+          ],
+          "calibrated_threshold": 0.003599,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.926901,
+          "lead_times": [
+            18,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.919403,
+          "test_tpr_calibrated": 0.952381,
+          "threshold_at_80_tpr": 0.004261,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.923077
+        },
+        "ECIT_CAL": {
+          "auroc": 0.63326,
+          "auroc_ci95": [
+            0.51999,
+            0.74096
+          ],
+          "calibrated_threshold": 0.028632,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.605263,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            20,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.325373,
+          "test_tpr_calibrated": 0.5,
+          "threshold_at_80_tpr": 0.000261,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.430769
+        },
+        "ECIT_OR": {
+          "auroc": 0.683584,
+          "auroc_ci95": [
+            0.564866,
+            0.770153
+          ],
+          "calibrated_threshold": 0.262752,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.554094,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.546269,
+          "test_tpr_calibrated": 0.964286,
+          "threshold_at_80_tpr": 0.372531,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.684615
+        },
+        "ECIT_TAU": {
+          "auroc": 0.545809,
+          "auroc_ci95": [
+            0.439328,
+            0.655526
+          ],
+          "calibrated_threshold": 0.008676,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.717836,
+          "lead_times": [
+            21,
+            21,
+            21,
+            15,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.468657,
+          "test_tpr_calibrated": 0.619048,
+          "threshold_at_80_tpr": 6.3e-05,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.611538
+        },
+        "R_t": {
+          "auroc": 0.528046,
+          "auroc_ci95": [
+            0.369649,
+            0.689495
+          ],
+          "calibrated_threshold": 0.781142,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 7,
+          "events_total": 7,
+          "fpr_at_80_tpr": 0.846491,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            20,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 684,
+          "n_eval_pos": 147,
+          "test_fpr_calibrated": 0.952239,
+          "test_tpr_calibrated": 0.988095,
+          "threshold_at_80_tpr": 0.811158,
+          "train_end": 502,
+          "valley_fpr_calibrated": 0.892308
+        }
+      },
+      "n_days": 1005,
+      "n_valley_days": 520,
+      "n_waves": 7,
+      "start_date": "2020-04-01",
+      "train_end_date": "2021-08-16",
+      "train_end_index": 502,
+      "v_rel_diagnostics": {
+        "per_wave_onset_v_rel": [
+          0.8164,
+          3.0681,
+          1.7862,
+          0.6087,
+          2.1674,
+          2.3768,
+          2.4703
+        ],
+        "stiffness_ratio_max_over_p05": 1448.278734,
+        "v_rel_max": 177.668527,
+        "v_rel_onset_mean": 1.899119,
+        "v_rel_p05": 0.122676,
+        "v_rel_p50": 0.596685,
+        "v_rel_p95": 11.840168,
+        "v_rel_pre_wave_mean": 2.330421,
+        "v_rel_pre_wave_median": 0.610667,
+        "v_rel_valley_mean": 1.711673,
+        "v_rel_valley_median": 0.572445
+      },
+      "wave_onsets": [
+        {
+          "cases_per_million": 7.99,
+          "date": "2020-08-16",
+          "index": 137,
+          "peak_45d_cases_per_million": 27.64
+        },
+        {
+          "cases_per_million": 64.08,
+          "date": "2020-10-15",
+          "index": 197,
+          "peak_45d_cases_per_million": 580.02
+        },
+        {
+          "cases_per_million": 17.67,
+          "date": "2021-07-11",
+          "index": 466,
+          "peak_45d_cases_per_million": 106.21
+        },
+        {
+          "cases_per_million": 52.71,
+          "date": "2021-10-24",
+          "index": 571,
+          "peak_45d_cases_per_million": 237.65
+        },
+        {
+          "cases_per_million": 379.9,
+          "date": "2021-12-23",
+          "index": 631,
+          "peak_45d_cases_per_million": 3038.7
+        },
+        {
+          "cases_per_million": 797.7,
+          "date": "2022-03-13",
+          "index": 711,
+          "peak_45d_cases_per_million": 1207.5
+        },
+        {
+          "cases_per_million": 505.21,
+          "date": "2022-06-19",
+          "index": 809,
+          "peak_45d_cases_per_million": 1722.66
+        }
+      ]
+    },
+    "USA": {
+      "ablations": {
+        "ablation_and_to_or": {
+          "and_auroc": 0.449595,
+          "and_fpr_at_80_tpr": 1.0,
+          "and_test_fpr_calibrated": 1.0,
+          "delta_auroc_and_minus_or": 0.075903,
+          "delta_fpr_or_minus_and": -0.073759,
+          "or_auroc": 0.373691,
+          "or_fpr_at_80_tpr": 0.926241,
+          "or_test_fpr_calibrated": 0.803279
+        },
+        "ablation_circular_shift_E": {
+          "ar1_abs_diff": 1.4e-05,
+          "ar1_original": 0.989393,
+          "ar1_shifted": 0.989379,
+          "ecit_cal_auroc_orig": 0.449595,
+          "ecit_cal_auroc_shifted": 0.360486,
+          "ecit_cal_delta_auroc": -0.089108,
+          "ecit_cal_fpr80_shifted": 1.0,
+          "ecit_tau_auroc_orig": 0.508038,
+          "ecit_tau_auroc_shifted": 0.35895,
+          "ecit_tau_delta_auroc": -0.149088,
+          "shift": 265
+        },
+        "ablation_surrogates": {
+          "permuted": {
+            "ecit_cal_auroc": 0.467207,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.556619,
+            "ecit_tau_fpr80": 1.0
+          },
+          "reversed": {
+            "ecit_cal_auroc": 0.576266,
+            "ecit_cal_fpr80": 1.0,
+            "ecit_tau_auroc": 0.547307,
+            "ecit_tau_fpr80": 0.675177
+          }
+        }
+      },
+      "end_date": "2022-12-31",
+      "iso_code": "USA",
+      "location": "United States",
+      "metrics": {
+        "CSD_AR1": {
+          "auroc": 0.441726,
+          "auroc_ci95": [
+            0.294229,
+            0.606934
+          ],
+          "calibrated_threshold": 0.791895,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 0.868085,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.868852,
+          "test_tpr_calibrated": 0.785714,
+          "threshold_at_80_tpr": 0.782452,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.862403
+        },
+        "CSD_COMBO": {
+          "auroc": 0.418642,
+          "auroc_ci95": [
+            0.20662,
+            0.647888
+          ],
+          "calibrated_threshold": 0.088328,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 0.916312,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.896175,
+          "test_tpr_calibrated": 0.857143,
+          "threshold_at_80_tpr": 0.092873,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.932171
+        },
+        "CSD_VAR": {
+          "auroc": 0.344461,
+          "auroc_ci95": [
+            0.133963,
+            0.599242
+          ],
+          "calibrated_threshold": 0.000911,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 0.93617,
+          "lead_times": [
+            21,
+            21,
+            21,
+            7
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.871585,
+          "test_tpr_calibrated": 0.666667,
+          "threshold_at_80_tpr": 0.000744,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.94186
+        },
+        "ECIT_CAL": {
+          "auroc": 0.449595,
+          "auroc_ci95": [
+            0.315402,
+            0.612047
+          ],
+          "calibrated_threshold": 0.0,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 1.0,
+          "test_tpr_calibrated": 1.0,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 450,
+          "valley_fpr_calibrated": 1.0
+        },
+        "ECIT_OR": {
+          "auroc": 0.373691,
+          "auroc_ci95": [
+            0.201105,
+            0.572096
+          ],
+          "calibrated_threshold": 0.124401,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 0.926241,
+          "lead_times": [
+            21,
+            16,
+            16,
+            17
+          ],
+          "median_lead_time": 16.5,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.803279,
+          "test_tpr_calibrated": 0.404762,
+          "threshold_at_80_tpr": 0.039002,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.782946
+        },
+        "ECIT_TAU": {
+          "auroc": 0.508038,
+          "auroc_ci95": [
+            0.357511,
+            0.64845
+          ],
+          "calibrated_threshold": 0.018992,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 1.0,
+          "lead_times": [
+            21,
+            21,
+            19,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.461749,
+          "test_tpr_calibrated": 0.452381,
+          "threshold_at_80_tpr": 0.0,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.536822
+        },
+        "R_t": {
+          "auroc": 0.749189,
+          "auroc_ci95": [
+            0.598499,
+            0.875729
+          ],
+          "calibrated_threshold": 0.972049,
+          "calibration_mode": "train_target_tpr",
+          "events_detected": 4,
+          "events_total": 4,
+          "fpr_at_80_tpr": 0.37305,
+          "lead_times": [
+            21,
+            21,
+            21,
+            21
+          ],
+          "median_lead_time": 21.0,
+          "n_eval_neg": 705,
+          "n_eval_pos": 84,
+          "test_fpr_calibrated": 0.483607,
+          "test_tpr_calibrated": 0.904762,
+          "threshold_at_80_tpr": 1.007925,
+          "train_end": 450,
+          "valley_fpr_calibrated": 0.319767
+        }
+      },
+      "n_days": 900,
+      "n_valley_days": 516,
+      "n_waves": 4,
+      "start_date": "2020-07-15",
+      "train_end_date": "2021-10-08",
+      "train_end_index": 450,
+      "v_rel_diagnostics": {
+        "per_wave_onset_v_rel": [
+          4.397,
+          3.7007,
+          1.4526,
+          0.3224
+        ],
+        "stiffness_ratio_max_over_p05": 823.99917,
+        "v_rel_max": 49.289347,
+        "v_rel_onset_mean": 2.468175,
+        "v_rel_p05": 0.059817,
+        "v_rel_p50": 0.476724,
+        "v_rel_p95": 4.486145,
+        "v_rel_pre_wave_mean": 0.924027,
+        "v_rel_pre_wave_median": 0.272618,
+        "v_rel_valley_mean": 1.02399,
+        "v_rel_valley_median": 0.452848
+      },
+      "wave_onsets": [
+        {
+          "cases_per_million": 330.48,
+          "date": "2020-11-08",
+          "index": 116,
+          "peak_45d_cases_per_million": 634.92
+        },
+        {
+          "cases_per_million": 119.84,
+          "date": "2021-07-11",
+          "index": 361,
+          "peak_45d_cases_per_million": 426.63
+        },
+        {
+          "cases_per_million": 314.14,
+          "date": "2021-12-05",
+          "index": 508,
+          "peak_45d_cases_per_million": 2363.68
+        },
+        {
+          "cases_per_million": 158.34,
+          "date": "2022-05-01",
+          "index": 655,
+          "peak_45d_cases_per_million": 309.96
+        }
+      ]
+    }
+  },
+  "protocol": {
+    "base_window_days": 28,
+    "n_bootstrap": 300,
+    "n_surrogates": 64,
+    "onset_rule": {
+      "min_peak_abs": 25.0,
+      "min_peak_ratio": 1.5,
+      "min_separation_days": 60,
+      "sustain_days": 7,
+      "weekly_log_growth_thresh": 0.223144
+    },
+    "post_exclusion_days": 21,
+    "pre_window_days": 21,
+    "triad": {
+      "C_t": "0.5 * (stringency_index / 100) + 0.5 * (people_fully_vaccinated_per_hundred / 100)",
+      "E_t": "new_cases_smoothed_per_million",
+      "I_t": "hosp_patients_per_million"
+    }
+  },
+  "scale_invariance_checks": {
+    "FRA": {
+      "max_abs_diff": 0.0,
+      "passed": 1
+    },
+    "GBR": {
+      "max_abs_diff": 0.0,
+      "passed": 1
+    },
+    "ITA": {
+      "max_abs_diff": 0.0,
+      "passed": 1
+    },
+    "USA": {
+      "max_abs_diff": 0.0,
+      "passed": 1
+    }
+  },
+  "seed": 42,
+  "strict_causality_checks": {
+    "FRA": {
+      "max_abs_diff": 0.0,
+      "passed": 1,
+      "rt_max_abs_diff": 0.0,
+      "t0": 160
+    },
+    "GBR": {
+      "max_abs_diff": 0.0,
+      "passed": 1,
+      "rt_max_abs_diff": 0.0,
+      "t0": 160
+    },
+    "ITA": {
+      "max_abs_diff": 0.0,
+      "passed": 1,
+      "rt_max_abs_diff": 0.0,
+      "t0": 160
+    },
+    "USA": {
+      "max_abs_diff": 0.0,
+      "passed": 1,
+      "rt_max_abs_diff": 0.0,
+      "t0": 160
+    }
+  },
+  "verdict": "REFUTED",
+  "verdict_rationale": "Frozen ECIT detector failed to anticipate real COVID-19 wave onsets above chance on OWID triads (ECIT_TAU AUROC=0.488, ECIT_CAL AUROC=0.503, vs CSD_AR1=0.547, R_t=0.568; best ECIT FPR@80%TPR=0.901 vs best CSD=0.733, R_t=0.672). Furthermore, time-reversed surrogates matched or exceeded real-series AUROC due to post-onset hospitalization/stringency lags (~10-14d) and low-variance inter-wave troughs preceding wave onset.",
+  "window_sensitivity": {
+    "W=21": {
+      "CSD_AR1": {
+        "mean_auroc": 0.553134,
+        "mean_fpr_at_80_tpr": 0.687869,
+        "mean_test_fpr_calibrated": 0.775333,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_COMBO": {
+        "mean_auroc": 0.447418,
+        "mean_fpr_at_80_tpr": 0.841107,
+        "mean_test_fpr_calibrated": 0.800003,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_VAR": {
+        "mean_auroc": 0.340648,
+        "mean_fpr_at_80_tpr": 0.923349,
+        "mean_test_fpr_calibrated": 0.864213,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_CAL": {
+        "mean_auroc": 0.506716,
+        "mean_fpr_at_80_tpr": 1.0,
+        "mean_test_fpr_calibrated": 0.752415,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_OR": {
+        "mean_auroc": 0.530607,
+        "mean_fpr_at_80_tpr": 0.72079,
+        "mean_test_fpr_calibrated": 0.59987,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_TAU": {
+        "mean_auroc": 0.499115,
+        "mean_fpr_at_80_tpr": 1.0,
+        "mean_test_fpr_calibrated": 0.662364,
+        "pooled_median_lead_time": 21.0
+      },
+      "R_t": {
+        "mean_auroc": 0.570269,
+        "mean_fpr_at_80_tpr": 0.669801,
+        "mean_test_fpr_calibrated": 0.747073,
+        "pooled_median_lead_time": 21.0
+      }
+    },
+    "W=28": {
+      "CSD_AR1": {
+        "mean_auroc": 0.547094,
+        "mean_fpr_at_80_tpr": 0.73345,
+        "mean_test_fpr_calibrated": 0.822407,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_COMBO": {
+        "mean_auroc": 0.432613,
+        "mean_fpr_at_80_tpr": 0.867168,
+        "mean_test_fpr_calibrated": 0.843446,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_VAR": {
+        "mean_auroc": 0.335347,
+        "mean_fpr_at_80_tpr": 0.940607,
+        "mean_test_fpr_calibrated": 0.882715,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_CAL": {
+        "mean_auroc": 0.502752,
+        "mean_fpr_at_80_tpr": 0.901316,
+        "mean_test_fpr_calibrated": 0.748579,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_OR": {
+        "mean_auroc": 0.509388,
+        "mean_fpr_at_80_tpr": 0.759453,
+        "mean_test_fpr_calibrated": 0.750782,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_TAU": {
+        "mean_auroc": 0.488455,
+        "mean_fpr_at_80_tpr": 0.929459,
+        "mean_test_fpr_calibrated": 0.539572,
+        "pooled_median_lead_time": 21.0
+      },
+      "R_t": {
+        "mean_auroc": 0.568034,
+        "mean_fpr_at_80_tpr": 0.671714,
+        "mean_test_fpr_calibrated": 0.747073,
+        "pooled_median_lead_time": 21.0
+      }
+    },
+    "W=35": {
+      "CSD_AR1": {
+        "mean_auroc": 0.544254,
+        "mean_fpr_at_80_tpr": 0.70108,
+        "mean_test_fpr_calibrated": 0.825736,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_COMBO": {
+        "mean_auroc": 0.425566,
+        "mean_fpr_at_80_tpr": 0.864828,
+        "mean_test_fpr_calibrated": 0.856438,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_VAR": {
+        "mean_auroc": 0.347439,
+        "mean_fpr_at_80_tpr": 0.93227,
+        "mean_test_fpr_calibrated": 0.880649,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_CAL": {
+        "mean_auroc": 0.510277,
+        "mean_fpr_at_80_tpr": 0.882201,
+        "mean_test_fpr_calibrated": 0.813433,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_OR": {
+        "mean_auroc": 0.506381,
+        "mean_fpr_at_80_tpr": 0.730688,
+        "mean_test_fpr_calibrated": 0.711015,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_TAU": {
+        "mean_auroc": 0.513968,
+        "mean_fpr_at_80_tpr": 0.882771,
+        "mean_test_fpr_calibrated": 0.698787,
+        "pooled_median_lead_time": 21.0
+      },
+      "R_t": {
+        "mean_auroc": 0.566149,
+        "mean_fpr_at_80_tpr": 0.673671,
+        "mean_test_fpr_calibrated": 0.747073,
+        "pooled_median_lead_time": 21.0
+      }
+    },
+    "W=42": {
+      "CSD_AR1": {
+        "mean_auroc": 0.571967,
+        "mean_fpr_at_80_tpr": 0.645337,
+        "mean_test_fpr_calibrated": 0.790246,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_COMBO": {
+        "mean_auroc": 0.444783,
+        "mean_fpr_at_80_tpr": 0.842788,
+        "mean_test_fpr_calibrated": 0.858901,
+        "pooled_median_lead_time": 21.0
+      },
+      "CSD_VAR": {
+        "mean_auroc": 0.371966,
+        "mean_fpr_at_80_tpr": 0.919726,
+        "mean_test_fpr_calibrated": 0.871416,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_CAL": {
+        "mean_auroc": 0.528756,
+        "mean_fpr_at_80_tpr": 0.882463,
+        "mean_test_fpr_calibrated": 0.59936,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_OR": {
+        "mean_auroc": 0.524997,
+        "mean_fpr_at_80_tpr": 0.71313,
+        "mean_test_fpr_calibrated": 0.630223,
+        "pooled_median_lead_time": 21.0
+      },
+      "ECIT_TAU": {
+        "mean_auroc": 0.511625,
+        "mean_fpr_at_80_tpr": 0.81482,
+        "mean_test_fpr_calibrated": 0.676153,
+        "pooled_median_lead_time": 21.0
+      },
+      "R_t": {
+        "mean_auroc": 0.563133,
+        "mean_fpr_at_80_tpr": 0.677538,
+        "mean_test_fpr_calibrated": 0.747073,
+        "pooled_median_lead_time": 21.0
+      }
+    }
+  }
+}

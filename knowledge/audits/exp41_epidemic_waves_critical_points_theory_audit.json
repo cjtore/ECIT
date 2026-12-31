@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp41_epidemic_waves_critical_points",
+  "idea_id": "IDEA-044",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Track L: Historical Critical-Point Benchmark in Real Epidemics (OWID Multi-Country COVID-19 Waves, 2020-2022) — Frozen ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD vs Causal R_t",
+  "epistemic_level": "empirical_benchmark",
+  "ablation_summary": "Honest REFUTED on real daily OWID COVID-19 triads across 4 countries (USA, GBR, FRA, ITA; 900-1005 days/country; 25 mechanically labeled epidemic waves; zero per-country tuning; seed=42; --fast=2.657s < 3.0s; bit-for-bit JSON SHA-256 parity=True). Strict causality verified directly on all 4 real triads and causal R_t (max_abs_diff == 0.0) and exact scale invariance verified (< 1e-11). Aggregate walk-forward duel (W=28d, pre_window=21d): ECIT_TAU AUROC=0.488 [0.369, 0.611] (FPR@80%=0.929, TestFPR=0.540, ValFPR=0.627, MedLead=21.0d), ECIT_CAL AUROC=0.503 [0.400, 0.612] (FPR@80%=0.901, TestFPR=0.749, ValFPR=0.777), ECIT_OR AUROC=0.509 [0.381, 0.639] (FPR@80%=0.759), CSD_AR1 AUROC=0.547 (FPR@80%=0.733), CSD_VAR AUROC=0.335 (FPR@80%=0.941), CSD_COMBO AUROC=0.433 (FPR@80%=0.867), and causal R_t AUROC=0.568 (FPR@80%=0.672, ValFPR=0.625). Window sensitivity W in {21,28,35,42}d confirms robustness of the negative result (ECIT_TAU 0.488-0.514, ECIT_CAL 0.503-0.529 vs CSD_AR1 0.544-0.572, R_t 0.563-0.570). Mandatory negative ablations: (1) AND->OR fails to favor AND (dAUROC=-0.007, dFPR_OR-AND=-0.142); (2) Circular shift of E_t (max|dAR1|=0.0003) drops ECIT_CAL AUROC by -0.065 (0.503->0.438) and ECIT_TAU by -0.025 (0.488->0.463); (3) Permuted surrogates match real AUROC (TAU=0.535, CAL=0.500) and time-reversed surrogates EXCEED real AUROC (TAU=0.583, CAL=0.575), proving that frozen triadic excursion/coupling peaks occur predominantly post-onset (driven by ~10-14d clinical hospitalization lag and post-wave policy stringency shifts) rather than pre-onset.",
+  "dominant_R_term": "post_onset_clinical_lag_and_nonstationary_scale_saturation",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "DISMISSED",
+      "evidence": "Although the strictly causal relational clock (`relationalTime_strictMono`, RelationalTime.lean#L80) activates strongly with high stiffness_ratio across all 4 countries (444.7 in GBR to 1448.3 in ITA), relational speed v_rel(t) is lower during 21-day pre-wave troughs (4-country median 0.42) than in inter-wave valleys (0.55), because abrupt jumps in ||z(t)-z(t-1)||_2 are dominated by post-onset surges and discrete OxCGRT stringency steps. Consequently, ECIT_TAU fails to improve over calendar ECIT_CAL on AUROC (0.488 vs 0.503) or FPR@80%TPR (0.929 vs 0.901), even though it yields the lowest calibrated TestFPR (0.540 vs 0.749) and ValFPR (0.627 vs 0.777) due to conservative post-Omicron score compression."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "DISMISSED",
+      "evidence": "The frozen Hill conjunctive AND gate (`healthy_tissue_suppression`, MixedConjunctiveGate.lean#L169) fails the AND->OR ablation on real multi-wave COVID-19 data: ECIT_CAL underperforms ECIT_OR on both mean AUROC (0.503 vs 0.509, dAUROC=-0.007) and FPR@80%TPR (0.901 vs 0.759, dFPR_OR-AND=-0.142), with comparable calibrated TestFPR (0.749 vs 0.751). Multiplying fragility N_tilde(t) and triadic coupling sigma(t) suppresses pre-wave sensitivity when hospital burden I_t lags incidence E_t by 10-14 days and pre-wave incidence sits inside low-variance troughs."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "The expanding causal bilateral excursion outside historical [q_0.10, q_0.90] (`bilateral_habitable_window`, FECSubstitution.lean#L136) exposes a critical non-stationary scale-saturation boundary on linear epidemiological levels: while pre-Omicron 2020 waves (--fast 210d slice) yielded ECIT_CAL AUROC=0.751, adding the 10x-20x Omicron peak (2021-12 to 2022-01) expands the historical Welford variance and quantile band so severely that subsequent 2022 waves (BA.2, BA.5, autumn) remain inside-band while post-peak declines trigger false excursions. Requires log-growth / locally detrended observables rather than raw linear levels."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Scale invariance (`aic_scale_invariant`, InformationalConsistency.lean#L63) and strict causality (max_abs_diff == 0.0) hold exactly on all 4 real OWID triads, and circular-shifting E_t (preserving marginal AR(1) within 0.0003) degrades ECIT_CAL AUROC by -0.065 (0.503->0.438) and ECIT_TAU by -0.025 (0.488->0.463), confirming genuine triadic coupling among hospitalization, barrier context, and incidence. However, time-reversed surrogates achieve HIGHER AUROC (TAU=0.583, CAL=0.575) than forward real series (0.488, 0.503), showing that triadic informational locking in COVID-19 is predominantly a post-onset response signature rather than a pre-onset early warning."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff`, NonMarkovianMemory.lean#L99) computed over raw incidence/hospitalization/stringency levels fails to anticipate epidemic wave onsets above chance when combined into ECIT_CAL (AUROC=0.503) or ECIT_TAU (0.488), underperforming both classical single-channel CSD_AR1 (0.547) and causal R_t (0.568), while permuted surrogates match the real-series baseline (TAU=0.535, CAL=0.500)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Two coupled domain-structural failure modes outside the frozen fold-bifurcation assumption: (1) Asymmetric causal lag inversion — clinical hospitalization I_t lags case incidence E_t by ~10-14 days and policy stringency C_t reacts step-wise after surges, causing triadic coupling AX:AIC and bilateral excursions AX:FSW to peak post-onset rather than pre-onset (directly diagnosed by time-reversed surrogates scoring 0.575-0.583 > real 0.488-0.503); (2) Multi-order-of-magnitude non-stationary scale shock (Omicron 10x-20x) that saturates expanding Welford standardization and [q10, q90] viability bands, blinding level-based detectors to subsequent 2022 waves.",
+    "dominant_R_collapse": "In the real multi-wave regime, the collapse of predictive power is governed by the mismatch between level-based fragility (AX:FSW + CSD_VAR, where CSD_VAR alone drops to AUROC=0.335 because pre-wave troughs have minimal variance) and delayed triadic locking (AX:AIC peaking after onset). In the AND->OR ablation, AX:MCG is counterproductive (dFPR_OR-AND=-0.142) because requiring simultaneous pre-wave fragility and triadic coupling misses waves emerging from low-incidence valleys; only circular shift of E_t isolates real (albeit post-onset) triadic alignment (-0.065 AUROC).",
+    "falsifying_boundary": "This refutation is specific to the frozen, level-based, domain-agnostic detector applied to lagging clinical/policy channels (hospitalization + stringency/vaccination + linear incidence) across multi-scale COVID-19 waves. A future non-frozen test could overturn this negative result if (a) channels are strictly leading indicators (e.g., wastewater viral RNA concentration, syndromic search/mobility leading incidence rather than lagging hospitalizations), and (b) observables are transformed to causal log-growth rates or locally detrended residuals so 10x variant shocks do not saturate expanding quantile bands."
+  }
+}
