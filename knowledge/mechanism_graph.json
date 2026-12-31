@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 24,
-    "num_edges": 106,
+    "num_audits": 25,
+    "num_edges": 110,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 14,
@@ -309,6 +309,19 @@
       }
     },
     {
+      "experiment_id": "exp34_mru_renormalization_eft_bridge",
+      "idea_id": "IDEA-037",
+      "chain_id": "QNT",
+      "title": "Track E: Puente AX:MRU <-> Grupo de Renormalización / Teorías Efectivas de Campos (exp34)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "spatial_dimensionality_and_microscopic_coupling",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Relevant-direction amplification of finite-size Tc estimation error under block-spin RG: when evaluating K_eff(b) at a slightly noisy finite-size Tc_est on small lattices (L=16, b=4 -> 4x4 spins), the relevant thermal RG eigenvalue lambda_T = b^(1/nu) = b amplifies residual delta_t = (Tc_est - Tc)/Tc linearly with b, competing with the exponential contraction of the irrelevant J2 mode. Separating relevant drift from irrelevant wash-out requires either larger lattices (L=32, where |dK_eff| contracts monotonically 0.0923 -> 0.0240 -> 0.0047 -> 0.0011) or evaluating strictly on the critical manifold via the Binder crossing U4*.",
+        "dominant_R_collapse": "Removing spatial dimensionality (d=2 -> d=1, Ablation 1), exceeding the critical thermal boundary (T=12.0 >> Tc, Ablation 2), or zeroing microscopic coupling (J1=J2=0, Ablation 3) all drove AX:AIC excess_bits from 0.1658 / 0.1512 bits (p=0.0050, triadic_coupled=True) down to exactly 0.0000 bits (triadic_coupled=False). In Ablation 2, MPLE K_eff(b) collapsed 10x from 0.0828 (b=1) to 0.0083 (b=4); in Ablation 3, C_nn and K_eff collapsed to 0.0053.",
+        "falsifying_boundary": "This bridge relies on ferromagnetic, non-frustrated, short-range Z2 spin couplings (J1=1, J2=0.15 > 0) in d=2. It would be falsified or forced into a different universality class by: (a) antiferromagnetic frustrating NNN coupling J2/J1 < -0.5 (driving a striped Ashkin-Teller / first-order transition where U4* is no longer universal 2D Ising); (b) long-range power-law interactions J(r) ~ r^-(d+sigma) with sigma < 2 (violating AX:APC locality and creating a phase transition even in d=1 for sigma <= 1); or (c) continuous O(2)/O(3) spin symmetries in d=2 where Mermin-Wagner forbids conventional long-range order (pushing d_lc from 1 to 2)."
+      }
+    },
+    {
       "experiment_id": "exp35_chemistry_predictive_framework",
       "idea_id": "IDEA-038",
       "chain_id": "CHM",
@@ -327,7 +340,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 17,
+      "total_edges": 18,
       "chains": [
         "AST",
         "BIO",
@@ -342,7 +355,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 10,
+      "REFINED": 11,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -350,7 +363,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "AST",
         "BIO",
@@ -364,7 +377,25 @@
         "TEEA"
       ],
       "VALIDATED": 11,
-      "REFINED": 2,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:APC",
+      "layer": "primary_axiom",
+      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
+      "total_edges": 7,
+      "chains": [
+        "BIO",
+        "DIC",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -406,23 +437,6 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
-    },
-    {
-      "id": "AX:APC",
-      "layer": "primary_axiom",
-      "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 6,
-      "chains": [
-        "BIO",
-        "DIC",
-        "IMM",
-        "NEU",
-        "QBP"
-      ],
-      "VALIDATED": 2,
-      "REFINED": 4,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
     },
     {
       "id": "CH:PERSPECTIVE_NETWORK",
@@ -609,6 +623,36 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
+      "total_edges": 2,
+      "chains": [
+        "CHM",
+        "QNT"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
+      "inductive_coverage_experiments": 25,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "CHM",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ]
+    },
+    {
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
@@ -633,35 +677,6 @@
       "REFINED": 0,
       "NEW_MECHANISM": 1,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 1,
-      "chains": [
-        "CHM"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0,
-      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 24,
-      "inductive_coverage_chains": [
-        "AST",
-        "BIO",
-        "CHM",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ]
     },
     {
       "id": "AX:RQA",
@@ -1579,6 +1594,42 @@
       "evidence": "Dimensionless rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42) confirms significant triadic coupling in all 4 active models (excess_bits: NZM=1.644, NAF=2.167, FSW=2.050, MCG=1.237; all p=0.0050, triadic_coupled=True) and clean decoupling (triadic_coupled=False, excess_bits=0.0) in all tested ablations. Refinement: in minimal 1-2 variable toy models, rank-normal scale invariance requires avoiding algebraically 1-channel-collinear observables (using |x*y| instead of -g*y in NZM) and including a realistic observation floor (sigma_obs=1e-3 in MCG) so negligible 1e-4 off-state tails are not rescaled to unit variance."
     },
     {
+      "experiment_id": "exp34_mru_renormalization_eft_bridge",
+      "idea_id": "IDEA-037",
+      "chain_id": "QNT",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "Multiscale recursive coarse-graining (MRU.lean#L55, MRU.lean#L71, Triad.lean#L49) washes out irrelevant microscopic NNN coupling J2=0.15 by 98.8% across block scales b=1->4 (||dK_bare||=0.0923 -> |dK_eff(b=4)|=0.0011) while preserving the universal 2D Ising Binder cumulant crossing (U4*=0.6043 vs 0.6145, |dU4*|=0.0102) despite a +20.3% shift in non-universal Tc (2.2761 -> 2.7388)."
+    },
+    {
+      "experiment_id": "exp34_mru_renormalization_eft_bridge",
+      "idea_id": "IDEA-037",
+      "chain_id": "QNT",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "compute_triadic_aic_bits (InformationalConsistency.lean#L63, 200 surrogates) cleanly separates active 2D critical multiscale coupling (excess=0.1658 and 0.1512 bits, p=0.0050, triadic_coupled=True) from all three negative ablations (0.0000 excess bits, triadic_coupled=False). Classified REFINED because empirical testing established two mandatory methodological guards: (1) overlapping spatial supports for (m_micro, m_block, E_eff) induce spurious O(1/N_b) algebraic correlation even at J1=J2=0, requiring strictly disjoint spatial partitions; and (2) single-trajectory Metropolis critical slowing down (tau_int ~ L^z) inflates circular-shift nulls, requiring independent equilibrium ensemble sampling."
+    },
+    {
+      "experiment_id": "exp34_mru_renormalization_eft_bridge",
+      "idea_id": "IDEA-037",
+      "chain_id": "QNT",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Diagonal next-nearest-neighbor interactions (J2=0.15) act as RG-irrelevant short-range multipole perturbations that contract exponentially under b=2 majority-rule blocking, yielding a local nearest-neighbor effective theory at macro scales consistent with the classical local limit (PrimaryAxioms.lean#L90)."
+    },
+    {
+      "experiment_id": "exp34_mru_renormalization_eft_bridge",
+      "idea_id": "IDEA-037",
+      "chain_id": "QNT",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "Confirmed across all three negative ablations (d=1, T=12.0 >> Tc, J1=J2=0). Classified REFINED because the exact 1D vs 2D contrast reveals a structural dimensional lower critical boundary (d_lc=1 for Z2 symmetry, empirical anchor for Frontier L1): in d=1, no finite T>0 sustains long-range order (K_n -> 0 monotonically, xi(T) < inf, m=0), proving that spatial dimensionality d is a discrete structural component of C_min (Triad.lean#L94) rather than a smooth continuous parameter."
+    },
+    {
       "experiment_id": "exp35_chemistry_predictive_framework",
       "idea_id": "IDEA-038",
       "chain_id": "CHM",
@@ -1638,16 +1689,17 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 1,
+      "total_edges": 2,
       "chains": [
-        "CHM"
+        "CHM",
+        "QNT"
       ],
-      "VALIDATED": 1,
+      "VALIDATED": 2,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 24,
+      "inductive_coverage_experiments": 25,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1670,7 +1722,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 17,
+      "total_edges": 18,
       "chains": [
         "AST",
         "BIO",
@@ -1685,7 +1737,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 10,
+      "REFINED": 11,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1732,15 +1784,16 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 6,
+      "total_edges": 7,
       "chains": [
         "BIO",
         "DIC",
         "IMM",
         "NEU",
-        "QBP"
+        "QBP",
+        "QNT"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1749,7 +1802,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "AST",
         "BIO",
@@ -1763,7 +1816,7 @@
         "TEEA"
       ],
       "VALIDATED": 11,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -1951,6 +2004,7 @@
     "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1,
     "holographic_ood_boundary_shift_vs_substrate_disagreement": 1,
     "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1,
+    "spatial_dimensionality_and_microscopic_coupling": 1,
     "critical_point_hessian_and_context_polarity": 1
   }
 }
