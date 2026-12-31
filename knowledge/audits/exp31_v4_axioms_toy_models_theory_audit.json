@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp31_v4_axioms_toy_models",
+  "idea_id": "IDEA-033",
+  "chain_id": "QNT/QBP/AST/IMM",
+  "title": "Minimal Hand-Verifiable Toy Models for the 4 Promoted ECIT v4 Secondary Axioms (AX:NZM, AX:NAF, AX:FSW, AX:MCG)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Four elementary 1-2 variable dynamical systems verified analytically and numerically (Radau vs BDF max diff <= 1.49e-9, bit-for-bit SHA-256 parity=True, --fast=2.35s). (1) AX:NZM: active 2-mode underdamped (2g>lam) gives N_BLP=1.088736 (analytical 1.088742, err=5.45e-6, min_gamma_eff=-24.15); GKSL memoryless limit and overdamped K>0 (tau_mem=0.4) both collapse to exact N_BLP=0.0. (2) AX:NAF: 2-site Lindblad dimer gives unimodal peak eta(gamma*=3.30)=0.42373 vs eta(0)=0.23658 (1.79x gain, ana err=1.11e-13); Zeno gamma=100 collapses to 0.07406 and suprathreshold Delta=0 reverts to strict monotone decrease (0.67385 -> 0.53191). (3) AX:FSW: 1D dissipative balance under u1=0 yields bounded window [0.2679, 3.7321] with u_opt=2.00 (xi=0.50, B*=1.50000); all 3 ablations (u1=u2=0, eta_acc=0, u2>=u_max) collapse to B*<=2.94e-10. (4) AX:MCG: 2-variable Hill gate verifies T59 duality 100.0% (inv_err=5.55e-17), healthy guard-band FPR_AND=0.0% vs FPR_OR=100.0% (+100.0 pp), and exact suppression in healthy (2.57e-4) and L=0 (0.0) ablations.",
+  "dominant_R_term": "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "VALIDATED",
+      "evidence": "2-mode damped qubit + auxiliary bath mode reproduces exact Nakajima-Zwanzig kernel K(tau)=g^2*exp(-lam*tau). Underdamped strong coupling (g=2.0, lam=0.8) yields N_BLP=1.088736 vs analytical 1.088742 (err=5.45e-6, Radau-vs-BDF=1.49e-9, min_gamma_eff=-24.15), while both GKSL Markovian ablation and overdamped positive-memory ablation (g=0.6, lam=2.5, tau_mem=0.4) yield exact N_BLP=0.0, confirming NonMarkovianMemory.lean#L99, #L161, #L264, #L283."
+    },
+    {
+      "mechanism_id": "AX:NAF",
+      "status": "VALIDATED",
+      "evidence": "2-site Lindblad dimer with detuning Delta=4.0, J=1.0, kappa=1.0, Gamma=0.2 derives NoiseAssistedFacilitation.lean `nafEfficiency` from first principles with exact optimum gamma_tilde*=sqrt(b/d)=|Delta|=4.0 (gamma*=3.30), giving 1.79x efficiency gain (0.23658 -> 0.42373, ana err=1.11e-13, Radau-vs-BDF=5.71e-12), Zeno collapse at gamma=100 (0.07406), and exact collapse to strictly monotonically decreasing `nafSuprathreshold` at Delta=0 (0.67385 -> 0.53191)."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "1D dissipative balance ODE dB/dt = [F_eff*(1 - u2/u_max) - F_min - mu*B]*B under u1=0 validates the bilateral aphotic window [0.2679, 3.7321] with exact interior optimum u_opt=2.00 (xi=0.50, B*=1.50000, Radau-vs-BDF=8.62e-12) and total collapse across all 3 negative ablations (u1=u2=0: 2.94e-10; eta_acc=0: 2.94e-10; u2=4.5>=u_max: 5.19e-18). Refinement over idealized Lean `fswViability` product window [0.25, 4.0]: when overload attenuates energy harvest prior to subtracting fixed maintenance F_min, both window endpoints contract strictly inward and viability requires eta_acc*k2*u_max > 4*F_min rather than > F_min."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "VALIDATED",
+      "evidence": "2-variable Hill gate (N_max=1.0, N_crit=0.35, L_crit=0.30, n=10) + linear response ODE confirms T59 (`inverted_cmin_duality_iso`, MixedConjunctiveGate.lean#L231) at 100.0% across the 81x81 grid (involution err=5.55e-17, dual channel strictly increasing), TPR_AND=100.0% in active quadrant, healthy guard-band false-alarm gap FPR_AND=0.0% vs FPR_OR=100.0% (+100.0 pp), and suppression under healthy (G_AND=2.57e-4) and L=0 (G_AND=0.0) ablations (Radau-vs-BDF=4.68e-10)."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "VALIDATED",
+      "evidence": "In the AX:NZM 2-mode system, composite system+bath regularized relational time tau_SE(t) remains strictly increasing (tau_SE(10)=8.7833, min dtau_SE/dt=0.4472 > 0) across all reduced-subsystem backflow windows (41.9% of [0,10]), directly illustrating RelationalTime.lean#L80 and NonMarkovianMemory.lean#L303."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Dimensionless rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42) confirms significant triadic coupling in all 4 active models (excess_bits: NZM=1.644, NAF=2.167, FSW=2.050, MCG=1.237; all p=0.0050, triadic_coupled=True) and clean decoupling (triadic_coupled=False, excess_bits=0.0) in all tested ablations. Refinement: in minimal 1-2 variable toy models, rank-normal scale invariance requires avoiding algebraically 1-channel-collinear observables (using |x*y| instead of -g*y in NZM) and including a realistic observation floor (sigma_obs=1e-3 in MCG) so negligible 1e-4 off-state tails are not rescaled to unit variance."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Factor-of-4 viability tightening in smooth physical AX:FSW ODEs: subtracting fixed maintenance F_min after overload attenuation (1 - u2/u_max) replaces the idealized product-form existence threshold eta_acc*k2*u_max > F_min with the stricter quadratic discriminant condition eta_acc*k2*u_max > 4*F_min, strictly narrowing both endpoints of the habitable window while preserving the symmetric midpoint xi_opt = 0.50.",
+    "dominant_R_collapse": "Each axiom's structural gate dominates its collapse while baseline decay/dissipation remains dynamically idle: coherent exchange ratio 2g/lam in AX:NZM (overdamped K>0 collapses N_BLP to 0 despite tau_mem=0.4), detuning barrier Delta and dephasing window in AX:NAF (Delta=0 eliminates facilitation), bilateral surplus-vs-overload balance in AX:FSW, and multiplicative conjunction g_def(N)*g_sig(L) in AX:MCG.",
+    "falsifying_boundary": "In AX:NZM, adding Markovian dephasing gamma_phi > 2*Omega would damp oscillations before the first zero-crossing and suppress N_BLP to 0; in AX:NAF, non-Markovian colored dephasing could shift gamma* away from |Delta|; in AX:FSW, nonlinear allometric maintenance F_min(B) could break midpoint symmetry xi_opt=0.5; in AX:MCG, low Hill cooperativity (n <= 2) would erode the AND/OR healthy false-alarm gap."
+  }
+}
