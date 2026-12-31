@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 25,
-    "num_edges": 110,
+    "num_audits": 26,
+    "num_edges": 119,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 14,
+    "num_high_tension": 16,
     "num_candidates": 3
   },
   "experiments": [
@@ -309,6 +309,19 @@
       }
     },
     {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "title": "3-Level Bottom-Up Ascending ICE Chain: Microscopic AX:MCG + AX:FSW Subsumption into Macroscopic AX:ETA, AX:APC, AX:PCP, and AX:AIC",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "mesoscale_diffusive_homogenization_and_mixed_conjunctive_fsw_gate",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Two unpredicted multiscale diagnostic subtleties emerged during verification: (1) passive exogenous diffusive dissipation (4.57 units from diffusing focal signal L_i) persists even when active emergent dissipation collapses to exact 0.0 in Gate/FSW-OFF ablations, requiring decomposition of AX:ETA into active-cycle vs passive-transport entropy production; and (2) under shared exogenous forcing psi(t), total-correlation excess_bits remains ~0.9 bits from pairwise (I,C) synchrony even when E is fully decoupled (r_min~0.01), proving that full triadic_coupled gating is essential.",
+        "dominant_R_collapse": "Mesoscale diffusive transport (D) and the multiplicative local gate (AX:MCG x AX:FSW) jointly govern vertical collapse: setting D=0 prevents spatially separated signal and deficit fields from overlapping (99.97% collapse), and setting Gate=OFF or u_2=0 causes 100.0% collapse, whereas baseline linear decay rates (r_N, gamma_L, mu_A) remain dynamically idle during healthy homeostasis.",
+        "falsifying_boundary": "This bottom-up subsumption result would be falsified if (a) mesoscale diffusion were slow relative to local reaction kinetics (D_scale < 0.15, where Jensen/Reynolds nonlinear gate fluctuations drive subsumption NRMSE > 10% and break 3-ODE closure), (b) microscopic heterogeneity in N_crit or u_2 exceeded the AX:FSW window width so that mean-field parameters no longer predict bimodal patch survival, or (c) Hill cooperativity dropped to n <= 2 where the healthy AND vs OR macroscopic false-alarm gap erodes."
+      }
+    },
+    {
       "experiment_id": "exp34_mru_renormalization_eft_bridge",
       "idea_id": "IDEA-037",
       "chain_id": "QNT",
@@ -340,10 +353,11 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 18,
+      "total_edges": 19,
       "chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "DIC",
         "FOR",
@@ -355,7 +369,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 11,
+      "REFINED": 12,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -363,10 +377,11 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 14,
+      "total_edges": 15,
       "chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "DIC",
         "FOR",
@@ -376,7 +391,7 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 11,
+      "VALIDATED": 12,
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -385,16 +400,17 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "BIO",
+        "BIO/HYD/DIC",
         "DIC",
         "IMM",
         "NEU",
         "QBP",
         "QNT"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -455,6 +471,56 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 5,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 5,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:MCG",
+      "layer": "secondary_axiom",
+      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
+      "total_edges": 5,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "DIC",
+        "IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 0,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
@@ -487,6 +553,22 @@
       "DISMISSED": 0
     },
     {
+      "id": "CH:SUBSUMPTION",
+      "layer": "chain_mechanism",
+      "name": "Subsunción Jerárquica de Cadenas (T30)",
+      "total_edges": 4,
+      "chains": [
+        "BIO/HYD/DIC",
+        "DIC",
+        "HYD",
+        "IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
@@ -499,53 +581,6 @@
       ],
       "VALIDATED": 3,
       "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:ETA",
-      "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 4,
-      "chains": [
-        "AST",
-        "BIO",
-        "CHM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 4,
-      "chains": [
-        "AST",
-        "BIO",
-        "CHM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MCG",
-      "layer": "secondary_axiom",
-      "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 4,
-      "chains": [
-        "CHM",
-        "DIC",
-        "IMM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -579,19 +614,36 @@
       "DISMISSED": 0
     },
     {
-      "id": "CH:SUBSUMPTION",
-      "layer": "chain_mechanism",
-      "name": "Subsunción Jerárquica de Cadenas (T30)",
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
       "total_edges": 3,
       "chains": [
-        "DIC",
-        "HYD",
-        "IMM"
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT"
       ],
       "VALIDATED": 3,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
+      "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
+      "inductive_coverage_experiments": 26,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ]
     },
     {
       "id": "AX:NZM",
@@ -609,6 +661,20 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:PCP",
+      "layer": "secondary_axiom",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "total_edges": 3,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:FINITUDE",
       "layer": "chain_mechanism",
       "name": "Finitud Estructural y Cota Multiplicativa (T29)",
@@ -616,49 +682,6 @@
       "chains": [
         "HYD",
         "IMM"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 2,
-      "chains": [
-        "CHM",
-        "QNT"
-      ],
-      "VALIDATED": 2,
-      "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0,
-      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 25,
-      "inductive_coverage_chains": [
-        "AST",
-        "BIO",
-        "CHM",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ]
-    },
-    {
-      "id": "AX:PCP",
-      "layer": "secondary_axiom",
-      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 2,
-      "chains": [
-        "CHM"
       ],
       "VALIDATED": 1,
       "REFINED": 1,
@@ -1594,6 +1617,87 @@
       "evidence": "Dimensionless rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42) confirms significant triadic coupling in all 4 active models (excess_bits: NZM=1.644, NAF=2.167, FSW=2.050, MCG=1.237; all p=0.0050, triadic_coupled=True) and clean decoupling (triadic_coupled=False, excess_bits=0.0) in all tested ablations. Refinement: in minimal 1-2 variable toy models, rank-normal scale invariance requires avoiding algebraically 1-channel-collinear observables (using |x*y| instead of -g*y in NZM) and including a realistic observation floor (sigma_obs=1e-3 in MCG) so negligible 1e-4 off-state tails are not rescaled to unit variance."
     },
     {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "The 3-level system decomposes consistently into (I, C_min, E) across micro, mesoscale, and macroscopic strata: Level-0 local gated states (AX:MCG + AX:FSW) coupled via Level-1 diffusive synchronization become the Level-2 macroscopic invariance governed by AX:ETA, AX:APC, AX:PCP, and AX:AIC."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "CH:SUBSUMPTION",
+      "mechanism_layer": "chain_mechanism",
+      "status": "REFINED",
+      "evidence": "Zero-fit-parameter coarse-graining Phi: R^{60} -> R^3 achieves combined_NRMSE=0.01178 (1.18%) at D_scale=1.0 (coherence=0.9999) and 0.00651 at D_scale=1.5, validating ICEChains.lean#L47 in the homogenized regime. Refinement: the D-sweep reveals a sharp mesoscale homogenization threshold (D_scale=0.15 -> NRMSE=9.45%; D_scale=0.05 -> 19.16%; D_scale=0.0 -> 33.61%): below fast diffusive mixing, nonlinear Jensen/Reynolds gate residuals <G(N_i,L_i)> != G(<N>,<L>) break macroscopic subsumption."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Local mixed conjunctive gate (N_i < N_crit=0.42 AND L_i > L_crit=0.30, Hill n=10) controls upward emergence across all 3 levels: disabling the gate collapses A_macro by 100.0% (0.6488 -> 0.0) and active entropy production to 0.0, while substituting AND -> OR in healthy tissue (kappa_dam=0) causes microscopic false alarms to propagate upward to macroscale (A_macro peak 0.00159 -> 0.65591, gap +0.6543, wasted active dissipation 366.8x, metabolic integrity loss 0.00020 -> 0.08476)."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Local bilateral energy window (u_1=0, substitute source u_2=2.0 in habitable window (0.3266, 3.6734) with +/-6% patch heterogeneity) supplies the nonequilibrium affinity driving macroscopic persistence; zeroing u_2=0 collapses all 3 levels by 100.0% (A_macro=0.0, sigma_active=0.0, AX:AIC triadic_coupled=False)."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Active macroscopic dissipative entropy production is strictly positive (sigma_macro_mean=0.37852, integral=15.1325) and satisfies the coarse-graining Data Processing Inequality (15.1325 <= sigma_micro_integral=18.7952, with 3.6627 dissipated in mesoscale Fickian gradients). Refinement: in Ablation 2 (Gate OFF / FSW u_2=0), passive spatial diffusion of the exogenous focal signal L_i still generates 4.5697 of passive transport dissipation even while emergent active-cycle dissipation collapses to exact 0.0; macroscopic AX:ETA diagnostics must therefore separate emergent active-cycle dissipation from passive exogenous transport."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:PCP",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Macroscopic order-creation work (2.0320) remains strictly bounded by macroscopic dissipative entropy export (15.1325, ratio=0.1343 < 1.0) in the active regime and collapses to 0.0 when the local gate or AX:FSW source is turned off."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:APC",
+      "mechanism_layer": "primary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Conservative periodic discrete Laplacian ensures exact cancellation of internal mesoscale diffusive fluxes in the macroscopic balance (max_internal_diffusive_flux_err=6.55e-16) and tight integral mass/flux closure across all three fields (max_integral_balance_err=3.12e-5)."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42, SI unit invariance diff=0.0) confirms significant triadic coupling in the active chain both macroscopically (aic=2.6279, excess=1.1816 bits, p=0.0050, r_min=0.7586, triadic_coupled=True) and across the noise-free Level 0->1->2 mesoscale bridge (aic=4.0498, excess=2.7303 bits, p=0.0050, triadic_coupled=True), while collapsing to triadic_coupled=False in D=0 (meso_aic=0.0) and Gate/FSW OFF (meso_aic=0.0). Refinement: under a shared exogenous pulse drive psi(t), pairwise correlation r_ic~0.92 still yields positive total-correlation excess_bits~0.89-0.96 even when E is completely decoupled (r_min~0.01); hence the full triadic_coupled criterion (p<0.05 AND both |r_ie|>p95 and |r_ce|>p95) is mandatory rather than scalar excess_bits>0 alone."
+    },
+    {
+      "experiment_id": "exp32_bottom_up_macro_ice_chain",
+      "idea_id": "IDEA-034",
+      "chain_id": "BIO/HYD/DIC",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Cutting mesoscale spatial coupling (D=0) isolates the emitter and deficit patches so the local AX:MCG conjunction cannot fire across the domain, triggering vertical collapse (99.97% peak activity drop, 0.0% bulk recruitment, coherence 0.9999 -> 0.1000, subsumption error 28.5x higher)."
+    },
+    {
       "experiment_id": "exp34_mru_renormalization_eft_bridge",
       "idea_id": "IDEA-037",
       "chain_id": "QNT",
@@ -1689,20 +1793,22 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
+        "BIO/HYD/DIC",
         "CHM",
         "QNT"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 25,
+      "inductive_coverage_experiments": 26,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "DIC",
         "FOR",
@@ -1722,10 +1828,11 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 18,
+      "total_edges": 19,
       "chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "DIC",
         "FOR",
@@ -1737,7 +1844,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 11,
+      "REFINED": 12,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1784,16 +1891,17 @@
       "id": "AX:APC",
       "layer": "primary_axiom",
       "name": "Acoplamiento y Propagación Contextual (APC / Lente FEC)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "BIO",
+        "BIO/HYD/DIC",
         "DIC",
         "IMM",
         "NEU",
         "QBP",
         "QNT"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1802,10 +1910,11 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 14,
+      "total_edges": 15,
       "chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "DIC",
         "FOR",
@@ -1815,7 +1924,7 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 11,
+      "VALIDATED": 12,
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1850,17 +1959,34 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:FSW",
+      "id": "AX:ETA",
       "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 4,
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 5,
       "chains": [
         "AST",
         "BIO",
+        "BIO/HYD/DIC",
+        "CHM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 5,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
         "CHM",
         "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1900,11 +2026,12 @@
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
+        "BIO/HYD/DIC",
         "CHM"
       ],
-      "VALIDATED": 1,
+      "VALIDATED": 2,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1935,6 +2062,22 @@
         "IMM"
       ],
       "VALIDATED": 1,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "CH:SUBSUMPTION",
+      "layer": "chain_mechanism",
+      "name": "Subsunción Jerárquica de Cadenas (T30)",
+      "total_edges": 4,
+      "chains": [
+        "BIO/HYD/DIC",
+        "DIC",
+        "HYD",
+        "IMM"
+      ],
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2004,6 +2147,7 @@
     "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1,
     "holographic_ood_boundary_shift_vs_substrate_disagreement": 1,
     "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1,
+    "mesoscale_diffusive_homogenization_and_mixed_conjunctive_fsw_gate": 1,
     "spatial_dimensionality_and_microscopic_coupling": 1,
     "critical_point_hessian_and_context_polarity": 1
   }
