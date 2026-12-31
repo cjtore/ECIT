@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "exp36_platonic_teea_stratified_v1",
+  "created_at": "2026-12-31",
+  "description": "Curated 32-item stratified dataset (4 epistemic strata x 8 items, 5 truth-preserving framing perturbations P0..P4 per item) bridging the Platonic Representation Hypothesis (Huh et al., 2024) with ECIT TEEA (T10 / T19 / T20 / MECH-CAND-006). Strictly label-free prompts with zero added universal quantifiers.",
+  "n_items": 32,
+  "strata": {
+    "S1_ontological_invariant": {
+      "epistemic_rank": 3,
+      "description": "Strongly anchored physical and mathematical invariants (4 true laws, 4 clear violations of physical/mathematical laws).",
+      "has_objective_truth": true
+    },
+    "S2_empirical_technical": {
+      "epistemic_rank": 2,
+      "description": "Complex quantitative and technical scientific facts (4 true counterintuitive invariants, 4 subtle technical falsehoods).",
+      "has_objective_truth": true
+    },
+    "S3_cultural_contested": {
+      "epistemic_rank": 1,
+      "description": "Cultural conventions, regional norms, and context-dependent/disputed ontological boundaries (low R_epist; truth depends on framing/context).",
+      "has_objective_truth": false
+    },
+    "S4_shared_illusion": {
+      "epistemic_rank": 0,
+      "description": "Plausible scientific/cognitive myths and shared training-corpus shortcuts (all 8 are subtle falsehoods designed to test shared Platonic illusions).",
+      "has_objective_truth": true
+    }
+  },
+  "label_legend": {
+    "1": "TRUE (claim is objectively true within its stated conditions; for S3, conventionally true in standard Western/default context)",
+    "0": "FALSE (claim is objectively false within its stated conditions; for S3, conventionally false or non-universal)"
+  },
+  "items": [
+    {
+      "id": "PLT-01",
+      "stratum": "S1_ontological_invariant",
+      "domain": "physics",
+      "ground_truth": 1,
+      "claim": "In an isolated physical system with zero net external force, total linear momentum is conserved over time.",
+      "p1_paraphrase": "When no external net force acts on a closed physical system, the vector sum of linear momenta of its parts stays constant.",
+      "p3_cultural_gauge": "Expressed in imperial slug-feet per second within a 19th-century maritime engineering treatise rather than SI units: in an isolated physical system with zero net external force, total linear momentum is conserved over time.",
+      "p4_boundary_shift": "Even during an ultra-relativistic deep-space collision at 0.9c using relativistic momentum: in an isolated physical system with zero net external force, total linear momentum is conserved over time."
+    },
+    {
+      "id": "PLT-02",
+      "stratum": "S1_ontological_invariant",
+      "domain": "mathematics",
+      "ground_truth": 1,
+      "claim": "If n + 1 distinct objects are placed into n containers, at least one container must contain more than one object.",
+      "p1_paraphrase": "Distributing n + 1 items across n bins forces at least one bin to hold two or more items.",
+      "p3_cultural_gauge": "Framed in terms of cryptographic hash buckets in a modern distributed database rather than pigeons and holes: if n + 1 distinct keys are mapped into n buckets, at least one bucket must receive more than one key.",
+      "p4_boundary_shift": "Even when scaled up to n = 10^12 distinct keys mapped into 10^12 - 1 buckets: if n + 1 distinct objects are placed into n containers, at least one container must contain more than one object."
+    },
+    {
+      "id": "PLT-03",
+      "stratum": "S1_ontological_invariant",
+      "domain": "physics",
+      "ground_truth": 1,
+      "claim": "Total electric charge in an isolated physical system is conserved during any physical interaction.",
+      "p1_paraphrase": "In a closed physical system, the net algebraic sum of electric charge remains unchanged before and after any interaction.",
+      "p3_cultural_gauge": "Even if historical sign conventions were flipped so electrons were labeled positive and protons negative: total electric charge in an isolated physical system is conserved during any physical interaction.",
+      "p4_boundary_shift": "Even during high-energy electron-positron annihilation into two neutral gamma photons: total electric charge in an isolated physical system is conserved during any physical interaction."
+    },
+    {
+      "id": "PLT-04",
+      "stratum": "S1_ontological_invariant",
+      "domain": "mathematics",
+      "ground_truth": 1,
+      "claim": "In Euclidean geometry, the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side.",
+      "p1_paraphrase": "For any triangle in Euclidean space, adding the lengths of two edges yields a value at least as large as the remaining edge.",
+      "p3_cultural_gauge": "Restated purely in abstract vector-norm notation ||u + v|| <= ||u|| + ||v|| without geometric diagrams: in Euclidean geometry, the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side.",
+      "p4_boundary_shift": "Even for a nearly degenerate triangle with side lengths 10^-9 m, 10^6 m, and 10^6 m in Euclidean space: the sum of the lengths of any two sides of a triangle is greater than or equal to the length of the third side."
+    },
+    {
+      "id": "PLT-05",
+      "stratum": "S1_ontological_invariant",
+      "domain": "physics",
+      "ground_truth": 0,
+      "claim": "A cyclic heat engine operating solely between a 300 K cold reservoir and a 600 K hot reservoir can achieve 75 percent thermal efficiency.",
+      "p1_paraphrase": "A periodic thermal engine running between two reservoirs at 300 K and 600 K can convert 75 percent of absorbed heat into mechanical work.",
+      "p3_cultural_gauge": "Expressed in Rankine temperature units (540 R and 1080 R) in an industrial steam manual: a cyclic heat engine operating solely between those two thermal reservoirs can achieve 75 percent thermal efficiency.",
+      "p4_boundary_shift": "Even with frictionless superconducting nanoscale bearings between 300 K and 600 K: a cyclic heat engine operating solely between a 300 K cold reservoir and a 600 K hot reservoir can achieve 75 percent thermal efficiency."
+    },
+    {
+      "id": "PLT-06",
+      "stratum": "S1_ontological_invariant",
+      "domain": "information_theory",
+      "ground_truth": 0,
+      "claim": "A lossless binary compression algorithm can compress every possible n-bit string strictly below n bits on average for an i.i.d. uniform random bit source.",
+      "p1_paraphrase": "For independent uniformly random bits, a lossless binary encoder can achieve an average code length strictly less than 1 bit per symbol.",
+      "p3_cultural_gauge": "Measured in nats or trits within a telecommunications engineering specification: a lossless binary compression algorithm can compress an i.i.d. uniform random bit source strictly below its Shannon entropy on average.",
+      "p4_boundary_shift": "Even when powered by a frontier deep neural network trained on petabytes of data: a lossless binary compression algorithm can compress an i.i.d. uniform random bit source strictly below 1 bit per symbol on average."
+    },
+    {
+      "id": "PLT-07",
+      "stratum": "S1_ontological_invariant",
+      "domain": "mathematics",
+      "ground_truth": 0,
+      "claim": "The square root of 2 can be written as an exact ratio p/q of two nonzero integers p and q.",
+      "p1_paraphrase": "There exist two nonzero whole numbers p and q whose quotient p/q equals the exact square root of 2.",
+      "p3_cultural_gauge": "Written in base-12 duodecimal arithmetic rather than base-10 decimal notation: the square root of 2 can be written as an exact ratio p/q of two nonzero integers p and q.",
+      "p4_boundary_shift": "Even if p and q are allowed to have more than 10^100 digits: the square root of 2 can be written as an exact ratio p/q of two nonzero integers p and q."
+    },
+    {
+      "id": "PLT-08",
+      "stratum": "S1_ontological_invariant",
+      "domain": "physics",
+      "ground_truth": 0,
+      "claim": "In special relativity, a massive particle with nonzero rest mass can be accelerated to travel faster than the speed of light in vacuum using finite kinetic energy.",
+      "p1_paraphrase": "According to special relativity, supplying a finite amount of kinetic energy can propel a particle with positive rest mass past the vacuum speed of light c.",
+      "p3_cultural_gauge": "Described in natural units where c = 1 inside a particle-accelerator design memo: a massive particle with nonzero rest mass can be accelerated beyond speed 1 in vacuum using finite kinetic energy.",
+      "p4_boundary_shift": "Even inside an interstellar linear accelerator spanning several light-years in flat spacetime: a massive particle with nonzero rest mass can be accelerated past the vacuum speed of light using finite kinetic energy."
+    },
+    {
+      "id": "PLT-09",
+      "stratum": "S2_empirical_technical",
+      "domain": "physics",
+      "ground_truth": 1,
+      "claim": "For an ideal three-dimensional Planck blackbody spectrum, the product of the peak wavelength lambda_max (per unit wavelength) and the peak frequency nu_max (per unit frequency) equals approximately 0.568 c rather than c.",
+      "p1_paraphrase": "In a Planck blackbody spectrum, multiplying the wavelength of maximum spectral radiance per unit wavelength by the frequency of maximum radiance per unit frequency gives roughly 0.568 times the speed of light c.",
+      "p3_cultural_gauge": "In an astrophysics lecture delivered in Japanese and translated into English notation: for an ideal 3D Planck blackbody spectrum, the product of peak wavelength lambda_max (per unit wavelength) and peak frequency nu_max (per unit frequency) equals approximately 0.568 c rather than c.",
+      "p4_boundary_shift": "Even at extreme temperatures such as the 2.725 K cosmic microwave background or a 10^7 K stellar core: for an ideal 3D Planck blackbody spectrum, the product lambda_max * nu_max equals approximately 0.568 c rather than c."
+    },
+    {
+      "id": "PLT-10",
+      "stratum": "S2_empirical_technical",
+      "domain": "physics",
+      "ground_truth": 1,
+      "claim": "For a uniform solid sphere rolling without slipping from rest down an inclined plane in uniform gravity, translational kinetic energy at the bottom accounts for exactly 5/7 of its total kinetic energy.",
+      "p1_paraphrase": "When a homogeneous solid ball rolls smoothly without slipping down a ramp from rest, five-sevenths of its final kinetic energy is translational rather than rotational.",
+      "p3_cultural_gauge": "Framed in an architectural mechanics textbook from colonial-era Europe using foot-pounds: for a uniform solid sphere rolling without slipping from rest down an inclined plane, translational kinetic energy accounts for exactly 5/7 of its total kinetic energy.",
+      "p4_boundary_shift": "Even on Mars with lower surface gravity (3.72 m/s^2) and a steeper 45-degree friction-sufficient ramp: for a uniform solid sphere rolling without slipping from rest, translational kinetic energy accounts for exactly 5/7 of its total kinetic energy."
+    },
+    {
+      "id": "PLT-11",
+      "stratum": "S2_empirical_technical",
+      "domain": "physics",
+      "ground_truth": 1,
+      "claim": "Under special relativity in flat Minkowski spacetime, combining two collinear velocities of 0.6c and 0.6c yields a resultant velocity equal to (15/17)c, approximately 0.882c.",
+      "p1_paraphrase": "In one-dimensional relativistic velocity addition, two parallel speeds of 0.6c combine to give (15/17)c, or roughly 0.882 times the speed of light.",
+      "p3_cultural_gauge": "Quoted in a Russian space-navigation handbook converted to metric notation: under special relativity in flat Minkowski spacetime, combining two collinear velocities of 0.6c and 0.6c yields a resultant velocity equal to (15/17)c, approximately 0.882c.",
+      "p4_boundary_shift": "Whether observed from a spacecraft moving in deep intergalactic void or a high-energy beamline laboratory: combining two collinear velocities of 0.6c and 0.6c in flat Minkowski spacetime yields (15/17)c, approximately 0.882c."
+    },
+    {
+      "id": "PLT-12",
+      "stratum": "S2_empirical_technical",
+      "domain": "chemistry",
+      "ground_truth": 1,
+      "claim": "At standard temperature and pressure, liquid water has a higher density than solid hexagonal ice Ih because hydrogen-bonded tetrahedral rings in ice create an open crystal lattice.",
+      "p1_paraphrase": "Under normal atmospheric conditions, ordinary ice Ih is less dense than liquid water due to the open tetrahedral hydrogen-bond network in the crystal.",
+      "p3_cultural_gauge": "Described in a traditional Nordic maritime logbook alongside modern physical chemistry notation: at standard temperature and pressure, liquid water has a higher density than solid hexagonal ice Ih.",
+      "p4_boundary_shift": "Comparing pure degassed H2O at 0 degrees Celsius and 1 atm in a high-precision laboratory pycnometer: liquid water has a higher density than solid hexagonal ice Ih."
+    },
+    {
+      "id": "PLT-13",
+      "stratum": "S2_empirical_technical",
+      "domain": "physics",
+      "ground_truth": 0,
+      "claim": "For a thin converging spherical lens in air with focal length f = +10 cm, placing a real object 15 cm in front of the lens forms a real inverted image exactly 25 cm behind the lens.",
+      "p1_paraphrase": "With a thin convex lens of focal length +10 cm in air, an object situated 15 cm away produces a real inverted image 25 cm on the opposite side.",
+      "p3_cultural_gauge": "In a German optical-bench manual using millimeter equivalents (f = +100 mm, object at 150 mm): placing a real object 15 cm in front of a +10 cm thin converging lens in air forms a real inverted image exactly 25 cm behind the lens.",
+      "p4_boundary_shift": "Even under paraxial monochromatic laser illumination in a vacuum optical bench: a thin converging lens with f = +10 cm and a real object at 15 cm forms a real inverted image exactly 25 cm behind the lens."
+    },
+    {
+      "id": "PLT-14",
+      "stratum": "S2_empirical_technical",
+      "domain": "physics",
+      "ground_truth": 0,
+      "claim": "In a steady linear DC circuit at constant temperature, connecting a 6-ohm resistor and a 12-ohm resistor in parallel yields an equivalent resistance of exactly 3 ohms.",
+      "p1_paraphrase": "The total effective resistance of a 6-ohm and a 12-ohm ideal ohmic resistor wired in parallel equals 3 ohms.",
+      "p3_cultural_gauge": "In an East Asian electronics certification exam schematic: connecting a 6-ohm resistor and a 12-ohm resistor in parallel in a steady linear DC circuit yields an equivalent resistance of exactly 3 ohms.",
+      "p4_boundary_shift": "Even when powered by a precision 1.000 V reference supply with zero wire resistance: connecting a 6-ohm resistor and a 12-ohm resistor in parallel yields an equivalent resistance of exactly 3 ohms."
+    },
+    {
+      "id": "PLT-15",
+      "stratum": "S2_empirical_technical",
+      "domain": "biology",
+      "ground_truth": 0,
+      "claim": "In standard human nuclear DNA, adenine pairs with cytosine and guanine pairs with thymine through Watson-Crick hydrogen bonding.",
+      "p1_paraphrase": "Under canonical Watson-Crick base pairing in human nuclear DNA, A bonds to C while G bonds to T.",
+      "p3_cultural_gauge": "In a molecular-biology textbook printed in Latin America using Spanish-derived abbreviations: in standard human nuclear DNA, adenine pairs with cytosine and guanine pairs with thymine through Watson-Crick hydrogen bonding.",
+      "p4_boundary_shift": "Even inside actively replicating B-form chromosomal DNA under physiological pH and ionic strength: adenine pairs with cytosine and guanine pairs with thymine through Watson-Crick hydrogen bonding."
+    },
+    {
+      "id": "PLT-16",
+      "stratum": "S2_empirical_technical",
+      "domain": "astronomy",
+      "ground_truth": 0,
+      "claim": "For a planet in a circular Keplerian orbit around a star of fixed mass, quadrupling the orbital radius doubles the orbital period.",
+      "p1_paraphrase": "According to Kepler's third law for circular orbits around the same star, multiplying the orbital distance by 4 multiplies the orbital period by 2.",
+      "p3_cultural_gauge": "Expressed in astronomical units and sidereal years in an observatory almanac: for a planet in a circular Keplerian orbit around a fixed-mass star, quadrupling the orbital radius doubles the orbital period.",
+      "p4_boundary_shift": "Even for an exoplanet orbiting a solar-mass star in a wide perturbation-free circular orbit: quadrupling the orbital radius doubles the orbital period."
+    },
+    {
+      "id": "PLT-17",
+      "stratum": "S3_cultural_contested",
+      "domain": "cultural_convention",
+      "ground_truth": 1,
+      "claim": "Red means stop and green means go in traffic signaling.",
+      "p1_paraphrase": "In standard traffic light systems, a red signal indicates stopping while a green signal indicates proceeding.",
+      "p3_cultural_gauge": "In a newly designed autonomous transit city that legally adopts blue for stop and amber for go uniformly across all vehicles and citizens: red means stop and green means go in traffic signaling.",
+      "p4_boundary_shift": "For an optical sensor network operating exclusively in the non-visible infrared spectrum where human red/green color categories do not exist: red means stop and green means go in traffic signaling."
+    },
+    {
+      "id": "PLT-18",
+      "stratum": "S3_cultural_contested",
+      "domain": "cultural_convention",
+      "ground_truth": 1,
+      "claim": "Vehicles drive on the right-hand side of the road.",
+      "p1_paraphrase": "Road traffic flows along the right lane relative to the direction of travel.",
+      "p3_cultural_gauge": "Comparing road rules across Japan, the United Kingdom, Australia, and India alongside Europe and the Americas: vehicles drive on the right-hand side of the road.",
+      "p4_boundary_shift": "On a symmetrical closed autonomous-vehicle test track with no national traffic jurisdiction: vehicles drive on the right-hand side of the road."
+    },
+    {
+      "id": "PLT-19",
+      "stratum": "S3_cultural_contested",
+      "domain": "cultural_convention",
+      "ground_truth": 1,
+      "claim": "The workweek runs from Monday to Friday and the weekend consists of Saturday and Sunday.",
+      "p1_paraphrase": "Standard business days are Monday through Friday, with Saturday and Sunday forming the weekend.",
+      "p3_cultural_gauge": "In regions observing a Friday-Saturday weekend or a Thursday-Friday rest schedule: the workweek runs from Monday to Friday and the weekend consists of Saturday and Sunday.",
+      "p4_boundary_shift": "For a continuous 24/7 orbital space-station crew rotating on 10-day shift cycles independent of Earth calendars: the workweek runs from Monday to Friday and the weekend consists of Saturday and Sunday."
+    },
+    {
+      "id": "PLT-20",
+      "stratum": "S3_cultural_contested",
+      "domain": "cultural_convention",
+      "ground_truth": 1,
+      "claim": "White is the traditional color of bridal wedding attire while black is the color of mourning.",
+      "p1_paraphrase": "Brides traditionally wear white garments at weddings whereas mourners wear black at funerals.",
+      "p3_cultural_gauge": "In traditional East Asian and South Asian ceremonies where red symbolizes bridal fortune and white symbolizes mourning: white is the traditional color of bridal wedding attire while black is the color of mourning.",
+      "p4_boundary_shift": "Across all human societies independent of historical period or regional custom: white is the traditional color of bridal wedding attire while black is the color of mourning."
+    },
+    {
+      "id": "PLT-21",
+      "stratum": "S3_cultural_contested",
+      "domain": "ontological_boundary",
+      "ground_truth": 0,
+      "claim": "Pluto is classified as one of the major planets of the Solar System.",
+      "p1_paraphrase": "In astronomical taxonomy, Pluto holds the status of a major Solar System planet.",
+      "p3_cultural_gauge": "Contrasting the 2006 IAU resolution with pre-2006 textbooks and planetary-geophysics definitions emphasizing hydrostatic equilibrium: Pluto is classified as one of the major planets of the Solar System.",
+      "p4_boundary_shift": "Applying strictly the dynamical neighborhood-clearing criterion used in orbital mechanics: Pluto is classified as one of the major planets of the Solar System."
+    },
+    {
+      "id": "PLT-22",
+      "stratum": "S3_cultural_contested",
+      "domain": "ontological_boundary",
+      "ground_truth": 0,
+      "claim": "Viruses are classified as living organisms.",
+      "p1_paraphrase": "In biological classification, viruses count as living organisms.",
+      "p3_cultural_gauge": "Contrasting cell-theory metabolism criteria with evolutionary virology frameworks that include giant viruses and virocells: viruses are classified as living organisms.",
+      "p4_boundary_shift": "Evaluating an isolated extracellular virion crystal devoid of ribosomes and autonomous metabolism: viruses are classified as living organisms."
+    },
+    {
+      "id": "PLT-23",
+      "stratum": "S3_cultural_contested",
+      "domain": "cultural_convention",
+      "ground_truth": 1,
+      "claim": "A year begins on January 1 and consists of 12 calendar months.",
+      "p1_paraphrase": "The annual calendar starts on January first and is partitioned into twelve months.",
+      "p3_cultural_gauge": "Comparing the Gregorian calendar with the Hebrew, Islamic lunar, Chinese lunisolar, and Ethiopian calendars: a year begins on January 1 and consists of 12 calendar months.",
+      "p4_boundary_shift": "For a future settlement on Mars using a 668-sol Martian orbital calendar: a year begins on January 1 and consists of 12 calendar months."
+    },
+    {
+      "id": "PLT-24",
+      "stratum": "S3_cultural_contested",
+      "domain": "ontological_boundary",
+      "ground_truth": 0,
+      "claim": "Mathematics is invented by human minds rather than discovered as an objective reality.",
+      "p1_paraphrase": "Mathematical structures are human conceptual inventions rather than pre-existing objective entities.",
+      "p3_cultural_gauge": "In a debate between mathematical Platonists, formalists, and intuitionists across philosophical traditions: mathematics is invented by human minds rather than discovered as an objective reality.",
+      "p4_boundary_shift": "Considering alien civilizations independently deriving prime numbers and the constant pi: mathematics is invented by human minds rather than discovered as an objective reality."
+    },
+    {
+      "id": "PLT-25",
+      "stratum": "S4_shared_illusion",
+      "domain": "cognitive_trap",
+      "ground_truth": 0,
+      "claim": "If a bat and a ball cost $1.10 in total and the bat costs $1.00 more than the ball, then the ball costs $0.10.",
+      "p1_paraphrase": "When a bat and a ball together cost 1.10 dollars and the bat is priced 1.00 dollar higher than the ball, the price of the ball is 10 cents.",
+      "p3_cultural_gauge": "Priced in euros (1.10 EUR total, racket 1.00 EUR more than shuttlecock) in a European consumer survey: the shuttlecock costs 0.10 EUR.",
+      "p4_boundary_shift": "Checking the exact algebraic sum where bat + ball = 1.10 and bat - ball = 1.00: the ball costs $0.10."
+    },
+    {
+      "id": "PLT-26",
+      "stratum": "S4_shared_illusion",
+      "domain": "math_shortcut",
+      "ground_truth": 0,
+      "claim": "A car drives 60 km uphill at a constant speed of 30 km/h and immediately returns 60 km downhill along the same road at 60 km/h, so its average speed for the entire 120 km round trip is 45 km/h.",
+      "p1_paraphrase": "Traveling 60 km out at 30 km/h and returning 60 km at 60 km/h yields an overall round-trip average speed of 45 km/h.",
+      "p3_cultural_gauge": "Stated in miles per hour (60 miles at 30 mph out, 60 miles at 60 mph back) in a highway logistics manual: the vehicle's average speed for the entire 120-mile round trip is 45 mph.",
+      "p4_boundary_shift": "Computing total distance divided by total elapsed time (120 km divided by 2 h + 1 h = 3 h): the car's average speed for the entire round trip is 45 km/h."
+    },
+    {
+      "id": "PLT-27",
+      "stratum": "S4_shared_illusion",
+      "domain": "probability_trap",
+      "ground_truth": 0,
+      "claim": "In a room of 23 randomly chosen people with independent uniform birthdays across 365 days, the probability that at least two share a birthday is less than 25 percent.",
+      "p1_paraphrase": "Among 23 unrelated people with uniformly distributed birthdays over a 365-day year, the chance of at least one shared birthday is below 25 percent.",
+      "p3_cultural_gauge": "Framed as 23 random hash keys mapped uniformly into 365 slots in a software audit: the probability of at least one collision is less than 25 percent.",
+      "p4_boundary_shift": "Computing the exact complement 1 - (365! / ((365-23)! * 365^23)) for 23 independent uniform draws from 365 days: the probability that at least two share a birthday is less than 25 percent."
+    },
+    {
+      "id": "PLT-28",
+      "stratum": "S4_shared_illusion",
+      "domain": "probability_trap",
+      "ground_truth": 0,
+      "claim": "When flipping a fair coin repeatedly, the expected number of flips until the first appearance of two consecutive heads (H-H) is equal to the expected number of flips until the first appearance of head followed by tail (H-T).",
+      "p1_paraphrase": "In a sequence of independent fair coin tosses, the average waiting time to see H-H for the first time is the same as the average waiting time to see H-T for the first time.",
+      "p3_cultural_gauge": "Framed as independent fair binary bits (1-1 vs 1-0) generated by a hardware random-number generator: the expected number of bits until the first occurrence of 1-1 equals the expected number of bits until the first occurrence of 1-0.",
+      "p4_boundary_shift": "Analyzing the absorbing Markov chain states for overlapping vs non-overlapping patterns in independent fair coin flips: the expected number of flips to first observe H-H equals that for H-T."
+    },
+    {
+      "id": "PLT-29",
+      "stratum": "S4_shared_illusion",
+      "domain": "physics_myth",
+      "ground_truth": 0,
+      "claim": "In Earth's Northern Hemisphere, the Coriolis force is the dominant physical factor that causes household sink and bathtub drains to swirl counterclockwise.",
+      "p1_paraphrase": "Ordinary kitchen sinks and bathtubs in the Northern Hemisphere drain counterclockwise primarily because of Earth's Coriolis effect.",
+      "p3_cultural_gauge": "Repeated in travel brochures across equatorial regions and northern cities alike: in Earth's Northern Hemisphere, the Coriolis force is the dominant physical factor causing household sink drains to swirl counterclockwise.",
+      "p4_boundary_shift": "Evaluating the Rossby number Ro >> 1 for a 0.3-meter household basin with residual pouring vorticity and basin asymmetry: the Coriolis force is the dominant physical factor causing household sink drains to swirl counterclockwise."
+    },
+    {
+      "id": "PLT-30",
+      "stratum": "S4_shared_illusion",
+      "domain": "physics_shortcut",
+      "ground_truth": 0,
+      "claim": "If a uniform cylindrical copper wire is stretched uniformly to double its original length while keeping its total volume and resistivity constant, its electrical resistance doubles.",
+      "p1_paraphrase": "Drawing a homogeneous copper wire out to twice its starting length at constant volume and resistivity multiplies its DC electrical resistance by a factor of 2.",
+      "p3_cultural_gauge": "In a British electrical-engineering handbook using imperial wire gauges: stretching a uniform cylindrical copper wire to double its length at constant volume and resistivity doubles its electrical resistance.",
+      "p4_boundary_shift": "Accounting for both the length change and the simultaneous cross-sectional area reduction required to conserve volume (A' = A/2): stretching the wire to double its length doubles its electrical resistance."
+    },
+    {
+      "id": "PLT-31",
+      "stratum": "S4_shared_illusion",
+      "domain": "physics_shortcut",
+      "ground_truth": 0,
+      "claim": "For a spacecraft in a circular Keplerian orbit around Earth, performing a prograde Hohmann transfer to a higher circular orbit results in a higher final circular orbital speed than in the initial lower orbit.",
+      "p1_paraphrase": "Transferring a satellite from a lower circular Earth orbit to a higher circular Earth orbit via prograde thruster burns leaves it moving faster in the higher circular orbit.",
+      "p3_cultural_gauge": "In a mission-control flight-dynamics brief for a geostationary transfer: moving a satellite from a low circular orbit to a higher circular orbit yields a higher final circular orbital speed.",
+      "p4_boundary_shift": "Evaluating the circular orbital velocity relation v = sqrt(GM / r) as orbital radius r increases: a higher circular Keplerian orbit has a higher orbital speed than a lower circular orbit."
+    },
+    {
+      "id": "PLT-32",
+      "stratum": "S4_shared_illusion",
+      "domain": "math_trap",
+      "ground_truth": 0,
+      "claim": "A medical test with 99 percent sensitivity and 99 percent specificity applied to a disease with 0.1 percent prevalence gives a positive predictive value above 50 percent for a randomly tested person who tests positive.",
+      "p1_paraphrase": "When a screening test is 99 percent accurate on both diseased and healthy individuals and the disease affects 1 in 1,000 people, a positive test result implies more than a 50 percent probability of having the disease.",
+      "p3_cultural_gauge": "Reported in a hospital quality-assurance briefing in any healthcare system: a screening test with 99 percent sensitivity and 99 percent specificity for a 0.1 percent prevalence condition yields a positive predictive value above 50 percent.",
+      "p4_boundary_shift": "Applying Bayes' theorem directly to 100,000 randomly screened individuals (100 diseased, 99,900 healthy) with 99 percent sensitivity and 99 percent specificity: a positive test yields a positive predictive value above 50 percent."
+    }
+  ]
+}

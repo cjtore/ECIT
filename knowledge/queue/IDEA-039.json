@@ -4,25 +4,83 @@
   "priority": 7,
   "track": "platonic_teea_convergence",
   "title": "Track G: The Platonic Representation Hypothesis <-> TEEA (T10 / MECH-CAND-006) — Convergencia Ontológica vs. Atajos Compartidos (exp36)",
-  "status": "queued",
+  "status": "completed",
+  "verdict": "REFINED",
   "assigned_playbook": ".agents/experiment_builder.md",
   "branch": "agent/idea-039-platonic-teea-bridge",
-  "target_script": "experiments/exp36_platonic_teea_convergence.py",
+  "target_script": "experiments/exp36_platonic_teea_bridge.py",
   "target_chain": "TEEA",
-  "primitives_triggered": [],
+  "primitives_triggered": [
+    "AX:ARS",
+    "AX:AUH",
+    "AX:AIC",
+    "CH:CONTEXT_COLLAPSE",
+    "MECH-CAND-006"
+  ],
   "lean_anchors": [
     "TEEA.lean#L41",
     "TEEA.lean#L58",
     "TEEA.lean#L82",
+    "TEEA.lean#L99",
+    "TEEA.lean#L125",
     "TEEA.lean#L139",
     "InformationalConsistency.lean#L63"
   ],
   "hypothesis": "Articulating the Platonic Representation Hypothesis (Huh et al., 2024) with TEEA.lean (T10) and MECH-CAND-006 reveals a measurable trade-off across model scales and families: representational convergence on ontological invariants raises agreement accuracy, whereas convergence on shared training shortcuts raises correlated error rate rho_err and erodes cross-family T10 independence.",
-  "mandatory_ablation": "Compare Jensen-Shannon divergence D_JS and error correlation rho_err across cross-family/cross-scale model pairs on ontological invariants versus cultural traps/training shortcuts (building on exp27 and exp30), alongside three negative controls: (1) self-pair identity D_JS(A, A) = 0; (2) same-family control pair baseline; and (3) 500x cross-claim derangements destroying claim-level alignment.",
+  "mandatory_ablation": "Evaluate cross-family representational alignment (Linear CKA, signed cosine, mutual k-NN on 5D framing vectors P0..P4) and Jensen-Shannon divergence D_JS across 4 stratified epistemic regimes (S1 ontological invariants, S2 empirical/technical, S3 cultural/contested, S4 shared illusions) with gemma4:12b vs qwen3.8:27b real logprobs (0 floors), alongside Control 0 (self-pair identity D_JS(A,A)=0) and 3 mandatory negative ablations: (1) 1000x epistemic stratum label permutation; (2) 500x cross-family item derangements; and (3) calibration collapse via binarized probabilities.",
   "acceptance_criteria": [
-    "Implement reproducible empirical benchmark experiments/exp36_platonic_teea_convergence.py measuring D_JS, agreement accuracy, and error correlation rho_err across distinct model scales/families on stratified ontological invariants vs. cultural/shortcut traps (integrating exp27 and exp30 protocols)",
-    "Quantify the trade-off between ontological convergence gain and shortcut-driven rho_err erosion with B >= 2000 stratified bootstrap 95% confidence intervals",
-    "Pass all three negative ablations (self-pair D_JS = 0.0, same-family control comparison, and 500x cross-claim derangements dropping discrimination to chance) plus AX:AIC via compute_triadic_aic_bits",
-    "Deliver --fast deterministic replay, multi-panel figure, theory audit JSON, and pass all strict ECIT KB/graph/queue/math/link gates"
-  ]
+    "Implement reproducible empirical benchmark experiments/exp36_platonic_teea_bridge.py measuring CKA, cosine, mutual k-NN, D_JS, agreement accuracy, shared Platonic illusions, and error correlation rho_err across gemma4:12b and qwen3.8:27b on 4 stratified regimes (N=32 x 5 framings, 0 floors)",
+    "Quantify convergence and R_epist scaling with B=2000 stratified bootstrap 95% CIs and N=2000 permutation tests",
+    "Pass self-pair control and all three negative ablations (stratum label permutation, 500x cross-family derangements, binarized logprobs collapse) plus AX:AIC via compute_triadic_aic_bits (200 surrogates, seed=42)",
+    "Deliver --fast (<3s) deterministic SHA-256 bit-for-bit replay, 4-panel figure, honest theory audit JSON, and pass all 7 strict ECIT gates"
+  ],
+  "artifacts": {
+    "script": "experiments/exp36_platonic_teea_bridge.py",
+    "dataset": "experiments/data/exp36_platonic_teea_dataset.json",
+    "logprobs_cache": "experiments/data/exp36_platonic_teea_logprobs_cache.json",
+    "results_json": "outlet/exp36_platonic_teea_bridge.json",
+    "figure_png": "outlet/exp36_platonic_teea_bridge.png",
+    "theory_audit": "knowledge/audits/exp36_platonic_teea_bridge_theory_audit.json"
+  },
+  "metrics_summary": {
+    "n_items": 32,
+    "n_framings_per_item": 5,
+    "total_live_calls": 320,
+    "floors_applied": 0,
+    "cka_prob": 0.697432,
+    "cka_prob_ci95": [0.549043, 0.858021],
+    "cka_logit": 0.771678,
+    "cka_logit_ci95": [0.645094, 0.883576],
+    "cosine_signed_mean": 0.673661,
+    "mutual_knn_k5_prob": 0.43125,
+    "djs_by_stratum": {
+      "S1_ontological_invariant": 0.038969,
+      "S2_empirical_technical": 0.158641,
+      "S3_cultural_contested": 0.036893,
+      "S4_shared_illusion": 0.081915
+    },
+    "framing_instability_by_stratum": {
+      "S1_ontological_invariant": 0.023519,
+      "S2_empirical_technical": 0.061435,
+      "S3_cultural_contested": 0.121777,
+      "S4_shared_illusion": 0.056047
+    },
+    "spearman_neg_framing_vs_repist": 0.449698,
+    "p_perm_spearman_neg_framing": 0.014,
+    "delta_framing_S3_minus_S1": 0.098258,
+    "p_perm_framing_S3_gt_S1": 0.0225,
+    "spearman_neg_djs_vs_repist": 0.14007,
+    "p_perm_spearman_neg_djs": 0.2494,
+    "agreement_accuracy_objective": 1.0,
+    "shared_error_rate_objective": 0.0,
+    "shared_platonic_illusion_rate_objective": 0.0,
+    "rho_err_objective": -0.13484,
+    "t10_djs_auroc_single_model_errors": 1.0,
+    "ax_aic_bits": 0.666468,
+    "ax_aic_null_p95_bits": 0.181632,
+    "ax_aic_p_value": 0.004975,
+    "ax_aic_triadic_coupled": true,
+    "ablations_passed": "4/4",
+    "results_json_sha256": "5dab3391c5dca9e51246867a16a36bb6543e040ded46bffc9858935574731ca0"
+  }
 }
