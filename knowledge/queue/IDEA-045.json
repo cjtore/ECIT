@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-045",
+  "exp_id": "exp42",
+  "priority": 13,
+  "track": "historical_critical_benchmark_epidemics_v2",
+  "title": "Track M: Benchmark Histórico de Puntos Críticos en Epidemias v2 (OWID Observables Adelantados new_cases + positive_rate + tests/immunity, log1p_signed + FSW rolling) — ECIT_TAU vs ECIT_CAL vs R_t vs CSD (exp42)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-045-epidemics-v2-leading",
+  "target_script": "experiments/exp42_epidemic_waves_v2_leading_critical_points.py",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "RelationalTime.lean#L80",
+    "InformationalConsistency.lean#L63",
+    "NonMarkovianMemory.lean#L99",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L169"
+  ],
+  "hypothesis": "Evaluando tríadas epidemiológicas históricas reales multi-país de OWID construidas exclusivamente con observables adelantados y contemporáneos (I_t = tasa de positividad positive_rate, C_t = contexto de testeo e inmunidad tests/immunity sin stringency reactivo ni hospitalización rezagada, E_t = incidencia suavizada new_cases) mediante el módulo causal congelado experiments/ecit_critical_detector.py (v2) en modo scale_mode='log1p_signed' y fsw_band_mode='rolling', se contrasta explícitamente si la eliminación de canales rezagados/reactivos y la compresión logarítmica + banda rolling revierten el diagnóstico de asimetría temporal y saturación post-Ómicron obtenido en exp41 (IDEA-044 REFUTED) frente a R_t y los baselines CSD (CSD_AR1, CSD_VAR, CSD_COMBO), emitiendo un veredicto honesto PASS / REFINED / REFUTED.",
+  "mandatory_ablation": "Tres ablaciones negativas deterministas obligatorias mediante experiments/ecit_critical_detector.py (sin modificarlo): (1) reemplazo de compuerta conjuntiva AND -> OR (ECIT_CAL vs ECIT_OR) midiendo degradación de FPR@80%TPR y FPR calibrado en split inicial train; (2) desplazamiento circular del canal E_t (new_cases) preservando su AR(1) marginal y rompiendo el acoplamiento triádico AX:AIC con positive_rate y tests/immunity; y (3) subrogados permutados y temporalmente reversos verificando colapso de detección pre-ola, más contraste directo frente a la configuración v1 linear/expanding para aislar el efecto de log1p_signed/rolling.",
+  "acceptance_criteria": [
+    "Importar y ejecutar experiments/ecit_critical_detector.py (v2) sin modificarlo, empleando scale_mode='log1p_signed' y fsw_band_mode='rolling', y verificar causalidad estricta (verify_strict_causality max_abs_diff == 0.0) sobre todas las tríadas epidemiológicas reales",
+    "Versionar exclusivamente datos públicos reales congelados de OWID (new_cases, positive_rate y tests/immunity multi-país, sin hospitalización rezagada ni stringency reactivo) en experiments/data/ con URL de procedencia, definición mecánica sin tuning de onsets de ola y checksum SHA-256 verificable",
+    "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs R_t vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-ola con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado en split inicial train y median_lead_time, evaluando explícitamente si se revierte la asimetría temporal diagnosticada en exp41",
+    "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
+  ]
+}
