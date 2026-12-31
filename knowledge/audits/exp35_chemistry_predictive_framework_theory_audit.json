@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp35_chemistry_predictive_framework",
+  "idea_id": "IDEA-038",
+  "chain_id": "CHM",
+  "title": "Track F: Automated ECIT Predictive Framework over Curated Chemistry Invariances Queue (N=30, 5 Mechanisms)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Honest PASS on N=30 balanced physical-chemical invariances (6 each: AX:FSW, AX:PCP, AX:MCG, CH:CONTEXT_COLLAPSE, AX:NAF) with strict zero label leakage (leakage_audit.passed=True). Full deterministic ECIT engine (I -> PC(I) -> C_min -> E, zero training on test labels) achieves Macro-F1=1.0000 [1.0000, 1.0000], Balanced Acc=1.0000 [1.0000, 1.0000] (B=2000 bootstrap), boundary MedRE=0.0010% (MeanRE=0.9255%, MaxRE=12.0601% on Debye-Huckel finite-floor offset), and R^2_log10=0.999908 [0.999696, 0.999991] (ECIT S_log10=0.000092) across 5 orders of magnitude in dC. All 3 negative ablations pass decisively: (1) 1000x label permutation collapses Macro-F1 and Balanced Acc to 0.2003 [0.0667, 0.3667] (p=0.0010); (2) context_features=0 + PC(I) removal drops Macro-F1 from 1.0000 to 0.0667 (context-only zero drops to 0.2333 with 0 AX:PCP false positives at Delta_mu/RT=0, 0 AX:MCG, 0 AX:NAF) and degrades boundary MedRE from 0.0010% to 63.11% (R^2_log10 drops to 0.5960); (3) 500x cross-pairing derangements pi(i)!=i collapse dC R^2_log10 to -1.0751 [-1.8290, -0.4003] and null MedRE to 105.9% (p=0.0020).",
+  "dominant_R_term": "critical_point_hessian_and_context_polarity",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "The universal triad decomposition I -> PC(I) -> C_min -> E (Triad.lean#L94) operationalized cleanly without ML training across 30 heterogeneous physical-chemical systems spanning 5 orders of magnitude in breakdown boundary dC (0.056 to 465.0), achieving R^2_log10=0.999908 and Macro-F1=1.0000 with zero label leakage."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "VALIDATED",
+      "evidence": "All 6 bilateral chemical stability windows (acetic/phosphate Henderson-Hasselbalch buffers, Haber-Bosch kinetic-thermodynamic window, Myoglobin Gibbs-Helmholtz cold/heat denaturation, Haldane substrate inhibition, Trypsin Arrhenius-denaturation) were detected via interior peak grad_C I = 0, H < 0 and bilateral collapse (F1=1.00, MedRE=1.00%, R^2_log10=0.999866), with honest non-zero residuals (2.86%-4.07%) where universal 50% persistence differs from the textbook pKa +/- 1 convention."
+    },
+    {
+      "mechanism_id": "AX:PCP",
+      "status": "VALIDATED",
+      "evidence": "All 6 open far-from-equilibrium oscillators (Brusselator A=1, A=2, Sel'kov, Schnakenberg, Oregonator BZ, Gray-Scott CSTR) were identified via numerical finite-difference Jacobian Hopf bifurcation Re(lambda_max)=0 with Im(lambda)!=0 (F1=1.00, MedRE=6.1e-8, R^2_log10=1.000000) and collapsed to exactly 0 false positives under the equilibrium/zero-driving ablation (Delta_mu/RT=0)."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "VALIDATED",
+      "evidence": "All 6 two-variable chemical deficiency-plus-signal gates (stainless steel pitting corrosion, PFK-1 ATP/AMP, Lac operon glucose/IPTG, inhibitor-gated catalysis, O2-quenched photopolymerization, inhibitor-film acid dissolution) were separated via opposite-sign 2D partial derivatives and >3x conjunctive quadrant suppression (MixedConjunctiveGate.lean#L265; F1=1.00, MedRE=5.6e-6), collapsing to 0 predictions under context ablation."
+    },
+    {
+      "mechanism_id": "AX:NAF",
+      "status": "REFINED",
+      "evidence": "All 6 fluctuation/mixing-assisted systems (Kramers turnover, cellulose mixing vs shear, sonocrystallization, Schlogl stochastic resonance, turbulent micro-mixing, Marcus PCET) achieved F1=1.00 and MedRE=9.1e-6 under full ECIT inference (NoiseAssistedFacilitation.lean#L249). Classified REFINED because Ablation 2 proves that 1D PC(I) curve geometry alone is topologically isomorphic to AX:FSW (mirroring Lean theorem T55 fsw_naf_interior_optimum_bridge in FECSubstitution.lean#L317); distinguishing AX:NAF from AX:FSW strictly requires the physical context observable identifying whether C is stochastic/mixing intensity under a barrier rather than a deterministic state/flux."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "REFINED",
+      "evidence": "All 6 unilateral breakdown systems (CO2 and NH3 van der Waals EOS, ethanol-water Margules Raoult breakdown, Hexokinase Michaelis-Menten saturation, Fe(CN)6 diffusion-limited current, NaCl Debye-Huckel limiting law) achieved F1=1.00 and R^2_log10=0.999659. Classified REFINED because universal 50% persistence yields systematic 2.52%-2.53% offsets against van der Waals critical pressure Pc (where Zc=0.375) and a 12.06% offset on Debye-Huckel due to finite lower-domain truncation (mu_lo=0.0005 M), showing that smooth half-fidelity crossover and thermodynamic spinodal/critical singularities should be distinguished in future v4.1 boundary rules."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Geometric degeneracy between AX:NAF and AX:FSW in 1D PC(I) space: while Lean T55 proved an interior-optimum bridge between Capa 16 and Capa 17, automating classification over real chemical laws revealed that 1D response curves I(C) alone cannot separate stochastic/mixing facilitation (AX:NAF) from deterministic stability windows (AX:FSW) without an explicit physical-context observable distinguishing fluctuation intensity from deterministic state/flux.",
+    "dominant_R_collapse": "Removing PC(I) critical-point/Jacobian detection and observable context features (Ablation 2) drove Macro-F1 from 1.0000 down to 0.0667 (context-only zeroing dropped Macro-F1 to 0.2333 with 0 AX:PCP, 0 AX:MCG, and 0 AX:NAF predictions) and inflated boundary MedRE by >60,000x (0.0010% -> 63.11%). Cross-pairing derangements (Ablation 3, 500x) collapsed R^2_log10 from 0.9999 to -1.0751, confirming boundary accuracy depends on system-specific PC(I) localization rather than domain-scale coincidence.",
+    "falsifying_boundary": "This benchmark operates on clean, noise-free analytical/ODE chemical forward models over 30 curated textbook systems. The framework would be falsified or forced into REFINED on (a) experimental/noisy spectroscopic or kinetic data where finite-difference Hessians amplify measurement noise without regularization, (b) coupled multi-mechanism chemical systems (e.g., an autocatalytic oscillator embedded inside a substrate-inhibited thermal window where AX:PCP and AX:FSW coexist simultaneously), or (c) high-dimensional reaction networks (dim(C) >= 3) with non-Hopf chaotic or saddle-node bifurcations."
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "ablations": {
+    "ablation_1_label_permutation": {
+      "n_permutations": 1000,
+      "null_balanced_acc_ci95": [
+        0.06666666666666667,
+        0.3666666666666666
+      ],
+      "null_balanced_acc_mean": 0.20033333333333334,
+      "null_macro_f1_ci95": [
+        0.06666666666666667,
+        0.3666666666666666
+      ],
+      "null_macro_f1_mean": 0.20033333333333334,
+      "p_value_balanced_acc": 0.000999000999000999,
+      "p_value_macro_f1": 0.000999000999000999,
+      "passed": true
+    },
+    "ablation_2_context_and_pc_ablation": {
+      "balanced_accuracy": 0.2,
+      "context_only_zero_balanced_acc": 0.4,
+      "context_only_zero_macro_f1": 0.2333333333333333,
+      "macro_f1": 0.06666666666666668,
+      "macro_f1_drop": 0.9333333333333333,
+      "median_rel_error": 0.6310868160399621,
+      "median_rel_error_ratio": 61258.21843839341,
+      "passed": true,
+      "r2_log10": 0.5959888772964477,
+      "zero_context_mcg_predictions": 0,
+      "zero_context_naf_predictions": 0,
+      "zero_driving_pcp_false_positives": 0
+    },
+    "ablation_3_cross_pairing_derangements": {
+      "n_derangements": 500,
+      "null_median_rel_error_ci95": [
+        0.9418383130111304,
+        1.7432765379504835
+      ],
+      "null_median_rel_error_mean": 1.058787842476541,
+      "null_r2_log10_ci95": [
+        -1.8289724750054346,
+        -0.4002620889430867
+      ],
+      "null_r2_log10_mean": -1.075079714745637,
+      "p_value_r2_log10": 0.001996007984031936,
+      "passed": true
+    }
+  },
+  "bootstrap_ci95": {
+    "balanced_accuracy_ci95": [
+      1.0,
+      1.0
+    ],
+    "macro_f1_ci95": [
+      1.0,
+      1.0
+    ],
+    "median_rel_error_ci95": [
+      4.2438808620021815e-07,
+      4.822298312223694e-05
+    ],
+    "n_bootstrap": 2000,
+    "r2_log10_ci95": [
+      0.9996956223634323,
+      0.9999906238682764
+    ]
+  },
+  "boundary_metrics": {
+    "ecit_S_log10": 9.188046549310097e-05,
+    "max_rel_error": 0.12060144068984024,
+    "mean_rel_error": 0.009254610618136282,
+    "median_rel_error": 1.0302075903082912e-05,
+    "r2_log10": 0.9999081195345069
+  },
+  "boundary_metrics_by_mechanism": {
+    "AX:FSW": {
+      "ecit_S_log10": 0.00013401218134196112,
+      "max_rel_error": 0.040728312416287715,
+      "mean_rel_error": 0.014891067515074817,
+      "median_rel_error": 0.009990147364401278,
+      "r2_log10": 0.999865987818658
+    },
+    "AX:MCG": {
+      "ecit_S_log10": 2.505601138144733e-10,
+      "max_rel_error": 4.822298312223694e-05,
+      "mean_rel_error": 1.7146423165110095e-05,
+      "median_rel_error": 5.589039099858084e-06,
+      "r2_log10": 0.9999999997494399
+    },
+    "AX:NAF": {
+      "ecit_S_log10": 2.3047449088274665e-11,
+      "max_rel_error": 2.0572686798108286e-05,
+      "mean_rel_error": 9.183743330290858e-06,
+      "median_rel_error": 9.10562571077662e-06,
+      "r2_log10": 0.9999999999769525
+    },
+    "AX:PCP": {
+      "ecit_S_log10": 6.392919516102524e-15,
+      "max_rel_error": 2.0725897965431558e-07,
+      "mean_rel_error": 8.196732711003621e-08,
+      "median_rel_error": 6.115070350484114e-08,
+      "r2_log10": 0.9999999999999936
+    },
+    "CH:CONTEXT_COLLAPSE": {
+      "ecit_S_log10": 0.00034133505715003976,
+      "max_rel_error": 0.12060144068984024,
+      "mean_rel_error": 0.03135557344178409,
+      "median_rel_error": 0.02092249401365851,
+      "r2_log10": 0.9996586649428499
+    }
+  },
+  "classification": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "macro_f1": 1.0,
+    "per_class": {
+      "AX:FSW": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "AX:MCG": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "AX:NAF": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "AX:PCP": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "CH:CONTEXT_COLLAPSE": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      }
+    }
+  },
+  "dataset": {
+    "class_balance": {
+      "AX:FSW": 6,
+      "AX:MCG": 6,
+      "AX:NAF": 6,
+      "AX:PCP": 6,
+      "CH:CONTEXT_COLLAPSE": 6
+    },
+    "count": 30,
+    "path": "experiments/data/chemistry_invariances_queue.json"
+  },
+  "experiment_id": "exp35_chemistry_predictive_framework",
+  "idea_id": "IDEA-038",
+  "mode": "full",
+  "predictions": [
+    {
+      "dC_analytical": 5.756,
+      "dC_units": "pH",
+      "id": "CHM-01",
+      "mechanism_correct": true,
+      "name": "Acetic Acid / Acetate Buffer (CH3COOH/CH3COO-)",
+      "predicted_dC": 5.52156783,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary pH > 5.522 pH.",
+      "rel_error": 0.04072831,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 8.2,
+      "dC_units": "pH",
+      "id": "CHM-02",
+      "mechanism_correct": true,
+      "name": "Physiological Phosphate Buffer (H2PO4-/HPO4^2-)",
+      "predicted_dC": 7.9655569,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary pH > 7.966 pH.",
+      "rel_error": 0.02859062,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 465.022647,
+      "dC_units": "K",
+      "id": "CHM-03",
+      "mechanism_correct": true,
+      "name": "Haber-Bosch Ammonia Synthesis Window (N2 + 3 H2 <-> 2 NH3)",
+      "predicted_dC": 467.76236,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary T > 467.8 K.",
+      "rel_error": 0.00589157,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 350.0,
+      "dC_units": "K",
+      "id": "CHM-04",
+      "mechanism_correct": true,
+      "name": "Globular Protein Folding Stability Window (Myoglobin Gibbs-Helmholtz)",
+      "predicted_dC": 350.0000962,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary T > 350 K.",
+      "rel_error": 2.7e-07,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 19.578627,
+      "dC_units": "mM",
+      "id": "CHM-05",
+      "mechanism_correct": true,
+      "name": "Acetylcholinesterase Substrate-Inhibited Catalysis (Haldane)",
+      "predicted_dC": 19.57954525,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary [S] > 19.58 mM.",
+      "rel_error": 4.69e-05,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 328.0,
+      "dC_units": "K",
+      "id": "CHM-06",
+      "mechanism_correct": true,
+      "name": "Mesophilic Enzyme Thermal Activity Window (Bovine Trypsin)",
+      "predicted_dC": 332.62110205,
+      "predicted_mechanism": "AX:FSW",
+      "recommended_ablation": "Verify bilateral viability collapse at both sub-threshold lower boundary and upper overload/denaturation boundary T > 332.6 K.",
+      "rel_error": 0.01408873,
+      "true_mechanism": "AX:FSW"
+    },
+    {
+      "dC_analytical": 2.0,
+      "dC_units": "dimensionless",
+      "id": "CHM-07",
+      "mechanism_correct": true,
+      "name": "Brusselator Autocatalytic Oscillator (A = 1.0)",
+      "predicted_dC": 2.0,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb B across Hopf boundary dC = 2 dimensionless; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 0.0,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 5.0,
+      "dC_units": "dimensionless",
+      "id": "CHM-08",
+      "mechanism_correct": true,
+      "name": "Brusselator High-Feed Oscillator (A = 2.0)",
+      "predicted_dC": 5.0,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb B across Hopf boundary dC = 5 dimensionless; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 0.0,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 0.848528,
+      "dC_units": "dimensionless",
+      "id": "CHM-09",
+      "mechanism_correct": true,
+      "name": "Sel'kov Glycolytic Oscillator (PFK Autocatalysis, a = 0.08)",
+      "predicted_dC": 0.84852814,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb b across Hopf boundary dC = 0.8485 dimensionless; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 1.6e-07,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 0.778885,
+      "dC_units": "dimensionless",
+      "id": "CHM-10",
+      "mechanism_correct": true,
+      "name": "Schnakenberg Trimolecular Chemical Oscillator (a = 0.1)",
+      "predicted_dC": 0.77888507,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb b across Hopf boundary dC = 0.7789 dimensionless; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 9e-08,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 2.325728,
+      "dC_units": "dimensionless",
+      "id": "CHM-11",
+      "mechanism_correct": true,
+      "name": "Belousov-Zhabotinsky Oregonator (Tyson-Fife 2D Reduction)",
+      "predicted_dC": 2.32572809,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb f across Hopf boundary dC = 2.326 dimensionless; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 4e-08,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 0.056014,
+      "dC_units": "s^-1",
+      "id": "CHM-12",
+      "mechanism_correct": true,
+      "name": "Gray-Scott Cubic Autocatalytic CSTR Oscillator (F = 0.035)",
+      "predicted_dC": 0.05601399,
+      "predicted_mechanism": "AX:PCP",
+      "recommended_ablation": "Drive system to closed thermodynamic equilibrium (Delta_mu/RT -> 0) and perturb k across Hopf boundary dC = 0.05601 s^-1; sustained limit-cycle oscillations must vanish.",
+      "rel_error": 2.1e-07,
+      "true_mechanism": "AX:PCP"
+    },
+    {
+      "dC_analytical": 2.0,
+      "dC_units": "mg/L",
+      "id": "CHM-13",
+      "mechanism_correct": true,
+      "name": "Stainless Steel Pitting Corrosion (O2 Repassivation Loss + Cl- Electrolyte)",
+      "predicted_dC": 2.00000039,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([O2] >> 2 mg/L) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 2e-07,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 1.5,
+      "dC_units": "mM",
+      "id": "CHM-14",
+      "mechanism_correct": true,
+      "name": "PFK-1 Allosteric Glycolytic Gate (ATP Depletion + AMP Activation)",
+      "predicted_dC": 1.5000058,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([ATP] >> 1.5 mM) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 3.86e-06,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 0.5,
+      "dC_units": "mM",
+      "id": "CHM-15",
+      "mechanism_correct": true,
+      "name": "Lac Operon Biochemical Switch (Glucose Depletion + IPTG Inducer)",
+      "predicted_dC": 0.50002133,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([Glucose] >> 0.5 mM) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 4.266e-05,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 12.0,
+      "dC_units": "uM",
+      "id": "CHM-16",
+      "mechanism_correct": true,
+      "name": "Inhibitor-Gated Catalysis (Competitive Inhibitor Washout + Substrate)",
+      "predicted_dC": 12.00057868,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([I_inh] >> 12 uM) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 4.822e-05,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 30.0,
+      "dC_units": "uM",
+      "id": "CHM-17",
+      "mechanism_correct": true,
+      "name": "Free-Radical Photopolymerization (O2 Quencher Depletion + Photoinitiator)",
+      "predicted_dC": 30.00001852,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([O2] >> 30 uM) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 6.2e-07,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 50.0,
+      "dC_units": "ppm",
+      "id": "CHM-18",
+      "mechanism_correct": true,
+      "name": "Acid Dissolution Under Organic Inhibitor Film (Inhibitor Loss + H+ Acidity)",
+      "predicted_dC": 50.00036571,
+      "predicted_mechanism": "AX:MCG",
+      "recommended_ablation": "Test replete-inhibitor + high-signal quadrant ([I_surf] >> 50 ppm) and zero-signal quadrant; verify AND gate suppresses false alarms relative to additive OR control.",
+      "rel_error": 7.31e-06,
+      "true_mechanism": "AX:MCG"
+    },
+    {
+      "dC_analytical": 74.410573,
+      "dC_units": "bar",
+      "id": "CHM-19",
+      "mechanism_correct": true,
+      "name": "Ideal Gas Law Breakdown vs van der Waals Liquefaction (CO2 at Tc)",
+      "predicted_dC": 72.52537729,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit P -> 0 and monotonically breaks down across context collapse threshold dC = 72.53 bar.",
+      "rel_error": 0.02533505,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 113.504492,
+      "dC_units": "bar",
+      "id": "CHM-20",
+      "mechanism_correct": true,
+      "name": "Ideal Gas Law Breakdown vs van der Waals Liquefaction (NH3 at Tc)",
+      "predicted_dC": 110.64663942,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit P -> 0 and monotonically breaks down across context collapse threshold dC = 110.6 bar.",
+      "rel_error": 0.02517832,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 0.757673,
+      "dC_units": "mole_fraction",
+      "id": "CHM-21",
+      "mechanism_correct": true,
+      "name": "Raoult's Law Breakdown in Ethanol-Water Azeotropic Mixture (Margules)",
+      "predicted_dC": 0.75767271,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit x2 -> 0 and monotonically breaks down across context collapse threshold dC = 0.7577 mole_fraction.",
+      "rel_error": 3.8e-07,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 0.12,
+      "dC_units": "mM",
+      "id": "CHM-22",
+      "mechanism_correct": true,
+      "name": "Michaelis-Menten First-Order Linearity Breakdown (Hexokinase Saturation)",
+      "predicted_dC": 0.122,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit [S] -> 0 and monotonically breaks down across context collapse threshold dC = 0.122 mM.",
+      "rel_error": 0.01666667,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 0.354956,
+      "dC_units": "V",
+      "id": "CHM-23",
+      "mechanism_correct": true,
+      "name": "Electrochemical Diffusion-Limited Current Collapse (Fe(CN)6^3-/4-)",
+      "predicted_dC": 0.35508079,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit eta -> 0 and monotonically breaks down across context collapse threshold dC = 0.3551 V.",
+      "rel_error": 0.00035158,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 0.582717,
+      "dC_units": "M",
+      "id": "CHM-24",
+      "mechanism_correct": true,
+      "name": "Debye-Huckel Limiting Law Breakdown in Aqueous NaCl (298.15 K)",
+      "predicted_dC": 0.65299351,
+      "predicted_mechanism": "CH:CONTEXT_COLLAPSE",
+      "recommended_ablation": "Verify ideal reference invariance holds in the asymptotic limit I_ionic -> 0 and monotonically breaks down across context collapse threshold dC = 0.653 M.",
+      "rel_error": 0.12060144,
+      "true_mechanism": "CH:CONTEXT_COLLAPSE"
+    },
+    {
+      "dC_analytical": 3.732051,
+      "dC_units": "ps^-1",
+      "id": "CHM-25",
+      "mechanism_correct": true,
+      "name": "Kramers Friction Turnover in Unimolecular Isomerization",
+      "predicted_dC": 3.73212778,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (gamma -> 0) for sub-threshold trapping, high-intensity limit (gamma >> 3.732 ps^-1) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 2.057e-05,
+      "true_mechanism": "AX:NAF"
+    },
+    {
+      "dC_analytical": 323.490188,
+      "dC_units": "rpm",
+      "id": "CHM-26",
+      "mechanism_correct": true,
+      "name": "Mixing-Assisted Enzymatic Cellulose Hydrolysis (Mass Transfer vs Shear)",
+      "predicted_dC": 323.49018983,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (N_rpm -> 0) for sub-threshold trapping, high-intensity limit (N_rpm >> 323.5 rpm) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 1e-08,
+      "true_mechanism": "AX:NAF"
+    },
+    {
+      "dC_analytical": 60.589128,
+      "dC_units": "W/L",
+      "id": "CHM-27",
+      "mechanism_correct": true,
+      "name": "Ultrasound-Assisted Crystallization Nucleation (Cavitation vs Attrition)",
+      "predicted_dC": 60.59008808,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (P_us -> 0) for sub-threshold trapping, high-intensity limit (P_us >> 60.59 W/L) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 1.585e-05,
+      "true_mechanism": "AX:NAF"
+    },
+    {
+      "dC_analytical": 0.236456,
+      "dC_units": "dimensionless",
+      "id": "CHM-28",
+      "mechanism_correct": true,
+      "name": "Stochastic Resonance in Bistable Schlogl Chemical Reaction",
+      "predicted_dC": 0.23645914,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (D_noise -> 0) for sub-threshold trapping, high-intensity limit (D_noise >> 0.2365 dimensionless) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 1.329e-05,
+      "true_mechanism": "AX:NAF"
+    },
+    {
+      "dC_analytical": 37.454066,
+      "dC_units": "W/kg",
+      "id": "CHM-29",
+      "mechanism_correct": true,
+      "name": "Turbulent Micro-Mixing Selectivity in Consecutive Reactions (A+B->R->S)",
+      "predicted_dC": 37.45425032,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (eps_turb -> 0) for sub-threshold trapping, high-intensity limit (eps_turb >> 37.45 W/kg) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 4.92e-06,
+      "true_mechanism": "AX:NAF"
+    },
+    {
+      "dC_analytical": 0.869247,
+      "dC_units": "eV",
+      "id": "CHM-30",
+      "mechanism_correct": true,
+      "name": "Marcus Solvent-Reorganization Assisted Electron Transfer (PCET)",
+      "predicted_dC": 0.86924741,
+      "predicted_mechanism": "AX:NAF",
+      "recommended_ablation": "Test zero-fluctuation/mixing limit (lambda_reorg -> 0) for sub-threshold trapping, high-intensity limit (lambda_reorg >> 0.8692 eV) for Zeno/shear collapse, and remove activation barrier to confirm monotone degradation.",
+      "rel_error": 4.7e-07,
+      "true_mechanism": "AX:NAF"
+    }
+  ],
+  "seed": 42,
+  "verdict": "PASS",
+  "zero_leakage_audit": {
+    "checked_items": 30,
+    "passed": true,
+    "violations": []
+  }
+}
