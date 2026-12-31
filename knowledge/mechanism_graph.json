@@ -1,11 +1,11 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 22,
-    "num_edges": 94,
+    "num_audits": 23,
+    "num_edges": 100,
     "num_meta_axioms": 1,
     "num_orphans": 0,
-    "num_high_tension": 12,
+    "num_high_tension": 13,
     "num_candidates": 3
   },
   "experiments": [
@@ -294,6 +294,19 @@
         "dominant_R_collapse": "En la ablación de deformación nula (dV_k=dV_0), F_A, F_B, F_mean y AX:AIC colapsan exactamente a 0.0 (max_diff=0.0, AUROC=0.5000). En los 500 desarreglos cruzados π(i)!=i sobre los 30 ítems, el AUROC de F_mean cae de 0.7000 a 0.3919 [0.1648, 0.63] y el estrés medio global casi se triplica (0.1544 -> 0.4412), probando que la señal depende del acoplamiento específico (claim_i, dV_k,i) y no de un sesgo global del prompt. Por contraste, el término fragile_myth quedó completamente ocioso (p(dV_0)=0.0000 en A, 0.0021 en B; F_mean=0.0080) debido a saturación en piso de mitos ya conocidos.",
         "falsifying_boundary": "Este resultado REFINED queda acotado a n=10 por categoría y a un dataset donde tanto fragile_myth (10/10) como 3/10 cultural_convention (cult_02, cult_06, cult_07) arrancan saturados en piso p(dV_0)~0. Una prueba de falsación definitiva requiere: (a) un panel emparejado en p(dV_0) ∈ [0.65, 0.95] con n>=30 por categoría (incluyendo mitos plausibles no saturados) para estrechar los IC95% del AUROC de Modelo B (hoy [0.40, 0.91]), (b) corregir el defecto semántico en ont_07 ('refrigerator cycle' vs eficiencia de motor térmico de Carnot) y simetrizar la polaridad contrafactual de los probes de gauge/T21, y (c) usar desarreglos estratificados por p(dV_0) junto a correlaciones parciales de AX:AIC que controlen el acoplamiento mecánico entre H_def y JSD(p0, p_def)."
       }
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "title": "Minimal Hand-Verifiable Toy Models for the 4 Promoted ECIT v4 Secondary Axioms (AX:NZM, AX:NAF, AX:FSW, AX:MCG)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Factor-of-4 viability tightening in smooth physical AX:FSW ODEs: subtracting fixed maintenance F_min after overload attenuation (1 - u2/u_max) replaces the idealized product-form existence threshold eta_acc*k2*u_max > F_min with the stricter quadratic discriminant condition eta_acc*k2*u_max > 4*F_min, strictly narrowing both endpoints of the habitable window while preserving the symmetric midpoint xi_opt = 0.50.",
+        "dominant_R_collapse": "Each axiom's structural gate dominates its collapse while baseline decay/dissipation remains dynamically idle: coherent exchange ratio 2g/lam in AX:NZM (overdamped K>0 collapses N_BLP to 0 despite tau_mem=0.4), detuning barrier Delta and dephasing window in AX:NAF (Delta=0 eliminates facilitation), bilateral surplus-vs-overload balance in AX:FSW, and multiplicative conjunction g_def(N)*g_sig(L) in AX:MCG.",
+        "falsifying_boundary": "In AX:NZM, adding Markovian dephasing gamma_phi > 2*Omega would damp oscillations before the first zero-crossing and suppress N_BLP to 0; in AX:NAF, non-Markovian colored dephasing could shift gamma* away from |Delta|; in AX:FSW, nonlinear allometric maintenance F_min(B) could break midpoint symmetry xi_opt=0.5; in AX:MCG, low Hill cooperativity (n <= 2) would erode the AND/OR healthy false-alarm gap."
+      }
     }
   ],
   "mechanisms": [
@@ -301,7 +314,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 16,
+      "total_edges": 17,
       "chains": [
         "AST",
         "BIO",
@@ -312,10 +325,11 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/IMM",
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 9,
+      "REFINED": 10,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -413,6 +427,22 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 5,
+      "chains": [
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "CH:CYCLICITY",
       "layer": "chain_mechanism",
       "name": "Ciclicidad y Auto-Replicación Generalizada",
@@ -460,21 +490,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 4,
-      "chains": [
-        "IMM",
-        "QBP",
-        "QNT"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
@@ -503,30 +518,17 @@
       "DISMISSED": 0
     },
     {
-      "id": "CH:FINITUDE",
-      "layer": "chain_mechanism",
-      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
-      "total_edges": 2,
-      "chains": [
-        "HYD",
-        "IMM"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:FSW",
       "layer": "secondary_axiom",
       "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "AST",
-        "BIO"
+        "BIO",
+        "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 2,
-      "REFINED": 0,
+      "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -534,12 +536,13 @@
       "id": "AX:MCG",
       "layer": "secondary_axiom",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "DIC",
-        "IMM"
+        "IMM",
+        "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -548,12 +551,13 @@
       "id": "AX:NAF",
       "layer": "secondary_axiom",
       "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "NEU",
-        "QBP"
+        "QBP",
+        "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 2,
+      "VALIDATED": 3,
       "REFINED": 0,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -562,10 +566,25 @@
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "BIO",
-        "QNT"
+        "QNT",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "CH:FINITUDE",
+      "layer": "chain_mechanism",
+      "name": "Finitud Estructural y Cota Multiplicativa (T29)",
+      "total_edges": 2,
+      "chains": [
+        "HYD",
+        "IMM"
       ],
       "VALIDATED": 1,
       "REFINED": 1,
@@ -622,7 +641,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 22,
+      "inductive_coverage_experiments": 23,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -634,6 +653,7 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/IMM",
         "TEEA"
       ]
     }
@@ -1484,6 +1504,60 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "REFINED",
       "evidence": "La divergencia cross-family T10 D_JS(p_A || p_B) (TEEA.lean#L58) aporta una señal ortogonal y complementaria al estrés holográfico intra-modelo en la Cartografía de la Ignorancia: mientras el top-5 por F_mean captura 5/5 convenciones culturales (cult_01, cult_03, cult_04, cult_09, cult_05), el top-5 por D_JS_cross_OOD prioriza fronteras epistémicas reales donde una familia falla o duda bajo OOD (ont_08 Shannon=0.4816, cult_09=0.3627, ont_04 triángulo degenerado=0.3543, cult_08=0.2755, ont_06=0.1956). Confirma que MECH-CAND-006 detecta fragilidad de sustrato/modelo en vez de contingencia cultural."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "2-mode damped qubit + auxiliary bath mode reproduces exact Nakajima-Zwanzig kernel K(tau)=g^2*exp(-lam*tau). Underdamped strong coupling (g=2.0, lam=0.8) yields N_BLP=1.088736 vs analytical 1.088742 (err=5.45e-6, Radau-vs-BDF=1.49e-9, min_gamma_eff=-24.15), while both GKSL Markovian ablation and overdamped positive-memory ablation (g=0.6, lam=2.5, tau_mem=0.4) yield exact N_BLP=0.0, confirming NonMarkovianMemory.lean#L99, #L161, #L264, #L283."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:NAF",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "2-site Lindblad dimer with detuning Delta=4.0, J=1.0, kappa=1.0, Gamma=0.2 derives NoiseAssistedFacilitation.lean `nafEfficiency` from first principles with exact optimum gamma_tilde*=sqrt(b/d)=|Delta|=4.0 (gamma*=3.30), giving 1.79x efficiency gain (0.23658 -> 0.42373, ana err=1.11e-13, Radau-vs-BDF=5.71e-12), Zeno collapse at gamma=100 (0.07406), and exact collapse to strictly monotonically decreasing `nafSuprathreshold` at Delta=0 (0.67385 -> 0.53191)."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "1D dissipative balance ODE dB/dt = [F_eff*(1 - u2/u_max) - F_min - mu*B]*B under u1=0 validates the bilateral aphotic window [0.2679, 3.7321] with exact interior optimum u_opt=2.00 (xi=0.50, B*=1.50000, Radau-vs-BDF=8.62e-12) and total collapse across all 3 negative ablations (u1=u2=0: 2.94e-10; eta_acc=0: 2.94e-10; u2=4.5>=u_max: 5.19e-18). Refinement over idealized Lean `fswViability` product window [0.25, 4.0]: when overload attenuates energy harvest prior to subtracting fixed maintenance F_min, both window endpoints contract strictly inward and viability requires eta_acc*k2*u_max > 4*F_min rather than > F_min."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "2-variable Hill gate (N_max=1.0, N_crit=0.35, L_crit=0.30, n=10) + linear response ODE confirms T59 (`inverted_cmin_duality_iso`, MixedConjunctiveGate.lean#L231) at 100.0% across the 81x81 grid (involution err=5.55e-17, dual channel strictly increasing), TPR_AND=100.0% in active quadrant, healthy guard-band false-alarm gap FPR_AND=0.0% vs FPR_OR=100.0% (+100.0 pp), and suppression under healthy (G_AND=2.57e-4) and L=0 (G_AND=0.0) ablations (Radau-vs-BDF=4.68e-10)."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "In the AX:NZM 2-mode system, composite system+bath regularized relational time tau_SE(t) remains strictly increasing (tau_SE(10)=8.7833, min dtau_SE/dt=0.4472 > 0) across all reduced-subsystem backflow windows (41.9% of [0,10]), directly illustrating RelationalTime.lean#L80 and NonMarkovianMemory.lean#L303."
+    },
+    {
+      "experiment_id": "exp31_v4_axioms_toy_models",
+      "idea_id": "IDEA-033",
+      "chain_id": "QNT/QBP/AST/IMM",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Dimensionless rank-normal compute_triadic_aic_bits (200 circular-shift surrogates, seed=42) confirms significant triadic coupling in all 4 active models (excess_bits: NZM=1.644, NAF=2.167, FSW=2.050, MCG=1.237; all p=0.0050, triadic_coupled=True) and clean decoupling (triadic_coupled=False, excess_bits=0.0) in all tested ablations. Refinement: in minimal 1-2 variable toy models, rank-normal scale invariance requires avoiding algebraically 1-channel-collinear observables (using |x*y| instead of -g*y in NZM) and including a realistic observation floor (sigma_obs=1e-3 in MCG) so negligible 1e-4 off-state tails are not rescaled to unit variance."
     }
   ],
   "meta_axioms": [
@@ -1498,7 +1572,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 22,
+      "inductive_coverage_experiments": 23,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1510,6 +1584,7 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/IMM",
         "TEEA"
       ]
     }
@@ -1520,7 +1595,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 16,
+      "total_edges": 17,
       "chains": [
         "AST",
         "BIO",
@@ -1531,10 +1606,11 @@
         "NEU",
         "QBP",
         "QNT",
+        "QNT/QBP/AST/IMM",
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 9,
+      "REFINED": 10,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1624,15 +1700,31 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 3,
+      "chains": [
+        "AST",
+        "BIO",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 2,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 2,
+      "total_edges": 3,
       "chains": [
         "BIO",
-        "QNT"
+        "QNT",
+        "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 1,
+      "VALIDATED": 2,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1654,13 +1746,14 @@
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "IMM",
         "QBP",
-        "QNT"
+        "QNT",
+        "QNT/QBP/AST/IMM"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -1763,6 +1856,7 @@
     "cross_family_t10_vs_same_family_control_divergence": 1,
     "chemosynthetic_redox_fec_and_haldane_inhibition": 1,
     "mixed_conjunctive_inverted_cmin_gate_and_fickian_relay": 1,
-    "holographic_ood_boundary_shift_vs_substrate_disagreement": 1
+    "holographic_ood_boundary_shift_vs_substrate_disagreement": 1,
+    "sign_changing_memory_dephasing_bilateral_fec_and_mixed_conjunction": 1
   }
 }
