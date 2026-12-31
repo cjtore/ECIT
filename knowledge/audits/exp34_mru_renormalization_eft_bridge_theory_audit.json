@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp34_mru_renormalization_eft_bridge",
+  "idea_id": "IDEA-037",
+  "chain_id": "QNT",
+  "title": "Track E: Puente AX:MRU <-> Grupo de Renormalización / Teorías Efectivas de Campos (exp34)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Honest PASS bridging AX:MRU (MRU.lean#L55, MRU.lean#L71) and Renormalization Group / EFT universality via exact 1D Kadanoff decimation and vectorized 4-sublattice checkerboard Metropolis on 2D J1-J2 Ising lattices (L in {8, 16, 32}, seed=42). Part 1 (exact 1D): every finite K0 in {0.2, 0.5, 1.0, 2.0, 4.0} flows monotonically to K*=0 (max K_20=0.0, exact correlation-length scaling error 1.892e-14, xi(Tc_2D)=1.1346, m=0 for all T>0). Part 2 (2D EFT universality): J2=0 recovers Onsager Tc*=2.2761 (rel_err=0.30%, U4*=0.6043), while J2=0.15 shifts Tc* by +0.4628 to 2.7388 yet converges to the same universal Binder crossing U4*=0.6145 (|dU4*|=0.0102 vs universal 0.6107). Non-circular MPLE block-spin RG flow (b=1->2->4 on L=32) bifurcates cleanly (sub-critical flows up 0.5180->0.7812, super-critical flows down 0.3392->0.1430) and washes out the irrelevant J2 perturbation monotonically: bare coupling distance 0.0923 -> |dK_eff(b=1)|=0.0240 -> |dK_eff(b=2)|=0.0047 -> |dK_eff(b=4)|=0.0011 (98.8% wash-out). Part 3 (AX:AIC on 3 spatially disjoint regions, 200 circular-shift surrogates): active 2D critical regimes yield excess=0.1658 bits (J2=0, p=0.0050, triadic_coupled=True) and excess=0.1512 bits (J2=0.15, p=0.0050, triadic_coupled=True). All 3 negative ablations collapse cleanly to 0.0000 excess bits (triadic_coupled=False): (1) d=1 reduction (p=0.9652, K_20=0); (2) 2D disordered T=12.0 >> Tc (K_eff drops 0.0828->0.0083); (3) zero coupling J1=J2=0 (C_nn=0.0053, K_eff=0.0053, p=0.4328).",
+  "dominant_R_term": "spatial_dimensionality_and_microscopic_coupling",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "Multiscale recursive coarse-graining (MRU.lean#L55, MRU.lean#L71, Triad.lean#L49) washes out irrelevant microscopic NNN coupling J2=0.15 by 98.8% across block scales b=1->4 (||dK_bare||=0.0923 -> |dK_eff(b=4)|=0.0011) while preserving the universal 2D Ising Binder cumulant crossing (U4*=0.6043 vs 0.6145, |dU4*|=0.0102) despite a +20.3% shift in non-universal Tc (2.2761 -> 2.7388)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "compute_triadic_aic_bits (InformationalConsistency.lean#L63, 200 surrogates) cleanly separates active 2D critical multiscale coupling (excess=0.1658 and 0.1512 bits, p=0.0050, triadic_coupled=True) from all three negative ablations (0.0000 excess bits, triadic_coupled=False). Classified REFINED because empirical testing established two mandatory methodological guards: (1) overlapping spatial supports for (m_micro, m_block, E_eff) induce spurious O(1/N_b) algebraic correlation even at J1=J2=0, requiring strictly disjoint spatial partitions; and (2) single-trajectory Metropolis critical slowing down (tau_int ~ L^z) inflates circular-shift nulls, requiring independent equilibrium ensemble sampling."
+    },
+    {
+      "mechanism_id": "AX:APC",
+      "status": "VALIDATED",
+      "evidence": "Diagonal next-nearest-neighbor interactions (J2=0.15) act as RG-irrelevant short-range multipole perturbations that contract exponentially under b=2 majority-rule blocking, yielding a local nearest-neighbor effective theory at macro scales consistent with the classical local limit (PrimaryAxioms.lean#L90)."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "REFINED",
+      "evidence": "Confirmed across all three negative ablations (d=1, T=12.0 >> Tc, J1=J2=0). Classified REFINED because the exact 1D vs 2D contrast reveals a structural dimensional lower critical boundary (d_lc=1 for Z2 symmetry, empirical anchor for Frontier L1): in d=1, no finite T>0 sustains long-range order (K_n -> 0 monotonically, xi(T) < inf, m=0), proving that spatial dimensionality d is a discrete structural component of C_min (Triad.lean#L94) rather than a smooth continuous parameter."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Relevant-direction amplification of finite-size Tc estimation error under block-spin RG: when evaluating K_eff(b) at a slightly noisy finite-size Tc_est on small lattices (L=16, b=4 -> 4x4 spins), the relevant thermal RG eigenvalue lambda_T = b^(1/nu) = b amplifies residual delta_t = (Tc_est - Tc)/Tc linearly with b, competing with the exponential contraction of the irrelevant J2 mode. Separating relevant drift from irrelevant wash-out requires either larger lattices (L=32, where |dK_eff| contracts monotonically 0.0923 -> 0.0240 -> 0.0047 -> 0.0011) or evaluating strictly on the critical manifold via the Binder crossing U4*.",
+    "dominant_R_collapse": "Removing spatial dimensionality (d=2 -> d=1, Ablation 1), exceeding the critical thermal boundary (T=12.0 >> Tc, Ablation 2), or zeroing microscopic coupling (J1=J2=0, Ablation 3) all drove AX:AIC excess_bits from 0.1658 / 0.1512 bits (p=0.0050, triadic_coupled=True) down to exactly 0.0000 bits (triadic_coupled=False). In Ablation 2, MPLE K_eff(b) collapsed 10x from 0.0828 (b=1) to 0.0083 (b=4); in Ablation 3, C_nn and K_eff collapsed to 0.0053.",
+    "falsifying_boundary": "This bridge relies on ferromagnetic, non-frustrated, short-range Z2 spin couplings (J1=1, J2=0.15 > 0) in d=2. It would be falsified or forced into a different universality class by: (a) antiferromagnetic frustrating NNN coupling J2/J1 < -0.5 (driving a striped Ashkin-Teller / first-order transition where U4* is no longer universal 2D Ising); (b) long-range power-law interactions J(r) ~ r^-(d+sigma) with sigma < 2 (violating AX:APC locality and creating a phase transition even in d=1 for sigma <= 1); or (c) continuous O(2)/O(3) spin symmetries in d=2 where Mermin-Wagner forbids conventional long-range order (pushing d_lc from 1 to 2)."
+  }
+}
