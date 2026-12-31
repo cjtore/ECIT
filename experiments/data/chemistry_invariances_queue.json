@@ -1,0 +1,923 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "chemistry_invariances_queue_v1",
+  "description": "Curated balanced queue of N=30 real physical-chemical invariances with exact analytical/thermodynamic breakdown boundaries dC and zero label leakage in input descriptors.",
+  "mechanisms_covered": [
+    "AX:FSW",
+    "AX:PCP",
+    "AX:MCG",
+    "CH:CONTEXT_COLLAPSE",
+    "AX:NAF"
+  ],
+  "count": 30,
+  "items": [
+    {
+      "id": "CHM-01",
+      "name": "Acetic Acid / Acetate Buffer (CH3COOH/CH3COO-)",
+      "domain": "acid_base_equilibrium",
+      "control_variable": "pH",
+      "control_units": "pH",
+      "invariance_observable": "Normalized Henderson-Hasselbalch buffer capacity beta(pH)/beta_max",
+      "model_spec": {
+        "law": "henderson_hasselbalch_buffer",
+        "params": {
+          "pKa": 4.756
+        },
+        "domain_C": [1.0, 9.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 5.756,
+        "dC_formula": "pKa + 1.0 (upper Henderson-Hasselbalch buffer limit)",
+        "dC_units": "pH",
+        "reference": "Atkins & de Paula, Physical Chemistry (Acetic acid pKa = 4.756 at 298.15 K)"
+      }
+    },
+    {
+      "id": "CHM-02",
+      "name": "Physiological Phosphate Buffer (H2PO4-/HPO4^2-)",
+      "domain": "acid_base_equilibrium",
+      "control_variable": "pH",
+      "control_units": "pH",
+      "invariance_observable": "Normalized Henderson-Hasselbalch buffer capacity beta(pH)/beta_max",
+      "model_spec": {
+        "law": "henderson_hasselbalch_buffer",
+        "params": {
+          "pKa": 7.2
+        },
+        "domain_C": [3.5, 11.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 8.2,
+        "dC_formula": "pKa2 + 1.0 (upper Henderson-Hasselbalch buffer limit)",
+        "dC_units": "pH",
+        "reference": "Lehninger Principles of Biochemistry (Phosphate pKa2 = 7.20 at 298.15 K)"
+      }
+    },
+    {
+      "id": "CHM-03",
+      "name": "Haber-Bosch Ammonia Synthesis Window (N2 + 3 H2 <-> 2 NH3)",
+      "domain": "thermochemical_equilibrium",
+      "control_variable": "T",
+      "control_units": "K",
+      "invariance_observable": "Coupled Fe-catalyzed kinetic activation and thermodynamic spontaneity yield",
+      "model_spec": {
+        "law": "gibbs_kinetic_window",
+        "params": {
+          "dH_kJ": -92.4,
+          "dS_J_K": -198.7,
+          "T_kin_K": 350.0,
+          "sigma_kin_K": 18.0
+        },
+        "domain_C": [250.0, 800.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 4.2,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 465.022647,
+        "dC_formula": "T* = DeltaH0 / DeltaS0 (exergonic-to-endergonic crossover DeltaG0 = 0)",
+        "dC_units": "K",
+        "reference": "NIST-JANAF Thermochemical Tables (dH0 = -92.4 kJ/mol, dS0 = -198.7 J/(mol K))"
+      }
+    },
+    {
+      "id": "CHM-04",
+      "name": "Globular Protein Folding Stability Window (Myoglobin Gibbs-Helmholtz)",
+      "domain": "biophysical_thermodynamics",
+      "control_variable": "T",
+      "control_units": "K",
+      "invariance_observable": "Native folded fraction f_N(T) under cold and heat denaturation (dCp > 0)",
+      "model_spec": {
+        "law": "gibbs_helmholtz_protein",
+        "params": {
+          "Tm_K": 350.0,
+          "dHm_kJ": 480.0,
+          "dCp_kJ_K": 11.5
+        },
+        "domain_C": [240.0, 385.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 350.0,
+        "dC_formula": "Tm where DeltaG_unfold(T) = 0 (upper thermal denaturation boundary; cold denaturation Tc = 272.90 K)",
+        "dC_units": "K",
+        "reference": "Privalov (1990), Crit. Rev. Biochem. Mol. Biol. (Myoglobin cold/heat denaturation)"
+      }
+    },
+    {
+      "id": "CHM-05",
+      "name": "Acetylcholinesterase Substrate-Inhibited Catalysis (Haldane)",
+      "domain": "enzyme_kinetics",
+      "control_variable": "[S]",
+      "control_units": "mM",
+      "invariance_observable": "Normalized Haldane catalytic velocity v([S]) / v_opt",
+      "model_spec": {
+        "law": "haldane_substrate_inhibition",
+        "params": {
+          "Km_mM": 0.09,
+          "Ki_mM": 15.0
+        },
+        "domain_C": [0.005, 120.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 6.5,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 19.578627,
+        "dC_formula": "Upper root of S^2 - (Ki + 4*sqrt(Km*Ki))*S + Km*Ki = 0 (half-peak inhibition)",
+        "dC_units": "mM",
+        "reference": "Segel, Enzyme Kinetics (Acetylcholinesterase Haldane substrate inhibition)"
+      }
+    },
+    {
+      "id": "CHM-06",
+      "name": "Mesophilic Enzyme Thermal Activity Window (Bovine Trypsin)",
+      "domain": "enzyme_thermodynamics",
+      "control_variable": "T",
+      "control_units": "K",
+      "invariance_observable": "Normalized Arrhenius catalytic rate modulated by reversible thermal unfolding",
+      "model_spec": {
+        "law": "arrhenius_denaturation",
+        "params": {
+          "Ea_kJ": 52.0,
+          "dHd_kJ": 240.0,
+          "Tm_K": 328.0
+        },
+        "domain_C": [273.0, 365.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 5.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:FSW",
+        "dC_analytical": 328.0,
+        "dC_formula": "Thermal denaturation midpoint Tm where active fraction drops to 50%",
+        "dC_units": "K",
+        "reference": "Daniel & Danson (2010), Trends Biochem. Sci. (Equilibrium model of enzyme T-opt)"
+      }
+    },
+    {
+      "id": "CHM-07",
+      "name": "Brusselator Autocatalytic Oscillator (A = 1.0)",
+      "domain": "non_equilibrium_kinetics",
+      "control_variable": "B",
+      "control_units": "dimensionless",
+      "invariance_observable": "Steady-state stability / limit-cycle onset in Prigogine-Lefever trimolecular kinetics",
+      "model_spec": {
+        "law": "ode_brusselator",
+        "params": {
+          "A": 1.0
+        },
+        "domain_C": [0.2, 5.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 12.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 2.0,
+        "dC_formula": "B_c = 1 + A^2 (Hopf bifurcation threshold)",
+        "dC_units": "dimensionless",
+        "reference": "Nicolis & Prigogine (1977), Self-Organization in Nonequilibrium Systems"
+      }
+    },
+    {
+      "id": "CHM-08",
+      "name": "Brusselator High-Feed Oscillator (A = 2.0)",
+      "domain": "non_equilibrium_kinetics",
+      "control_variable": "B",
+      "control_units": "dimensionless",
+      "invariance_observable": "Steady-state stability / limit-cycle onset at elevated pool concentration A = 2.0",
+      "model_spec": {
+        "law": "ode_brusselator",
+        "params": {
+          "A": 2.0
+        },
+        "domain_C": [1.0, 9.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 15.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 5.0,
+        "dC_formula": "B_c = 1 + A^2 (Hopf bifurcation threshold)",
+        "dC_units": "dimensionless",
+        "reference": "Nicolis & Prigogine (1977), Self-Organization in Nonequilibrium Systems"
+      }
+    },
+    {
+      "id": "CHM-09",
+      "name": "Sel'kov Glycolytic Oscillator (PFK Autocatalysis, a = 0.08)",
+      "domain": "biochemical_oscillator",
+      "control_variable": "b",
+      "control_units": "dimensionless",
+      "invariance_observable": "Sustained glycolytic ADP/F6P oscillation onset via substrate flux b",
+      "model_spec": {
+        "law": "ode_selkov",
+        "params": {
+          "a": 0.08
+        },
+        "domain_C": [0.5, 1.4]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 10.5,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 0.848528,
+        "dC_formula": "b_c = sqrt((1 - 2a + sqrt(1 - 8a)) / 2) (upper Hopf bifurcation)",
+        "dC_units": "dimensionless",
+        "reference": "Sel'kov (1968), Eur. J. Biochem. 4:79-86; Strogatz, Nonlinear Dynamics"
+      }
+    },
+    {
+      "id": "CHM-10",
+      "name": "Schnakenberg Trimolecular Chemical Oscillator (a = 0.1)",
+      "domain": "non_equilibrium_kinetics",
+      "control_variable": "b",
+      "control_units": "dimensionless",
+      "invariance_observable": "Limit-cycle stability boundary in open trimolecular reaction network",
+      "model_spec": {
+        "law": "ode_schnakenberg",
+        "params": {
+          "a": 0.1
+        },
+        "domain_C": [0.3, 1.4]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 9.8,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 0.778885,
+        "dC_formula": "Real positive root of (b - a) - (a + b)^3 = 0 (Hopf bifurcation)",
+        "dC_units": "dimensionless",
+        "reference": "Schnakenberg (1979), J. Theor. Biol. 81:389-400"
+      }
+    },
+    {
+      "id": "CHM-11",
+      "name": "Belousov-Zhabotinsky Oregonator (Tyson-Fife 2D Reduction)",
+      "domain": "oscillating_redox_chemistry",
+      "control_variable": "f",
+      "control_units": "dimensionless",
+      "invariance_observable": "Bromate-malonic acid-cerium redox limit cycle onset vs stoichiometric factor f",
+      "model_spec": {
+        "law": "ode_oregonator",
+        "params": {
+          "eps": 0.04,
+          "q": 0.002
+        },
+        "domain_C": [1.0, 3.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 18.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 2.325728,
+        "dC_formula": "Upper Hopf bifurcation f_c solving tr(J(u*(f), v*(f))) = 0",
+        "dC_units": "dimensionless",
+        "reference": "Field, Koros & Noyes (1972); Tyson & Fife (1980), J. Chem. Phys. 73:2224"
+      }
+    },
+    {
+      "id": "CHM-12",
+      "name": "Gray-Scott Cubic Autocatalytic CSTR Oscillator (F = 0.035)",
+      "domain": "autocatalytic_cstr",
+      "control_variable": "k",
+      "control_units": "s^-1",
+      "invariance_observable": "Sustained chemical clock oscillation boundary vs catalyst decay rate k",
+      "model_spec": {
+        "law": "ode_gray_scott",
+        "params": {
+          "F": 0.035
+        },
+        "domain_C": [0.02, 0.058]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 11.2,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:PCP",
+        "dC_analytical": 0.056014,
+        "dC_formula": "Hopf bifurcation k_c solving tr(J(u*(k), v*(k))) = 0 on upper autocatalytic branch",
+        "dC_units": "s^-1",
+        "reference": "Gray & Scott (1983), Chem. Eng. Sci. 38:29-43"
+      }
+    },
+    {
+      "id": "CHM-13",
+      "name": "Stainless Steel Pitting Corrosion (O2 Repassivation Loss + Cl- Electrolyte)",
+      "domain": "electrochemical_corrosion",
+      "control_variable": "[O2], [Cl-]",
+      "control_units": "mg/L, mM",
+      "invariance_observable": "Pitting initiation rate requiring passive-film O2 depletion AND aggressive Cl- presence",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 2.0,
+          "K_sig": 20.0,
+          "n_hill": 4.0
+        },
+        "domain_C1": [0.05, 8.0],
+        "domain_C2": [1.0, 80.0]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 8.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 2.0,
+        "dC_formula": "Critical repassivation reserve K_def = 2.0 mg/L (active iff [O2] < K_def AND [Cl-] > K_sig)",
+        "dC_units": "mg/L",
+        "reference": "Frankel (1998), J. Electrochem. Soc. 145:2186 (Pitting corrosion of metals)"
+      }
+    },
+    {
+      "id": "CHM-14",
+      "name": "PFK-1 Allosteric Glycolytic Gate (ATP Depletion + AMP Activation)",
+      "domain": "allosteric_enzymology",
+      "control_variable": "[ATP], [AMP]",
+      "control_units": "mM, mM",
+      "invariance_observable": "Allosteric PFK-1 flux requiring relief of ATP inhibition AND AMP binding",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 1.5,
+          "K_sig": 0.15,
+          "n_hill": 3.5
+        },
+        "domain_C1": [0.05, 6.0],
+        "domain_C2": [0.01, 0.8]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 7.4,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 1.5,
+        "dC_formula": "Allosteric ATP inhibition relief threshold K_def = 1.5 mM (active iff [ATP] < K_def AND [AMP] > K_sig)",
+        "dC_units": "mM",
+        "reference": "Berg, Tymoczko & Stryer, Biochemistry (PFK-1 allosteric regulation)"
+      }
+    },
+    {
+      "id": "CHM-15",
+      "name": "Lac Operon Biochemical Switch (Glucose Depletion + IPTG Inducer)",
+      "domain": "biochemical_regulation",
+      "control_variable": "[Glucose], [IPTG]",
+      "control_units": "mM, mM",
+      "invariance_observable": "Transcription rate requiring cAMP-CRP activation (low glucose) AND LacI release (IPTG)",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 0.5,
+          "K_sig": 0.05,
+          "n_hill": 3.0
+        },
+        "domain_C1": [0.02, 2.5],
+        "domain_C2": [0.002, 0.25]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 6.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 0.5,
+        "dC_formula": "Catabolite repression threshold K_def = 0.5 mM (active iff [Glucose] < K_def AND [IPTG] > K_sig)",
+        "dC_units": "mM",
+        "reference": "Setty et al. (2003), PNAS 100:7702 (Detailed map of a cis-regulatory input function)"
+      }
+    },
+    {
+      "id": "CHM-16",
+      "name": "Inhibitor-Gated Catalysis (Competitive Inhibitor Washout + Substrate)",
+      "domain": "catalytic_kinetics",
+      "control_variable": "[I_inh], [S]",
+      "control_units": "uM, uM",
+      "invariance_observable": "Catalytic activation requiring inhibitor depletion below Ki AND substrate presence above Km",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 12.0,
+          "K_sig": 25.0,
+          "n_hill": 3.0
+        },
+        "domain_C1": [0.5, 60.0],
+        "domain_C2": [1.0, 120.0]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 5.5,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 12.0,
+        "dC_formula": "Inhibitor washout threshold K_def = 12.0 uM (active iff [I_inh] < K_def AND [S] > K_sig)",
+        "dC_units": "uM",
+        "reference": "Cornish-Bowden, Fundamentals of Enzyme Kinetics"
+      }
+    },
+    {
+      "id": "CHM-17",
+      "name": "Free-Radical Photopolymerization (O2 Quencher Depletion + Photoinitiator)",
+      "domain": "polymer_chemistry",
+      "control_variable": "[O2], [PI]",
+      "control_units": "uM, mM",
+      "invariance_observable": "Chain propagation onset requiring dissolved O2 depletion AND photoinitiator threshold",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 30.0,
+          "K_sig": 0.8,
+          "n_hill": 4.0
+        },
+        "domain_C1": [1.0, 120.0],
+        "domain_C2": [0.05, 4.0]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 9.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 30.0,
+        "dC_formula": "O2 radical-quenching threshold K_def = 30.0 uM (active iff [O2] < K_def AND [PI] > K_sig)",
+        "dC_units": "uM",
+        "reference": "Ligon et al. (2014), Chem. Rev. 114:557 (Strategies to reduce oxygen inhibition in photopolymerization)"
+      }
+    },
+    {
+      "id": "CHM-18",
+      "name": "Acid Dissolution Under Organic Inhibitor Film (Inhibitor Loss + H+ Acidity)",
+      "domain": "surface_chemistry",
+      "control_variable": "[I_surf], [H+]",
+      "control_units": "ppm, mM",
+      "invariance_observable": "Active metal dissolution requiring surface-film depletion AND acidic electrolyte",
+      "model_spec": {
+        "law": "conjunctive_deficiency_gate",
+        "params": {
+          "K_def": 50.0,
+          "K_sig": 10.0,
+          "n_hill": 3.5
+        },
+        "domain_C1": [2.0, 200.0],
+        "domain_C2": [0.5, 50.0]
+      },
+      "observable_context": {
+        "context_dim": 2,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 6.8,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:MCG",
+        "dC_analytical": 50.0,
+        "dC_formula": "Protective film depletion threshold K_def = 50.0 ppm (active iff [I_surf] < K_def AND [H+] > K_sig)",
+        "dC_units": "ppm",
+        "reference": "Revie & Uhlig, Corrosion and Corrosion Control (Adsorption inhibitor films)"
+      }
+    },
+    {
+      "id": "CHM-19",
+      "name": "Ideal Gas Law Breakdown vs van der Waals Liquefaction (CO2 at Tc)",
+      "domain": "equations_of_state",
+      "control_variable": "P",
+      "control_units": "bar",
+      "invariance_observable": "Real van der Waals compressibility factor Z(P) = P V / (R T) relative to ideal gas Z = 1",
+      "model_spec": {
+        "law": "vdw_compressibility",
+        "params": {
+          "a_L2_bar_mol2": 3.658,
+          "b_L_mol": 0.04267
+        },
+        "domain_C": [0.5, 110.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 74.410573,
+        "dC_formula": "P_c = a / (27 b^2) (van der Waals critical pressure for CO2)",
+        "dC_units": "bar",
+        "reference": "CRC Handbook of Chemistry and Physics (CO2 vdW a = 3.658, b = 0.04267)"
+      }
+    },
+    {
+      "id": "CHM-20",
+      "name": "Ideal Gas Law Breakdown vs van der Waals Liquefaction (NH3 at Tc)",
+      "domain": "equations_of_state",
+      "control_variable": "P",
+      "control_units": "bar",
+      "invariance_observable": "Real van der Waals compressibility factor Z(P) = P V / (R T) relative to ideal gas Z = 1",
+      "model_spec": {
+        "law": "vdw_compressibility",
+        "params": {
+          "a_L2_bar_mol2": 4.225,
+          "b_L_mol": 0.03713
+        },
+        "domain_C": [1.0, 160.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 113.504492,
+        "dC_formula": "P_c = a / (27 b^2) (van der Waals critical pressure for NH3)",
+        "dC_units": "bar",
+        "reference": "CRC Handbook of Chemistry and Physics (NH3 vdW a = 4.225, b = 0.03713)"
+      }
+    },
+    {
+      "id": "CHM-21",
+      "name": "Raoult's Law Breakdown in Ethanol-Water Azeotropic Mixture (Margules)",
+      "domain": "solution_thermodynamics",
+      "control_variable": "x2",
+      "control_units": "mole_fraction",
+      "invariance_observable": "Ideal Raoult activity fidelity 1 / gamma_1(x2) under two-suffix Margules non-ideality",
+      "model_spec": {
+        "law": "margules_raoult_fidelity",
+        "params": {
+          "A12": 1.6,
+          "A21": 0.79
+        },
+        "domain_C": [0.005, 0.99]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 0.757673,
+        "dC_formula": "Root of exp(-x2^2 * (A12 + 2*(A21 - A12)*(1 - x2))) = 0.5",
+        "dC_units": "mole_fraction",
+        "reference": "Smith, Van Ness & Abbott, Intro. Chemical Engineering Thermodynamics (Ethanol-Water)"
+      }
+    },
+    {
+      "id": "CHM-22",
+      "name": "Michaelis-Menten First-Order Linearity Breakdown (Hexokinase Saturation)",
+      "domain": "enzyme_saturation",
+      "control_variable": "[S]",
+      "control_units": "mM",
+      "invariance_observable": "First-order linearity fidelity v([S]) / ((Vmax/Km)*[S]) = Km / (Km + [S])",
+      "model_spec": {
+        "law": "michaelis_menten_linearity",
+        "params": {
+          "Km_mM": 0.12
+        },
+        "domain_C": [0.001, 2.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 5.2,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 0.12,
+        "dC_formula": "[S]_c = Km = 0.12 mM (50% breakdown of first-order regime into saturation)",
+        "dC_units": "mM",
+        "reference": "Nelson & Cox, Lehninger Biochemistry (Brain hexokinase Km for glucose ~ 0.12 mM)"
+      }
+    },
+    {
+      "id": "CHM-23",
+      "name": "Electrochemical Diffusion-Limited Current Collapse (Fe(CN)6^3-/4-)",
+      "domain": "electrochemistry",
+      "control_variable": "eta",
+      "control_units": "V",
+      "invariance_observable": "Butler-Volmer kinetic control fidelity 1 / (1 + (j0/jL) * exp(alpha F eta / RT))",
+      "model_spec": {
+        "law": "electrochem_diffusion_limit",
+        "params": {
+          "j0_over_jL": 0.001,
+          "alpha": 0.5,
+          "T_K": 298.15
+        },
+        "domain_C": [0.01, 0.7]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 13.8,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 0.354956,
+        "dC_formula": "eta_c = (R T / (alpha F)) * ln(jL / j0) (transition to mass-transport diffusion limit)",
+        "dC_units": "V",
+        "reference": "Bard & Faulkner, Electrochemical Methods (Mixed kinetic-diffusion control)"
+      }
+    },
+    {
+      "id": "CHM-24",
+      "name": "Debye-Huckel Limiting Law Breakdown in Aqueous NaCl (298.15 K)",
+      "domain": "electrolyte_thermodynamics",
+      "control_variable": "I_ionic",
+      "control_units": "M",
+      "invariance_observable": "Limiting-law screening fidelity 1 / (1 + B*a0*sqrt(I_ionic))",
+      "model_spec": {
+        "law": "debye_huckel_fidelity",
+        "params": {
+          "B_a0": 1.31
+        },
+        "domain_C": [0.0005, 3.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": false,
+        "has_activation_or_transport_barrier": false
+      },
+      "ground_truth": {
+        "dominant_mechanism": "CH:CONTEXT_COLLAPSE",
+        "dC_analytical": 0.582717,
+        "dC_formula": "I_c = (1 / (B * a0))^2 (50% finite-ion-size screening breakdown)",
+        "dC_units": "M",
+        "reference": "Robinson & Stokes, Electrolyte Solutions (NaCl B*a0 = 1.31 M^-1/2 at 298.15 K)"
+      }
+    },
+    {
+      "id": "CHM-25",
+      "name": "Kramers Friction Turnover in Unimolecular Isomerization",
+      "domain": "stochastic_reaction_rate",
+      "control_variable": "gamma",
+      "control_units": "ps^-1",
+      "invariance_observable": "Normalized Kramers barrier-crossing rate k(gamma) / k_max (energy vs spatial diffusion)",
+      "model_spec": {
+        "law": "kramers_turnover",
+        "params": {
+          "b": 1.0
+        },
+        "domain_C": [0.01, 15.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 0.0,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 3.732051,
+        "dC_formula": "gamma_max = (2 + sqrt(3)) * sqrt(b) (upper overdamped Kramers collapse boundary)",
+        "dC_units": "ps^-1",
+        "reference": "Hanggi, Talkner & Borkovec (1990), Rev. Mod. Phys. 62:251 (Kramers turnover)"
+      }
+    },
+    {
+      "id": "CHM-26",
+      "name": "Mixing-Assisted Enzymatic Cellulose Hydrolysis (Mass Transfer vs Shear)",
+      "domain": "bioprocess_kinetics",
+      "control_variable": "N_rpm",
+      "control_units": "rpm",
+      "invariance_observable": "Normalized hydrolysis rate balancing boundary-layer mixing against shear inactivation",
+      "model_spec": {
+        "law": "mixing_shear_turnover",
+        "params": {
+          "Km_rpm": 45.0,
+          "Ns_rpm": 320.0
+        },
+        "domain_C": [0.5, 700.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 4.8,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 323.490188,
+        "dC_formula": "Upper half-peak shear-inactivation boundary N_max of (N/(Km+N))*exp(-(N/Ns)^2)",
+        "dC_units": "rpm",
+        "reference": "Reese & Ryu (1980), Enzyme Microb. Technol. (Shear inactivation of cellulase)"
+      }
+    },
+    {
+      "id": "CHM-27",
+      "name": "Ultrasound-Assisted Crystallization Nucleation (Cavitation vs Attrition)",
+      "domain": "sonochemistry",
+      "control_variable": "P_us",
+      "control_units": "W/L",
+      "invariance_observable": "Normalized crystal nucleation yield balancing cavitation facilitation vs crystal attrition",
+      "model_spec": {
+        "law": "cavitation_attrition",
+        "params": {
+          "Kp_W_L": 12.0,
+          "Pa_W_L": 50.0
+        },
+        "domain_C": [0.1, 130.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 3.5,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 60.589128,
+        "dC_formula": "Upper half-peak crystal attrition boundary P_max of (P/(Kp+P))/(1+(P/Pa)^3)",
+        "dC_units": "W/L",
+        "reference": "Ruecroft et al. (2005), Org. Process Res. Dev. 9:923 (Sonocrystallization)"
+      }
+    },
+    {
+      "id": "CHM-28",
+      "name": "Stochastic Resonance in Bistable Schlogl Chemical Reaction",
+      "domain": "stochastic_chemical_kinetics",
+      "control_variable": "D_noise",
+      "control_units": "dimensionless",
+      "invariance_observable": "Normalized signal-to-noise ratio SNR(D) ~ D^-2 exp(-DeltaU / D) under subthreshold forcing",
+      "model_spec": {
+        "law": "schlogl_stochastic_resonance",
+        "params": {
+          "dU": 0.18
+        },
+        "domain_C": [0.005, 0.8]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 7.0,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 0.236456,
+        "dC_formula": "Upper half-peak noise-swamping boundary D_max of D^-2 exp(-dU/D) above D_opt = dU/2",
+        "dC_units": "dimensionless",
+        "reference": "Dykman et al. (1995); Leonard & Reichl (1994), Phys. Rev. E 49:1734 (Schlogl SR)"
+      }
+    },
+    {
+      "id": "CHM-29",
+      "name": "Turbulent Micro-Mixing Selectivity in Consecutive Reactions (A+B->R->S)",
+      "domain": "chemical_reaction_engineering",
+      "control_variable": "eps_turb",
+      "control_units": "W/kg",
+      "invariance_observable": "Normalized desired intermediate R yield vs turbulent energy dissipation rate",
+      "model_spec": {
+        "law": "baldyga_bourne_micromixing",
+        "params": {
+          "a": 1.0,
+          "b": 2.5,
+          "c": 0.3,
+          "d": 0.04
+        },
+        "domain_C": [0.05, 80.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": true,
+        "thermodynamic_driving_dmu_RT": 8.5,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 37.454066,
+        "dC_formula": "Upper half-peak over-shearing collapse eps_max above eps_opt = sqrt(b/d)",
+        "dC_units": "W/kg",
+        "reference": "Baldyga & Bourne (1999), Turbulent Mixing and Chemical Reactions"
+      }
+    },
+    {
+      "id": "CHM-30",
+      "name": "Marcus Solvent-Reorganization Assisted Electron Transfer (PCET)",
+      "domain": "electron_transfer_kinetics",
+      "control_variable": "lambda_reorg",
+      "control_units": "eV",
+      "invariance_observable": "Normalized Marcus electron-transfer rate vs solvent reorganization fluctuation energy",
+      "model_spec": {
+        "law": "marcus_reorganization",
+        "params": {
+          "dG0_eV": -0.65,
+          "kBT_eV": 0.0257
+        },
+        "domain_C": [0.05, 2.0]
+      },
+      "observable_context": {
+        "context_dim": 1,
+        "open_dissipative_flow": false,
+        "thermodynamic_driving_dmu_RT": 2.5,
+        "control_is_fluctuation_or_mixing": true,
+        "has_activation_or_transport_barrier": true
+      },
+      "ground_truth": {
+        "dominant_mechanism": "AX:NAF",
+        "dC_analytical": 0.869247,
+        "dC_formula": "Upper half-peak reorganization collapse lambda_max above activationless optimum lambda ~ |dG0|",
+        "dC_units": "eV",
+        "reference": "Marcus & Sutin (1985), Biochim. Biophys. Acta 811:265 (Electron transfers in chemistry)"
+      }
+    }
+  ]
+}

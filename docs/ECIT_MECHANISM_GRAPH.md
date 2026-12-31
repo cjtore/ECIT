@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **22 experiments** across **22 cataloged mechanisms** (94 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 12 mechanisms under theoretical tension, 3 new candidates).
+Audited **24 experiments** across **22 cataloged mechanisms** (106 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 14 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -28,6 +28,8 @@ graph LR
     exp28_hydrothermal_chemosynthesis_fec["IDEA-030 (BIO)"]
     exp29_immune_cmin_inverted_bridge["IDEA-031 (IMM)"]
     exp30_holographic_ood_boundary["IDEA-032 (TEEA)"]
+    exp31_v4_axioms_toy_models["IDEA-033 (QNT/QBP/AST/IMM)"]
+    exp35_chemistry_predictive_framework["IDEA-038 (CHM)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_ARS(("AX:ARS"))
@@ -35,20 +37,21 @@ graph LR
     MECH_CAND_004(("MECH-CAND-004"))
     AX_APC(("AX:APC"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
+    AX_TAU(("AX:TAU"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_ETA(("AX:ETA"))
-    AX_TAU(("AX:TAU"))
-    MECH_CAND_006(("MECH-CAND-006"))
-    CH_SUBSUMPTION(("CH:SUBSUMPTION"))
-    CH_FINITUDE(("CH:FINITUDE"))
     AX_FSW(("AX:FSW"))
     AX_MCG(("AX:MCG"))
     AX_NAF(("AX:NAF"))
+    MECH_CAND_006(("MECH-CAND-006"))
+    CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_NZM(("AX:NZM"))
-    MECH_CAND_002(("MECH-CAND-002"))
-    AX_RQA(("AX:RQA"))
+    CH_FINITUDE(("CH:FINITUDE"))
     AX_PCP(("AX:PCP"))
+    MECH_CAND_002(("MECH-CAND-002"))
+    AX_MRU(("AX:MRU"))
+    AX_RQA(("AX:RQA"))
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_SUBSUMPTION
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_CYCLICITY
     exp09_hydration_multiscale_chain -->|VALIDATED| CH_CONTEXT_COLLAPSE
@@ -143,23 +146,37 @@ graph LR
     exp30_holographic_ood_boundary -.->|REFINED| AX_AIC
     exp30_holographic_ood_boundary -.->|REFINED| CH_CONTEXT_COLLAPSE
     exp30_holographic_ood_boundary -.->|REFINED| MECH_CAND_006
+    exp31_v4_axioms_toy_models -->|VALIDATED| AX_NZM
+    exp31_v4_axioms_toy_models -->|VALIDATED| AX_NAF
+    exp31_v4_axioms_toy_models -.->|REFINED| AX_FSW
+    exp31_v4_axioms_toy_models -->|VALIDATED| AX_MCG
+    exp31_v4_axioms_toy_models -->|VALIDATED| AX_TAU
+    exp31_v4_axioms_toy_models -.->|REFINED| AX_AIC
+    exp35_chemistry_predictive_framework -->|VALIDATED| AX_MRU
+    exp35_chemistry_predictive_framework -->|VALIDATED| AX_FSW
+    exp35_chemistry_predictive_framework -->|VALIDATED| AX_PCP
+    exp35_chemistry_predictive_framework -->|VALIDATED| AX_MCG
+    exp35_chemistry_predictive_framework -.->|REFINED| AX_NAF
+    exp35_chemistry_predictive_framework -.->|REFINED| CH_CONTEXT_COLLAPSE
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 9 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 5 | 10 | 2 | AST, BIO, CHM, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 6 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 6 | 0 | TEEA |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 0 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 2 | 4 | 0 | BIO, DIC, IMM, NEU, QBP |
+| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 11 | 2 | 0 | AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QNT, TEEA |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 2 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 3 | 1 | 0 | BIO, FOR, IMM, NEU |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 1 | 1 | 0 | BIO, QNT |
-| `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 0 | 1 | 0 | CHM |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 3 | 1 | 0 | IMM, QBP, QNT |
-| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 11 | 1 | 0 | AST, BIO, DIC, FOR, HYD, IMM, NEU, QNT, TEEA |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 3 | 1 | 0 | AST, BIO, CHM, QNT/QBP/AST/IMM |
+| `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 3 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/IMM |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 2 | 1 | 0 | BIO, QNT, QNT/QBP/AST/IMM |
+| `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 1 | 1 | 0 | CHM |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 4 | 1 | 0 | IMM, QBP, QNT, QNT/QBP/AST/IMM |
 | `CH:FINITUDE` (Finitud Estructural y Cota Multiplicativa (T29)) | chain_mechanism | 1 | 1 | 0 | HYD, IMM |
 
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
@@ -170,7 +187,7 @@ graph LR
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 22 audited experiments across 11 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 24 audited experiments across 12 chains: AST, BIO, CHM, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -287,3 +304,13 @@ graph LR
 - **Unpredicted mechanism:** Emergió una ortogonalidad limpia entre dos ejes epistémicos distintos que IDEA-003 había colapsado en una sola hipótesis: (1) el estrés holográfico intra-modelo F(C_dV) responde a contingencia cultural (top-5: cult_01, cult_03, cult_04, cult_09, cult_05; Δμ=+0.3620 en A y +0.2278 en B), mientras (2) la divergencia cross-family T10 D_JS(A||B) bajo dV_2 se invierte (AUROC=0.1200 en cult>ont, p_two=0.0046) y señala vulnerabilidades genuinas de razonamiento/encuadre en leyes verdaderas (ont_08, ont_04, ont_07, ont_06), donde qwen3.8:27b exhibe incertidumbre calibrada/dudas bajo deformación extrema frente a la rigidez casi binaria de gemma4:12b.
 - **Dominant R(t) collapse driver:** En la ablación de deformación nula (dV_k=dV_0), F_A, F_B, F_mean y AX:AIC colapsan exactamente a 0.0 (max_diff=0.0, AUROC=0.5000). En los 500 desarreglos cruzados π(i)!=i sobre los 30 ítems, el AUROC de F_mean cae de 0.7000 a 0.3919 [0.1648, 0.63] y el estrés medio global casi se triplica (0.1544 -> 0.4412), probando que la señal depende del acoplamiento específico (claim_i, dV_k,i) y no de un sesgo global del prompt. Por contraste, el término fragile_myth quedó completamente ocioso (p(dV_0)=0.0000 en A, 0.0021 en B; F_mean=0.0080) debido a saturación en piso de mitos ya conocidos.
 - **Falsifying boundary:** Este resultado REFINED queda acotado a n=10 por categoría y a un dataset donde tanto fragile_myth (10/10) como 3/10 cultural_convention (cult_02, cult_06, cult_07) arrancan saturados en piso p(dV_0)~0. Una prueba de falsación definitiva requiere: (a) un panel emparejado en p(dV_0) ∈ [0.65, 0.95] con n>=30 por categoría (incluyendo mitos plausibles no saturados) para estrechar los IC95% del AUROC de Modelo B (hoy [0.40, 0.91]), (b) corregir el defecto semántico en ont_07 ('refrigerator cycle' vs eficiencia de motor térmico de Carnot) y simetrizar la polaridad contrafactual de los probes de gauge/T21, y (c) usar desarreglos estratificados por p(dV_0) junto a correlaciones parciales de AX:AIC que controlen el acoplamiento mecánico entre H_def y JSD(p0, p_def).
+
+### `IDEA-033` — Minimal Hand-Verifiable Toy Models for the 4 Promoted ECIT v4 Secondary Axioms (AX:NZM, AX:NAF, AX:FSW, AX:MCG)
+- **Unpredicted mechanism:** Factor-of-4 viability tightening in smooth physical AX:FSW ODEs: subtracting fixed maintenance F_min after overload attenuation (1 - u2/u_max) replaces the idealized product-form existence threshold eta_acc*k2*u_max > F_min with the stricter quadratic discriminant condition eta_acc*k2*u_max > 4*F_min, strictly narrowing both endpoints of the habitable window while preserving the symmetric midpoint xi_opt = 0.50.
+- **Dominant R(t) collapse driver:** Each axiom's structural gate dominates its collapse while baseline decay/dissipation remains dynamically idle: coherent exchange ratio 2g/lam in AX:NZM (overdamped K>0 collapses N_BLP to 0 despite tau_mem=0.4), detuning barrier Delta and dephasing window in AX:NAF (Delta=0 eliminates facilitation), bilateral surplus-vs-overload balance in AX:FSW, and multiplicative conjunction g_def(N)*g_sig(L) in AX:MCG.
+- **Falsifying boundary:** In AX:NZM, adding Markovian dephasing gamma_phi > 2*Omega would damp oscillations before the first zero-crossing and suppress N_BLP to 0; in AX:NAF, non-Markovian colored dephasing could shift gamma* away from |Delta|; in AX:FSW, nonlinear allometric maintenance F_min(B) could break midpoint symmetry xi_opt=0.5; in AX:MCG, low Hill cooperativity (n <= 2) would erode the AND/OR healthy false-alarm gap.
+
+### `IDEA-038` — Track F: Automated ECIT Predictive Framework over Curated Chemistry Invariances Queue (N=30, 5 Mechanisms)
+- **Unpredicted mechanism:** Geometric degeneracy between AX:NAF and AX:FSW in 1D PC(I) space: while Lean T55 proved an interior-optimum bridge between Capa 16 and Capa 17, automating classification over real chemical laws revealed that 1D response curves I(C) alone cannot separate stochastic/mixing facilitation (AX:NAF) from deterministic stability windows (AX:FSW) without an explicit physical-context observable distinguishing fluctuation intensity from deterministic state/flux.
+- **Dominant R(t) collapse driver:** Removing PC(I) critical-point/Jacobian detection and observable context features (Ablation 2) drove Macro-F1 from 1.0000 down to 0.0667 (context-only zeroing dropped Macro-F1 to 0.2333 with 0 AX:PCP, 0 AX:MCG, and 0 AX:NAF predictions) and inflated boundary MedRE by >60,000x (0.0010% -> 63.11%). Cross-pairing derangements (Ablation 3, 500x) collapsed R^2_log10 from 0.9999 to -1.0751, confirming boundary accuracy depends on system-specific PC(I) localization rather than domain-scale coincidence.
+- **Falsifying boundary:** This benchmark operates on clean, noise-free analytical/ODE chemical forward models over 30 curated textbook systems. The framework would be falsified or forced into REFINED on (a) experimental/noisy spectroscopic or kinetic data where finite-difference Hessians amplify measurement noise without regularization, (b) coupled multi-mechanism chemical systems (e.g., an autocatalytic oscillator embedded inside a substrate-inhibited thermal window where AX:PCP and AX:FSW coexist simultaneously), or (c) high-dimensional reaction networks (dim(C) >= 3) with non-Hopf chaotic or saddle-node bifurcations.
