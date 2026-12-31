@@ -1,0 +1,28 @@
+{
+  "id": "IDEA-046",
+  "exp_id": "exp43",
+  "priority": 14,
+  "track": "historical_critical_benchmark_political_approval",
+  "title": "Track N: Benchmark Histórico de Imagen Pública Política Real (Aprobación Presidencial EE. UU. Gallup/UCSB + Macro FRED CPIAUCSL/UNRATE/UMCSENT) — ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD (exp43)",
+  "status": "queued",
+  "assigned_playbook": ".agents/experiment_builder.md",
+  "branch": "agent/idea-046-political-approval",
+  "target_script": "experiments/exp43_political_approval_critical_points.py",
+  "target_chain": "CROSS_DOMAIN",
+  "primitives_triggered": [],
+  "lean_anchors": [
+    "RelationalTime.lean#L80",
+    "InformationalConsistency.lean#L63",
+    "NonMarkovianMemory.lean#L99",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L169"
+  ],
+  "hypothesis": "Evaluando la tríada sociopolítica histórica mensual real de EE. UU. (I_t = estrés macroeconómico compuesto FRED CPIAUCSL inflación + UNRATE desempleo, C_t = contexto de sentimiento del consumidor FRED UMCSENT, E_t = aprobación presidencial mensual Gallup / UCSB American Presidency Project) mediante el detector causal walk-forward congelado experiments/ecit_critical_detector.py sin modificarlo, se contrasta si la conjunción AX:MCG (ECIT_CAL) y el reloj relacional AX:TAU (ECIT_TAU) anticipan colapsos de imagen pública presidencial —definidos mecánicamente sin tuning sobre caídas históricas de aprobación— con mejor AUROC pre-colapso, menor FPR o mayor Lead Time frente a ECIT_OR y los baselines CSD (CSD_AR1, CSD_VAR, CSD_COMBO), emitiendo un veredicto honesto PASS / REFINED / REFUTED.",
+  "mandatory_ablation": "Tres ablaciones negativas deterministas obligatorias mediante experiments/ecit_critical_detector.py (sin modificarlo): (1) reemplazo de compuerta conjuntiva AND -> OR (ECIT_CAL vs ECIT_OR) midiendo degradación de FPR@80%TPR y FPR calibrado en split inicial train; (2) desplazamiento circular del canal E_t (aprobación presidencial) preservando su AR(1) marginal y rompiendo el acoplamiento triádico AX:AIC con macro (CPIAUCSL/UNRATE) y sentimiento (UMCSENT); y (3) subrogados permutados y temporalmente reversos verificando colapso de detección pre-colapso.",
+  "acceptance_criteria": [
+    "Importar y ejecutar experiments/ecit_critical_detector.py sin modificarlo (módulo congelado; 0 parámetros ad-hoc de dominio), verificando causalidad estricta (verify_strict_causality max_abs_diff == 0.0) sobre la tríada mensual real de aprobación presidencial y macro FRED",
+    "Versionar exclusivamente datos públicos reales congelados (aprobación presidencial mensual Gallup/UCSB American Presidency Project + series FRED CPIAUCSL, UNRATE y UMCSENT) en experiments/data/ con URL de procedencia, rango temporal exacto, definición mecánica sin tuning de eventos de colapso y checksum SHA-256 verificable",
+    "Ejecutar el duelo causal walk-forward ECIT_TAU vs ECIT_CAL vs ECIT_OR vs CSD_AR1 vs CSD_VAR vs CSD_COMBO reportando AUROC pre-colapso con IC 95% block-bootstrap, FPR@80%TPR, FPR bajo umbral calibrado estrictamente en el split inicial train y median_lead_time, evaluando explícitamente si el reloj relacional AX:TAU mejora el desempeño frente al calendario fijo y CSD",
+    "Ejecutar las 3 ablaciones obligatorias (AND -> OR, desplazamiento circular de E_t preservando AR(1), subrogados permutados/reversos) y emitir un veredicto honesto (PASS / REFINED / REFUTED) junto con --fast < 3.0 s, paridad bit-a-bit del JSON en outlet/, figura diagnóstica PNG, auditoría teórica JSON y paso limpio de todos los gates estrictos ECIT"
+  ]
+}
