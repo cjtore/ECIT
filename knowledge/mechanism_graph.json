@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 27,
-    "num_edges": 123,
+    "num_audits": 28,
+    "num_edges": 130,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 16,
@@ -348,6 +348,19 @@
       }
     },
     {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "title": "Track H: Operational Analysis of AI Epistemic Acceleration (2024-2026) and the Human Verification Gap via phi(t), psi(t), and R(t)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "verification_overload_vs_formal_substitution",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Univariate-vs-mechanistic model trade-off and temporal identifiability lag: while the 3-state coupled ODE (Model 3, scored on psi with k=4 while using phi_train for r_phi and K_phi) is required to capture verification degradation R(t) and the AX:FSW collapse in Ablation 3, a parsimonious 4-parameter univariate bounded logistic curve (Model 2) achieves lower AIC (-80.66 vs -72.77) and lower holdout RMSE (0.0187 vs 0.0295) on psi(t) alone. Moreover, formal-verification efficacy eta_auto only becomes identifiable once the late-2025/2026 recovery segment enters the calibration window.",
+        "dominant_R_collapse": "Separating the two components of the verification bottleneck revealed that pure overload degradation (-lambda_deg * (Delta_V^2 / (1 + Delta_V^2)) * R) drives 100% of the drop in R(t) below baseline and 34.6% of peak Delta_V (Ablation 2a), whereas the remaining gap stems from structural human-pool lag (Ablation 2b, -89.2%). Under sustained 48-month acceleration, disabling automated formal verification substitution (Ablation 3, eta_auto=0) collapses R_final by 42.5% (1.2065 -> 0.6938). Meanwhile, relational-time stiffness reparameterization (AX:TAU) remained idle.",
+        "falsifying_boundary": "This conclusion (bounded logistic/coupled saturation beating finite-time singularity on curated operational proxies) would be falsified if (a) audited raw primary telemetry (e.g., exact arXiv/OpenReview submission logs, reviewer-load rejection audits, and Epoch AI compute logs replacing the operational proxies here) exhibits genuine super-exponential acceleration in 2026-2028 holdout windows where hyperbolic/power-law models beat logistic curves in out-of-sample RMSE (as demonstrated possible by our anti-circularity convex control), or (b) automated formal verification scales faster than output flux across non-formal empirical sciences, eliminating the verification gap without overload."
+      }
+    },
+    {
       "experiment_id": "exp38_statistical_emergence_iid_clt",
       "idea_id": "IDEA-041",
       "chain_id": "CROSS_DOMAIN",
@@ -366,7 +379,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 20,
+      "total_edges": 21,
       "chains": [
         "AST",
         "BIO",
@@ -383,7 +396,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 13,
+      "REFINED": 14,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -391,7 +404,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 16,
+      "total_edges": 17,
       "chains": [
         "AST",
         "BIO",
@@ -406,7 +419,7 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 13,
+      "VALIDATED": 14,
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -471,6 +484,58 @@
       "DISMISSED": 5
     },
     {
+      "id": "AX:ETA",
+      "layer": "secondary_axiom",
+      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 6,
+      "chains": [
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
       "id": "CH:PERSPECTIVE_NETWORK",
       "layer": "chain_mechanism",
       "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
@@ -487,32 +552,16 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:ETA",
+      "id": "AX:AAS",
       "layer": "secondary_axiom",
-      "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
+      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
       "total_edges": 5,
       "chains": [
-        "AST",
         "BIO",
-        "BIO/HYD/DIC",
-        "CHM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 5,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "QNT/QBP/AST/IMM"
+        "FOR",
+        "IMM",
+        "NEU",
+        "TEEA"
       ],
       "VALIDATED": 4,
       "REFINED": 1,
@@ -533,22 +582,6 @@
       ],
       "VALIDATED": 5,
       "REFINED": 0,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 5,
-      "chains": [
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -600,7 +633,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 27,
+      "inductive_coverage_experiments": 28,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -619,22 +652,6 @@
       ]
     },
     {
-      "id": "AX:AAS",
-      "layer": "secondary_axiom",
-      "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 4,
-      "chains": [
-        "BIO",
-        "FOR",
-        "IMM",
-        "NEU"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:NAF",
       "layer": "secondary_axiom",
       "name": "Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)",
@@ -644,6 +661,21 @@
         "NEU",
         "QBP",
         "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:PCP",
+      "layer": "secondary_axiom",
+      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
+      "total_edges": 4,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "TEEA"
       ],
       "VALIDATED": 3,
       "REFINED": 1,
@@ -672,20 +704,6 @@
         "BIO",
         "QNT",
         "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 2,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:PCP",
-      "layer": "secondary_axiom",
-      "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 3,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM"
       ],
       "VALIDATED": 2,
       "REFINED": 1,
@@ -1806,6 +1824,69 @@
       "evidence": "All 6 unilateral breakdown systems (CO2 and NH3 van der Waals EOS, ethanol-water Margules Raoult breakdown, Hexokinase Michaelis-Menten saturation, Fe(CN)6 diffusion-limited current, NaCl Debye-Huckel limiting law) achieved F1=1.00 and R^2_log10=0.999659. Classified REFINED because universal 50% persistence yields systematic 2.52%-2.53% offsets against van der Waals critical pressure Pc (where Zc=0.375) and a 12.06% offset on Debye-Huckel due to finite lower-domain truncation (mu_lo=0.0005 M), showing that smooth half-fidelity crossover and thermodynamic spinodal/critical singularities should be distinguished in future v4.1 boundary rules."
     },
     {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AAS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Bounded logistic autoregulation (`aas_logistic_equilibria`, SecondaryAxioms.lean#L52) with K_ceiling=2.247 and r=0.145/mo wins Train AIC (-80.66), Train BIC (-75.94), Holdout RMSE (0.0187), and Rolling h=3 OOS RMSE (0.0292) on the curated operational psi(t) proxy, outperforming finite-time hyperbolic singularity by Delta_AIC=-8.44 and an 11.6x reduction in holdout error."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:PCP",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Physically and energetically bounded saturation (`eta_pcp_order_creation_bound`, SecondaryAxioms.lean#L111) is preferred over unbounded finite-time singularity across both Model 2 (Logistic) and Model 3 (Coupled ODE) on all four selection metrics and 4/4 leave-one-proxy-out proxy-drop controls, while the anti-circularity convex control confirms Model 1 wins when true dynamics are hyperbolic."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ETA",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Bounded energetic/resource limits (`eta_classical_thermodynamic_limit`, SecondaryAxioms.lean#L102) govern the saturating compute/benchmark proxy phi(t) (0.273 -> 0.857) and output flux ceiling in the coupled ODE, preventing singular blow-up."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Unverified output overhang Delta_V(t) = max(0, psi - R) grows from 0.005 to 1.178 (55.6% unverified share by 2026-03 on curated proxies), driving institutional verification degradation (`vertical_propagation_singularity`, TEEA.lean#L139) from R=0.995 to R_min=0.902 (observed) and 0.9001 (27m ODE). Purely turning off overload degradation (Ablation 2a, lambda_deg=0 only) eliminates R(t) decay (R_min=0.9950) and reduces max Delta_V by 34.6% (1.1477 -> 0.7501), while also removing the structural capacity ceiling (Ablation 2b) cuts max Delta_V by 89.2%."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Automated formal verification substitution (`bilateral_habitable_window`, FECSubstitution.lean#L136) is naturally identified at eta_auto=0.262 on the full 27-month series under lb=0.0; setting eta_auto=0 in Ablation 3 collapses 48-month R_final by 42.5% (1.2065 -> 0.6938) and widens final Delta_V by +53.8% (0.9525 -> 1.4652). Classified REFINED because (a) on the shorter 19-month training split alone (prior to the late-2025/2026 recovery of R(t)), eta_auto is not yet identifiable from zero due to collinearity with slow human-pool growth kappa_R, and (b) formal verification (Lean 4 / TEEA) only substitutes the formally checkable subset of scientific output rather than open-ended empirical claims."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Rank-normal `compute_triadic_aic_bits` (`aic_scale_invariant`, InformationalConsistency.lean#L63; 200 surrogates, seed=42, unit_invariance_diff=0.0) detects strong triadic coupling on detrended coupled-ODE fluctuations (2.8936 bits, null_p95=0.4963, excess=2.3973, p=0.0050, triadic_coupled=True) and observed monthly innovations (0.9271 bits, excess=0.4415, p=0.0050), collapsing to null under Ablation 1 temporal permutation (0.0040 bits, excess=0.0, p=0.7512). Classified REFINED because raw monotone trends confound circular-shift nulls, requiring detrended or innovation channels to isolate dynamical coupling from shared secular drift."
+    },
+    {
+      "experiment_id": "exp37_ai_epistemic_acceleration",
+      "idea_id": "IDEA-040",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Regularized relational time (`relationalTime_strictMono`, RelationalTime.lean#L80, activated when stiffness_ratio >= 100) is unnecessary in this monthly 2024-2026 proxy regime: Radau and BDF converge to max_diff=4.80e-09 without time reparameterization, and finite-time hyperbolic singularity is rejected by AIC/BIC and out-of-sample validation."
+    },
+    {
       "experiment_id": "exp38_statistical_emergence_iid_clt",
       "idea_id": "IDEA-041",
       "chain_id": "CROSS_DOMAIN",
@@ -1859,7 +1940,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 27,
+      "inductive_coverage_experiments": 28,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -1884,7 +1965,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 20,
+      "total_edges": 21,
       "chains": [
         "AST",
         "BIO",
@@ -1901,7 +1982,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 13,
+      "REFINED": 14,
       "NEW_MECHANISM": 0,
       "DISMISSED": 2
     },
@@ -1968,7 +2049,7 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 16,
+      "total_edges": 17,
       "chains": [
         "AST",
         "BIO",
@@ -1983,10 +2064,45 @@
         "QNT",
         "TEEA"
       ],
-      "VALIDATED": 13,
+      "VALIDATED": 14,
       "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 6,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 2,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 6,
+      "chains": [
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 4,
+      "REFINED": 1,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 1
     },
     {
       "id": "MECH-CAND-006",
@@ -2005,14 +2121,15 @@
       "id": "AX:AAS",
       "layer": "secondary_axiom",
       "name": "Autorregulación Asintótica y Biestabilidad (AAS)",
-      "total_edges": 4,
+      "total_edges": 5,
       "chains": [
         "BIO",
         "FOR",
         "IMM",
-        "NEU"
+        "NEU",
+        "TEEA"
       ],
-      "VALIDATED": 3,
+      "VALIDATED": 4,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2021,31 +2138,15 @@
       "id": "AX:ETA",
       "layer": "secondary_axiom",
       "name": "Estabilidad Termodinámica y Energía Relacional (ETA)",
-      "total_edges": 5,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM"
-      ],
-      "VALIDATED": 4,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
-        "QNT/QBP/AST/IMM"
+        "TEEA"
       ],
-      "VALIDATED": 4,
+      "VALIDATED": 5,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2085,28 +2186,13 @@
       "id": "AX:PCP",
       "layer": "secondary_axiom",
       "name": "Principio de Creación de Orden y Cota Entrópica (PCP)",
-      "total_edges": 3,
+      "total_edges": 4,
       "chains": [
         "BIO/HYD/DIC",
-        "CHM"
+        "CHM",
+        "TEEA"
       ],
-      "VALIDATED": 2,
-      "REFINED": 1,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 5,
-      "chains": [
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 4,
+      "VALIDATED": 3,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2209,6 +2295,7 @@
     "mesoscale_diffusive_homogenization_and_mixed_conjunctive_fsw_gate": 1,
     "spatial_dimensionality_and_microscopic_coupling": 1,
     "critical_point_hessian_and_context_polarity": 1,
+    "verification_overload_vs_formal_substitution": 1,
     "statistical_context_boundary_finite_variance_and_independence": 1
   }
 }
