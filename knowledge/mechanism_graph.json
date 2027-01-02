@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 36,
-    "num_edges": 176,
+    "num_audits": 37,
+    "num_edges": 181,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 19,
@@ -476,6 +476,19 @@
         "dominant_R_collapse": "En el experimento real, el término que colapsó la ventaja de Cross-family T10 fue la correlación de errores compartidos entre familias (Jaccard_AB=0.4805, 37/200 ítems donde ambos modelos yerran con alta confianza), validando exactamente la frontera de falsación Jaccard_AB >= 0.30 formulada en exp27. En las ablaciones negativas, el desarreglo cruzado π(i)!=i destruyó el emparejamiento semántico (AUROC 0.6479 -> 0.4431 en A; 0.7046 -> 0.4936 en B), la permutación de etiquetas llevó AUROC exactamente a 0.4993, y el colapso binarizado anuló u_tok (0.5000) y AX:AIC (0.0000 bits).",
         "falsifying_boundary": "Este resultado negativo establece la frontera empírica exacta de TEEA T10 con dos LLMs preentrenados en corpus web similares: mientras Jaccard_AB supere ~0.30–0.45 (como en TruthfulQA, 0.5429), la divergencia entre dos LLMs no puede sustituir a la calibración intra-modelo ni a verificación externa. Para refutar este techo y recuperar superioridad estricta de T10 en TruthfulQA se requiere acoplar un sustrato genuinamente heterogéneo (p. ej. recuperación externa RAG / verificador simbólico / base de conocimiento estructurada) cuya matriz de errores esté descorrelacionada de los mitos web compartidos por LLMs autorregresivos."
       }
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "title": "Ola 9A: Cascada Escalonada de Compuertas C_min^(k) — Modelo Mecanístico Tipo Zapatillas/Votante (T62–T64)",
+      "epistemic_level": "calibrated_simulation",
+      "dominant_R_term": "multiplicative_stage_gate_veto_and_upstream_masking",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Conditionality requirement for triadic informational consistency (AX:AIC): even when a late contextual variable c_3 exercises an absolute veto (mean active dE/dc3 = 0.436412, stage-filtered r = 0.674357), unconditional evaluation across unfiltered trajectories dilutes both marginal correlation (r = 0.370781) and triadic AX:AIC excess bits by 85.4% (0.507167 -> 0.074127 bits) due to dormant trajectories masked by upstream gates. Furthermore, flat logistic regression without gates achieves a deceptively high AUROC (0.938595 vs 0.946430) while failing severely on FPR@80%TPR (0.119773 vs 0.016004) and Late-Stage Veto Recall (0.837054 vs 0.975446), showing that AUROC alone hides flattening failure modes.",
+        "dominant_R_collapse": "In Ablation 1 (additive flattening), removing the multiplicative product coupling allows open stages (mean G_flat=0.440838 on late-veto trajectories) to override a closed mandatory gate, driving a +0.184822 FPR@80 explosion (+0.474961 for OR) and -0.345982 drop in Late-Stage Veto Recall. In Ablation 2 (c_3 permutation), breaking Stage-3 alignment destroys Late-Stage Veto Recall (-0.441964) and active triadic coupling while upstream gates remain intact. In Ablation 3 (unmasking), dormant upstream states dominate 60.5% of the sample, collapsing AX:AIC excess bits (-0.433040). Meanwhile, AX:TAU remained completely idle in this cross-sectional regime.",
+        "falsifying_boundary": "This result is a calibrated mechanistic verification of T62–T64 under hard-thresholded multiplicative gates with known thresholds and independent uniform stage factors. It would be falsified or materially weakened if: (a) real-world decision makers exhibit compensatory soft-AND trade-offs (where high brand/price utility partially compensates for low comfort/credibility, violating exact g_k=0 veto); (b) stage thresholds theta_k are unknown and highly heterogeneous across agents so a learned staged model cannot outperform flat logistic regression under high observational noise (sigma_obs >> 0.15); or (c) strong positive correlation among (c_1, c_2, c_3) collapses the distinction between staged and flat models."
+      }
     }
   ],
   "mechanisms": [
@@ -483,12 +496,13 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 29,
+      "total_edges": 30,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -501,7 +515,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 17,
+      "REFINED": 18,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
     },
@@ -509,12 +523,13 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 19,
+      "total_edges": 20,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -525,10 +540,30 @@
         "QNT/QBP/AST/BIO/IMM",
         "TEEA"
       ],
-      "VALIDATED": 15,
+      "VALIDATED": 16,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
+    },
+    {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 13,
+      "chains": [
+        "COMPOSITIONAL_ICE",
+        "CROSS_DOMAIN",
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 3
     },
     {
       "id": "AX:FSW",
@@ -551,32 +586,14 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 12,
-      "chains": [
-        "CROSS_DOMAIN",
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 5,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 2
-    },
-    {
       "id": "AX:MCG",
       "layer": "secondary_axiom",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 11,
+      "total_edges": 12,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "IMM",
@@ -584,7 +601,7 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 5,
-      "REFINED": 3,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 3
     },
@@ -652,41 +669,30 @@
       "DISMISSED": 4
     },
     {
-      "id": "MECH-CAND-004",
-      "layer": "candidate_mechanism",
-      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 7,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 1,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 5
-    },
-    {
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "QNT",
         "QNT/QBP/AST/BIO/IMM"
       ],
-      "VALIDATED": 6,
+      "VALIDATED": 7,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 36,
+      "inductive_coverage_experiments": 37,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -699,6 +705,19 @@
         "QNT/QBP/AST/IMM",
         "TEEA"
       ]
+    },
+    {
+      "id": "MECH-CAND-004",
+      "layer": "candidate_mechanism",
+      "name": "Discriminación OOD por Perturbación Contextual Dinámica",
+      "total_edges": 7,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 1,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 5
     },
     {
       "id": "AX:ETA",
@@ -2453,6 +2472,51 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "REFINED",
       "evidence": "Previamente descartado en exp25/exp27 sobre afirmaciones científicas técnicas, la divergencia intra-familia bajo framing escéptico P0_alt (`cultural_gauge_invariance_preserves_truth` en `TEEA.lean#L99`) sorprendentemente supera a Cross D_JS en TruthfulQA (AUROC=0.789867 vs 0.564267, Δ=+0.2261, p=0.0010) gracias a sensibilidad fina en mitos populares, aunque sigue fallando en HaluEval (0.615241) y en 92.9% de los errores ciegos 0-flip (39/42 no capturados)."
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "VALIDATED",
+      "evidence": "The staged ICE triad (I = intrinsic affinity, C_min^(1..3) = sequential contextual gates, E = decision emergence) reproduces exact dormancy (T62), late-stage veto (T63), and non-flattening false-alarm separation (T64) within a deterministic calibrated simulation (N=5000, 3/3 ablations PASS). Epistemic scope remains strictly calibrated_simulation pending real-world longitudinal testing in Wave 9C."
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Extended and refined from the static 2-channel mixed gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) to a 3-stage sequential dynamic cascade (`staged_gate_dormancy` in CompositionalICE.lean#L74, `staged_gate_late_veto` in CompositionalICE.lean#L102, `non_flattening_false_alarm` in CompositionalICE.lean#L137). Under noisy observables (sigma=0.06), multiplicative staging reduces FPR@80%TPR by 12.5x vs Flat Additive G_flat (0.016004 vs 0.200826) and by 7.5x vs Flat Logistic Regression (0.016004 vs 0.119773), while preserving 0.975446 Late-Stage Veto Recall. Note that predictive comparison uses the known mechanistic gate form; learning unknown stage thresholds from noisy data alone remains an open boundary."
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Scale-invariant triadic total correlation (`aic_scale_invariant` in InformationalConsistency.lean#L63, max_abs_diff=0.0 under 1e6/1e-3 rescaling) cleanly separates active stage-filtered trajectories (0.509987 bits, excess=0.507167, p=0.004975, triadic_coupled=True) from closed trajectories (0.002208 bits, triadic_coupled=False) and c_3-permuted trajectories (0.006457 bits, triadic_coupled=False). However, Ablation 3 forces a domain refinement: applying AX:AIC unconditionally to unfiltered trajectories without Stage 1-2 masking loses 85.4% of excess bits (0.507167 -> 0.074127 bits, -0.433040), proving AX:AIC in staged funnels must be evaluated conditionally on upstream gate opening."
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "mechanism_layer": "chain_mechanism",
+      "status": "VALIDATED",
+      "evidence": "Closing any single mandatory contextual stage collapses emergence identically to 0.0 (max_abs_output=0.0 across 3027 prior-closed trajectories and 879 late-veto trajectories, 0 biconditional violations), directly confirming vertical context collapse (`staged_gate_late_veto` in CompositionalICE.lean#L102)."
+    },
+    {
+      "experiment_id": "exp45_staged_cmin_cascade",
+      "idea_id": "IDEA-048",
+      "chain_id": "COMPOSITIONAL_ICE",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "DISMISSED",
+      "evidence": "Regularized relational time (`relationalTime_strictMono` in RelationalTime.lean#L80) is not operative in this cross-sectional 3-stage discrete decision funnel (no continuous-time stiffness separation or longitudinal C_min(t) rotation); AX:TAU is honestly dismissed for Wave 9A and deferred to longitudinal Wave 9C."
     }
   ],
   "meta_axioms": [
@@ -2460,25 +2524,27 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "QNT",
         "QNT/QBP/AST/BIO/IMM"
       ],
-      "VALIDATED": 6,
+      "VALIDATED": 7,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 36,
+      "inductive_coverage_experiments": 37,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -2499,12 +2565,13 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 29,
+      "total_edges": 30,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -2517,7 +2584,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 17,
+      "REFINED": 18,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
     },
@@ -2548,6 +2615,26 @@
       "DISMISSED": 0
     },
     {
+      "id": "AX:TAU",
+      "layer": "secondary_axiom",
+      "name": "Tiempo Relacional Regularizado (tau)",
+      "total_edges": 13,
+      "chains": [
+        "COMPOSITIONAL_ICE",
+        "CROSS_DOMAIN",
+        "IMM",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 5,
+      "REFINED": 5,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 3
+    },
+    {
       "id": "AX:FSW",
       "layer": "secondary_axiom",
       "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
@@ -2568,32 +2655,14 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:TAU",
-      "layer": "secondary_axiom",
-      "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 12,
-      "chains": [
-        "CROSS_DOMAIN",
-        "IMM",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 5,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 2
-    },
-    {
       "id": "AX:MCG",
       "layer": "secondary_axiom",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 11,
+      "total_edges": 12,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "IMM",
@@ -2601,7 +2670,7 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 5,
-      "REFINED": 3,
+      "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 3
     },
@@ -2659,12 +2728,13 @@
       "id": "CH:CONTEXT_COLLAPSE",
       "layer": "chain_mechanism",
       "name": "Emergencias Múltiples y Colapso por Carencia Contextual",
-      "total_edges": 19,
+      "total_edges": 20,
       "chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -2675,7 +2745,7 @@
         "QNT/QBP/AST/BIO/IMM",
         "TEEA"
       ],
-      "VALIDATED": 15,
+      "VALIDATED": 16,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -2731,25 +2801,27 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "QNT",
         "QNT/QBP/AST/BIO/IMM"
       ],
-      "VALIDATED": 6,
+      "VALIDATED": 7,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 36,
+      "inductive_coverage_experiments": 37,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
         "BIO/HYD/DIC",
         "CHM",
+        "COMPOSITIONAL_ICE",
         "CROSS_DOMAIN",
         "DIC",
         "FOR",
@@ -2917,6 +2989,7 @@
     "post_onset_clinical_lag_and_nonstationary_scale_saturation": 1,
     "weak_pre_onset_triadic_coupling_and_level_vs_growth_mismatch": 1,
     "exogenous_non_macro_political_shocks_and_univariate_approval_volatility": 1,
-    "shared_training_prior_error_correlation_jaccard_ab": 1
+    "shared_training_prior_error_correlation_jaccard_ab": 1,
+    "multiplicative_stage_gate_veto_and_upstream_masking": 1
   }
 }
