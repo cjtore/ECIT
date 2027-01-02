@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp49_hysteresis_cmin_political_real",
+  "idea_id": "IDEA-052",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Ola 9C: Histéresis de Schmitt y Agenda Pegajosa (Sticky-EMA) en C_min(t) Dinámico sobre Política Real EE. UU. (1985–2024)",
+  "epistemic_level": "empirical_historical_benchmark",
+  "ablation_summary": "Honest REFUTED on the pre-registered primary discrete Schmitt hysteresis hypothesis (D_min=6 months, Delta_schmitt=0.75 bits) over the exact frozen exp47 real U.S. political dataset (1985-01..2024-12, 480 months, 7 contextual channels, SHA-256 043f60ca..., unmodified frozen ecit_critical_detector.py v2, strict causality max_abs_diff=0.0 and 0 pair mismatches across 4 cutoffs t_0 in {60, 150, 240, 360}, --fast=1.379s < 3.0s, LF JSON SHA-256 3f33ed0d...), paired with a decisive mechanistic discovery from the pre-registered continuous Sticky-EMA comparator (lambda=0.85). Zero-hysteresis reproduction matches exp47 bit-for-bit (140/457 switches, ECIT_DynCmin_TAU=0.579121). Primary Schmitt hysteresis cuts switches by 98.6% (140->2; 3 regimes: EPU+PARTY_M 193m, CPI+GPR 45m, GPR+PARTY_M 219m), lowers FPR@80 (1.0000->0.6554), preserves AX:TAU > AX:CAL (0.597656 > 0.569158), and collapses under circular-shifted E_t (0.597656->0.301245), YET yields only +0.0185 AUROC over exp47 (paired block-bootstrap p=0.4252), fails to recover ax_nzm (0.467839 < 0.50), fails to beat the 200-seed matched Random Sticky Control (mean=0.615935±0.076779, p=0.6169), and loses to both static single-channel CPI (0.687985) and static exp43 (0.657875) — refuting discrete Schmitt switching. Conversely, the continuous convex Sticky-EMA comparator (lambda=0.85) resolves the exact causal dichotomy: eliminating discontinuous channel jumps rescues ALL frozen ECIT signals simultaneously (ax_nzm 0.3784->0.5897, ax_aic_bits 0.5263->0.6745, trigger_sigma 0.4842->0.6698, ax_fsw=0.7860), lifting ECIT_StickyEMA_TAU to 0.783040 (+0.2039 vs exp47, bootstrap p=0.0299, FPR@80=0.3569, TestFPR=0.3710, best half-period stability gap 0.0575: 0.7630 vs 0.8205) and ECIT_StickyEMA_CAL to 0.822216 (beating both Multivar_Max_CSD_VAR=0.789304 and PCA1_CSD_VAR=0.766703, and approaching univariate CSD_VAR=0.847875 with far higher TestTPR 0.833-0.889 vs 0.278), while dropping -0.1705 under shifted E_t (0.7830->0.6125).",
+  "dominant_R_term": "discrete_hard_switching_lockin_vs_continuous_convex_manifold_blending",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "REFINED",
+      "evidence": "Discrete Schmitt hysteresis over C_min(t) (`dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320) is empirically REFUTED (ECIT_HystCmin_TAU=0.597656 < Random Sticky Control 0.615935, p=0.6169) because hard argmax switching locks onto the deterministic PARTY_M ramp (412/457 months) and noisy EPU (standalone 0.2684) while still injecting step discontinuities; however, replacing discrete jumps with continuous causal convex blending (Sticky-EMA, lambda=0.85) raises ECIT_StickyEMA_TAU to 0.783040 (p=0.0299 vs exp47) and ECIT_StickyEMA_CAL to 0.822216, showing that operationalizing C_min(t) inside a time-series detector requires smooth manifold weights rather than hard discrete regime jumps."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "REFINED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) remains below chance under discrete Schmitt hysteresis (ax_nzm=0.467839 vs exp47 0.378370), confirming that merely reducing switch frequency is insufficient when hard jumps and ramp lock-in persist; under continuous Sticky-EMA (lambda=0.85), ax_nzm recovers cleanly above chance to 0.589707 (+0.2113 over exp47)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) stays weak under discrete Schmitt hysteresis (ax_aic_bits=0.537619, trigger_sigma=0.492070), but recovers strongly under continuous Sticky-EMA (ax_aic_bits=0.674505, trigger_sigma=0.669799 at lambda=0.85; 0.718718 at lambda=0.92), overturning exp47's apparent dismissal of AX:AIC as an artifact of discontinuous channel stitching."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "VALIDATED",
+      "evidence": "Rolling causal bilateral excursion (`bilateral_habitable_window` in FECSubstitution.lean#L136) remains consistently predictive across all regimes (exp47=0.805531, Schmitt=0.722912, Sticky-EMA TAU=0.786007 / CAL=0.800110, static CPI=0.850440), confirming it is the most robust fragility component of the frozen detector."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "REFINED",
+      "evidence": "The frozen Hill-4 conjunctive AND gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) remains degraded under discrete Schmitt hysteresis (TestFPR=1.0000 because trigger_sigma=0.4921 zeroes out >20% of pre-collapse windows), yet once continuous Sticky-EMA restores trigger_sigma (0.6698) and fragility_n_tilde (0.7526), the exact same unmodified Hill-4 AND gate achieves TestFPR=0.3226-0.3710 (beating Multivar_Max_CSD_VAR 0.5323 and PCA1_CSD_VAR 0.6935) with TestTPR=0.833-0.889."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "The strictly causal relational clock (`relationalTime_strictMono` in RelationalTime.lean#L80) consistently lifts discrete dynamic regimes (exp47 TAU 0.5791 > CAL 0.5325; Schmitt TAU 0.5977 > CAL 0.5692), whereas under smooth Sticky-EMA (lambda=0.85) fixed-window CAL (0.8222) outperforms relational TAU (0.7830), showing that once input trajectories are already EMA-smoothed, adaptive relational window warping can slightly attenuate smooth pre-collapse drift."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "The sharpest unpredicted result is the clean dissociation between discrete hysteresis and continuous convex smoothing: cutting switches by 98.6% (140->2) via Schmitt hysteresis FAILED even to beat a 200-seed Random Sticky Control (0.5977 vs 0.6159, p=0.6169) because hard argmax lock-in trapped the selector on EPU+PARTY_M (193m) and GPR+PARTY_M (219m), whereas continuous Sticky-EMA over the exact same 21-pair MI salience matrix lifted the unmodified frozen detector by +0.2039 AUROC (TAU=0.7830, p=0.0299; CAL=0.8222), simultaneously rescuing ax_nzm (+0.2113), ax_aic_bits (+0.1482), and Hill-4 AX:MCG TestFPR (1.0000->0.3226) with the tightest half-period stability (gap=0.0575) of any method tested.",
+    "dominant_R_collapse": "In the pre-registered primary Schmitt configuration, collapse was governed by two compounding R-terms: (1) deterministic ramp lock-in (PARTY_M occupied 412/457 post-warmup months and EPU—whose standalone single-channel AUROC is 0.2684—occupied 193 months), and (2) residual step discontinuities at regime boundaries that kept ax_nzm (0.4678) and trigger_sigma (0.4921) below 0.50, causing Hill-4 AX:MCG to collapse calibrated TestFPR to 1.0000.",
+    "falsifying_boundary": "While discrete Schmitt hysteresis on raw MI salience is cleanly refuted here, the strong Sticky-EMA signal (0.7830-0.8222) was a pre-registered comparator rather than the primary headline hypothesis and retains a non-trivial residual AUROC (0.6125) under circularly shifted E_t (down from 0.7830, delta=-0.1705). A dedicated follow-up experiment (pre-registering Sticky-EMA as primary, excluding deterministic calendar ramps like PARTY_M, and testing against random-weight EMA controls and out-of-sample cross-domain datasets) is required to determine whether Sticky-EMA represents a genuine cross-domain operationalization of continuous C_min(t) or partly reflects variance-weighted macroeconomic averaging."
+  }
+}
