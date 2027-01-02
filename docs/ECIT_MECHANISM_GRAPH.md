@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **37 experiments** across **22 cataloged mechanisms** (181 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
+Audited **38 experiments** across **22 cataloged mechanisms** (186 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -43,6 +43,7 @@ graph LR
     exp43_political_approval_critical_points["IDEA-046 (CROSS_DOMAIN)"]
     exp44_teea_external_truthfulqa_halueval["IDEA-047 (TEEA)"]
     exp45_staged_cmin_cascade["IDEA-048 (COMPOSITIONAL_ICE)"]
+    exp46_multiagent_concurrent_ice["IDEA-049 (COMP_ICE)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_TAU(("AX:TAU"))
@@ -54,12 +55,12 @@ graph LR
     AX_NZM(("AX:NZM"))
     AX_MRU(("AX:MRU"))
     MECH_CAND_004(("MECH-CAND-004"))
+    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_ETA(("AX:ETA"))
     MECH_CAND_006(("MECH-CAND-006"))
-    CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
+    CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_NAF(("AX:NAF"))
-    CH_CYCLICITY(("CH:CYCLICITY"))
     CH_SUBSUMPTION(("CH:SUBSUMPTION"))
     AX_PCP(("AX:PCP"))
     MECH_CAND_002(("MECH-CAND-002"))
@@ -246,22 +247,27 @@ graph LR
     exp45_staged_cmin_cascade -.->|REFINED| AX_AIC
     exp45_staged_cmin_cascade -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp45_staged_cmin_cascade -.->|DISMISSED| AX_TAU
+    exp46_multiagent_concurrent_ice -->|VALIDATED| CH_PERSPECTIVE_NETWORK
+    exp46_multiagent_concurrent_ice -->|VALIDATED| CH_CYCLICITY
+    exp46_multiagent_concurrent_ice -->|VALIDATED| CH_CONTEXT_COLLAPSE
+    exp46_multiagent_concurrent_ice -.->|REFINED| AX_AIC
+    exp46_multiagent_concurrent_ice -.->|DISMISSED| AX_TAU
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 18 | 4 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 19 | 4 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 5 | 4 | COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 8 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 8 | 0 | TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 5 | 3 | COMPOSITIONAL_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 7 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 4 | 3 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 4 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 1 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
-| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 16 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
+| `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 17 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 4 | 0 | TEEA |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
@@ -280,7 +286,7 @@ graph LR
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 37 audited experiments across 16 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 38 audited experiments across 17 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -472,3 +478,8 @@ graph LR
 - **Unpredicted mechanism:** Conditionality requirement for triadic informational consistency (AX:AIC): even when a late contextual variable c_3 exercises an absolute veto (mean active dE/dc3 = 0.436412, stage-filtered r = 0.674357), unconditional evaluation across unfiltered trajectories dilutes both marginal correlation (r = 0.370781) and triadic AX:AIC excess bits by 85.4% (0.507167 -> 0.074127 bits) due to dormant trajectories masked by upstream gates. Furthermore, flat logistic regression without gates achieves a deceptively high AUROC (0.938595 vs 0.946430) while failing severely on FPR@80%TPR (0.119773 vs 0.016004) and Late-Stage Veto Recall (0.837054 vs 0.975446), showing that AUROC alone hides flattening failure modes.
 - **Dominant R(t) collapse driver:** In Ablation 1 (additive flattening), removing the multiplicative product coupling allows open stages (mean G_flat=0.440838 on late-veto trajectories) to override a closed mandatory gate, driving a +0.184822 FPR@80 explosion (+0.474961 for OR) and -0.345982 drop in Late-Stage Veto Recall. In Ablation 2 (c_3 permutation), breaking Stage-3 alignment destroys Late-Stage Veto Recall (-0.441964) and active triadic coupling while upstream gates remain intact. In Ablation 3 (unmasking), dormant upstream states dominate 60.5% of the sample, collapsing AX:AIC excess bits (-0.433040). Meanwhile, AX:TAU remained completely idle in this cross-sectional regime.
 - **Falsifying boundary:** This result is a calibrated mechanistic verification of T62–T64 under hard-thresholded multiplicative gates with known thresholds and independent uniform stage factors. It would be falsified or materially weakened if: (a) real-world decision makers exhibit compensatory soft-AND trade-offs (where high brand/price utility partially compensates for low comfort/credibility, violating exact g_k=0 veto); (b) stage thresholds theta_k are unknown and highly heterogeneous across agents so a learned staged model cannot outperform flat logistic regression under high observational noise (sigma_obs >> 0.15); or (c) strong positive correlation among (c_1, c_2, c_3) collapses the distinction between staged and flat models.
+
+### `IDEA-049` — Ola 9B: Simulación Multi-Agente de Sistemas ICE Concurrentes (T65–T67, emergencias antagónicas E_A, E_B bajo sustrato E_sys y morfismo φ)
+- **Unpredicted mechanism:** Emergió una ambigüedad diagnóstica importante en AX:AIC multi-escala: tanto la ciclicidad saludable en equilibrio interior (Régimen I: 3.854504 bits; estacionario t=10..39: 3.318930 bits) como el colapso institucional sincronizado (Régimen II: 1.830486 bits) arrojan triadic_coupled=True con p=0.004975, porque en ambos casos las tres escalas co-evolucionan fuertemente acopladas (en Régimen I alrededor de un atractor viable y en Régimen II cayendo juntas a cero). Por lo tanto, AX:AIC detecta acoplamiento estructural micro-meso-macro, pero debe combinarse con el signo de E_sys y la supervivencia cíclica de phi para distinguir democracia estable de colapso institucional.
+- **Dominant R(t) collapse driver:** Dos términos gobernaron el colapso en regímenes complementarios: en la Ablación 1 (Régimen I), cortar el morfismo de retorno phi=0 eliminó la regeneración institucional frente a la depreciación natural rho_decay=0.28, colapsando el sistema en 2 ciclos (40 -> 2); en Régimen II, la erosión meso eta_pol*P_meso superó el margen neto de phi y disparó la compuerta de umbral C_crit^sys=0.40, arrastrando a cero E_sys, E_A y E_B (mientras que en la Ablación 2, sin C_crit^sys ni pisos artificiales, las emergencias locales quedaron falsamente vivas en 0.668124). El término de tiempo relacional continuo AX:TAU quedó completamente ocioso en esta arquitectura discreta.
+- **Falsifying boundary:** Este resultado es una simulación calibrada ABM y NO constituye validación empírica de campo. Dos perturbaciones concretas refutarían su transferencia a democracias reales: (1) existencia de rescate exógeno o sustitución institucional (phi(0) > C_crit^sys vía intervención externa, reforma constitucional o red de contención judicial independiente), que violaría la hipótesis de absorción permanente hno_spont de T67; y (2) presupuestos políticos no suma-cero con deuda de legitimidad temporal o realineamientos multipartidarios (>2 actores), donde la cota estricta E_A + E_B <= E_sys de T65 y el colapso simétrico de ambas perspectivas locales podrían fallar en datos longitudinales reales (a someterse a falsación en Ola 9C).
