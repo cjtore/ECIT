@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **38 experiments** across **22 cataloged mechanisms** (186 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
+Audited **39 experiments** across **22 cataloged mechanisms** (192 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -44,16 +44,17 @@ graph LR
     exp44_teea_external_truthfulqa_halueval["IDEA-047 (TEEA)"]
     exp45_staged_cmin_cascade["IDEA-048 (COMPOSITIONAL_ICE)"]
     exp46_multiagent_concurrent_ice["IDEA-049 (COMP_ICE)"]
+    exp47_dynamic_cmin_political_real["IDEA-050 (CROSS_DOMAIN)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_TAU(("AX:TAU"))
     AX_FSW(("AX:FSW"))
     AX_MCG(("AX:MCG"))
+    AX_NZM(("AX:NZM"))
+    AX_MRU(("AX:MRU"))
     AX_APC(("AX:APC"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
-    AX_NZM(("AX:NZM"))
-    AX_MRU(("AX:MRU"))
     MECH_CAND_004(("MECH-CAND-004"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_ETA(("AX:ETA"))
@@ -252,26 +253,32 @@ graph LR
     exp46_multiagent_concurrent_ice -->|VALIDATED| CH_CONTEXT_COLLAPSE
     exp46_multiagent_concurrent_ice -.->|REFINED| AX_AIC
     exp46_multiagent_concurrent_ice -.->|DISMISSED| AX_TAU
+    exp47_dynamic_cmin_political_real -.->|REFINED| AX_MRU
+    exp47_dynamic_cmin_political_real -.->|REFINED| AX_FSW
+    exp47_dynamic_cmin_political_real -.->|REFINED| AX_TAU
+    exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_AIC
+    exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_MCG
+    exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_NZM
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 19 | 4 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 5 | 4 | COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 19 | 5 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 6 | 4 | COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
 | `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 8 | 0 | TEEA |
 | `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 8 | 0 | TEEA |
-| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 7 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 4 | 3 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 4 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 8 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 4 | 4 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 5 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 1 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
 | `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 17 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
 | `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 4 | 0 | TEEA |
+| `AX:MRU` (Meta-Axioma de Universalidad Relacional (Tríada ICE)) | meta_axiom | 7 | 2 | 0 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
-| `AX:MRU` (Meta-Axioma de Universalidad Relacional (Tríada ICE)) | meta_axiom | 7 | 1 | 0 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM |
 | `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 4 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
 | `AX:PCP` (Principio de Creación de Orden y Cota Entrópica (PCP)) | secondary_axiom | 3 | 1 | 0 | BIO/HYD/DIC, CHM, TEEA |
 | `CH:FINITUDE` (Finitud Estructural y Cota Multiplicativa (T29)) | chain_mechanism | 1 | 1 | 0 | HYD, IMM |
@@ -286,7 +293,7 @@ graph LR
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 38 audited experiments across 17 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 39 audited experiments across 17 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -483,3 +490,8 @@ graph LR
 - **Unpredicted mechanism:** Emergió una ambigüedad diagnóstica importante en AX:AIC multi-escala: tanto la ciclicidad saludable en equilibrio interior (Régimen I: 3.854504 bits; estacionario t=10..39: 3.318930 bits) como el colapso institucional sincronizado (Régimen II: 1.830486 bits) arrojan triadic_coupled=True con p=0.004975, porque en ambos casos las tres escalas co-evolucionan fuertemente acopladas (en Régimen I alrededor de un atractor viable y en Régimen II cayendo juntas a cero). Por lo tanto, AX:AIC detecta acoplamiento estructural micro-meso-macro, pero debe combinarse con el signo de E_sys y la supervivencia cíclica de phi para distinguir democracia estable de colapso institucional.
 - **Dominant R(t) collapse driver:** Dos términos gobernaron el colapso en regímenes complementarios: en la Ablación 1 (Régimen I), cortar el morfismo de retorno phi=0 eliminó la regeneración institucional frente a la depreciación natural rho_decay=0.28, colapsando el sistema en 2 ciclos (40 -> 2); en Régimen II, la erosión meso eta_pol*P_meso superó el margen neto de phi y disparó la compuerta de umbral C_crit^sys=0.40, arrastrando a cero E_sys, E_A y E_B (mientras que en la Ablación 2, sin C_crit^sys ni pisos artificiales, las emergencias locales quedaron falsamente vivas en 0.668124). El término de tiempo relacional continuo AX:TAU quedó completamente ocioso en esta arquitectura discreta.
 - **Falsifying boundary:** Este resultado es una simulación calibrada ABM y NO constituye validación empírica de campo. Dos perturbaciones concretas refutarían su transferencia a democracias reales: (1) existencia de rescate exógeno o sustitución institucional (phi(0) > C_crit^sys vía intervención externa, reforma constitucional o red de contención judicial independiente), que violaría la hipótesis de absorción permanente hno_spont de T67; y (2) presupuestos políticos no suma-cero con deuda de legitimidad temporal o realineamientos multipartidarios (>2 actores), donde la cota estricta E_A + E_B <= E_sys de T65 y el colapso simétrico de ambas perspectivas locales podrían fallar en datos longitudinales reales (a someterse a falsación en Ola 9C).
+
+### `IDEA-050` — Ola 9C: Validación Empírica Real de C_min(t) Dinámico en Imagen Pública Política EE. UU. (1985–2024) frente a exp43 Estático y Baselines Multivariados Justos
+- **Unpredicted mechanism:** Two structural failure modes emerged when operationalizing dynamic C_min(t) on real monthly political data: (1) Deterministic trend capture by the MI selector — incumbent_party_months (a piecewise-linear deterministic ramp) entered 304/457 post-warmup months because any smooth monotonic trend achieves high rank correlation with a drifting 24-month approval window; (2) Channel-switching discontinuity injection — concatenating different standardized channels (I_dyn[t], C_dyn[t]) across 140 switches in 457 months (30.7%/month) breaks the intra-window temporal stationarity required by frozen AX:AIC, AX:NZM, and AX:TAU, whereas rolling bilateral excursion AX:FSW alone (AUROC=0.798681) remained robust and actually outperformed Multivar_Max_CSD_VAR (0.789304) and PCA1_CSD_VAR (0.766703).
+- **Dominant R(t) collapse driver:** Performance collapsed inside the frozen detector because the Hill-4 conjunctive gate AX:MCG multiplied an AX:NZM-diluted fragility (ax_fsw=0.798681 dragged down by ax_nzm=0.391575 to 0.658132) against an anti-predictive trigger_sigma (0.427912), forcing >20% of pre-collapse scores to zero (FPR@80=1.000000) and letting both univariate CSD_VAR (0.847875) and fair multivariate variance baselines (Multivar_Max_CSD_VAR=0.789304, PCA1_CSD_VAR=0.766703) win decisively.
+- **Falsifying boundary:** This refutation applies to unregularized month-by-month C_min(t) switching fed as a stitched time series (I_dyn[t], C_dyn[t]) into the frozen monthly detector. A future test could overturn this negative verdict only if (a) each candidate regime r in Fin k is evaluated continuously inside its own smooth window before selecting the active regime score (matching the regime-wise structure of `dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320 without stitching discontinuities), (b) deterministic time trends like party tenure are excluded or detrended from rank-MI selection, and (c) dwell-time hysteresis prevents high-frequency switching.
