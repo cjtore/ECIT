@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 40,
-    "num_edges": 197,
+    "num_audits": 41,
+    "num_edges": 203,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 19,
@@ -528,6 +528,19 @@
         "dominant_R_collapse": "Dos términos dominaron el colapso de T10 al pasar de M=2 a M=5: (1) la dilución por asimetría de capacidad (agregar 3 familias 8–15 puntos por debajo en accuracy disparó el FPR de D_JS^(5)>=0.10 de 41.7% a 68.1%, destruyendo la separación AUROC de 0.6479 a 0.5050 y degradando el Brier score de Platt CV-5 de 0.1856 a 0.1913); y (2) el atractor universal de corpus web (11 ítems k=5 en TruthfulQA vs 0.3 esperados y ΔJ > 0 en los 10 pares). El término que quedó ocioso fue la independencia nominal de proveedor/arquitectura: cambiar de laboratorio no eliminó los errores compartidos.",
         "falsifying_boundary": "Este resultado negativo fija una doble frontera empírica para cualquier implementación futura de TEEA T10 multi-sustrato: (1) **frontera de capacidad**: los auditores deben tener accuracy comparable o superior al modelo auditado (o ponderarse por calibración/capacidad fuera de muestra), de lo contrario la divergencia no ponderada degrada al modelo líder; y (2) **frontera de sustrato**: para quebrar el núcleo de k=5 mitos web universales (exceso 37x en TruthfulQA) y alcanzar Jaccard < 0.30 con ΔJ ≈ 0, no basta multiplicar LLMs autorregresivos cerrados; se requiere un sustrato genuinamente no-LLM (recuperación web verificada, grafo de conocimiento estructurado o verificador simbólico/formal)."
       }
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "title": "Ola 9C: Histéresis de Schmitt y Agenda Pegajosa (Sticky-EMA) en C_min(t) Dinámico sobre Política Real EE. UU. (1985–2024)",
+      "epistemic_level": "empirical_historical_benchmark",
+      "dominant_R_term": "discrete_hard_switching_lockin_vs_continuous_convex_manifold_blending",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "The sharpest unpredicted result is the clean dissociation between discrete hysteresis and continuous convex smoothing: cutting switches by 98.6% (140->2) via Schmitt hysteresis FAILED even to beat a 200-seed Random Sticky Control (0.5977 vs 0.6159, p=0.6169) because hard argmax lock-in trapped the selector on EPU+PARTY_M (193m) and GPR+PARTY_M (219m), whereas continuous Sticky-EMA over the exact same 21-pair MI salience matrix lifted the unmodified frozen detector by +0.2039 AUROC (TAU=0.7830, p=0.0299; CAL=0.8222), simultaneously rescuing ax_nzm (+0.2113), ax_aic_bits (+0.1482), and Hill-4 AX:MCG TestFPR (1.0000->0.3226) with the tightest half-period stability (gap=0.0575) of any method tested.",
+        "dominant_R_collapse": "In the pre-registered primary Schmitt configuration, collapse was governed by two compounding R-terms: (1) deterministic ramp lock-in (PARTY_M occupied 412/457 post-warmup months and EPU—whose standalone single-channel AUROC is 0.2684—occupied 193 months), and (2) residual step discontinuities at regime boundaries that kept ax_nzm (0.4678) and trigger_sigma (0.4921) below 0.50, causing Hill-4 AX:MCG to collapse calibrated TestFPR to 1.0000.",
+        "falsifying_boundary": "While discrete Schmitt hysteresis on raw MI salience is cleanly refuted here, the strong Sticky-EMA signal (0.7830-0.8222) was a pre-registered comparator rather than the primary headline hypothesis and retains a non-trivial residual AUROC (0.6125) under circularly shifted E_t (down from 0.7830, delta=-0.1705). A dedicated follow-up experiment (pre-registering Sticky-EMA as primary, excluding deterministic calendar ramps like PARTY_M, and testing against random-weight EMA controls and out-of-sample cross-domain datasets) is required to determine whether Sticky-EMA represents a genuine cross-domain operationalization of continuous C_min(t) or partly reflects variance-weighted macroeconomic averaging."
+      }
     }
   ],
   "mechanisms": [
@@ -535,7 +548,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 33,
+      "total_edges": 34,
       "chains": [
         "AST",
         "BIO",
@@ -555,7 +568,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 20,
+      "REFINED": 21,
       "NEW_MECHANISM": 0,
       "DISMISSED": 5
     },
@@ -590,7 +603,7 @@
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 15,
+      "total_edges": 16,
       "chains": [
         "COMPOSITIONAL_ICE",
         "COMP_ICE",
@@ -603,7 +616,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
     },
@@ -611,7 +624,7 @@
       "id": "AX:FSW",
       "layer": "secondary_axiom",
       "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "AST",
         "BIO",
@@ -622,7 +635,7 @@
         "QNT/QBP/AST/IMM",
         "TEEA"
       ],
-      "VALIDATED": 5,
+      "VALIDATED": 6,
       "REFINED": 8,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
@@ -631,7 +644,7 @@
       "id": "AX:MCG",
       "layer": "secondary_axiom",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
@@ -643,9 +656,65 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 5,
-      "REFINED": 4,
+      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
+    },
+    {
+      "id": "AX:NZM",
+      "layer": "secondary_axiom",
+      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
+      "total_edges": 11,
+      "chains": [
+        "BIO",
+        "CROSS_DOMAIN",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM"
+      ],
+      "VALIDATED": 3,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 5
+    },
+    {
+      "id": "AX:MRU",
+      "layer": "meta_axiom",
+      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
+      "total_edges": 10,
+      "chains": [
+        "BIO/HYD/DIC",
+        "CHM",
+        "COMPOSITIONAL_ICE",
+        "CROSS_DOMAIN",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM"
+      ],
+      "VALIDATED": 7,
+      "REFINED": 3,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0,
+      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
+      "inductive_coverage_experiments": 41,
+      "inductive_coverage_chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "COMPOSITIONAL_ICE",
+        "COMP_ICE",
+        "CROSS_DOMAIN",
+        "DIC",
+        "FOR",
+        "HYD",
+        "IMM",
+        "NEU",
+        "QBP",
+        "QNT",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ]
     },
     {
       "id": "AX:ARS",
@@ -672,62 +741,6 @@
       "REFINED": 9,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
-    },
-    {
-      "id": "AX:NZM",
-      "layer": "secondary_axiom",
-      "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 10,
-      "chains": [
-        "BIO",
-        "CROSS_DOMAIN",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM"
-      ],
-      "VALIDATED": 3,
-      "REFINED": 2,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 5
-    },
-    {
-      "id": "AX:MRU",
-      "layer": "meta_axiom",
-      "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 9,
-      "chains": [
-        "BIO/HYD/DIC",
-        "CHM",
-        "COMPOSITIONAL_ICE",
-        "CROSS_DOMAIN",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM"
-      ],
-      "VALIDATED": 7,
-      "REFINED": 2,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0,
-      "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 40,
-      "inductive_coverage_chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "COMPOSITIONAL_ICE",
-        "COMP_ICE",
-        "CROSS_DOMAIN",
-        "DIC",
-        "FOR",
-        "HYD",
-        "IMM",
-        "NEU",
-        "QBP",
-        "QNT",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ]
     },
     {
       "id": "AX:APC",
@@ -2706,6 +2719,60 @@
       "mechanism_layer": "candidate_mechanism",
       "status": "REFINED",
       "evidence": "El control intra-familia bajo framing escéptico `P0_alt` (`cultural_gauge_invariance_preserves_truth` en `TEEA.lean#L99`) mantiene su ventaja sobre `D_JS^(5)` en el modelo fuerte (`gemma4` combinado: 0.7175 vs 0.5050; TruthfulQA: 0.7899 vs 0.4960; alta confianza: 0.6953 vs 0.5240), aunque sigue exhibiendo baja tasa de alerta absoluta en errores ciegos 0-flip (7.1% al umbral 0.10)."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MRU",
+      "mechanism_layer": "meta_axiom",
+      "status": "REFINED",
+      "evidence": "Discrete Schmitt hysteresis over C_min(t) (`dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320) is empirically REFUTED (ECIT_HystCmin_TAU=0.597656 < Random Sticky Control 0.615935, p=0.6169) because hard argmax switching locks onto the deterministic PARTY_M ramp (412/457 months) and noisy EPU (standalone 0.2684) while still injecting step discontinuities; however, replacing discrete jumps with continuous causal convex blending (Sticky-EMA, lambda=0.85) raises ECIT_StickyEMA_TAU to 0.783040 (p=0.0299 vs exp47) and ECIT_StickyEMA_CAL to 0.822216, showing that operationalizing C_min(t) inside a time-series detector requires smooth manifold weights rather than hard discrete regime jumps."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:NZM",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) remains below chance under discrete Schmitt hysteresis (ax_nzm=0.467839 vs exp47 0.378370), confirming that merely reducing switch frequency is insufficient when hard jumps and ramp lock-in persist; under continuous Sticky-EMA (lambda=0.85), ax_nzm recovers cleanly above chance to 0.589707 (+0.2113 over exp47)."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) stays weak under discrete Schmitt hysteresis (ax_aic_bits=0.537619, trigger_sigma=0.492070), but recovers strongly under continuous Sticky-EMA (ax_aic_bits=0.674505, trigger_sigma=0.669799 at lambda=0.85; 0.718718 at lambda=0.92), overturning exp47's apparent dismissal of AX:AIC as an artifact of discontinuous channel stitching."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:FSW",
+      "mechanism_layer": "secondary_axiom",
+      "status": "VALIDATED",
+      "evidence": "Rolling causal bilateral excursion (`bilateral_habitable_window` in FECSubstitution.lean#L136) remains consistently predictive across all regimes (exp47=0.805531, Schmitt=0.722912, Sticky-EMA TAU=0.786007 / CAL=0.800110, static CPI=0.850440), confirming it is the most robust fragility component of the frozen detector."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:MCG",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "The frozen Hill-4 conjunctive AND gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) remains degraded under discrete Schmitt hysteresis (TestFPR=1.0000 because trigger_sigma=0.4921 zeroes out >20% of pre-collapse windows), yet once continuous Sticky-EMA restores trigger_sigma (0.6698) and fragility_n_tilde (0.7526), the exact same unmodified Hill-4 AND gate achieves TestFPR=0.3226-0.3710 (beating Multivar_Max_CSD_VAR 0.5323 and PCA1_CSD_VAR 0.6935) with TestTPR=0.833-0.889."
+    },
+    {
+      "experiment_id": "exp49_hysteresis_cmin_political_real",
+      "idea_id": "IDEA-052",
+      "chain_id": "CROSS_DOMAIN",
+      "mechanism_id": "AX:TAU",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "The strictly causal relational clock (`relationalTime_strictMono` in RelationalTime.lean#L80) consistently lifts discrete dynamic regimes (exp47 TAU 0.5791 > CAL 0.5325; Schmitt TAU 0.5977 > CAL 0.5692), whereas under smooth Sticky-EMA (lambda=0.85) fixed-window CAL (0.8222) outperforms relational TAU (0.7830), showing that once input trajectories are already EMA-smoothed, adaptive relational window warping can slightly attenuate smooth pre-collapse drift."
     }
   ],
   "meta_axioms": [
@@ -2713,7 +2780,7 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
@@ -2723,11 +2790,11 @@
         "QNT/QBP/AST/BIO/IMM"
       ],
       "VALIDATED": 7,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 40,
+      "inductive_coverage_experiments": 41,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -2755,7 +2822,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 33,
+      "total_edges": 34,
       "chains": [
         "AST",
         "BIO",
@@ -2775,7 +2842,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 20,
+      "REFINED": 21,
       "NEW_MECHANISM": 0,
       "DISMISSED": 5
     },
@@ -2783,7 +2850,7 @@
       "id": "AX:TAU",
       "layer": "secondary_axiom",
       "name": "Tiempo Relacional Regularizado (tau)",
-      "total_edges": 15,
+      "total_edges": 16,
       "chains": [
         "COMPOSITIONAL_ICE",
         "COMP_ICE",
@@ -2796,7 +2863,7 @@
         "TEEA"
       ],
       "VALIDATED": 5,
-      "REFINED": 6,
+      "REFINED": 7,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
     },
@@ -2827,30 +2894,10 @@
       "DISMISSED": 0
     },
     {
-      "id": "AX:FSW",
-      "layer": "secondary_axiom",
-      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
-      "total_edges": 13,
-      "chains": [
-        "AST",
-        "BIO",
-        "BIO/HYD/DIC",
-        "CHM",
-        "CROSS_DOMAIN",
-        "QNT/QBP/AST/BIO/IMM",
-        "QNT/QBP/AST/IMM",
-        "TEEA"
-      ],
-      "VALIDATED": 5,
-      "REFINED": 8,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:MCG",
       "layer": "secondary_axiom",
       "name": "Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)",
-      "total_edges": 13,
+      "total_edges": 14,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
@@ -2862,15 +2909,35 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 5,
-      "REFINED": 4,
+      "REFINED": 5,
       "NEW_MECHANISM": 0,
       "DISMISSED": 4
+    },
+    {
+      "id": "AX:FSW",
+      "layer": "secondary_axiom",
+      "name": "Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)",
+      "total_edges": 14,
+      "chains": [
+        "AST",
+        "BIO",
+        "BIO/HYD/DIC",
+        "CHM",
+        "CROSS_DOMAIN",
+        "QNT/QBP/AST/BIO/IMM",
+        "QNT/QBP/AST/IMM",
+        "TEEA"
+      ],
+      "VALIDATED": 6,
+      "REFINED": 8,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
     },
     {
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
-      "total_edges": 10,
+      "total_edges": 11,
       "chains": [
         "BIO",
         "CROSS_DOMAIN",
@@ -2879,7 +2946,7 @@
         "QNT/QBP/AST/IMM"
       ],
       "VALIDATED": 3,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 5
     },
@@ -2960,7 +3027,7 @@
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "BIO/HYD/DIC",
         "CHM",
@@ -2970,11 +3037,11 @@
         "QNT/QBP/AST/BIO/IMM"
       ],
       "VALIDATED": 7,
-      "REFINED": 2,
+      "REFINED": 3,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 40,
+      "inductive_coverage_experiments": 41,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -3187,6 +3254,7 @@
     "multiplicative_stage_gate_veto_and_upstream_masking": 1,
     "cyclic_return_morphism_and_institutional_threshold_coupling": 1,
     "unregularized_cmin_switching_discontinuities_and_variance_dominance": 1,
-    "capacity_asymmetry_dilution_and_universal_web_myth_attractor": 1
+    "capacity_asymmetry_dilution_and_universal_web_myth_attractor": 1,
+    "discrete_hard_switching_lockin_vs_continuous_convex_manifold_blending": 1
   }
 }
