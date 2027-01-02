@@ -1,0 +1,1179 @@
+{
+  "experiment_id": "exp49_hysteresis_cmin_political_real",
+  "idea_id": "IDEA-052",
+  "track": "wave9c_hysteresis_cmin_political_real",
+  "mode": "full",
+  "seed": 42,
+  "verdict": "REFUTED",
+  "lean_anchors": [
+    "CompositionalICE.lean#L320",
+    "NonMarkovianMemory.lean#L99",
+    "RelationalTime.lean#L80",
+    "InformationalConsistency.lean#L63",
+    "FECSubstitution.lean#L136",
+    "MixedConjunctiveGate.lean#L169"
+  ],
+  "dataset": {
+    "path": "experiments/data/exp47_dynamic_cmin_political_real.json",
+    "time_range": {
+      "start": "1985-01",
+      "end": "2024-12",
+      "n_months": 480,
+      "n_context_channels": 7
+    },
+    "context_pool_channels": [
+      "cpi_yoy_pct",
+      "unrate_pct",
+      "umcsent",
+      "dspic96_yoy_pct",
+      "usepuindxm",
+      "gpr",
+      "incumbent_party_months"
+    ],
+    "series_payload_sha256": "043f60ca2725a089784944c4655860f6c2020d7818d4b6f7fb26eed3365564de"
+  },
+  "protocol": {
+    "detector_version": "ecit_critical_detector.py v2 (frozen, unmodified)",
+    "scale_mode": "linear",
+    "fsw_band_mode": "rolling",
+    "primary_window_months": 24,
+    "pre_window_months": 12,
+    "post_exclusion_months": 6,
+    "cooldown_months": 18,
+    "train_end_index": 240,
+    "preregistered_schmitt_primary": {
+      "d_min_months": 6,
+      "delta_schmitt_bits": 0.75
+    },
+    "preregistered_sticky_ema_primary": {
+      "lambda": 0.85
+    },
+    "n_events_total": 8,
+    "n_events_train": 5,
+    "n_events_test": 3,
+    "collapse_episodes": [
+      {
+        "onset_index": 23,
+        "onset_date": "1986-12",
+        "president": "Ronald Reagan",
+        "incumbent_causal_peak_pct": 68.0,
+        "onset_approval_pct": 47.5,
+        "drawdown_pp": 20.5,
+        "split": "train"
+      },
+      {
+        "onset_index": 69,
+        "onset_date": "1990-10",
+        "president": "George H.W. Bush",
+        "incumbent_causal_peak_pct": 80.0,
+        "onset_approval_pct": 59.4,
+        "drawdown_pp": 20.6,
+        "split": "train"
+      },
+      {
+        "onset_index": 87,
+        "onset_date": "1992-04",
+        "president": "George H.W. Bush",
+        "incumbent_causal_peak_pct": 85.6,
+        "onset_approval_pct": 40.67,
+        "drawdown_pp": 44.93,
+        "split": "train"
+      },
+      {
+        "onset_index": 210,
+        "onset_date": "2002-07",
+        "president": "George W. Bush",
+        "incumbent_causal_peak_pct": 86.58,
+        "onset_approval_pct": 67.04,
+        "drawdown_pp": 19.54,
+        "split": "train"
+      },
+      {
+        "onset_index": 229,
+        "onset_date": "2004-02",
+        "president": "George W. Bush",
+        "incumbent_causal_peak_pct": 68.14,
+        "onset_approval_pct": 49.59,
+        "drawdown_pp": 18.55,
+        "split": "train"
+      },
+      {
+        "onset_index": 262,
+        "onset_date": "2006-11",
+        "president": "George W. Bush",
+        "incumbent_causal_peak_pct": 51.82,
+        "onset_approval_pct": 36.28,
+        "drawdown_pp": 15.54,
+        "split": "test"
+      },
+      {
+        "onset_index": 300,
+        "onset_date": "2010-01",
+        "president": "Barack Obama",
+        "incumbent_causal_peak_pct": 64.21,
+        "onset_approval_pct": 48.85,
+        "drawdown_pp": 15.36,
+        "split": "test"
+      },
+      {
+        "onset_index": 447,
+        "onset_date": "2022-04",
+        "president": "Joe Biden",
+        "incumbent_causal_peak_pct": 55.17,
+        "onset_approval_pct": 39.4,
+        "drawdown_pp": 15.77,
+        "split": "test"
+      }
+    ]
+  },
+  "invariants": {
+    "strict_causality_passed": true,
+    "strict_causality_max_abs_diff": 0.0,
+    "strict_causality_pair_mismatches": 0,
+    "strict_causality_cutoffs": [
+      60,
+      150,
+      240,
+      360
+    ],
+    "strict_causality_per_cutoff": [
+      {
+        "t0": 60,
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "pair_mismatch_count": 0
+      },
+      {
+        "t0": 150,
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "pair_mismatch_count": 0
+      },
+      {
+        "t0": 240,
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "pair_mismatch_count": 0
+      },
+      {
+        "t0": 360,
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "pair_mismatch_count": 0
+      }
+    ],
+    "exp47_zero_hysteresis_reproduction": {
+      "n_switches": 140,
+      "n_post_warmup_months": 457,
+      "exp47_DynCmin_TAU_auroc": 0.579121,
+      "exp47_DynCmin_CAL_auroc": 0.532546
+    }
+  },
+  "primary_comparison": {
+    "exp47_DynCmin_TAU": {
+      "auroc": 0.579121,
+      "auroc_ci95": [
+        0.370978,
+        0.777258
+      ],
+      "fpr_at_80_tpr": 1.0,
+      "threshold_at_80_tpr": 0.0,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.0,
+      "test_fpr_calibrated": 1.0,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "exp47_DynCmin_CAL": {
+      "auroc": 0.532546,
+      "auroc_ci95": [
+        0.354001,
+        0.748003
+      ],
+      "fpr_at_80_tpr": 1.0,
+      "threshold_at_80_tpr": 0.0,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.0,
+      "test_fpr_calibrated": 1.0,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "ECIT_HystCmin_TAU": {
+      "auroc": 0.597656,
+      "auroc_ci95": [
+        0.44208,
+        0.741969
+      ],
+      "fpr_at_80_tpr": 0.655385,
+      "threshold_at_80_tpr": 0.003277,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.0,
+      "test_fpr_calibrated": 1.0,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "ECIT_HystCmin_CAL": {
+      "auroc": 0.569158,
+      "auroc_ci95": [
+        0.415443,
+        0.717948
+      ],
+      "fpr_at_80_tpr": 0.673846,
+      "threshold_at_80_tpr": 0.000747,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.0,
+      "test_fpr_calibrated": 1.0,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "ECIT_HystCmin_OR": {
+      "auroc": 0.55641,
+      "auroc_ci95": [
+        0.404606,
+        0.723244
+      ],
+      "fpr_at_80_tpr": 0.76,
+      "threshold_at_80_tpr": 0.273193,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.156823,
+      "test_fpr_calibrated": 0.876344,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "ECIT_StickyEMA_TAU": {
+      "auroc": 0.78304,
+      "auroc_ci95": [
+        0.661731,
+        0.879341
+      ],
+      "fpr_at_80_tpr": 0.356923,
+      "threshold_at_80_tpr": 0.172455,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.165093,
+      "test_fpr_calibrated": 0.370968,
+      "test_tpr_calibrated": 0.888889,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "ECIT_StickyEMA_CAL": {
+      "auroc": 0.822216,
+      "auroc_ci95": [
+        0.72601,
+        0.895943
+      ],
+      "fpr_at_80_tpr": 0.344615,
+      "threshold_at_80_tpr": 0.147642,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.141027,
+      "test_fpr_calibrated": 0.322581,
+      "test_tpr_calibrated": 0.833333,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "Multivar_Max_CSD_VAR": {
+      "auroc": 0.789304,
+      "auroc_ci95": [
+        0.647586,
+        0.909111
+      ],
+      "fpr_at_80_tpr": 0.486154,
+      "threshold_at_80_tpr": 0.992578,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 1.104467,
+      "test_fpr_calibrated": 0.532258,
+      "test_tpr_calibrated": 0.666667,
+      "median_lead_time_months": 12.0,
+      "events_detected": 6,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "PCA1_CSD_VAR": {
+      "auroc": 0.766703,
+      "auroc_ci95": [
+        0.602142,
+        0.912904
+      ],
+      "fpr_at_80_tpr": 0.572308,
+      "threshold_at_80_tpr": 0.283498,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.240793,
+      "test_fpr_calibrated": 0.693548,
+      "test_tpr_calibrated": 1.0,
+      "median_lead_time_months": 12.0,
+      "events_detected": 7,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    },
+    "CSD_VAR": {
+      "auroc": 0.847875,
+      "auroc_ci95": [
+        0.76092,
+        0.944504
+      ],
+      "fpr_at_80_tpr": 0.267692,
+      "threshold_at_80_tpr": 0.204953,
+      "train_end": 240,
+      "calibration_mode": "train_target_tpr",
+      "calibrated_threshold": 0.678509,
+      "test_fpr_calibrated": 0.016129,
+      "test_tpr_calibrated": 0.277778,
+      "median_lead_time_months": 12.0,
+      "events_detected": 5,
+      "events_total": 8,
+      "n_eval_pos": 84,
+      "n_eval_neg": 325
+    }
+  },
+  "signal_breakdown": {
+    "exp47_zero_hysteresis": {
+      "tau": {
+        "ax_nzm": 0.37837,
+        "ax_aic_bits": 0.5263,
+        "ax_aic_excess": 0.506447,
+        "ax_fsw": 0.805531,
+        "fragility_n_tilde": 0.641996,
+        "trigger_sigma": 0.484158,
+        "v_rel": 0.576227
+      },
+      "cal": {
+        "ax_nzm": 0.391575,
+        "ax_aic_bits": 0.438755,
+        "ax_aic_excess": 0.464579,
+        "ax_fsw": 0.798681,
+        "fragility_n_tilde": 0.658132,
+        "trigger_sigma": 0.427912,
+        "v_rel": 0.576227
+      }
+    },
+    "schmitt_primary": {
+      "tau": {
+        "ax_nzm": 0.467839,
+        "ax_aic_bits": 0.537619,
+        "ax_aic_excess": 0.489396,
+        "ax_fsw": 0.722912,
+        "fragility_n_tilde": 0.622802,
+        "trigger_sigma": 0.49207,
+        "v_rel": 0.599158
+      },
+      "cal": {
+        "ax_nzm": 0.437985,
+        "ax_aic_bits": 0.476007,
+        "ax_aic_excess": 0.440604,
+        "ax_fsw": 0.743333,
+        "fragility_n_tilde": 0.645842,
+        "trigger_sigma": 0.450989,
+        "v_rel": 0.599158
+      }
+    },
+    "sticky_ema_primary": {
+      "tau": {
+        "ax_nzm": 0.589707,
+        "ax_aic_bits": 0.674505,
+        "ax_aic_excess": 0.609414,
+        "ax_fsw": 0.786007,
+        "fragility_n_tilde": 0.752564,
+        "trigger_sigma": 0.669799,
+        "v_rel": 0.619634
+      },
+      "cal": {
+        "ax_nzm": 0.575128,
+        "ax_aic_bits": 0.626667,
+        "ax_aic_excess": 0.649963,
+        "ax_fsw": 0.80011,
+        "fragility_n_tilde": 0.750842,
+        "trigger_sigma": 0.663425,
+        "v_rel": 0.619634
+      }
+    }
+  },
+  "schmitt_regime_dynamics": {
+    "d_min": 6,
+    "delta_schmitt": 0.75,
+    "n_switches_exp47": 140,
+    "n_switches_schmitt": 2,
+    "switch_reduction_frac": 0.985714,
+    "dwell_lengths_months": [
+      193,
+      45,
+      219
+    ],
+    "regime_segments": [
+      {
+        "pair": "EPU+PARTY_M",
+        "start_date": "1986-12",
+        "end_date": "2002-12",
+        "months": 193
+      },
+      {
+        "pair": "CPI+GPR",
+        "start_date": "2003-01",
+        "end_date": "2006-09",
+        "months": 45
+      },
+      {
+        "pair": "GPR+PARTY_M",
+        "start_date": "2006-10",
+        "end_date": "2024-12",
+        "months": 219
+      }
+    ]
+  },
+  "sticky_ema_comparison": {
+    "lambda_0.70": {
+      "lambda": 0.7,
+      "mean_l1_weight_step": 0.026974,
+      "ECIT_StickyEMA_TAU": {
+        "auroc": 0.768608,
+        "auroc_ci95": [
+          0.649711,
+          0.866251
+        ],
+        "fpr_at_80_tpr": 0.381538,
+        "threshold_at_80_tpr": 0.160884,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.137478,
+        "test_fpr_calibrated": 0.397849,
+        "test_tpr_calibrated": 0.916667,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ECIT_StickyEMA_CAL": {
+        "auroc": 0.788791,
+        "auroc_ci95": [
+          0.686092,
+          0.878815
+        ],
+        "fpr_at_80_tpr": 0.409231,
+        "threshold_at_80_tpr": 0.123098,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.097763,
+        "test_fpr_calibrated": 0.435484,
+        "test_tpr_calibrated": 0.944444,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ax_nzm_auroc": 0.608443,
+      "ax_aic_bits_auroc": 0.643773,
+      "ax_fsw_auroc": 0.787985
+    },
+    "lambda_0.85": {
+      "lambda": 0.85,
+      "mean_l1_weight_step": 0.01773,
+      "ECIT_StickyEMA_TAU": {
+        "auroc": 0.78304,
+        "auroc_ci95": [
+          0.661731,
+          0.879341
+        ],
+        "fpr_at_80_tpr": 0.356923,
+        "threshold_at_80_tpr": 0.172455,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.165093,
+        "test_fpr_calibrated": 0.370968,
+        "test_tpr_calibrated": 0.888889,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ECIT_StickyEMA_CAL": {
+        "auroc": 0.822216,
+        "auroc_ci95": [
+          0.72601,
+          0.895943
+        ],
+        "fpr_at_80_tpr": 0.344615,
+        "threshold_at_80_tpr": 0.147642,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.141027,
+        "test_fpr_calibrated": 0.322581,
+        "test_tpr_calibrated": 0.833333,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ax_nzm_auroc": 0.589707,
+      "ax_aic_bits_auroc": 0.674505,
+      "ax_fsw_auroc": 0.786007
+    },
+    "lambda_0.92": {
+      "lambda": 0.92,
+      "mean_l1_weight_step": 0.011057,
+      "ECIT_StickyEMA_TAU": {
+        "auroc": 0.805934,
+        "auroc_ci95": [
+          0.697311,
+          0.893992
+        ],
+        "fpr_at_80_tpr": 0.335385,
+        "threshold_at_80_tpr": 0.176016,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.142063,
+        "test_fpr_calibrated": 0.360215,
+        "test_tpr_calibrated": 0.916667,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ECIT_StickyEMA_CAL": {
+        "auroc": 0.847106,
+        "auroc_ci95": [
+          0.753089,
+          0.909082
+        ],
+        "fpr_at_80_tpr": 0.301538,
+        "threshold_at_80_tpr": 0.16534,
+        "train_end": 240,
+        "calibration_mode": "train_target_tpr",
+        "calibrated_threshold": 0.181383,
+        "test_fpr_calibrated": 0.268817,
+        "test_tpr_calibrated": 0.777778,
+        "median_lead_time_months": 12.0,
+        "events_detected": 7,
+        "events_total": 8,
+        "n_eval_pos": 84,
+        "n_eval_neg": 325
+      },
+      "ax_nzm_auroc": 0.585971,
+      "ax_aic_bits_auroc": 0.718718,
+      "ax_fsw_auroc": 0.786374
+    }
+  },
+  "sensitivity_surface": [
+    {
+      "d_min": 0,
+      "delta_schmitt": 0.0,
+      "n_switches": 140,
+      "switch_reduction_frac": 0.0,
+      "n_unique_pairs": 21,
+      "ax_nzm_auroc": 0.37837,
+      "ax_aic_bits_auroc": 0.5263,
+      "ax_fsw_auroc": 0.805531,
+      "ECIT_HystCmin_TAU_auroc": 0.579121,
+      "ECIT_HystCmin_CAL_auroc": 0.532546,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 0,
+      "delta_schmitt": 0.25,
+      "n_switches": 27,
+      "switch_reduction_frac": 0.807143,
+      "n_unique_pairs": 14,
+      "ax_nzm_auroc": 0.308535,
+      "ax_aic_bits_auroc": 0.507326,
+      "ax_fsw_auroc": 0.735495,
+      "ECIT_HystCmin_TAU_auroc": 0.567473,
+      "ECIT_HystCmin_CAL_auroc": 0.637033,
+      "test_fpr_calibrated_tau": 0.66129
+    },
+    {
+      "d_min": 0,
+      "delta_schmitt": 0.5,
+      "n_switches": 13,
+      "switch_reduction_frac": 0.907143,
+      "n_unique_pairs": 10,
+      "ax_nzm_auroc": 0.428059,
+      "ax_aic_bits_auroc": 0.441429,
+      "ax_fsw_auroc": 0.86826,
+      "ECIT_HystCmin_TAU_auroc": 0.616813,
+      "ECIT_HystCmin_CAL_auroc": 0.561484,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 0,
+      "delta_schmitt": 0.75,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.467839,
+      "ax_aic_bits_auroc": 0.537619,
+      "ax_fsw_auroc": 0.722912,
+      "ECIT_HystCmin_TAU_auroc": 0.597656,
+      "ECIT_HystCmin_CAL_auroc": 0.569158,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 0,
+      "delta_schmitt": 1.0,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.661374,
+      "ax_aic_bits_auroc": 0.371648,
+      "ax_fsw_auroc": 0.731667,
+      "ECIT_HystCmin_TAU_auroc": 0.554762,
+      "ECIT_HystCmin_CAL_auroc": 0.49533,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 0,
+      "delta_schmitt": 1.5,
+      "n_switches": 0,
+      "switch_reduction_frac": 1.0,
+      "n_unique_pairs": 1,
+      "ax_nzm_auroc": 0.42011,
+      "ax_aic_bits_auroc": 0.532821,
+      "ax_fsw_auroc": 0.797015,
+      "ECIT_HystCmin_TAU_auroc": 0.615293,
+      "ECIT_HystCmin_CAL_auroc": 0.541502,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 0.0,
+      "n_switches": 102,
+      "switch_reduction_frac": 0.271429,
+      "n_unique_pairs": 21,
+      "ax_nzm_auroc": 0.492271,
+      "ax_aic_bits_auroc": 0.474542,
+      "ax_fsw_auroc": 0.816667,
+      "ECIT_HystCmin_TAU_auroc": 0.562747,
+      "ECIT_HystCmin_CAL_auroc": 0.550916,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 0.25,
+      "n_switches": 27,
+      "switch_reduction_frac": 0.807143,
+      "n_unique_pairs": 14,
+      "ax_nzm_auroc": 0.308535,
+      "ax_aic_bits_auroc": 0.507326,
+      "ax_fsw_auroc": 0.735495,
+      "ECIT_HystCmin_TAU_auroc": 0.567473,
+      "ECIT_HystCmin_CAL_auroc": 0.637033,
+      "test_fpr_calibrated_tau": 0.66129
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 0.5,
+      "n_switches": 13,
+      "switch_reduction_frac": 0.907143,
+      "n_unique_pairs": 10,
+      "ax_nzm_auroc": 0.428059,
+      "ax_aic_bits_auroc": 0.441429,
+      "ax_fsw_auroc": 0.86826,
+      "ECIT_HystCmin_TAU_auroc": 0.616813,
+      "ECIT_HystCmin_CAL_auroc": 0.561484,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 0.75,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.467839,
+      "ax_aic_bits_auroc": 0.537619,
+      "ax_fsw_auroc": 0.722912,
+      "ECIT_HystCmin_TAU_auroc": 0.597656,
+      "ECIT_HystCmin_CAL_auroc": 0.569158,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 1.0,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.661374,
+      "ax_aic_bits_auroc": 0.371648,
+      "ax_fsw_auroc": 0.731667,
+      "ECIT_HystCmin_TAU_auroc": 0.554762,
+      "ECIT_HystCmin_CAL_auroc": 0.49533,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 3,
+      "delta_schmitt": 1.5,
+      "n_switches": 0,
+      "switch_reduction_frac": 1.0,
+      "n_unique_pairs": 1,
+      "ax_nzm_auroc": 0.42011,
+      "ax_aic_bits_auroc": 0.532821,
+      "ax_fsw_auroc": 0.797015,
+      "ECIT_HystCmin_TAU_auroc": 0.615293,
+      "ECIT_HystCmin_CAL_auroc": 0.541502,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 0.0,
+      "n_switches": 63,
+      "switch_reduction_frac": 0.55,
+      "n_unique_pairs": 20,
+      "ax_nzm_auroc": 0.490513,
+      "ax_aic_bits_auroc": 0.301758,
+      "ax_fsw_auroc": 0.801429,
+      "ECIT_HystCmin_TAU_auroc": 0.43033,
+      "ECIT_HystCmin_CAL_auroc": 0.362601,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 0.25,
+      "n_switches": 27,
+      "switch_reduction_frac": 0.807143,
+      "n_unique_pairs": 14,
+      "ax_nzm_auroc": 0.317949,
+      "ax_aic_bits_auroc": 0.498462,
+      "ax_fsw_auroc": 0.727289,
+      "ECIT_HystCmin_TAU_auroc": 0.552766,
+      "ECIT_HystCmin_CAL_auroc": 0.622711,
+      "test_fpr_calibrated_tau": 0.682796
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 0.5,
+      "n_switches": 13,
+      "switch_reduction_frac": 0.907143,
+      "n_unique_pairs": 10,
+      "ax_nzm_auroc": 0.43022,
+      "ax_aic_bits_auroc": 0.438828,
+      "ax_fsw_auroc": 0.867784,
+      "ECIT_HystCmin_TAU_auroc": 0.616007,
+      "ECIT_HystCmin_CAL_auroc": 0.560971,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 0.75,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.467839,
+      "ax_aic_bits_auroc": 0.537619,
+      "ax_fsw_auroc": 0.722912,
+      "ECIT_HystCmin_TAU_auroc": 0.597656,
+      "ECIT_HystCmin_CAL_auroc": 0.569158,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 1.0,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.661374,
+      "ax_aic_bits_auroc": 0.371648,
+      "ax_fsw_auroc": 0.731667,
+      "ECIT_HystCmin_TAU_auroc": 0.554762,
+      "ECIT_HystCmin_CAL_auroc": 0.49533,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 6,
+      "delta_schmitt": 1.5,
+      "n_switches": 0,
+      "switch_reduction_frac": 1.0,
+      "n_unique_pairs": 1,
+      "ax_nzm_auroc": 0.42011,
+      "ax_aic_bits_auroc": 0.532821,
+      "ax_fsw_auroc": 0.797015,
+      "ECIT_HystCmin_TAU_auroc": 0.615293,
+      "ECIT_HystCmin_CAL_auroc": 0.541502,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 0.0,
+      "n_switches": 37,
+      "switch_reduction_frac": 0.735714,
+      "n_unique_pairs": 13,
+      "ax_nzm_auroc": 0.52315,
+      "ax_aic_bits_auroc": 0.458205,
+      "ax_fsw_auroc": 0.820495,
+      "ECIT_HystCmin_TAU_auroc": 0.562711,
+      "ECIT_HystCmin_CAL_auroc": 0.583883,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 0.25,
+      "n_switches": 25,
+      "switch_reduction_frac": 0.821429,
+      "n_unique_pairs": 13,
+      "ax_nzm_auroc": 0.391886,
+      "ax_aic_bits_auroc": 0.507546,
+      "ax_fsw_auroc": 0.775641,
+      "ECIT_HystCmin_TAU_auroc": 0.534066,
+      "ECIT_HystCmin_CAL_auroc": 0.615641,
+      "test_fpr_calibrated_tau": 0.758065
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 0.5,
+      "n_switches": 11,
+      "switch_reduction_frac": 0.921429,
+      "n_unique_pairs": 8,
+      "ax_nzm_auroc": 0.434029,
+      "ax_aic_bits_auroc": 0.513516,
+      "ax_fsw_auroc": 0.841905,
+      "ECIT_HystCmin_TAU_auroc": 0.680842,
+      "ECIT_HystCmin_CAL_auroc": 0.688993,
+      "test_fpr_calibrated_tau": 0.725806
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 0.75,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.467839,
+      "ax_aic_bits_auroc": 0.537619,
+      "ax_fsw_auroc": 0.722912,
+      "ECIT_HystCmin_TAU_auroc": 0.597656,
+      "ECIT_HystCmin_CAL_auroc": 0.569158,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 1.0,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.661374,
+      "ax_aic_bits_auroc": 0.371648,
+      "ax_fsw_auroc": 0.731667,
+      "ECIT_HystCmin_TAU_auroc": 0.554762,
+      "ECIT_HystCmin_CAL_auroc": 0.49533,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 12,
+      "delta_schmitt": 1.5,
+      "n_switches": 0,
+      "switch_reduction_frac": 1.0,
+      "n_unique_pairs": 1,
+      "ax_nzm_auroc": 0.42011,
+      "ax_aic_bits_auroc": 0.532821,
+      "ax_fsw_auroc": 0.797015,
+      "ECIT_HystCmin_TAU_auroc": 0.615293,
+      "ECIT_HystCmin_CAL_auroc": 0.541502,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 0.0,
+      "n_switches": 24,
+      "switch_reduction_frac": 0.828571,
+      "n_unique_pairs": 14,
+      "ax_nzm_auroc": 0.533297,
+      "ax_aic_bits_auroc": 0.405568,
+      "ax_fsw_auroc": 0.817473,
+      "ECIT_HystCmin_TAU_auroc": 0.562729,
+      "ECIT_HystCmin_CAL_auroc": 0.594927,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 0.25,
+      "n_switches": 19,
+      "switch_reduction_frac": 0.864286,
+      "n_unique_pairs": 12,
+      "ax_nzm_auroc": 0.427436,
+      "ax_aic_bits_auroc": 0.538168,
+      "ax_fsw_auroc": 0.847088,
+      "ECIT_HystCmin_TAU_auroc": 0.663022,
+      "ECIT_HystCmin_CAL_auroc": 0.680696,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 0.5,
+      "n_switches": 11,
+      "switch_reduction_frac": 0.921429,
+      "n_unique_pairs": 9,
+      "ax_nzm_auroc": 0.47967,
+      "ax_aic_bits_auroc": 0.390879,
+      "ax_fsw_auroc": 0.845714,
+      "ECIT_HystCmin_TAU_auroc": 0.562216,
+      "ECIT_HystCmin_CAL_auroc": 0.606044,
+      "test_fpr_calibrated_tau": 0.752688
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 0.75,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.467839,
+      "ax_aic_bits_auroc": 0.537619,
+      "ax_fsw_auroc": 0.722912,
+      "ECIT_HystCmin_TAU_auroc": 0.597656,
+      "ECIT_HystCmin_CAL_auroc": 0.569158,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 1.0,
+      "n_switches": 2,
+      "switch_reduction_frac": 0.985714,
+      "n_unique_pairs": 3,
+      "ax_nzm_auroc": 0.661374,
+      "ax_aic_bits_auroc": 0.371648,
+      "ax_fsw_auroc": 0.731667,
+      "ECIT_HystCmin_TAU_auroc": 0.554762,
+      "ECIT_HystCmin_CAL_auroc": 0.49533,
+      "test_fpr_calibrated_tau": 1.0
+    },
+    {
+      "d_min": 18,
+      "delta_schmitt": 1.5,
+      "n_switches": 0,
+      "switch_reduction_frac": 1.0,
+      "n_unique_pairs": 1,
+      "ax_nzm_auroc": 0.42011,
+      "ax_aic_bits_auroc": 0.532821,
+      "ax_fsw_auroc": 0.797015,
+      "ECIT_HystCmin_TAU_auroc": 0.615293,
+      "ECIT_HystCmin_CAL_auroc": 0.541502,
+      "test_fpr_calibrated_tau": 1.0
+    }
+  ],
+  "half_period_stability": {
+    "exp47_DynCmin_TAU": {
+      "first_half_1985_2004_auroc": 0.303657,
+      "second_half_2005_2024_auroc": 0.895609,
+      "half_gap_abs": 0.591952,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "ECIT_HystCmin_TAU": {
+      "first_half_1985_2004_auroc": 0.522857,
+      "second_half_2005_2024_auroc": 0.650538,
+      "half_gap_abs": 0.127681,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "ECIT_HystCmin_CAL": {
+      "first_half_1985_2004_auroc": 0.470998,
+      "second_half_2005_2024_auroc": 0.716398,
+      "half_gap_abs": 0.2454,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "ECIT_StickyEMA_TAU": {
+      "first_half_1985_2004_auroc": 0.762965,
+      "second_half_2005_2024_auroc": 0.82049,
+      "half_gap_abs": 0.057525,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "Multivar_Max_CSD_VAR": {
+      "first_half_1985_2004_auroc": 0.846673,
+      "second_half_2005_2024_auroc": 0.747909,
+      "half_gap_abs": 0.098763,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "PCA1_CSD_VAR": {
+      "first_half_1985_2004_auroc": 0.806055,
+      "second_half_2005_2024_auroc": 0.711171,
+      "half_gap_abs": 0.094884,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    },
+    "CSD_VAR": {
+      "first_half_1985_2004_auroc": 0.796463,
+      "second_half_2005_2024_auroc": 0.883811,
+      "half_gap_abs": 0.087348,
+      "n_pos_first_half": 48,
+      "n_pos_second_half": 36
+    }
+  },
+  "bootstrap_vs_exp47": {
+    "schmitt_primary_vs_exp47": {
+      "delta_auroc": 0.018535,
+      "ci95": [
+        -0.141468,
+        0.189019
+      ],
+      "p_value_one_sided_gt0": 0.42515,
+      "n_valid_bootstraps": 500
+    },
+    "sticky_ema_primary_vs_exp47": {
+      "delta_auroc": 0.203919,
+      "ci95": [
+        -0.003663,
+        0.409287
+      ],
+      "p_value_one_sided_gt0": 0.02994,
+      "n_valid_bootstraps": 500
+    }
+  },
+  "ablations": {
+    "ablation_1_random_sticky_control": {
+      "n_seeds": 200,
+      "matched_switches": 2,
+      "matched_d_min": 6,
+      "tau_auroc_mean": 0.615935,
+      "tau_auroc_std": 0.076779,
+      "tau_auroc_median": 0.61631,
+      "tau_auroc_p05": 0.499342,
+      "tau_auroc_p95": 0.736879,
+      "ax_nzm_mean": 0.45853,
+      "ax_aic_bits_mean": 0.549999,
+      "ax_fsw_mean": 0.798008,
+      "schmitt_primary_tau_auroc": 0.597656,
+      "delta_schmitt_minus_random_mean": -0.018279,
+      "empirical_p_value_schmitt_gt_random": 0.616915
+    },
+    "ablation_2_circular_shift_E": {
+      "shift_months": 141,
+      "ar1_original": 0.951119,
+      "ar1_shifted": 0.945367,
+      "ar1_abs_diff": 0.005752,
+      "schmitt_switches_shifted": 7,
+      "schmitt_tau_auroc_original": 0.597656,
+      "schmitt_tau_auroc_shifted": 0.301245,
+      "schmitt_cal_auroc_shifted": 0.340256,
+      "sticky_ema_tau_auroc_shifted": 0.612546,
+      "delta_schmitt_orig_minus_shifted": 0.29641
+    },
+    "ablation_3_static_single_channel": {
+      "channels": {
+        "CPI": {
+          "channel_key": "cpi_yoy_pct",
+          "triad_form": "(CPI, diff(CPI), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.687985,
+          "ECIT_Static1Ch_CAL_auroc": 0.669322,
+          "ax_nzm_auroc": 0.564139,
+          "ax_aic_bits_auroc": 0.680293,
+          "ax_fsw_auroc": 0.85044
+        },
+        "UNRATE": {
+          "channel_key": "unrate_pct",
+          "triad_form": "(UNRATE, diff(UNRATE), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.517179,
+          "ECIT_Static1Ch_CAL_auroc": 0.482051,
+          "ax_nzm_auroc": 0.4537,
+          "ax_aic_bits_auroc": 0.537253,
+          "ax_fsw_auroc": 0.832821
+        },
+        "UMCSENT": {
+          "channel_key": "umcsent",
+          "triad_form": "(UMCSENT, diff(UMCSENT), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.56707,
+          "ECIT_Static1Ch_CAL_auroc": 0.448846,
+          "ax_nzm_auroc": 0.552015,
+          "ax_aic_bits_auroc": 0.533297,
+          "ax_fsw_auroc": 0.844139
+        },
+        "DSPIC96": {
+          "channel_key": "dspic96_yoy_pct",
+          "triad_form": "(DSPIC96, diff(DSPIC96), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.535604,
+          "ECIT_Static1Ch_CAL_auroc": 0.588718,
+          "ax_nzm_auroc": 0.585788,
+          "ax_aic_bits_auroc": 0.451282,
+          "ax_fsw_auroc": 0.732637
+        },
+        "EPU": {
+          "channel_key": "usepuindxm",
+          "triad_form": "(EPU, diff(EPU), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.268425,
+          "ECIT_Static1Ch_CAL_auroc": 0.225531,
+          "ax_nzm_auroc": 0.339341,
+          "ax_aic_bits_auroc": 0.165458,
+          "ax_fsw_auroc": 0.849341
+        },
+        "GPR": {
+          "channel_key": "gpr",
+          "triad_form": "(GPR, diff(GPR), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.491465,
+          "ECIT_Static1Ch_CAL_auroc": 0.555788,
+          "ax_nzm_auroc": 0.385421,
+          "ax_aic_bits_auroc": 0.46315,
+          "ax_fsw_auroc": 0.721465
+        },
+        "PARTY_M": {
+          "channel_key": "incumbent_party_months",
+          "triad_form": "(PARTY_M, diff(PARTY_M), E_t)",
+          "ECIT_Static1Ch_TAU_auroc": 0.545092,
+          "ECIT_Static1Ch_CAL_auroc": 0.578535,
+          "ax_nzm_auroc": 0.626557,
+          "ax_aic_bits_auroc": 0.480659,
+          "ax_fsw_auroc": 0.650879
+        }
+      },
+      "best_single_channel": "CPI",
+      "best_single_channel_tau_auroc": 0.687985,
+      "static_exp43_cpi_unrate_tau_auroc": 0.657875,
+      "static_exp43_cpi_unrate_cal_auroc": 0.591245
+    }
+  },
+  "verdict_rationale": {
+    "exp47_tau_auroc": 0.579121,
+    "schmitt_primary_tau_auroc": 0.597656,
+    "schmitt_primary_cal_auroc": 0.569158,
+    "sticky_ema_primary_tau_auroc": 0.78304,
+    "multivar_max_csd_var_auroc": 0.789304,
+    "csd_var_auroc": 0.847875,
+    "delta_schmitt_vs_exp47": 0.018535,
+    "delta_sticky_ema_vs_exp47": 0.203919,
+    "gap_to_multivar_csd_closed_frac": 0.088184,
+    "switch_reduction_frac": 0.985714,
+    "reduces_switches_70pct": true,
+    "recovers_nzm_and_aic": false,
+    "bootstrap_p_lt_005": false,
+    "beats_random_sticky_p005": false,
+    "beats_random_sticky_mean": false,
+    "beats_shifted_E_by_005": true,
+    "tau_beats_cal": true,
+    "reaches_multivar_csd": false
+  }
+}

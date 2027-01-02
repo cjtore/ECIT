@@ -1,6 +1,6 @@
 # ECIT Bipartite Mechanism Graph (Experiments <-> Axioms & Chain Mechanisms)
 
-Audited **39 experiments** across **22 cataloged mechanisms** (192 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
+Audited **41 experiments** across **22 cataloged mechanisms** (203 typed edges, 1 architectural meta-axioms, 0 orphan mechanisms, 19 mechanisms under theoretical tension, 3 new candidates).
 
 ## 1. Bipartite Graph Overview
 
@@ -45,6 +45,8 @@ graph LR
     exp45_staged_cmin_cascade["IDEA-048 (COMPOSITIONAL_ICE)"]
     exp46_multiagent_concurrent_ice["IDEA-049 (COMP_ICE)"]
     exp47_dynamic_cmin_political_real["IDEA-050 (CROSS_DOMAIN)"]
+    exp48_teea_multifamily_diversity["IDEA-051 (TEEA)"]
+    exp49_hysteresis_cmin_political_real["IDEA-052 (CROSS_DOMAIN)"]
     AX_AIC(("AX:AIC"))
     CH_CONTEXT_COLLAPSE(("CH:CONTEXT_COLLAPSE"))
     AX_TAU(("AX:TAU"))
@@ -52,13 +54,13 @@ graph LR
     AX_MCG(("AX:MCG"))
     AX_NZM(("AX:NZM"))
     AX_MRU(("AX:MRU"))
-    AX_APC(("AX:APC"))
     AX_ARS(("AX:ARS"))
     AX_AUH(("AX:AUH"))
+    AX_APC(("AX:APC"))
     MECH_CAND_004(("MECH-CAND-004"))
+    MECH_CAND_006(("MECH-CAND-006"))
     CH_PERSPECTIVE_NETWORK(("CH:PERSPECTIVE_NETWORK"))
     AX_ETA(("AX:ETA"))
-    MECH_CAND_006(("MECH-CAND-006"))
     CH_CYCLICITY(("CH:CYCLICITY"))
     AX_AAS(("AX:AAS"))
     AX_NAF(("AX:NAF"))
@@ -259,24 +261,35 @@ graph LR
     exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_AIC
     exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_MCG
     exp47_dynamic_cmin_political_real -.->|DISMISSED| AX_NZM
+    exp48_teea_multifamily_diversity -.->|REFINED| AX_ARS
+    exp48_teea_multifamily_diversity -.->|REFINED| AX_AUH
+    exp48_teea_multifamily_diversity -.->|REFINED| AX_AIC
+    exp48_teea_multifamily_diversity -.->|DISMISSED| MECH_CAND_006
+    exp48_teea_multifamily_diversity -.->|REFINED| MECH_CAND_004
+    exp49_hysteresis_cmin_political_real -.->|REFINED| AX_MRU
+    exp49_hysteresis_cmin_political_real -.->|REFINED| AX_NZM
+    exp49_hysteresis_cmin_political_real -.->|REFINED| AX_AIC
+    exp49_hysteresis_cmin_political_real -->|VALIDATED| AX_FSW
+    exp49_hysteresis_cmin_political_real -.->|REFINED| AX_MCG
+    exp49_hysteresis_cmin_political_real -.->|REFINED| AX_TAU
 ```
 
 ## 2. Theoretical Tension (Refined or Dismissed Mechanisms)
 
 | Mechanism | Layer | Validated | Refined | Dismissed | Chains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 19 | 5 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 6 | 4 | COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 8 | 0 | TEEA |
-| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 8 | 0 | TEEA |
-| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 5 | 8 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
-| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 4 | 4 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
-| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 2 | 5 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
-| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 1 | 5 | TEEA |
+| `AX:AIC` (Consistencia Informacional (AIC)) | secondary_axiom | 8 | 21 | 5 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:TAU` (Tiempo Relacional Regularizado (tau)) | secondary_axiom | 5 | 7 | 4 | COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, IMM, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:ARS` (Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)) | secondary_axiom | 1 | 9 | 0 | TEEA |
+| `AX:AUH` (Axioma Holográfico de la Información y Colapso OOD (AUH)) | secondary_axiom | 1 | 9 | 0 | TEEA |
+| `AX:MCG` (Compuerta Conjuntiva Mixta por Carencia y Presencia / C_min Invertido (MCG, Capa 18)) | secondary_axiom | 5 | 5 | 4 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, DIC, IMM, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `AX:FSW` (Sustitución de Fuente FEC Preservando Ventana Habitable (FSW, Capa 17)) | secondary_axiom | 6 | 8 | 0 | AST, BIO, BIO/HYD/DIC, CHM, CROSS_DOMAIN, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA |
+| `AX:NZM` (Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)) | secondary_axiom | 3 | 3 | 5 | BIO, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
+| `MECH-CAND-004` (Discriminación OOD por Perturbación Contextual Dinámica) | candidate_mechanism | 0 | 2 | 5 | TEEA |
 | `AX:APC` (Acoplamiento y Propagación Contextual (APC / Lente FEC)) | primary_axiom | 4 | 4 | 1 | BIO, BIO/HYD/DIC, CROSS_DOMAIN, DIC, IMM, NEU, QBP, QNT |
+| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 4 | 1 | TEEA |
 | `CH:CONTEXT_COLLAPSE` (Emergencias Múltiples y Colapso por Carencia Contextual) | chain_mechanism | 17 | 4 | 0 | AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QNT, QNT/QBP/AST/BIO/IMM, TEEA |
-| `MECH-CAND-006` (Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)) | candidate_mechanism | 0 | 4 | 0 | TEEA |
-| `AX:MRU` (Meta-Axioma de Universalidad Relacional (Tríada ICE)) | meta_axiom | 7 | 2 | 0 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM |
+| `AX:MRU` (Meta-Axioma de Universalidad Relacional (Tríada ICE)) | meta_axiom | 7 | 3 | 0 | BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, CROSS_DOMAIN, QNT, QNT/QBP/AST/BIO/IMM |
 | `AX:AAS` (Autorregulación Asintótica y Biestabilidad (AAS)) | secondary_axiom | 4 | 1 | 0 | BIO, FOR, IMM, NEU, TEEA |
 | `AX:ETA` (Estabilidad Termodinámica y Energía Relacional (ETA)) | secondary_axiom | 5 | 1 | 0 | AST, BIO, BIO/HYD/DIC, CHM, TEEA |
 | `AX:NAF` (Facilitación No-Monotónica Asistida por Ruido / Ventana Contextual Óptima (NAF, Capa 16)) | secondary_axiom | 4 | 1 | 0 | CHM, NEU, QBP, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM |
@@ -288,12 +301,12 @@ graph LR
 ## 3. Candidate New Mechanisms Surfaced by Experiments (ECIT v4 Watchlist)
 
 - **`MECH-CAND-002` — Memoria Positiva de Cola Pesada sin Backflow (Subdifusión Caputo)** (edges=2, chains: BIO, QNT/QBP/AST/BIO/IMM)
-- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=7, chains: TEEA)
-- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=5, chains: TEEA)
+- **`MECH-CAND-004` — Discriminación OOD por Perturbación Contextual Dinámica** (edges=8, chains: TEEA)
+- **`MECH-CAND-006` — Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)** (edges=6, chains: TEEA)
 
 ## 4. Architectural Meta-Axioms (Global ICE Inductive Coverage)
 
-- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 39 audited experiments across 17 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
+- **`AX:MRU` — Meta-Axioma de Universalidad Relacional (Tríada ICE)** (inductive coverage: 41 audited experiments across 17 chains: AST, BIO, BIO/HYD/DIC, CHM, COMPOSITIONAL_ICE, COMP_ICE, CROSS_DOMAIN, DIC, FOR, HYD, IMM, NEU, QBP, QNT, QNT/QBP/AST/BIO/IMM, QNT/QBP/AST/IMM, TEEA)
 
 ## 5. Orphan Mechanisms (Defined in Theory, 0 Audited Experiments Yet)
 
@@ -495,3 +508,13 @@ graph LR
 - **Unpredicted mechanism:** Two structural failure modes emerged when operationalizing dynamic C_min(t) on real monthly political data: (1) Deterministic trend capture by the MI selector — incumbent_party_months (a piecewise-linear deterministic ramp) entered 304/457 post-warmup months because any smooth monotonic trend achieves high rank correlation with a drifting 24-month approval window; (2) Channel-switching discontinuity injection — concatenating different standardized channels (I_dyn[t], C_dyn[t]) across 140 switches in 457 months (30.7%/month) breaks the intra-window temporal stationarity required by frozen AX:AIC, AX:NZM, and AX:TAU, whereas rolling bilateral excursion AX:FSW alone (AUROC=0.798681) remained robust and actually outperformed Multivar_Max_CSD_VAR (0.789304) and PCA1_CSD_VAR (0.766703).
 - **Dominant R(t) collapse driver:** Performance collapsed inside the frozen detector because the Hill-4 conjunctive gate AX:MCG multiplied an AX:NZM-diluted fragility (ax_fsw=0.798681 dragged down by ax_nzm=0.391575 to 0.658132) against an anti-predictive trigger_sigma (0.427912), forcing >20% of pre-collapse scores to zero (FPR@80=1.000000) and letting both univariate CSD_VAR (0.847875) and fair multivariate variance baselines (Multivar_Max_CSD_VAR=0.789304, PCA1_CSD_VAR=0.766703) win decisively.
 - **Falsifying boundary:** This refutation applies to unregularized month-by-month C_min(t) switching fed as a stitched time series (I_dyn[t], C_dyn[t]) into the frozen monthly detector. A future test could overturn this negative verdict only if (a) each candidate regime r in Fin k is evaluated continuously inside its own smooth window before selecting the active regime score (matching the regime-wise structure of `dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320 without stitching discontinuities), (b) deterministic time trends like party tenure are excluded or detrended from rank-MI selection, and (c) dwell-time hysteresis prevents high-frequency switching.
+
+### `IDEA-051` — Diversidad Multi-Familia en TEEA T10 (MECH-CAND-006) sobre TruthfulQA + HaluEval (5 Familias, N=200)
+- **Unpredicted mechanism:** Emergió una ley de asimetría de capacidad no anticipada antes del experimento: en un panel multi-familia no ponderado (`D_JS^(5)`), la dirección de la ganancia epistémica se invierte según la posición jerárquica del modelo auditado. Mientras `D_JS^(5)` colapsa a 0.505 para auditar al modelo más fuerte (`gemma4`, 72%) por inflación masiva de falsos positivos provenientes de los 3 modelos de menor accuracy (FPR 41.7% → 68.1%), ese mismo `D_JS^(5)` SÍ supera al `u_tok` propio cuando audita a los modelos más débiles (`ministral` 56.5%: AUROC 0.6725 vs 0.6494 combinado y 0.7213 vs 0.6256 en TruthfulQA; `olmo` 63.0%: 0.6497 vs 0.6293). Simultáneamente, el espectro de multiplicidad reveló bimodalidad extrema (super-dispersión) frente al nulo Poisson-Binomial: exceso de 2.9x en k=0 (65 vs 22.2) y de 21x en k=5 (21 vs 1.0), probando que 5 familias corporativas distintas (Google, Alibaba, Mistral, Microsoft, AllenAI) convergen sobre los mismos mitos web universales.
+- **Dominant R(t) collapse driver:** Dos términos dominaron el colapso de T10 al pasar de M=2 a M=5: (1) la dilución por asimetría de capacidad (agregar 3 familias 8–15 puntos por debajo en accuracy disparó el FPR de D_JS^(5)>=0.10 de 41.7% a 68.1%, destruyendo la separación AUROC de 0.6479 a 0.5050 y degradando el Brier score de Platt CV-5 de 0.1856 a 0.1913); y (2) el atractor universal de corpus web (11 ítems k=5 en TruthfulQA vs 0.3 esperados y ΔJ > 0 en los 10 pares). El término que quedó ocioso fue la independencia nominal de proveedor/arquitectura: cambiar de laboratorio no eliminó los errores compartidos.
+- **Falsifying boundary:** Este resultado negativo fija una doble frontera empírica para cualquier implementación futura de TEEA T10 multi-sustrato: (1) **frontera de capacidad**: los auditores deben tener accuracy comparable o superior al modelo auditado (o ponderarse por calibración/capacidad fuera de muestra), de lo contrario la divergencia no ponderada degrada al modelo líder; y (2) **frontera de sustrato**: para quebrar el núcleo de k=5 mitos web universales (exceso 37x en TruthfulQA) y alcanzar Jaccard < 0.30 con ΔJ ≈ 0, no basta multiplicar LLMs autorregresivos cerrados; se requiere un sustrato genuinamente no-LLM (recuperación web verificada, grafo de conocimiento estructurado o verificador simbólico/formal).
+
+### `IDEA-052` — Ola 9C: Histéresis de Schmitt y Agenda Pegajosa (Sticky-EMA) en C_min(t) Dinámico sobre Política Real EE. UU. (1985–2024)
+- **Unpredicted mechanism:** The sharpest unpredicted result is the clean dissociation between discrete hysteresis and continuous convex smoothing: cutting switches by 98.6% (140->2) via Schmitt hysteresis FAILED even to beat a 200-seed Random Sticky Control (0.5977 vs 0.6159, p=0.6169) because hard argmax lock-in trapped the selector on EPU+PARTY_M (193m) and GPR+PARTY_M (219m), whereas continuous Sticky-EMA over the exact same 21-pair MI salience matrix lifted the unmodified frozen detector by +0.2039 AUROC (TAU=0.7830, p=0.0299; CAL=0.8222), simultaneously rescuing ax_nzm (+0.2113), ax_aic_bits (+0.1482), and Hill-4 AX:MCG TestFPR (1.0000->0.3226) with the tightest half-period stability (gap=0.0575) of any method tested.
+- **Dominant R(t) collapse driver:** In the pre-registered primary Schmitt configuration, collapse was governed by two compounding R-terms: (1) deterministic ramp lock-in (PARTY_M occupied 412/457 post-warmup months and EPU—whose standalone single-channel AUROC is 0.2684—occupied 193 months), and (2) residual step discontinuities at regime boundaries that kept ax_nzm (0.4678) and trigger_sigma (0.4921) below 0.50, causing Hill-4 AX:MCG to collapse calibrated TestFPR to 1.0000.
+- **Falsifying boundary:** While discrete Schmitt hysteresis on raw MI salience is cleanly refuted here, the strong Sticky-EMA signal (0.7830-0.8222) was a pre-registered comparator rather than the primary headline hypothesis and retains a non-trivial residual AUROC (0.6125) under circularly shifted E_t (down from 0.7830, delta=-0.1705). A dedicated follow-up experiment (pre-registering Sticky-EMA as primary, excluding deterministic calendar ramps like PARTY_M, and testing against random-weight EMA controls and out-of-sample cross-domain datasets) is required to determine whether Sticky-EMA represents a genuine cross-domain operationalization of continuous C_min(t) or partly reflects variance-weighted macroeconomic averaging.
