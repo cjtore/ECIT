@@ -1,0 +1,243 @@
+{
+  "experiment_id": "exp45_staged_cmin_cascade",
+  "idea_id": "IDEA-048",
+  "wave": "9A",
+  "verdict": "PASS",
+  "config": {
+    "seed": 42,
+    "n_trajectories": 5000,
+    "n_train": 2500,
+    "n_test": 2500,
+    "theta_1": 0.35,
+    "theta_2": 0.4,
+    "theta_3": 0.45,
+    "beta_1": 3.2,
+    "beta_2": 3.2,
+    "beta_3": 3.5,
+    "obs_noise_std": 0.06,
+    "emergence_noise_std": 0.015,
+    "flat_weights": [
+      0.333333,
+      0.333333,
+      0.333333
+    ],
+    "n_surrogates": 200,
+    "n_bootstrap": 500
+  },
+  "funnel_counts": {
+    "stage1_closed": 1738,
+    "stage2_closed": 1289,
+    "late_stage_veto": 879,
+    "full_activation": 1094,
+    "conversion_rate": 0.2188
+  },
+  "theorem_verification": {
+    "dynamic_sequential_equivalence_max_diff": 0.0,
+    "T62_staged_gate_dormancy": {
+      "lean_ref": "CompositionalICE.lean#L74",
+      "n_prior_closed": 3027,
+      "max_abs_cascade_output": 0.0,
+      "max_abs_dE_dc3_sensitivity": 0.0,
+      "max_abs_substitution_diff": 0.0,
+      "verified": true
+    },
+    "T63_staged_gate_late_veto": {
+      "lean_ref": "CompositionalICE.lean#L102",
+      "n_late_veto": 879,
+      "n_all_open": 1094,
+      "late_veto_max_abs_output": 0.0,
+      "all_open_min_output": 5e-06,
+      "mean_active_dE_dc3_sensitivity": 0.436412,
+      "biconditional_violations": 0,
+      "verified": true
+    },
+    "T64_non_flattening_false_alarm": {
+      "lean_ref": "CompositionalICE.lean#L137",
+      "n_closed_with_open_stage": 3607,
+      "flat_positive_alarm_rate": 1.0,
+      "lower_bound_violations": 0,
+      "mean_g_flat_on_closed_any_open": 0.352545,
+      "mean_g_flat_on_late_veto": 0.440838,
+      "verified": true
+    }
+  },
+  "predictive_models": {
+    "staged_cascade_ax_mcg": {
+      "auroc": 0.94643,
+      "auroc_ci95": [
+        0.933773,
+        0.958163
+      ],
+      "calibrated_threshold_tpr80": 0.030453,
+      "test_tpr_at_cal_thresh": 0.834813,
+      "fpr_at_80_tpr": 0.016004,
+      "late_stage_veto_recall": 0.975446,
+      "late_stage_veto_fpr": 0.024554,
+      "brier_score": 0.058316
+    },
+    "flat_additive_g_flat": {
+      "auroc": 0.913989,
+      "auroc_ci95": [
+        0.90032,
+        0.926293
+      ],
+      "calibrated_threshold_tpr80": 0.509727,
+      "test_tpr_at_cal_thresh": 0.809947,
+      "fpr_at_80_tpr": 0.200826,
+      "late_stage_veto_recall": 0.629464,
+      "late_stage_veto_fpr": 0.370536,
+      "brier_score": 0.087039
+    },
+    "flat_or_surrogate": {
+      "auroc": 0.701809,
+      "auroc_ci95": [
+        0.679593,
+        0.725457
+      ],
+      "calibrated_threshold_tpr80": 0.828694,
+      "test_tpr_at_cal_thresh": 0.792185,
+      "fpr_at_80_tpr": 0.490965,
+      "late_stage_veto_recall": 0.379464,
+      "late_stage_veto_fpr": 0.620536,
+      "brier_score": 0.159234
+    },
+    "flat_logistic_no_gates": {
+      "auroc": 0.938595,
+      "auroc_ci95": [
+        0.929333,
+        0.947205
+      ],
+      "calibrated_threshold_tpr80": 0.294286,
+      "test_tpr_at_cal_thresh": 0.82238,
+      "fpr_at_80_tpr": 0.119773,
+      "late_stage_veto_recall": 0.837054,
+      "late_stage_veto_fpr": 0.162946,
+      "brier_score": 0.081541
+    }
+  },
+  "marginal_c3_analysis": {
+    "unfiltered_pearson_r": 0.370781,
+    "unfiltered_spearman_rho": 0.296694,
+    "stage_filtered_pearson_r": 0.674357,
+    "stage_filtered_spearman_rho": 0.767159,
+    "closed_pearson_r": 0.009325,
+    "closed_spearman_rho": -0.000571,
+    "correlation_recovery_gain_r": 0.303576
+  },
+  "ax_aic_triadic": {
+    "active_stage12_open": {
+      "aic_bits": 0.509987,
+      "null_p95_bits": 0.00282,
+      "excess_bits": 0.507167,
+      "p_value": 0.004975,
+      "r_ie": 0.092412,
+      "r_ce": 0.704768,
+      "r_ic": -0.011539,
+      "significant": true,
+      "triadic_coupled": true,
+      "n_samples": 1973,
+      "n_surrogates": 200
+    },
+    "closed_stage12": {
+      "aic_bits": 0.002208,
+      "null_p95_bits": 0.001825,
+      "excess_bits": 0.000383,
+      "p_value": 0.024876,
+      "r_ie": 0.054728,
+      "r_ce": 0.003272,
+      "r_ic": 0.00726,
+      "significant": true,
+      "triadic_coupled": false,
+      "n_samples": 3027,
+      "n_surrogates": 200
+    },
+    "closed_stage12_mechanistic_exact": {
+      "aic_bits": 0.0,
+      "null_p95_bits": 0.0,
+      "excess_bits": 0.0,
+      "p_value": 1.0,
+      "r_ie": 0.0,
+      "r_ce": 0.0,
+      "r_ic": 0.0,
+      "significant": false,
+      "triadic_coupled": false,
+      "n_samples": 3027,
+      "n_surrogates": 200
+    },
+    "scale_invariance_max_abs_diff": 0.0
+  },
+  "ablations": {
+    "ablations_passed": "3/3",
+    "ablation_1_additive_flattening": {
+      "passed": true,
+      "cascade_fpr_at_80_tpr": 0.016004,
+      "flat_linear_fpr_at_80_tpr": 0.200826,
+      "flat_or_fpr_at_80_tpr": 0.490965,
+      "delta_fpr_flat_minus_cascade": 0.184822,
+      "delta_fpr_or_minus_cascade": 0.474961,
+      "delta_late_veto_recall_cascade_minus_flat": 0.345982
+    },
+    "ablation_2_permute_c3": {
+      "passed": true,
+      "permuted_predictive_metrics": {
+        "auroc": 0.695991,
+        "auroc_ci95": [
+          0.672936,
+          0.715676
+        ],
+        "calibrated_threshold_tpr80": 0.030453,
+        "test_tpr_at_cal_thresh": 0.472469,
+        "fpr_at_80_tpr": 0.115126,
+        "late_stage_veto_recall": 0.533482,
+        "late_stage_veto_fpr": 0.466518,
+        "brier_score": 0.179113
+      },
+      "delta_auroc_drop": 0.250439,
+      "delta_late_veto_recall_drop": 0.441964,
+      "active_ax_aic_permuted_c3": {
+        "aic_bits": 0.006457,
+        "null_p95_bits": 0.002833,
+        "excess_bits": 0.003624,
+        "p_value": 0.004975,
+        "r_ie": 0.092412,
+        "r_ce": 0.011606,
+        "r_ic": -0.014345,
+        "significant": true,
+        "triadic_coupled": false,
+        "n_samples": 1973,
+        "n_surrogates": 200
+      }
+    },
+    "ablation_3_remove_stage12_masking": {
+      "passed": true,
+      "unfiltered_ax_aic": {
+        "aic_bits": 0.075227,
+        "null_p95_bits": 0.0011,
+        "excess_bits": 0.074127,
+        "p_value": 0.004975,
+        "r_ie": 0.069106,
+        "r_ce": 0.307022,
+        "r_ic": 0.000102,
+        "significant": true,
+        "triadic_coupled": true,
+        "n_samples": 5000,
+        "n_surrogates": 200
+      },
+      "ax_aic_excess_bits_drop": 0.43304,
+      "stage3_only_predictive_metrics": {
+        "auroc": 0.777623,
+        "auroc_ci95": [
+          0.758772,
+          0.79488
+        ],
+        "calibrated_threshold_tpr80": 0.392215,
+        "test_tpr_at_cal_thresh": 0.811723,
+        "fpr_at_80_tpr": 0.342282,
+        "late_stage_veto_recall": 1.0,
+        "late_stage_veto_fpr": 0.0,
+        "brier_score": 0.149824
+      },
+      "delta_fpr_stage3_only_minus_cascade": 0.326278
+    }
+  }
+}
