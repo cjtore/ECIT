@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp47_dynamic_cmin_political_real",
+  "idea_id": "IDEA-050",
+  "chain_id": "CROSS_DOMAIN",
+  "title": "Ola 9C: Validación Empírica Real de C_min(t) Dinámico en Imagen Pública Política EE. UU. (1985–2024) frente a exp43 Estático y Baselines Multivariados Justos",
+  "epistemic_level": "empirical_historical_benchmark",
+  "ablation_summary": "Honest REFUTED on 100% real public monthly U.S. Presidential Approval & 7-channel contextual pool C (FRED CPIAUCSL YoY, UNRATE, UMCSENT, DSPIC96 YoY, USEPUINDXM, Caldara-Iacoviello GPR, deterministic incumbent_party_months; 1985-01..2024-12, 480 months, SHA-256 043f60ca..., 8 pre-registered mechanical >=15 pp sustained 3m collapse onsets: 5 train 1985-2004 -> 3 test 2005-2024) feeding the strictly causal dynamic C_min(t) pair selector (maximizing rank-normal I((c_a, c_b); E_t) on [t-23..t]) into unmodified frozen experiments/ecit_critical_detector.py v2 (fsw_band_mode='rolling', seed=42, strict causality max_abs_diff=0.0 with 0/201 pair mismatches under adversarial future corruption of all 8 channels, --fast=2.690s < 3.0s, bit-for-bit LF JSON SHA-256 0e9c04a2...). Fair multivariate duel (W=24m, pre=12m, post_excl=6m): univariate CSD_VAR (AUROC=0.847875 [0.761, 0.945], FPR@80=0.267692, TestFPR=0.016129) and fair multivariate baselines on the exact same pool C union {E} — Multivar_Max_CSD_VAR (0.789304 [0.648, 0.909], FPR@80=0.486154) and PCA1_CSD_VAR (0.766703 [0.602, 0.913], FPR@80=0.572308) — decisively beat ECIT_DynCmin_TAU (0.579121 [0.371, 0.777], FPR@80=1.000000) and ECIT_DynCmin_CAL (0.532546 [0.354, 0.748], FPR@80=1.000000). Dynamic switching even underperforms the static exp43 CPI+UNRATE control on the same 1985-2024 period (ECIT_Static_TAU=0.657875, FPR@80=0.538462; ECIT_Static_CAL=0.591245, FPR@80=0.704615). Signal breakdown reveals the exact mechanism: standalone dynamic rolling AX:FSW reaches AUROC=0.798681 (FPR@80=0.452308, beating Multivar_Max_CSD_VAR and PCA1_CSD_VAR), but unregularized monthly C_min(t) switching (140 switches across 457 months, 30.7%/month, all 21/21 pairs used, with deterministic PARTY_M appearing in 304/457 months) injects channel-jump discontinuities into (I_dyn, C_dyn) that break AX:NZM (0.391575) and AX:AIC (0.438755, trigger_sigma=0.427912), causing Hill-4 AX:MCG to zero out >20% of pre-collapse windows. Mandatory negative ablations confirm refutation: (1) AND->OR fails on FPR (ECIT_DynCmin_CAL FPR@80=1.000000 vs OR 0.781538, dFPR=-0.218462); (2) circular shift of E_t (shift=141m, |dAR1|=0.005752) genuinely reduces selected MI (0.726062->0.575587 bits) and AX:AIC (0.417812->0.360292 bits) — fixing exp43's bivariate macro-collinearity blindspot — yet barely moves ECIT_DynCmin_CAL AUROC (0.532546->0.531722); (3) permuted surrogates yield chance (CAL=0.518095, TAU=0.485275) while time-reversed surrogates still exceed forward real (CAL 0.548205 > 0.532546; TAU 0.583516 > 0.579121).",
+  "dominant_R_term": "unregularized_cmin_switching_discontinuities_and_variance_dominance",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "REFINED",
+      "evidence": "Expanding the contextual pool from 2 macro variables (exp43) to 7 real socio-political channels (CPI, UNRATE, UMCSENT, DSPIC96, EPU, GPR, PARTY_M) and selecting C_min(t) causally via I((c_a, c_b); E_t) fixes exp43's bivariate macro-collinearity artifact (circular shift of E_t now drops selected MI by -0.1505 bits, 0.726062 -> 0.575587), and the formal bridge `dynamic_cmin_substitution_bridge` (CompositionalICE.lean#L320) remains mathematically valid; however, empirically on monthly U.S. approval (1985-2024), pointwise switching without dwell-time hysteresis degrades triadic continuity and loses to both static exp43 (ECIT_Static_TAU 0.657875 vs DynCmin_TAU 0.579121) and fair multivariate variance baselines (Multivar_Max_CSD_VAR 0.789304, PCA1_CSD_VAR 0.766703, univariate CSD_VAR 0.847875)."
+    },
+    {
+      "mechanism_id": "AX:FSW",
+      "status": "REFINED",
+      "evidence": "Rolling causal bilateral excursion (`bilateral_habitable_window` in FECSubstitution.lean#L136) over the dynamically selected triad is the strongest ECIT signal in exp47, achieving standalone AUROC=0.798681 and FPR@80=0.452308 — outperforming both Multivar_Max_CSD_VAR (0.789304) and PCA1_CSD_VAR (0.766703) on the exact same pool — before being degraded inside the frozen detector by AX:NZM and Hill-4 AX:MCG."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "REFINED",
+      "evidence": "Strictly causal relational clock (`relationalTime_strictMono` in RelationalTime.lean#L80) operates above its stiffness threshold (stiffness_proxy=404.89 >= 100.0) and lifts ECIT_DynCmin_TAU (0.579121) above ECIT_DynCmin_CAL (0.532546, +0.0466) as well as ECIT_Static_TAU (0.657875) above ECIT_Static_CAL (0.591245, +0.0666), yet cannot overcome the upstream channel-switching discontinuities injected into delta_tau(t) when C_min(t) rotates 140 times in 457 months."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "DISMISSED",
+      "evidence": "Scale-invariant triadic informational consistency (`aic_scale_invariant` in InformationalConsistency.lean#L63) fails as a pre-collapse trigger even after dynamic C_min(t) selection (standalone ax_aic_bits AUROC=0.438755, trigger_sigma=0.427912, FPR@80=1.000000). Although circular-shifting E_t now drops mean AX:AIC (0.417812 -> 0.360292 bits) and selected MI (0.726062 -> 0.575587 bits), time-reversed surrogates still produce higher mean AX:AIC (0.514526 vs 0.417812) and higher AUROC (0.548205 vs 0.532546), confirming reactive post-collapse coupling rather than pre-collapse early warning."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "DISMISSED",
+      "evidence": "The frozen Hill-4 conjunctive AND gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) fails both the primary benchmark (ECIT_DynCmin_CAL AUROC=0.532546) and the mandatory AND->OR ablation (FPR@80=1.000000 vs ECIT_DynCmin_OR 0.781538, dFPR=-0.218462; TestFPR=1.000000 vs 0.865591), because multiplying fragility_n_tilde (0.658132) by below-chance trigger_sigma (0.427912) zeroes out >20% of genuine pre-collapse months."
+    },
+    {
+      "mechanism_id": "AX:NZM",
+      "status": "DISMISSED",
+      "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) is actively degraded by dynamic C_min(t) switching (standalone AUROC=0.391575, FPR@80=0.867692), pulling fragility_n_tilde down from standalone AX:FSW (0.798681) to 0.658132."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Two structural failure modes emerged when operationalizing dynamic C_min(t) on real monthly political data: (1) Deterministic trend capture by the MI selector — incumbent_party_months (a piecewise-linear deterministic ramp) entered 304/457 post-warmup months because any smooth monotonic trend achieves high rank correlation with a drifting 24-month approval window; (2) Channel-switching discontinuity injection — concatenating different standardized channels (I_dyn[t], C_dyn[t]) across 140 switches in 457 months (30.7%/month) breaks the intra-window temporal stationarity required by frozen AX:AIC, AX:NZM, and AX:TAU, whereas rolling bilateral excursion AX:FSW alone (AUROC=0.798681) remained robust and actually outperformed Multivar_Max_CSD_VAR (0.789304) and PCA1_CSD_VAR (0.766703).",
+    "dominant_R_collapse": "Performance collapsed inside the frozen detector because the Hill-4 conjunctive gate AX:MCG multiplied an AX:NZM-diluted fragility (ax_fsw=0.798681 dragged down by ax_nzm=0.391575 to 0.658132) against an anti-predictive trigger_sigma (0.427912), forcing >20% of pre-collapse scores to zero (FPR@80=1.000000) and letting both univariate CSD_VAR (0.847875) and fair multivariate variance baselines (Multivar_Max_CSD_VAR=0.789304, PCA1_CSD_VAR=0.766703) win decisively.",
+    "falsifying_boundary": "This refutation applies to unregularized month-by-month C_min(t) switching fed as a stitched time series (I_dyn[t], C_dyn[t]) into the frozen monthly detector. A future test could overturn this negative verdict only if (a) each candidate regime r in Fin k is evaluated continuously inside its own smooth window before selecting the active regime score (matching the regime-wise structure of `dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320 without stitching discontinuities), (b) deterministic time trends like party tenure are excluded or detrended from rank-MI selection, and (c) dwell-time hysteresis prevents high-frequency switching."
+  }
+}
