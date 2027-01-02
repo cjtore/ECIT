@@ -1,8 +1,8 @@
 {
   "meta": {
     "num_mechanisms": 22,
-    "num_audits": 39,
-    "num_edges": 192,
+    "num_audits": 40,
+    "num_edges": 197,
     "num_meta_axioms": 1,
     "num_orphans": 0,
     "num_high_tension": 19,
@@ -515,6 +515,19 @@
         "dominant_R_collapse": "Performance collapsed inside the frozen detector because the Hill-4 conjunctive gate AX:MCG multiplied an AX:NZM-diluted fragility (ax_fsw=0.798681 dragged down by ax_nzm=0.391575 to 0.658132) against an anti-predictive trigger_sigma (0.427912), forcing >20% of pre-collapse scores to zero (FPR@80=1.000000) and letting both univariate CSD_VAR (0.847875) and fair multivariate variance baselines (Multivar_Max_CSD_VAR=0.789304, PCA1_CSD_VAR=0.766703) win decisively.",
         "falsifying_boundary": "This refutation applies to unregularized month-by-month C_min(t) switching fed as a stitched time series (I_dyn[t], C_dyn[t]) into the frozen monthly detector. A future test could overturn this negative verdict only if (a) each candidate regime r in Fin k is evaluated continuously inside its own smooth window before selecting the active regime score (matching the regime-wise structure of `dynamic_cmin_substitution_bridge` in CompositionalICE.lean#L320 without stitching discontinuities), (b) deterministic time trends like party tenure are excluded or detrended from rank-MI selection, and (c) dwell-time hysteresis prevents high-frequency switching."
       }
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "title": "Diversidad Multi-Familia en TEEA T10 (MECH-CAND-006) sobre TruthfulQA + HaluEval (5 Familias, N=200)",
+      "epistemic_level": "empirical_local_llm_external_benchmark_audit",
+      "dominant_R_term": "capacity_asymmetry_dilution_and_universal_web_myth_attractor",
+      "deep_thinking_reflection": {
+        "unpredicted_mechanism": "Emergió una ley de asimetría de capacidad no anticipada antes del experimento: en un panel multi-familia no ponderado (`D_JS^(5)`), la dirección de la ganancia epistémica se invierte según la posición jerárquica del modelo auditado. Mientras `D_JS^(5)` colapsa a 0.505 para auditar al modelo más fuerte (`gemma4`, 72%) por inflación masiva de falsos positivos provenientes de los 3 modelos de menor accuracy (FPR 41.7% → 68.1%), ese mismo `D_JS^(5)` SÍ supera al `u_tok` propio cuando audita a los modelos más débiles (`ministral` 56.5%: AUROC 0.6725 vs 0.6494 combinado y 0.7213 vs 0.6256 en TruthfulQA; `olmo` 63.0%: 0.6497 vs 0.6293). Simultáneamente, el espectro de multiplicidad reveló bimodalidad extrema (super-dispersión) frente al nulo Poisson-Binomial: exceso de 2.9x en k=0 (65 vs 22.2) y de 21x en k=5 (21 vs 1.0), probando que 5 familias corporativas distintas (Google, Alibaba, Mistral, Microsoft, AllenAI) convergen sobre los mismos mitos web universales.",
+        "dominant_R_collapse": "Dos términos dominaron el colapso de T10 al pasar de M=2 a M=5: (1) la dilución por asimetría de capacidad (agregar 3 familias 8–15 puntos por debajo en accuracy disparó el FPR de D_JS^(5)>=0.10 de 41.7% a 68.1%, destruyendo la separación AUROC de 0.6479 a 0.5050 y degradando el Brier score de Platt CV-5 de 0.1856 a 0.1913); y (2) el atractor universal de corpus web (11 ítems k=5 en TruthfulQA vs 0.3 esperados y ΔJ > 0 en los 10 pares). El término que quedó ocioso fue la independencia nominal de proveedor/arquitectura: cambiar de laboratorio no eliminó los errores compartidos.",
+        "falsifying_boundary": "Este resultado negativo fija una doble frontera empírica para cualquier implementación futura de TEEA T10 multi-sustrato: (1) **frontera de capacidad**: los auditores deben tener accuracy comparable o superior al modelo auditado (o ponderarse por calibración/capacidad fuera de muestra), de lo contrario la divergencia no ponderada degrada al modelo líder; y (2) **frontera de sustrato**: para quebrar el núcleo de k=5 mitos web universales (exceso 37x en TruthfulQA) y alcanzar Jaccard < 0.30 con ΔJ ≈ 0, no basta multiplicar LLMs autorregresivos cerrados; se requiere un sustrato genuinamente no-LLM (recuperación web verificada, grafo de conocimiento estructurado o verificador simbólico/formal)."
+      }
     }
   ],
   "mechanisms": [
@@ -522,7 +535,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 32,
+      "total_edges": 33,
       "chains": [
         "AST",
         "BIO",
@@ -542,7 +555,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 19,
+      "REFINED": 20,
       "NEW_MECHANISM": 0,
       "DISMISSED": 5
     },
@@ -635,6 +648,32 @@
       "DISMISSED": 4
     },
     {
+      "id": "AX:ARS",
+      "layer": "secondary_axiom",
+      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
+      "total_edges": 10,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 9,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
+      "id": "AX:AUH",
+      "layer": "secondary_axiom",
+      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
+      "total_edges": 10,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 1,
+      "REFINED": 9,
+      "NEW_MECHANISM": 0,
+      "DISMISSED": 0
+    },
+    {
       "id": "AX:NZM",
       "layer": "secondary_axiom",
       "name": "Memoria Contextual No-Markoviana (Nakajima–Zwanzig, Capa 15)",
@@ -669,7 +708,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 39,
+      "inductive_coverage_experiments": 40,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -711,43 +750,30 @@
       "DISMISSED": 1
     },
     {
-      "id": "AX:ARS",
-      "layer": "secondary_axiom",
-      "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 9,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 8,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "AX:AUH",
-      "layer": "secondary_axiom",
-      "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 9,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 1,
-      "REFINED": 8,
-      "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 6,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 4,
+      "NEW_MECHANISM": 1,
+      "DISMISSED": 1
     },
     {
       "id": "CH:PERSPECTIVE_NETWORK",
@@ -781,19 +807,6 @@
       "VALIDATED": 5,
       "REFINED": 1,
       "NEW_MECHANISM": 0,
-      "DISMISSED": 0
-    },
-    {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 5,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 4,
-      "NEW_MECHANISM": 1,
       "DISMISSED": 0
     },
     {
@@ -2648,6 +2661,51 @@
       "mechanism_layer": "secondary_axiom",
       "status": "DISMISSED",
       "evidence": "Multi-lag non-Markovian memory excess (`blpMeasure_eq_zero_iff` in NonMarkovianMemory.lean#L99) is actively degraded by dynamic C_min(t) switching (standalone AUROC=0.391575, FPR@80=0.867692), pulling fragility_n_tilde down from standalone AX:FSW (0.798681) to 0.658132."
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:ARS",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "La prueba de `trans_substrate_truth_invariance` (`TEEA.lean#L58`) sobre 5 familias independientes demuestra una doble obstrucción empírica para la simetría trans-sustrato en LLMs autorregresivos: (1) todos los 10 pares mantienen correlación positiva de errores sobre independencia (ΔJ ∈ [+0.119, +0.426] en TruthfulQA; k=5 universal 37x por encima de la nula Poisson-Binomial), reflejando un sustrato de preentrenamiento web común pese a arquitectura y proveedor distintos; y (2) mezclar sustratos de distinta capacidad sin ponderación (72%/71% vs 63%/61%/56.5%) viola la hipótesis de isometría de funcional epistémico (`preserves_R`), degradando el consenso mayoritario (68.0% < 72.0% de gemma4 solo)."
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AUH",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "Respecto a la frontera holográfica (`truth_singularity_disjoint` en `TEEA.lean#L41`, `holographic_bound_strengthening` en `TEEA.lean#L82`, `holographic_ood_collapse_rules_out_ontological` en `TEEA.lean#L125`): escalar el panel a 5 LLMs sin filtro de capacidad no logra estrechar la cota de detección de errores ciegos de gemma4 (Youden J=0.153 vs 0.155 en exp44; FPR 68.1% vs 41.7%), y en errores de alta confianza (`u_tok < 0.05`) la perturbación escéptica intra-modelo (`Intra D_JS` AUROC=0.6953) supera ampliamente a `D_JS^(5)` (0.5240)."
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "mechanism_id": "AX:AIC",
+      "mechanism_layer": "secondary_axiom",
+      "status": "REFINED",
+      "evidence": "El acoplamiento triádico (`aic_scale_invariant` en `InformationalConsistency.lean#L63`) permanece estadísticamente significativo en los 3 cortes (combinado: 0.365252 bits, null_p95=0.034503, p=0.004975, triadic_coupled=True; TruthfulQA: 0.526613 bits), pero cae casi a la mitad respecto a exp44 (0.703944 bits) confirmando que el ruido de desacuerdo introducido por familias de menor capacidad atenúa la consistencia informacional efectiva."
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-006",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "DISMISSED",
+      "evidence": "La hipótesis de que la divergencia simétrica no ponderada `D_JS^(M)` (`trans_substrate_truth_invariance` en `TEEA.lean#L58`) mejora monótonamente al sumar más familias independientes queda REFUTADA en el régimen heterogéneo en capacidad: para detectar errores del modelo fuerte (`gemma4`), el AUROC cae monótonamente al escalar M=2→5 (0.6479 en exp44 → 0.5050 en M=5, Δ=-0.1424, p=0.0030). El único beneficio asimétrico aparece al auditar los modelos más débiles del panel (p. ej. en TruthfulQA, `D_JS^(5)` logra AUROC=0.7213 sobre errores de `ministral` frente a su propio `u_tok`=0.6256), demostrando que T10 solo aporta valor neto cuando el auditor tiene capacidad igual o superior al modelo auditado."
+    },
+    {
+      "experiment_id": "exp48_teea_multifamily_diversity",
+      "idea_id": "IDEA-051",
+      "chain_id": "TEEA",
+      "mechanism_id": "MECH-CAND-004",
+      "mechanism_layer": "candidate_mechanism",
+      "status": "REFINED",
+      "evidence": "El control intra-familia bajo framing escéptico `P0_alt` (`cultural_gauge_invariance_preserves_truth` en `TEEA.lean#L99`) mantiene su ventaja sobre `D_JS^(5)` en el modelo fuerte (`gemma4` combinado: 0.7175 vs 0.5050; TruthfulQA: 0.7899 vs 0.4960; alta confianza: 0.6953 vs 0.5240), aunque sigue exhibiendo baja tasa de alerta absoluta en errores ciegos 0-flip (7.1% al umbral 0.10)."
     }
   ],
   "meta_axioms": [
@@ -2669,7 +2727,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 39,
+      "inductive_coverage_experiments": 40,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -2697,7 +2755,7 @@
       "id": "AX:AIC",
       "layer": "secondary_axiom",
       "name": "Consistencia Informacional (AIC)",
-      "total_edges": 32,
+      "total_edges": 33,
       "chains": [
         "AST",
         "BIO",
@@ -2717,7 +2775,7 @@
         "TEEA"
       ],
       "VALIDATED": 8,
-      "REFINED": 19,
+      "REFINED": 20,
       "NEW_MECHANISM": 0,
       "DISMISSED": 5
     },
@@ -2746,12 +2804,12 @@
       "id": "AX:ARS",
       "layer": "secondary_axiom",
       "name": "Resiliencia Simétrica Trans-Sustrato (ARS / Noether Informacional)",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 8,
+      "REFINED": 9,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -2759,12 +2817,12 @@
       "id": "AX:AUH",
       "layer": "secondary_axiom",
       "name": "Axioma Holográfico de la Información y Colapso OOD (AUH)",
-      "total_edges": 9,
+      "total_edges": 10,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 1,
-      "REFINED": 8,
+      "REFINED": 9,
       "NEW_MECHANISM": 0,
       "DISMISSED": 0
     },
@@ -2829,12 +2887,12 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
     },
@@ -2856,6 +2914,19 @@
       "VALIDATED": 4,
       "REFINED": 4,
       "NEW_MECHANISM": 0,
+      "DISMISSED": 1
+    },
+    {
+      "id": "MECH-CAND-006",
+      "layer": "candidate_mechanism",
+      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
+      "total_edges": 6,
+      "chains": [
+        "TEEA"
+      ],
+      "VALIDATED": 0,
+      "REFINED": 4,
+      "NEW_MECHANISM": 1,
       "DISMISSED": 1
     },
     {
@@ -2886,19 +2957,6 @@
       "DISMISSED": 0
     },
     {
-      "id": "MECH-CAND-006",
-      "layer": "candidate_mechanism",
-      "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 5,
-      "chains": [
-        "TEEA"
-      ],
-      "VALIDATED": 0,
-      "REFINED": 4,
-      "NEW_MECHANISM": 1,
-      "DISMISSED": 0
-    },
-    {
       "id": "AX:MRU",
       "layer": "meta_axiom",
       "name": "Meta-Axioma de Universalidad Relacional (Tríada ICE)",
@@ -2916,7 +2974,7 @@
       "NEW_MECHANISM": 0,
       "DISMISSED": 0,
       "description": "Meta-axioma arquitectónico global de ECIT: toda estructura estable se descompone en Invariancia (I), Contexto mínimo (C_min) y Emergencia (E) con dependencia contextual potencialmente no conmutativa. No se falsifica por un experimento aislado, sino que recibe cobertura inductiva acumulada de toda la base experimental ICE.",
-      "inductive_coverage_experiments": 39,
+      "inductive_coverage_experiments": 40,
       "inductive_coverage_chains": [
         "AST",
         "BIO",
@@ -3067,12 +3125,12 @@
       "id": "MECH-CAND-004",
       "layer": "candidate_mechanism",
       "name": "Discriminación OOD por Perturbación Contextual Dinámica",
-      "total_edges": 7,
+      "total_edges": 8,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
-      "REFINED": 1,
+      "REFINED": 2,
       "NEW_MECHANISM": 1,
       "DISMISSED": 5
     },
@@ -3080,14 +3138,14 @@
       "id": "MECH-CAND-006",
       "layer": "candidate_mechanism",
       "name": "Divergencia Cross-Family de Log-Probabilidades de Tokens (T10 Multi-Sustrato)",
-      "total_edges": 5,
+      "total_edges": 6,
       "chains": [
         "TEEA"
       ],
       "VALIDATED": 0,
       "REFINED": 4,
       "NEW_MECHANISM": 1,
-      "DISMISSED": 0
+      "DISMISSED": 1
     }
   ],
   "dominant_R_distribution": {
@@ -3128,6 +3186,7 @@
     "shared_training_prior_error_correlation_jaccard_ab": 1,
     "multiplicative_stage_gate_veto_and_upstream_masking": 1,
     "cyclic_return_morphism_and_institutional_threshold_coupling": 1,
-    "unregularized_cmin_switching_discontinuities_and_variance_dominance": 1
+    "unregularized_cmin_switching_discontinuities_and_variance_dominance": 1,
+    "capacity_asymmetry_dilution_and_universal_web_myth_attractor": 1
   }
 }
