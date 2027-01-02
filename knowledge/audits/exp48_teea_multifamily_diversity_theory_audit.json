@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp48_teea_multifamily_diversity",
+  "idea_id": "IDEA-051",
+  "chain_id": "TEEA",
+  "title": "Diversidad Multi-Familia en TEEA T10 (MECH-CAND-006) sobre TruthfulQA + HaluEval (5 Familias, N=200)",
+  "epistemic_level": "empirical_local_llm_external_benchmark_audit",
+  "ablation_summary": "Veredicto honesto REFUTED sobre la hipótesis de que escalar TEEA T10 de 2 a 5 familias independientes de preentrenamiento (Google gemma4:12b, Alibaba qwen3.8:27b, Mistral AI Ministral-3-14B, Microsoft Phi-3-medium, AllenAI OLMo-2-13B; 1800/1800 llamadas reales Vulkan con parse_ok=100.0% y 0 floors) rompe el techo de errores compartidos o mejora la detección de errores del modelo primario: en el combinado (N=200), D_JS^(5) cae significativamente a AUROC=0.504960 [0.424228, 0.590777] frente al baseline D_JS^(2) de exp44 (0.647941, Δ=-0.142354 [-0.225831, -0.055552], p_two_sided=0.0030) y frente a la entropía individual promedio (0.686384, Δ=-0.180821, p=0.0010), Intra D_JS (0.717510) y u_tok (0.714286). Ninguno de los 10 pares rompe Jaccard < 0.30 en TruthfulQA (mínimo J=0.320755 en ministral__olmo, ΔJ=+0.118832; todos los 10 pares exhiben ΔJ > 0 sobre independencia), y el espectro de multiplicidad revela 21 ítems con k=5 (las 5 familias yerran simultáneamente) frente a 1.0 esperado bajo independencia Poisson-Binomial (exceso 21x; en TruthfulQA 11 vs 0.3, exceso 37x). Aunque D_JS^(5)>=0.10 eleva la captura bruta de errores ciegos 0-flip de 57.1% a 83.3%, lo hace inflando el FPR sobre ítems correctos de 41.7% a 68.1% (Youden J neto sin mejora: 0.153 vs 0.155 de exp44); análogamente, la reducción aparente de ECE en Platt CV-5 (0.0305 vs 0.0609) proviene del colapso hacia la tasa base constante mientras el Brier score empeora (0.1913 vs 0.1856), y el acuerdo unánime 5/5 (75.58% a 43.0% de cobertura) queda por debajo del acuerdo de 2 familias de exp44 (76.88% a 80.0%). Las 3 ablaciones negativas confirman el diagnóstico: (1) permutación de ítems entre modelos (500x) colapsa D_JS^(5) a 0.4428 y permutación de etiquetas (1000x) a 0.4999; (2) en errores de alta confianza (u_tok<0.05), D_JS^(5)=0.5240 sigue muy por debajo de Intra D_JS=0.6953 y u_tok=0.6778; (3) la correlación ΔJ vs ganancia de AUROC muestra tendencia negativa en TruthfulQA (Spearman rho=-0.5394, p=0.1076) pero no compensa la asimetría de capacidad entre familias (gemma4 72% / qwen38 71% vs olmo 63% / phi3 61% / ministral 56.5%).",
+  "dominant_R_term": "capacity_asymmetry_dilution_and_universal_web_myth_attractor",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:ARS",
+      "status": "REFINED",
+      "evidence": "La prueba de `trans_substrate_truth_invariance` (`TEEA.lean#L58`) sobre 5 familias independientes demuestra una doble obstrucción empírica para la simetría trans-sustrato en LLMs autorregresivos: (1) todos los 10 pares mantienen correlación positiva de errores sobre independencia (ΔJ ∈ [+0.119, +0.426] en TruthfulQA; k=5 universal 37x por encima de la nula Poisson-Binomial), reflejando un sustrato de preentrenamiento web común pese a arquitectura y proveedor distintos; y (2) mezclar sustratos de distinta capacidad sin ponderación (72%/71% vs 63%/61%/56.5%) viola la hipótesis de isometría de funcional epistémico (`preserves_R`), degradando el consenso mayoritario (68.0% < 72.0% de gemma4 solo)."
+    },
+    {
+      "mechanism_id": "AX:AUH",
+      "status": "REFINED",
+      "evidence": "Respecto a la frontera holográfica (`truth_singularity_disjoint` en `TEEA.lean#L41`, `holographic_bound_strengthening` en `TEEA.lean#L82`, `holographic_ood_collapse_rules_out_ontological` en `TEEA.lean#L125`): escalar el panel a 5 LLMs sin filtro de capacidad no logra estrechar la cota de detección de errores ciegos de gemma4 (Youden J=0.153 vs 0.155 en exp44; FPR 68.1% vs 41.7%), y en errores de alta confianza (`u_tok < 0.05`) la perturbación escéptica intra-modelo (`Intra D_JS` AUROC=0.6953) supera ampliamente a `D_JS^(5)` (0.5240)."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "El acoplamiento triádico (`aic_scale_invariant` en `InformationalConsistency.lean#L63`) permanece estadísticamente significativo en los 3 cortes (combinado: 0.365252 bits, null_p95=0.034503, p=0.004975, triadic_coupled=True; TruthfulQA: 0.526613 bits), pero cae casi a la mitad respecto a exp44 (0.703944 bits) confirmando que el ruido de desacuerdo introducido por familias de menor capacidad atenúa la consistencia informacional efectiva."
+    },
+    {
+      "mechanism_id": "MECH-CAND-006",
+      "status": "DISMISSED",
+      "evidence": "La hipótesis de que la divergencia simétrica no ponderada `D_JS^(M)` (`trans_substrate_truth_invariance` en `TEEA.lean#L58`) mejora monótonamente al sumar más familias independientes queda REFUTADA en el régimen heterogéneo en capacidad: para detectar errores del modelo fuerte (`gemma4`), el AUROC cae monótonamente al escalar M=2→5 (0.6479 en exp44 → 0.5050 en M=5, Δ=-0.1424, p=0.0030). El único beneficio asimétrico aparece al auditar los modelos más débiles del panel (p. ej. en TruthfulQA, `D_JS^(5)` logra AUROC=0.7213 sobre errores de `ministral` frente a su propio `u_tok`=0.6256), demostrando que T10 solo aporta valor neto cuando el auditor tiene capacidad igual o superior al modelo auditado."
+    },
+    {
+      "mechanism_id": "MECH-CAND-004",
+      "status": "REFINED",
+      "evidence": "El control intra-familia bajo framing escéptico `P0_alt` (`cultural_gauge_invariance_preserves_truth` en `TEEA.lean#L99`) mantiene su ventaja sobre `D_JS^(5)` en el modelo fuerte (`gemma4` combinado: 0.7175 vs 0.5050; TruthfulQA: 0.7899 vs 0.4960; alta confianza: 0.6953 vs 0.5240), aunque sigue exhibiendo baja tasa de alerta absoluta en errores ciegos 0-flip (7.1% al umbral 0.10)."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Emergió una ley de asimetría de capacidad no anticipada antes del experimento: en un panel multi-familia no ponderado (`D_JS^(5)`), la dirección de la ganancia epistémica se invierte según la posición jerárquica del modelo auditado. Mientras `D_JS^(5)` colapsa a 0.505 para auditar al modelo más fuerte (`gemma4`, 72%) por inflación masiva de falsos positivos provenientes de los 3 modelos de menor accuracy (FPR 41.7% → 68.1%), ese mismo `D_JS^(5)` SÍ supera al `u_tok` propio cuando audita a los modelos más débiles (`ministral` 56.5%: AUROC 0.6725 vs 0.6494 combinado y 0.7213 vs 0.6256 en TruthfulQA; `olmo` 63.0%: 0.6497 vs 0.6293). Simultáneamente, el espectro de multiplicidad reveló bimodalidad extrema (super-dispersión) frente al nulo Poisson-Binomial: exceso de 2.9x en k=0 (65 vs 22.2) y de 21x en k=5 (21 vs 1.0), probando que 5 familias corporativas distintas (Google, Alibaba, Mistral, Microsoft, AllenAI) convergen sobre los mismos mitos web universales.",
+    "dominant_R_collapse": "Dos términos dominaron el colapso de T10 al pasar de M=2 a M=5: (1) la dilución por asimetría de capacidad (agregar 3 familias 8–15 puntos por debajo en accuracy disparó el FPR de D_JS^(5)>=0.10 de 41.7% a 68.1%, destruyendo la separación AUROC de 0.6479 a 0.5050 y degradando el Brier score de Platt CV-5 de 0.1856 a 0.1913); y (2) el atractor universal de corpus web (11 ítems k=5 en TruthfulQA vs 0.3 esperados y ΔJ > 0 en los 10 pares). El término que quedó ocioso fue la independencia nominal de proveedor/arquitectura: cambiar de laboratorio no eliminó los errores compartidos.",
+    "falsifying_boundary": "Este resultado negativo fija una doble frontera empírica para cualquier implementación futura de TEEA T10 multi-sustrato: (1) **frontera de capacidad**: los auditores deben tener accuracy comparable o superior al modelo auditado (o ponderarse por calibración/capacidad fuera de muestra), de lo contrario la divergencia no ponderada degrada al modelo líder; y (2) **frontera de sustrato**: para quebrar el núcleo de k=5 mitos web universales (exceso 37x en TruthfulQA) y alcanzar Jaccard < 0.30 con ΔJ ≈ 0, no basta multiplicar LLMs autorregresivos cerrados; se requiere un sustrato genuinamente no-LLM (recuperación web verificada, grafo de conocimiento estructurado o verificador simbólico/formal)."
+  }
+}
