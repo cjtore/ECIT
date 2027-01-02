@@ -75,7 +75,10 @@ Una cadena puede cerrarse mediante un **morfismo de retorno** $\varphi : \mathrm
 | Subsunción jerárquica transitiva preservando $\mathcal{R}$ e inyectividad | **Demostrado (Lean 4)** | [`ICEChains.lean#L47`](../../formalization/ECIT/ICEChains.lean#L47), [`#L54`](../../formalization/ECIT/ICEChains.lean#L54) (T30) |
 | Propagación vertical de colapso y no conmutatividad | **Demostrado (Lean 4)** | [`TEEA.lean#L139`](../../formalization/ECIT/TEEA.lean#L139) (T21), [`Triad.lean#L82`](../../formalization/ECIT/Triad.lean#L82) (T4) |
 | Cota por presupuesto de acción $`N_{\text{acción}}`$ y cuantización de $\Delta\dim(C)$ | **Conjetura física** | Corregida dimensionalmente; pendiente de test empírico |
-| Ciclicidad / auto-replicación y redes de cadenas | **Marco conceptual** | Candidato para formalización categórica futura |
+| Redes de perspectivas antagónicas sobre sustrato compartido (`CH:PERSPECTIVE_NETWORK`) | **Demostrado (Lean 4)** | [`perspective_network_antagonistic_coexistence`](../../formalization/ECIT/CompositionalICE.lean#L201) (T65), [`institutional_substrate_collapse`](../../formalization/ECIT/CompositionalICE.lean#L268) (T67) |
+| Ciclicidad / auto-replicación por morfismo de retorno (`CH:CYCLICITY`) | **Demostrado (Lean 4)** | [`cyclicity_return_morphism_stability`](../../formalization/ECIT/CompositionalICE.lean#L235) (T66), [`institutional_substrate_collapse`](../../formalization/ECIT/CompositionalICE.lean#L268) (T67) |
+
+Para el desarrollo formal completo de cascadas escalonadas de compuertas $`C_{\min}^{(k)}`$ (`T62–T64`), $`C_{\min}(t)`$ dinámico y sistemas ICE concurrentes micro–meso–macro (`T65–T67`, completando `5/5` mecanismos `CH:*` formalizados en Lean 4), véase [`theory/sistemas_ice_concurrentes/sistemas_ice_concurrentes.md`](../sistemas_ice_concurrentes/sistemas_ice_concurrentes.md).
 
 ## 7. Extensión ECIT v4: Refinamientos Dinámicos en el Comportamiento de Componentes ICE
 
