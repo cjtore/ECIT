@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp45_staged_cmin_cascade",
+  "idea_id": "IDEA-048",
+  "chain_id": "COMPOSITIONAL_ICE",
+  "title": "Ola 9A: Cascada Escalonada de Compuertas C_min^(k) — Modelo Mecanístico Tipo Zapatillas/Votante (T62–T64)",
+  "epistemic_level": "calibrated_simulation",
+  "ablation_summary": "Calibrated mechanistic simulation (seed=42, N=5000 trajectories, N_train=2500 / N_test=2500, obs_noise_std=0.06, --fast=0.839s < 3.0s, bit-for-bit LF SHA-256 parity 8d31294861...) verifying Layer 19 theorems `staged_gate_dormancy` (CompositionalICE.lean#L74: max|dE/dc3|=0.0 across 3027 prior-closed trajectories), `staged_gate_late_veto` (CompositionalICE.lean#L102: 0.0 output across 879 late-veto trajectories and 0 biconditional violations), and `non_flattening_false_alarm` (CompositionalICE.lean#L137: 1.000000 positive flat alarm rate across 3607 closed trajectories with >=1 open stage, mean G_flat=0.440838 on late veto). On held-out noisy test observables, Staged Cascade AX:MCG achieves AUROC=0.946430 [0.933773, 0.958163], FPR@80%TPR=0.016004, Late-Stage Veto Recall=0.975446, and Brier=0.058316, outperforming Flat Additive G_flat (AUROC=0.913989, FPR@80=0.200826, LateVetoRec=0.629464, Brier=0.087039) and Flat Logistic Regression without gates (AUROC=0.938595, FPR@80=0.119773, LateVetoRec=0.837054, Brier=0.081541). All 3 mandatory negative ablations pass: (1) Additive flattening (Cascade -> Flat Linear/OR) increases FPR@80 by +0.184822 (+0.474961 for OR) and drops Late-Stage Veto Recall by -0.345982; (2) Independent permutation of c_3 drops AUROC by -0.250439 (0.946430 -> 0.695991), destroys Late-Stage Veto Recall by -0.441964 (0.975446 -> 0.533482), and collapses active AX:AIC triadic coupling (triadic_coupled=False, excess=0.003624 bits); (3) Removing Stages 1-2 masking leaks dormant noise, dropping AX:AIC excess bits by -0.433040 (0.507167 -> 0.074127 bits), diluting marginal c_3 correlation from r=0.674357 to r=0.370781, and raising Stage-3-only FPR@80 by +0.326278.",
+  "dominant_R_term": "multiplicative_stage_gate_veto_and_upstream_masking",
+  "mechanism_verdicts": [
+    {
+      "mechanism_id": "AX:MRU",
+      "status": "VALIDATED",
+      "evidence": "The staged ICE triad (I = intrinsic affinity, C_min^(1..3) = sequential contextual gates, E = decision emergence) reproduces exact dormancy (T62), late-stage veto (T63), and non-flattening false-alarm separation (T64) within a deterministic calibrated simulation (N=5000, 3/3 ablations PASS). Epistemic scope remains strictly calibrated_simulation pending real-world longitudinal testing in Wave 9C."
+    },
+    {
+      "mechanism_id": "AX:MCG",
+      "status": "REFINED",
+      "evidence": "Extended and refined from the static 2-channel mixed gate (`healthy_tissue_suppression` in MixedConjunctiveGate.lean#L169) to a 3-stage sequential dynamic cascade (`staged_gate_dormancy` in CompositionalICE.lean#L74, `staged_gate_late_veto` in CompositionalICE.lean#L102, `non_flattening_false_alarm` in CompositionalICE.lean#L137). Under noisy observables (sigma=0.06), multiplicative staging reduces FPR@80%TPR by 12.5x vs Flat Additive G_flat (0.016004 vs 0.200826) and by 7.5x vs Flat Logistic Regression (0.016004 vs 0.119773), while preserving 0.975446 Late-Stage Veto Recall. Note that predictive comparison uses the known mechanistic gate form; learning unknown stage thresholds from noisy data alone remains an open boundary."
+    },
+    {
+      "mechanism_id": "AX:AIC",
+      "status": "REFINED",
+      "evidence": "Scale-invariant triadic total correlation (`aic_scale_invariant` in InformationalConsistency.lean#L63, max_abs_diff=0.0 under 1e6/1e-3 rescaling) cleanly separates active stage-filtered trajectories (0.509987 bits, excess=0.507167, p=0.004975, triadic_coupled=True) from closed trajectories (0.002208 bits, triadic_coupled=False) and c_3-permuted trajectories (0.006457 bits, triadic_coupled=False). However, Ablation 3 forces a domain refinement: applying AX:AIC unconditionally to unfiltered trajectories without Stage 1-2 masking loses 85.4% of excess bits (0.507167 -> 0.074127 bits, -0.433040), proving AX:AIC in staged funnels must be evaluated conditionally on upstream gate opening."
+    },
+    {
+      "mechanism_id": "CH:CONTEXT_COLLAPSE",
+      "status": "VALIDATED",
+      "evidence": "Closing any single mandatory contextual stage collapses emergence identically to 0.0 (max_abs_output=0.0 across 3027 prior-closed trajectories and 879 late-veto trajectories, 0 biconditional violations), directly confirming vertical context collapse (`staged_gate_late_veto` in CompositionalICE.lean#L102)."
+    },
+    {
+      "mechanism_id": "AX:TAU",
+      "status": "DISMISSED",
+      "evidence": "Regularized relational time (`relationalTime_strictMono` in RelationalTime.lean#L80) is not operative in this cross-sectional 3-stage discrete decision funnel (no continuous-time stiffness separation or longitudinal C_min(t) rotation); AX:TAU is honestly dismissed for Wave 9A and deferred to longitudinal Wave 9C."
+    }
+  ],
+  "deep_thinking_reflection": {
+    "unpredicted_mechanism": "Conditionality requirement for triadic informational consistency (AX:AIC): even when a late contextual variable c_3 exercises an absolute veto (mean active dE/dc3 = 0.436412, stage-filtered r = 0.674357), unconditional evaluation across unfiltered trajectories dilutes both marginal correlation (r = 0.370781) and triadic AX:AIC excess bits by 85.4% (0.507167 -> 0.074127 bits) due to dormant trajectories masked by upstream gates. Furthermore, flat logistic regression without gates achieves a deceptively high AUROC (0.938595 vs 0.946430) while failing severely on FPR@80%TPR (0.119773 vs 0.016004) and Late-Stage Veto Recall (0.837054 vs 0.975446), showing that AUROC alone hides flattening failure modes.",
+    "dominant_R_collapse": "In Ablation 1 (additive flattening), removing the multiplicative product coupling allows open stages (mean G_flat=0.440838 on late-veto trajectories) to override a closed mandatory gate, driving a +0.184822 FPR@80 explosion (+0.474961 for OR) and -0.345982 drop in Late-Stage Veto Recall. In Ablation 2 (c_3 permutation), breaking Stage-3 alignment destroys Late-Stage Veto Recall (-0.441964) and active triadic coupling while upstream gates remain intact. In Ablation 3 (unmasking), dormant upstream states dominate 60.5% of the sample, collapsing AX:AIC excess bits (-0.433040). Meanwhile, AX:TAU remained completely idle in this cross-sectional regime.",
+    "falsifying_boundary": "This result is a calibrated mechanistic verification of T62–T64 under hard-thresholded multiplicative gates with known thresholds and independent uniform stage factors. It would be falsified or materially weakened if: (a) real-world decision makers exhibit compensatory soft-AND trade-offs (where high brand/price utility partially compensates for low comfort/credibility, violating exact g_k=0 veto); (b) stage thresholds theta_k are unknown and highly heterogeneous across agents so a learned staged model cannot outperform flat logistic regression under high observational noise (sigma_obs >> 0.15); or (c) strong positive correlation among (c_1, c_2, c_3) collapses the distinction between staged and flat models."
+  }
+}
