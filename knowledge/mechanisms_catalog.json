@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-28",
+  "updated_at": "2027-01-02",
   "valid_statuses": [
     "VALIDATED",
     "REFINED",
@@ -234,17 +234,23 @@
       "id": "CH:PERSPECTIVE_NETWORK",
       "layer": "chain_mechanism",
       "name": "Multiplicidad de Perspectivas y Redes de Cadenas (Hubs)",
-      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
-      "lean_refs": [],
-      "description": "Acoplamiento transversal de múltiples cadenas independientes mediante nodos hub (in-degree >= 2)."
+      "source_doc": "theory/sistemas_ice_concurrentes/sistemas_ice_concurrentes.md",
+      "lean_refs": [
+        "CompositionalICE.lean#L201",
+        "CompositionalICE.lean#L268"
+      ],
+      "description": "Acoplamiento transversal de múltiples cadenas independientes mediante nodos hub (in-degree >= 2) y coexistencia de perspectivas locales antagónicas (E_A + E_B <= E_sys) sobre un sustrato macro compartido (C_sys > C_crit)."
     },
     {
       "id": "CH:CYCLICITY",
       "layer": "chain_mechanism",
       "name": "Ciclicidad y Auto-Replicación Generalizada",
-      "source_doc": "theory/cadenas_ice/cadenas_ice.md",
-      "lean_refs": [],
-      "description": "Bucles cerrados donde una emergencia macroscópica regenera o estabiliza su propio contexto microscópico."
+      "source_doc": "theory/sistemas_ice_concurrentes/sistemas_ice_concurrentes.md",
+      "lean_refs": [
+        "CompositionalICE.lean#L235",
+        "CompositionalICE.lean#L268"
+      ],
+      "description": "Bucles cerrados donde una emergencia macroscópica regenera o estabiliza su propio contexto microscópico mediante un morfismo de retorno phi (C^(t+1) = phi(E_sys(C^(t)))), con persistencia inductiva o colapso conjunto bajo erosión."
     },
     {
       "id": "MECH-CAND-002",
